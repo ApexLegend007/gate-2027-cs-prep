@@ -42,6 +42,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (2, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q21</td><td>Time to transfer a file over three links of different bandwidth (bottleneck and pipelining).</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q36</td><td>Time to send a file in chunks across a path with a router (store-and-forward pipelining).</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="layering-switching-and-performance-metrics-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How network software is stacked, and how delay is calculated.</p>
+<p><strong>Why it matters.</strong> The base for the numerical network questions.</p>
+<p><strong>Picture it.</strong> Posting a letter: each layer adds an envelope.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>delay = transmission + propagation</li>
+<li>packet vs circuit switching</li>
+<li>bandwidth × delay</li>
+</ul>
 <h3 class="lvl-f" id="layering-switching-and-performance-metrics-foundation">Foundation</h3>
 <ul>
 <li id="layering-switching-and-performance-metrics--layering"><strong>Layering:</strong> each layer provides a service to the one above and uses the one below; a header is added to each layer's data on the way down (encapsulation). The 2027 syllabus asks only for the principles, not the OSI or TCP/IP layer lists.</li>
@@ -62,6 +72,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q65</td><td>Choosing window size or utilisation for a link-layer protocol on a long lossless link.</td><td>2</td><td>NAT</td><td>30 to 30</td></tr><tr><td>2026-CS2</td><td>Q43</td><td>CRC remainder or transmitted codeword for given data bits and generator pattern.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q45</td><td>Throughput or window needed on a lossless sliding-window link with given frame size and delay.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q36</td><td>Efficiency or utilisation of stop-and-wait for given frame size, rate and delay.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q55</td><td>Minimum frame size or collision-detection condition for an Ethernet segment with given speed and length.</td><td>2</td><td>NAT</td><td>500 to 500</td></tr><tr><td>2023</td><td>Q17</td><td>Choosing link parameters for which stop-and-wait achieves a given utilisation.</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2022</td><td>Q59</td><td>Total time to send a packet over a satellite link: transmission plus propagation delay.</td><td>2</td><td>NAT</td><td>7.07 to 7.09</td></tr><tr><td>2022</td><td>Q22</td><td>Counting the subnets in an enterprise network drawn with Ethernet segments, a firewall and routers.</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="lan-technologies-and-ethernet-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How computers in one building share a wire.</p>
+<p><strong>Why it matters.</strong> Minimum frame size formulas.</p>
+<p><strong>Picture it.</strong> People at a meeting waiting for a quiet moment to speak.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>CSMA/CD</li>
+<li>frame ≥ 2 × propagation × bandwidth</li>
+<li>switches learn MAC addresses</li>
+</ul>
 <h3 class="lvl-f" id="lan-technologies-and-ethernet-foundation">Foundation</h3>
 <ul>
 <li id="lan-technologies-and-ethernet--ethernet"><strong>Ethernet:</strong> frames carry source and destination MAC addresses (48 bits); a hub repeats bits to all ports, a <strong>switch</strong> learns which MAC address is on which port and forwards frames only there.</li>
@@ -78,6 +98,16 @@
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/25-data-link-tcp.html">Data link and TCP: windows, errors and congestion</a>.</p>
 </div>
+<h3 class="lvl-s" id="flow-and-error-control-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Not overwhelming the receiver, and catching damaged data.</p>
+<p><strong>Why it matters.</strong> CRC and window calculations.</p>
+<p><strong>Picture it.</strong> Reading a number back to confirm you heard it right.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>CRC: divide and keep the remainder</li>
+<li>window size limits</li>
+<li>utilisation formula</li>
+</ul>
 <h3 class="lvl-f" id="flow-and-error-control-foundation">Foundation</h3>
 <ul>
 <li id="flow-and-error-control--error-detection"><strong>Error detection:</strong> parity, checksum, <strong>CRC</strong> (divide the message with n appended zeros by the generator polynomial; the remainder is the check value). <strong>Hamming distance</strong> d detects d − 1 errors and corrects ⌊(d − 1)/2⌋.</li>
@@ -97,6 +127,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (13, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q33</td><td>Number of usable interface addresses implied by a given subnet mask.</td><td>1</td><td>NAT</td><td>4094 to 4094</td></tr><tr><td>2026-CS1</td><td>Q56</td><td>Finding the prefix and address range of a sub-block carved from a larger CIDR block.</td><td>2</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q23</td><td>Number of Ethernet frames needed for a message given payload and IP-header sizes.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q57</td><td>Total fragments or bytes when a 15000-byte message crosses routers with different MTUs.</td><td>2</td><td>NAT</td><td>7 to 7</td></tr><tr><td>2025-CS1</td><td>Q40</td><td>Choosing the interface for a destination address from a routing table.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q38</td><td>Finding the CIDR prefix that exactly covers a contiguous address range.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q32</td><td>Which IP header fields every router modifies before forwarding.</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2024-CS2</td><td>Q28</td><td>Which statements about IPv4 fragmentation (where it occurs, reassembly) are true.</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q65</td><td>Number and sizes of fragments when an IP datagram crosses links with different MTUs.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2024-CS1</td><td>Q58</td><td>Which forwarding-table entry is used for given destination addresses under longest-prefix matching.</td><td>2</td><td>NAT</td><td>40 to 40</td></tr><tr><td>2024-CS1</td><td>Q31</td><td>Which IP header fields a NAT device modifies on outgoing packets.</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2023</td><td>Q65</td><td>Selecting the output interface for a packet using longest-prefix match in a forwarding table.</td><td>2</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2022</td><td>Q55</td><td>Choosing the next hop by longest-prefix match in a routing table with overlapping subnets.</td><td>2</td><td>MSQ</td><td>B,D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="ip-addressing-and-forwarding-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Giving every device an address and sending packets along the right route.</p>
+<p><strong>Why it matters.</strong> The top network topic by marks.</p>
+<p><strong>Picture it.</strong> A postal code system where the longest matching prefix wins.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>/n gives 2^(32−n) addresses</li>
+<li>longest prefix match</li>
+<li>fragment offsets count 8-byte units</li>
+</ul>
 <h3 class="lvl-f" id="ip-addressing-and-forwarding-foundation">Foundation</h3>
 <ul>
 <li id="ip-addressing-and-forwarding--ipv4"><strong>IPv4:</strong> 32-bit addresses; classes A, B, C by the first bits (old); <strong>CIDR</strong> a.b.c.d/n with n network bits; subnet mask; the network address (host bits 0) and broadcast address (host bits 1); a /n network has 2^(32−n) − 2 usable hosts.</li>
@@ -118,6 +158,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS2</td><td>Q17</td><td>Matching distance-vector and link-state routing to their underlying algorithms.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q25</td><td>Which statements about OSPF (algorithm used, area structure, message types) are incorrect.</td><td>1</td><td>MSQ</td><td>A, C</td></tr><tr><td>2022</td><td>Q57</td><td>Distance-vector routing with unit link costs: table values after a link failure or update exchange.</td><td>2</td><td>NAT</td><td>0.5 to 0.5</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="routing-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How routers learn the best path across the network.</p>
+<p><strong>Why it matters.</strong> Short and algorithmic.</p>
+<p><strong>Picture it.</strong> Asking neighbours for directions versus drawing the full map.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>distance vector uses Bellman–Ford</li>
+<li>link state uses Dijkstra</li>
+<li>count to infinity</li>
+</ul>
 <h3 class="lvl-f" id="routing-foundation">Foundation</h3>
 <ul>
 <li id="routing--distance-vector-bellman-ford"><strong>Distance vector (Bellman–Ford):</strong> each router shares its table with neighbours; update with min(cost to neighbour + neighbour's distance). RIP is a distance-vector protocol.</li>
@@ -136,6 +186,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q58</td><td>Congestion window evolution for a new TCP connection with fixed receiver window, MSS and threshold.</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2026-CS1</td><td>Q44</td><td>Congestion-window growth over several rounds given the slow-start threshold and a loss event.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q18</td><td>True statement about how a TCP connection is established and used.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q22</td><td>Sequence and acknowledgement values in the three packets of the TCP three-way handshake.</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q54</td><td>Congestion-window size after a timeout and some rounds of slow start and congestion avoidance.</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2024-CS1</td><td>Q29</td><td>Relationship between the sequence and acknowledgement numbers in a TCP handshake.</td><td>1</td><td>MSQ</td><td>A;D</td></tr><tr><td>2024-CS1</td><td>Q16</td><td>Total download time for a page fetched over a single TCP connection with several objects.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q50</td><td>Window size and sequence-number bits for a new TCP-like protocol over a given bandwidth and round-trip time.</td><td>2</td><td>MSQ</td><td>B, C, D</td></tr><tr><td>2022</td><td>Q60</td><td>Minimum sequence-number bits for TCP given link speed and maximum segment lifetime.</td><td>2</td><td>NAT</td><td>33 to 33</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="transport-layer-tcp-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Reliable delivery between two programs on the Internet.</p>
+<p><strong>Why it matters.</strong> Congestion window tracing is common.</p>
+<p><strong>Picture it.</strong> A phone call: say hello, talk, then say goodbye.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>three-way handshake</li>
+<li>slow start doubles, then +1</li>
+<li>on timeout threshold halves</li>
+</ul>
 <h3 class="lvl-f" id="transport-layer-tcp-foundation">Foundation</h3>
 <ul>
 <li id="transport-layer-tcp--tcp"><strong>TCP:</strong> reliable, connection-oriented byte stream. Three-way handshake (SYN, SYN+ACK, ACK) opens a connection; FIN or RST closes it.</li>
@@ -158,6 +218,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q19</td><td>Which statements about HTTP/1.1 (persistent connections, pipelining) are true.</td><td>1</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2023</td><td>Q52</td><td>Number of DNS and TCP round trips before a web page is displayed with nothing cached.</td><td>2</td><td>MSQ</td><td>C, D</td></tr><tr><td>2022</td><td>Q35</td><td>Counting DNS messages or servers contacted when resolving a name with iterative queries and an empty cache.</td><td>1</td><td>NAT</td><td>4 to 4</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="application-layer-dns-and-http-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> The phone book of the Internet, and how web pages are fetched.</p>
+<p><strong>Why it matters.</strong> Easy counting of round trips.</p>
+<p><strong>Picture it.</strong> Looking up a number, then calling it.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>DNS goes root → TLD → authoritative</li>
+<li>HTTP persistent saves handshakes</li>
+<li>count RTTs</li>
+</ul>
 <h3 class="lvl-f" id="application-layer-dns-and-http-foundation">Foundation</h3>
 <ul>
 <li id="application-layer-dns-and-http--dns"><strong>DNS</strong> resolves names to addresses through a hierarchy: root, top-level domain and authoritative servers; resolvers cache answers.</li>

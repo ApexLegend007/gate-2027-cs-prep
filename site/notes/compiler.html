@@ -42,6 +42,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q35</td><td>Tokenising a given character string with a lexical analyser under longest-match rules.</td><td>1</td><td>NAT</td><td>13 to 13</td></tr><tr><td>2026-CS1</td><td>Q27</td><td>Which C string-literal and pointer declarations are valid.</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q21</td><td>Matching compiler phases to the structures they produce.</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="lexical-analysis-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Chopping a program's text into words (tokens).</p>
+<p><strong>Why it matters.</strong> Easy marks: count tokens or pick a pattern.</p>
+<p><strong>Picture it.</strong> Splitting a sentence into words and punctuation.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>maximal munch takes the longest match</li>
+<li>count operators like &gt;= as one token</li>
+<li>comments and spaces are not tokens</li>
+</ul>
 <h3 class="lvl-f" id="lexical-analysis-foundation">Foundation</h3>
 <ul>
 <li id="lexical-analysis--tokens-patterns-and-lexemes"><strong>Tokens, patterns and lexemes:</strong> a token class (identifier), its pattern (a regular expression) and the actual text matched (the lexeme).</li>
@@ -60,6 +70,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (11, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q41</td><td>Counting states or finding conflicts in the canonical LR(0) automaton of a grammar.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q28</td><td>Which statements about LL(1) parsing and its grammar requirements are true.</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS2</td><td>Q51</td><td>Which of two if-then-else grammars is ambiguous.</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS2</td><td>Q40</td><td>Classifying a grammar as SLR(1), LALR(1) or CLR(1).</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q46</td><td>Which statements about computing FIRST and FOLLOW sets are true.</td><td>2</td><td>MSQ</td><td>A;D</td></tr><tr><td>2024-CS2</td><td>Q65</td><td>Counting items or states in an SLR automaton for an augmented grammar.</td><td>2</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2024-CS2</td><td>Q40</td><td>Filling entries of an LL(1) parsing table for a given grammar.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q38</td><td>Completing grammar productions so that given FIRST and FOLLOW conditions hold.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q26</td><td>Which listed parsers are bottom-up.</td><td>1</td><td>MSQ</td><td>A;D</td></tr><tr><td>2022</td><td>Q29</td><td>Computing the LR(0) item sets (closure and goto) for an augmented expression grammar.</td><td>1</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2022</td><td>Q13</td><td>Comparing LALR(1) and LR(1) parsers on conflicts and related claims.</td><td>1</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="parsing-top-down-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Checking that the tokens follow the grammar, starting from the start symbol.</p>
+<p><strong>Why it matters.</strong> FIRST and FOLLOW questions repeat almost every year.</p>
+<p><strong>Picture it.</strong> Building a sentence by choosing grammar rules from the top.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>FIRST and FOLLOW rules</li>
+<li>LL(1) means no two entries in a table cell</li>
+<li>remove left recursion</li>
+</ul>
 <h3 class="lvl-f" id="parsing-top-down-foundation">Foundation</h3>
 <ul>
 <li id="parsing-top-down--first"><strong>FIRST(α):</strong> the terminals that can begin a string derived from α (add ε if α can vanish). <strong>FOLLOW(A):</strong> the terminals that can come right after A in some sentential form (add $ for the start symbol).</li>
@@ -77,6 +97,16 @@
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a>.</p>
 </div>
+<h3 class="lvl-s" id="parsing-bottom-up-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Parsing by repeatedly collapsing matched pieces into grammar symbols.</p>
+<p><strong>Why it matters.</strong> Most of the compiler marks.</p>
+<p><strong>Picture it.</strong> Solving a jigsaw by joining small pieces into bigger ones.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>shift and reduce</li>
+<li>LR(0) ⊂ SLR ⊂ LALR ⊂ LR(1)</li>
+<li>read conflicts from the item sets</li>
+</ul>
 <h3 class="lvl-f" id="parsing-bottom-up-foundation">Foundation</h3>
 <ul>
 <li id="parsing-bottom-up--shift-reduce-parsing"><strong>Shift–reduce parsing:</strong> a stack and an input; shift moves a symbol onto the stack, reduce replaces a handle (the right side of a production) by its left side. The result is a rightmost derivation in reverse.</li>
@@ -97,6 +127,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q53</td><td>Comparing two syntax-directed definitions for type declarations.</td><td>2</td><td>MSQ</td><td>A;B;D</td></tr><tr><td>2025-CS2</td><td>Q22</td><td>Determining whether given syntax-directed rules are S-attributed or L-attributed.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q29</td><td>Which statements about attribute grammars and attribute types are false.</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS1</td><td>Q37</td><td>Evaluating a syntax-directed definition that sums counts of repeated letters.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q60</td><td>Computing the value of a binary-string translation scheme with synthesised and inherited attributes.</td><td>2</td><td>NAT</td><td>2.374 to 2.376</td></tr><tr><td>2022</td><td>Q65</td><td>Evaluating a syntax-directed definition on a given input to obtain an attribute value.</td><td>2</td><td>NAT</td><td>80 to 80</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="syntax-directed-translation-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Attaching little calculations to grammar rules to compute values while parsing.</p>
+<p><strong>Why it matters.</strong> Practice evaluating a parse tree.</p>
+<p><strong>Picture it.</strong> Totalling a restaurant bill as each dish is read from the menu.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>synthesised attributes come from children</li>
+<li>inherited from parent or siblings</li>
+<li>S-attributed fits bottom-up</li>
+</ul>
 <h3 class="lvl-f" id="syntax-directed-translation-foundation">Foundation</h3>
 <ul>
 <li id="syntax-directed-translation--attributes"><strong>Attributes:</strong> <strong>synthesised</strong> attributes are computed from children; <strong>inherited</strong> attributes from the parent or siblings. An <strong>S-attributed</strong> definition uses only synthesised attributes and fits bottom-up parsing; an <strong>L-attributed</strong> definition also allows inherited ones that depend on the left siblings and fits top-down parsing.</li>
@@ -114,6 +154,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q12</td><td>The false statement about the compiler&#x27;s symbol table.</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="runtime-environments-and-intermediate-code-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How a running program uses memory, and the middle form the compiler produces.</p>
+<p><strong>Why it matters.</strong> Small, but intermediate code leads into optimisation.</p>
+<p><strong>Picture it.</strong> Each function call gets a fresh sheet of paper (a stack frame).</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>activation record contents</li>
+<li>basic block leaders</li>
+<li>three-address code</li>
+</ul>
 <h3 class="lvl-f" id="runtime-environments-and-intermediate-code-foundation">Foundation</h3>
 <ul>
 <li id="runtime-environments-and-intermediate-code--activation-records"><strong>Activation records</strong> hold parameters, return address, saved registers, locals and links; frames live on a stack.</li>
@@ -132,6 +182,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q45</td><td>Computing live variables at the exit of each basic block in a control-flow graph.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q42</td><td>Finding redundant (common) subexpressions in given basic blocks of a control-flow graph.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q21</td><td>Which statements about backpatching in intermediate code generation are true.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q52</td><td>Counting basic blocks in a given three-address code sequence.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q13</td><td>Which optimisation technique relies on live-variable analysis.</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q43</td><td>Writing the triple representation of an expression with array indexing and unary minus.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q39</td><td>Counting basic blocks or analysing three-address code that scans a 2D array for a maximum.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q37</td><td>Computing a data-flow set (for example definitions or expressions reaching a point) over a control-flow graph.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q11</td><td>Which compiler phases belong to the front end and back end.</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="local-optimisation-and-data-flow-analysis-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Making code faster and finding facts about variables by following the flow.</p>
+<p><strong>Why it matters.</strong> Frequent and procedural: iterate until nothing changes.</p>
+<p><strong>Picture it.</strong> Checking which ingredients are still needed later in the recipe.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>live variables go backward</li>
+<li>reaching definitions go forward</li>
+<li>available expressions use intersection</li>
+</ul>
 <h3 class="lvl-f" id="local-optimisation-and-data-flow-analysis-foundation">Foundation</h3>
 <ul>
 <li id="local-optimisation-and-data-flow-analysis--local-optimisations"><strong>Local optimisations:</strong> constant folding, common-subexpression elimination, copy propagation, dead-code elimination, strength reduction.</li>

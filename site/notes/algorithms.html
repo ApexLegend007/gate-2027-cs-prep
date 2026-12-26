@@ -42,6 +42,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q25</td><td>Which recurrences correspond to an algorithm with linear time complexity.</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2026-CS2</td><td>Q24</td><td>Ordering functions such as cube root, log, log of factorial and an exponential by growth rate.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q17</td><td>Solving a pair of mutually dependent divide-and-conquer recurrences.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q20</td><td>Solving a recurrence of the form T(n) = 2T(n-1) + n·2^n.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q15</td><td>Asymptotic form of a second-order linear recurrence with given initial values.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q42</td><td>Solving a recurrence with a square-root argument.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q54</td><td>Comparing the running times of two small pseudocode loops.</td><td>2</td><td>MSQ</td><td>A, D</td></tr><tr><td>2023</td><td>Q29</td><td>Big-O, Omega, little-o and Theta relations between n and n squared.</td><td>1</td><td>MSQ</td><td>A, C</td></tr><tr><td>2022</td><td>Q51</td><td>Closed form and properties of a recurrence defined separately on odd and even arguments.</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr><tr><td>2022</td><td>Q11</td><td>Which asymptotic-notation claim holds for all positive functions.</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="asymptotic-complexity-and-recurrences-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How the running time grows when the input gets big.</p>
+<p><strong>Why it matters.</strong> The language every algorithm question uses.</p>
+<p><strong>Picture it.</strong> Comparing taxi fares: what matters is how the cost grows with distance, not the starting fee.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>drop constants and smaller terms</li>
+<li>n log n beats n²</li>
+<li>master theorem</li>
+</ul>
 <h3 class="lvl-f" id="asymptotic-complexity-and-recurrences-foundation">Foundation</h3>
 <ul>
 <li id="asymptotic-complexity-and-recurrences--notation"><strong>Notation:</strong> O (upper bound), Ω (lower bound), Θ (tight). Drop constants and lower-order terms.</li>
@@ -63,6 +73,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (7, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q38</td><td>Designing an efficient check for a pairwise condition on an array.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS2</td><td>Q32</td><td>Counting comparisons made while merge sort runs on a given array.</td><td>1</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2025-CS2</td><td>Q41</td><td>Efficient search or maximum finding in a bitonic array.</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q38</td><td>Cost of the meld (merge) operation for several data structures.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q35</td><td>Depth or path length in a BST built by inserting a given sequence.</td><td>1</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2025-CS2</td><td>Q20</td><td>Minimum comparisons to find any element that is not the maximum.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q17</td><td>Worst-case comparisons needed to check that an array is sorted in one pass.</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="searching-and-sorting-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Finding an item and arranging items in order.</p>
+<p><strong>Why it matters.</strong> Counting comparisons is a classic numerical question.</p>
+<p><strong>Picture it.</strong> Looking up a word in a dictionary by opening to the middle.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>binary search needs ⌊log₂ n⌋ + 1 steps</li>
+<li>merge sort n log n</li>
+<li>quicksort worst case n²</li>
+</ul>
 <h3 class="lvl-f" id="searching-and-sorting-foundation">Foundation</h3>
 <ul>
 <li id="searching-and-sorting--searching"><strong>Searching:</strong> linear O(n); binary search on a sorted array needs at most ⌊log₂ n⌋ + 1 comparisons.</li>
@@ -83,6 +103,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q65</td><td>Slot sequence and placement of keys in a double-hashing table.</td><td>2</td><td>NAT</td><td>10 to 11</td></tr><tr><td>2023</td><td>Q20</td><td>Worst-case collisions in a hash table when an adversary chooses the keys.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q16</td><td>Expected number of keys per slot or collisions when two hash functions handle odd and even keys.</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="hashing-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Turning a key into an array position so lookup is almost instant.</p>
+<p><strong>Why it matters.</strong> Easy step-by-step questions: apply the formula.</p>
+<p><strong>Picture it.</strong> A coat check: your ticket number tells exactly which hook to use.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>h(k) = k mod m</li>
+<li>resolve collisions by chaining or probing</li>
+<li>load factor = n/m</li>
+</ul>
 <h3 class="lvl-f" id="hashing-foundation">Foundation</h3>
 <ul>
 <li id="hashing--hash-table"><strong>Hash table:</strong> a hash function maps a key to a slot; collisions are resolved by chaining or open addressing.</li>
@@ -102,6 +132,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (7, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q49</td><td>Statements about minimum spanning trees when all edge weights are unique (cycle and cut properties).</td><td>2</td><td>MSQ</td><td>A;D</td></tr><tr><td>2025-CS2</td><td>Q37</td><td>Effect on the minimum spanning tree and on shortest paths of adding a constant to every edge weight.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q64</td><td>The weight limit at which an edge is guaranteed to be in every minimum spanning tree.</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2025-CS1</td><td>Q18</td><td>Relating shortest-path distances in a graph to distances inside its minimum spanning tree.</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q59</td><td>Counting the minimum-weight spanning trees of a given weighted graph.</td><td>2</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2024-CS2</td><td>Q51</td><td>What follows about the graph if every spanning tree has even weight.</td><td>2</td><td>MSQ</td><td>D</td></tr><tr><td>2022</td><td>Q49</td><td>Facts about minimum spanning trees when all edge weights are distinct.</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="greedy-algorithms-and-minimum-spanning-trees-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Always picking the cheapest option now, which sometimes gives the best overall answer.</p>
+<p><strong>Why it matters.</strong> MST questions are frequent and mechanical.</p>
+<p><strong>Picture it.</strong> Connecting villages with the cheapest road at each step, never making a loop.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>Kruskal sorts edges, Prim grows a tree</li>
+<li>MST has V − 1 edges</li>
+<li>distinct weights give a unique MST</li>
+</ul>
 <h3 class="lvl-f" id="greedy-algorithms-and-minimum-spanning-trees-foundation">Foundation</h3>
 <ul>
 <li id="greedy-algorithms-and-minimum-spanning-trees--greedy-idea"><strong>Greedy idea:</strong> make the locally best choice at each step; it works when the problem has the greedy-choice property and optimal substructure.</li>
@@ -122,6 +162,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q39</td><td>Reading the dynamic-programming recurrence and table dependencies of a given table of subproblem costs.</td><td>2</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="dynamic-programming-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Solving a big problem by saving the answers to its small pieces.</p>
+<p><strong>Why it matters.</strong> Lower weight, but a good place to earn marks with a table.</p>
+<p><strong>Picture it.</strong> Writing intermediate sums on paper so you never add the same numbers twice.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>define a table cell</li>
+<li>write the recurrence</li>
+<li>fill in order</li>
+</ul>
 <h3 class="lvl-f" id="dynamic-programming-foundation">Foundation</h3>
 <ul>
 <li id="dynamic-programming--recipe"><strong>Recipe:</strong> define the subproblem, write the recurrence with base cases, fill a table in dependency order, read the answer.</li>
@@ -140,6 +190,16 @@
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.6 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
 </div>
+<h3 class="lvl-s" id="divide-and-conquer-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Split a problem in halves, solve each, and combine.</p>
+<p><strong>Why it matters.</strong> Source of the recurrences you have to solve.</p>
+<p><strong>Picture it.</strong> Sorting a huge pile of exam papers by splitting it among friends.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>T(n) = aT(n/b) + f(n)</li>
+<li>merge sort always n log n</li>
+<li>Strassen n^2.81</li>
+</ul>
 <h3 class="lvl-f" id="divide-and-conquer-foundation">Foundation</h3>
 <ul>
 <li id="divide-and-conquer--pattern"><strong>Pattern:</strong> split into subproblems, solve recursively, combine. Examples: merge sort, quicksort, binary search, Strassen's matrix multiplication, finding the maximum subarray.</li>
@@ -157,6 +217,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q37</td><td>Best worst-case time to find single-source shortest paths in a weighted DAG.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q55</td><td>Which statements about two-colouring (bipartiteness) of a graph hold.</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2026-CS1</td><td>Q50</td><td>Reading discovery and finishing times and edge classification from a DFS pseudocode.</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2026-CS1</td><td>Q41</td><td>Properties of shortest paths when path weight and path length (edge count) are considered together.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q59</td><td>What a double-BFS style algorithm computes on a graph (for example its diameter or a tree property).</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS2</td><td>Q29</td><td>Which statements about BFS and DFS trees and shortest paths are true.</td><td>1</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q60</td><td>Number of connected components from the edge count of a DFS forest.</td><td>2</td><td>NAT</td><td>60 to 60</td></tr><tr><td>2024-CS1</td><td>Q45</td><td>Properties of a graph in which a DFS tree is also a BFS tree.</td><td>2</td><td>MSQ</td><td>C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="graph-traversal-and-shortest-paths-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Visiting every dot of a network, and finding the shortest route.</p>
+<p><strong>Why it matters.</strong> The top-scoring algorithms topic.</p>
+<p><strong>Picture it.</strong> Finding the quickest way across a city map.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>BFS uses a queue and DFS a stack</li>
+<li>Dijkstra needs non-negative weights</li>
+<li>Bellman–Ford allows negatives</li>
+</ul>
 <h3 class="lvl-f" id="graph-traversal-and-shortest-paths-foundation">Foundation</h3>
 <ul>
 <li id="graph-traversal-and-shortest-paths--bfs"><strong>BFS</strong> (queue) and <strong>DFS</strong> (stack or recursion) take O(V + E) with adjacency lists. BFS finds shortest paths in unweighted graphs.</li>

@@ -42,6 +42,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (15, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q47</td><td>Comparing the languages of two given finite automata (equal, subset, intersection).</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2026-CS1</td><td>Q26</td><td>Which numbers can or cannot be the minimal DFA size for a six-state NFA.</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2025-CS2</td><td>Q60</td><td>Counting states or strings in a language defined by the product of symbols modulo 7.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q50</td><td>Which languages a given DFA accepts among several described sets of strings.</td><td>2</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q30</td><td>Counting ternary strings with an adjacent repeated symbol.</td><td>1</td><td>NAT</td><td>195 to 195</td></tr><tr><td>2025-CS1</td><td>Q28</td><td>Which statements about the number of states of NFAs and equivalent automata for a regular language are false.</td><td>1</td><td>MSQ</td><td>D</td></tr><tr><td>2024-CS2</td><td>Q62</td><td>Counting strings of limited length in one regular language that are not in another.</td><td>2</td><td>NAT</td><td>15 to 15</td></tr><tr><td>2024-CS2</td><td>Q41</td><td>Converting a five-state NFA with epsilon moves into a regular expression.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q22</td><td>Matching a drawn DFA to its equivalent regular expression.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q61</td><td>Counting short strings that belong to neither of two given regular expressions.</td><td>2</td><td>NAT</td><td>44 to 44</td></tr><tr><td>2024-CS1</td><td>Q50</td><td>Which statements about a given 5-state DFA&#x27;s language in terms of counts of zeros and ones are true.</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2023</td><td>Q63</td><td>Minimum number of DFA states for strings with no three consecutive ones.</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2023</td><td>Q19</td><td>Deciding which strings an identifier-token pattern (letters then letters or digits) accepts.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q14</td><td>Describing the language or counting accepted strings of a given four-state DFA.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q12</td><td>Choosing the regular expression that matches the language of a drawn finite automaton.</td><td>1</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="regular-languages-finite-automata-and-regular-expressions-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> The simplest class of patterns, recognised by machines with no memory.</p>
+<p><strong>Why it matters.</strong> The largest TOC topic by marks.</p>
+<p><strong>Picture it.</strong> A turnstile that only remembers whether it is locked or unlocked.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>DFA has exactly one move per symbol</li>
+<li>NFA converts to DFA</li>
+<li>pumping lemma shows a language is not regular</li>
+</ul>
 <h3 class="lvl-f" id="regular-languages-finite-automata-and-regular-expressions-foundation">Foundation</h3>
 <ul>
 <li id="regular-languages-finite-automata-and-regular-expressions--dfa"><strong>DFA:</strong> states, an alphabet, one transition per state and symbol, a start state and accepting states. <strong>NFA:</strong> may have several or no transitions per symbol (and ε-moves). Both accept exactly the regular languages.</li>
@@ -64,6 +74,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q29</td><td>Identifying which grammars are ambiguous.</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2026-CS1</td><td>Q52</td><td>Properties of a layered grammar such as which strings are derivable or the language&#x27;s class.</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2026-CS1</td><td>Q25</td><td>Properties (ambiguity, language) of a small context-free grammar with b-prefixed alternatives.</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q52</td><td>Which languages defined by symbol-count conditions are regular.</td><td>2</td><td>MSQ</td><td>A;C</td></tr><tr><td>2025-CS2</td><td>Q24</td><td>Which language classes are accepted by deterministic pushdown automata.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q19</td><td>Properties (ambiguity or the language generated) of a small context-free grammar.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q52</td><td>Counting relationships between symbol counts in strings generated by a small grammar.</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q59</td><td>Counting derivation steps or variables for a long string in a Chomsky-normal-form grammar.</td><td>2</td><td>NAT</td><td>179 to 179</td></tr><tr><td>2023</td><td>Q40</td><td>Describing what a given pushdown automaton accepts from its transition table.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q39</td><td>Properties of the language generated by a small context-free grammar mixing a-b nesting and free symbols.</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="context-free-grammars-and-pushdown-automata-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Patterns with nesting, such as balanced brackets, using rules or a stack.</p>
+<p><strong>Why it matters.</strong> Two marks per paper.</p>
+<p><strong>Picture it.</strong> A stack of plates: each opening bracket puts one on, each closing bracket takes one off.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>a^n b^n is context-free but not regular</li>
+<li>CFLs are not closed under intersection or complement</li>
+<li>ambiguity means two parse trees</li>
+</ul>
 <h3 class="lvl-f" id="context-free-grammars-and-pushdown-automata-foundation">Foundation</h3>
 <ul>
 <li id="context-free-grammars-and-pushdown-automata--cfg"><strong>CFG:</strong> variables, terminals, productions and a start symbol; a derivation produces strings; a parse tree shows the structure.</li>
@@ -85,6 +105,15 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q48</td><td>Which equality constraints on exponents keep a four-block language context-free.</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2026-CS1</td><td>Q51</td><td>What follows about regularity of two languages when their intersection and one of them are regular.</td><td>2</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q45</td><td>Classifying two counted a-b-c languages with a sum relation as context-free or not.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q44</td><td>Whether two languages built from repeated-block patterns are regular, context-free or neither.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS1</td><td>Q23</td><td>Which statements about unions, intersections and equality of regular and non-regular languages always hold.</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2023</td><td>Q24</td><td>True statements about intersection and other closure properties of regular and context-free languages.</td><td>1</td><td>MSQ</td><td>A, C, D</td></tr><tr><td>2022</td><td>Q48</td><td>Which statements about the closure and class of three languages (copy language, counted a-b-c patterns) are false.</td><td>2</td><td>MSQ</td><td>B,C,D</td></tr><tr><td>2022</td><td>Q47</td><td>Whether two languages built from palindrome-like and counted patterns are regular, context-free or neither.</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="the-chomsky-hierarchy-and-language-classes-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> A ladder of language types from simple to powerful.</p>
+<p><strong>Why it matters.</strong> Helps you classify a language quickly.</p>
+<p><strong>Picture it.</strong> Languages sorted by how much memory a machine needs.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>regular ⊂ context-free ⊂ context-sensitive ⊂ decidable ⊂ recognisable</li>
+<li>two counters compared means not context-free</li>
+</ul>
 <h3 class="lvl-f" id="the-chomsky-hierarchy-and-language-classes-foundation">Foundation</h3>
 <ul>
 <li id="the-chomsky-hierarchy-and-language-classes--hierarchy"><strong>Hierarchy:</strong> regular ⊂ context-free ⊂ context-sensitive ⊂ recursive ⊂ recursively enumerable.</li>
@@ -103,6 +132,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q13</td><td>Which statement is equivalent to a Turing machine deciding a language.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q30</td><td>Matching language classes to the machines or grammar types that characterise them.</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS2</td><td>Q25</td><td>Which decision problem about context-free grammars and regular expressions is decidable.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q46</td><td>Which problems about Turing machines (language equality, regularity, and others) are undecidable.</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr><tr><td>2022</td><td>Q23</td><td>Which statements about recursively enumerable and recursive languages and their complements are true.</td><td>1</td><td>MSQ</td><td>B,C,D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="turing-machines-and-undecidability-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> The model of a computer, and problems no program can solve.</p>
+<p><strong>Why it matters.</strong> Short and mostly conceptual.</p>
+<p><strong>Picture it.</strong> A person with an endless paper tape and a pencil, following fixed rules.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>halting problem is undecidable</li>
+<li>Rice's theorem</li>
+<li>decidable needs a machine that always halts</li>
+</ul>
 <h3 class="lvl-f" id="turing-machines-and-undecidability-foundation">Foundation</h3>
 <ul>
 <li id="turing-machines-and-undecidability--turing-machine"><strong>Turing machine:</strong> a finite control, an infinite tape and a head that reads, writes and moves; it accepts, rejects or loops.</li>

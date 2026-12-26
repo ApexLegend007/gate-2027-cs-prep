@@ -21,6 +21,9 @@ n = sum(len(v) for s in TQ.values() for v in s.values())
 check(n == 434, f'topic question index has 434 in-scope subject questions ({n})')
 check(all(K[p][str(q)]['key'] == key and K[p][str(q)]['marks'] == m for s in TQ.values() for v in s.values() for p, q, m, ty, key in v), 'index matches the answer keys')
 check(not any(any(r[0] == o['paper'] and r[1] == o['q'] for s in TQ.values() for v in s.values() for r in v) for o in OUT), 'removed-topic questions are absent from the index')
+import glob as _g
+tops = json.load(open(J('site', 'data', 'topics.json'))); nt = sum(len(x['topics']) for x in tops)
+check(nt >= 63 and sum(open(f).read().count('>Start here: for beginners<') for f in _g.glob(J('site', 'notes', '*.html')) if not f.endswith('index.html')) == nt, f'every one of the {nt} topics has a beginner "Start here" block')
 IDEAS = json.load(open(J('analysis', 'question_ideas.json')))
 need = {f'{p}|{q}' for s in TQ.values() for v in s.values() for p, q, *_ in v}
 check(set(IDEAS) == need and all(len(v.split()) >= 5 for v in IDEAS.values()), 'every indexed question has an original summary and nothing else does')

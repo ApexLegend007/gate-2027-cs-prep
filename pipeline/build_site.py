@@ -295,6 +295,9 @@ STAT_KEYS = {'Maths': 'Maths', 'Digital Logic': 'Digital Logic', 'COA': 'COA', '
 LESSON_TITLES = {}
 
 
+BEGINNER = {}
+for _l in open(os.path.join(ROOT, 'pipeline', 'beginner.txt'), encoding='utf-8').read().strip().split('\n'):
+    _p = _l.split('|'); BEGINNER[(_p[0], _p[1])] = tuple(_p[2:6])
 TOPIC_Q = json.load(open(os.path.join(ROOT, 'analysis', 'topic_questions.json')))
 IDEAS = json.load(open(os.path.join(ROOT, 'analysis', 'question_ideas.json')))
 
@@ -440,11 +443,19 @@ def main():
         if not os.path.exists(np_):
             continue
         txt = expand_directives(read(np_))
-        cur_id = ''; lines = []
+        cur_id = ''; cur_h = ''; lines = []
         for ln in txt.split('\n'):
             m2 = re.match(r'^## (.+)$', ln)
             if m2: cur_id = _slugid(m2.group(1))
-            if ln == '### Foundation': ln = f'### Foundation {{.lvl-f #{cur_id}-foundation}}'
+            if m2: cur_h = m2.group(1)
+            if ln == '### Foundation':
+                b = BEGINNER.get((slug, cur_h))
+                if b:
+                    what, why, pic, first = b
+                    items = ''.join(f'- {x.strip()}\n' for x in first.split(';'))
+                    lines += [f'### Start here: for beginners {{.lvl-s #{cur_id}-start}}', '', f'**What it is.** {what}', '', f'**Why it matters.** {why}', '', f'**Picture it.** {pic}', '', '**Learn these first:**', ''] + items.rstrip('\n').split('\n') + ['']
+                ln = f'### Foundation {{.lvl-f #{cur_id}-foundation}}'
+            elif False: pass
             elif ln == '### Advancing': ln = f'### Advancing {{.lvl-a #{cur_id}-advancing}}'
             lines.append(ln)
         txt = '\n'.join(lines)

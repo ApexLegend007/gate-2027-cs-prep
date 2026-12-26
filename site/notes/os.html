@@ -42,6 +42,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q63</td><td>Counting printed lines or processes created by a nested fork program.</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2025-CS1</td><td>Q29</td><td>Counting processes in the I/O queue or the CPU-time overlap in a multiprogramming program segment.</td><td>1</td><td>NAT</td><td>21 to 21</td></tr><tr><td>2024-CS2</td><td>Q25</td><td>Which events always cause a context switch that moves the running process to a non-running state.</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q57</td><td>Counting processes or printed lines produced by a fork and wait code snippet.</td><td>2</td><td>NAT</td><td>14 to 14</td></tr><tr><td>2024-CS1</td><td>Q25</td><td>Which process state transitions are not possible.</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q24</td><td>Which statements about threads (kernel space, per-thread resources, sharing) are true.</td><td>1</td><td>MSQ</td><td>D</td></tr><tr><td>2023</td><td>Q23</td><td>Which events guarantee a switch from user mode to kernel mode.</td><td>1</td><td>MSQ</td><td>C, D</td></tr><tr><td>2023</td><td>Q22</td><td>Which items must be saved on a context switch between two threads of the same process.</td><td>1</td><td>MSQ</td><td>B, C, D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="system-calls-processes-and-threads-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How a running program is managed by the operating system.</p>
+<p><strong>Why it matters.</strong> Short and conceptual with fork-counting questions.</p>
+<p><strong>Picture it.</strong> A restaurant: each order is a process and the cooks are threads.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>fork returns 0 in the child</li>
+<li>threads share memory but not the stack</li>
+<li>process states</li>
+</ul>
 <h3 class="lvl-f" id="system-calls-processes-and-threads-foundation">Foundation</h3>
 <ul>
 <li id="system-calls-processes-and-threads--user-mode-and-kernel-mode"><strong>User mode and kernel mode;</strong> a <strong>system call</strong> is a controlled entry into the kernel (a trap).</li>
@@ -63,6 +73,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q23</td><td>Which scheduling algorithm cannot be preemptive.</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q64</td><td>Scheduling two kinds of processes (short actuators, longer controllers) and computing a timing metric.</td><td>2</td><td>NAT</td><td>9.5 to 9.5</td></tr><tr><td>2026-CS1</td><td>Q59</td><td>Disk access time with a given rotation speed, adjacent-track seek time and sector transfer.</td><td>2</td><td>NAT</td><td>77.3 to 77.3</td></tr><tr><td>2025-CS2</td><td>Q26</td><td>Waiting time or schedule for four processes under a scheduling policy such as SRTF or round robin.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q38</td><td>Assigning processes to two processors and computing the completion time of the schedule.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q53</td><td>Computing the time to read a file spread over sectors given rotation speed, seek time and track layout.</td><td>2</td><td>NAT</td><td>29.50 to 30.50</td></tr><tr><td>2024-CS2</td><td>Q37</td><td>Scheduling four processes (arrival and burst times given) and computing a waiting or turnaround metric.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2023</td><td>Q27</td><td>Which CPU scheduling algorithms can cause starvation.</td><td>1</td><td>MSQ</td><td>A, C, D or C, D</td></tr><tr><td>2022</td><td>Q42</td><td>Computing completion or waiting time for four processes under round robin with a given quantum.</td><td>2</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="cpu-scheduling-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Deciding which ready program runs on the processor next.</p>
+<p><strong>Why it matters.</strong> Almost certain numerical question: draw the Gantt chart.</p>
+<p><strong>Picture it.</strong> A queue at a counter where a clerk decides who is served next.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>waiting = turnaround − burst</li>
+<li>SJF minimises average waiting</li>
+<li>round robin uses a time quantum</li>
+</ul>
 <h3 class="lvl-f" id="cpu-scheduling-foundation">Foundation</h3>
 <ul>
 <li id="cpu-scheduling--metrics"><strong>Metrics:</strong> turnaround time = completion − arrival; waiting time = turnaround − burst; response time = first run − arrival.</li>
@@ -83,6 +103,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q51</td><td>Possible outputs of three processes synchronised with two binary semaphores.</td><td>2</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2024-CS2</td><td>Q46</td><td>Possible interleavings of two threads using two semaphores and a shared buffer.</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q40</td><td>Possible final values of shared variables updated by two interleaved threads.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q38</td><td>Final possible values of a shared counter updated by several threads protected by a semaphore.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q19</td><td>Possible printed orders when three threads are synchronised with binary semaphores.</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="concurrency-and-synchronization-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> Letting several programs share data safely.</p>
+<p><strong>Why it matters.</strong> One tricky semaphore question per paper on average.</p>
+<p><strong>Picture it.</strong> Two people updating one bank balance at the same moment.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>a critical section needs mutual exclusion</li>
+<li>wait decrements, signal increments</li>
+<li>watch for deadlock</li>
+</ul>
 <h3 class="lvl-f" id="concurrency-and-synchronization-foundation">Foundation</h3>
 <ul>
 <li id="concurrency-and-synchronization--race-condition"><strong>Race condition:</strong> the result depends on the interleaving of operations on shared data. The <strong>critical section</strong> must be accessed with mutual exclusion.</li>
@@ -104,6 +134,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (4, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q35</td><td>Smallest number of resource instances that guarantees no deadlock for five processes with a maximum need of two.</td><td>1</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2026-CS1</td><td>Q29</td><td>Which statements about deadlock prevention, avoidance and detection are false.</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2025-CS2</td><td>Q48</td><td>Deciding whether a resource-allocation graph with single-instance resources has a deadlock.</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2022</td><td>Q26</td><td>Which statements about the necessary conditions for deadlock and resource allocation are true.</td><td>1</td><td>MSQ</td><td>A,D</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="deadlock-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> When programs wait for each other forever.</p>
+<p><strong>Why it matters.</strong> Short theory plus a numerical about resources.</p>
+<p><strong>Picture it.</strong> Two cars each blocking the other at a narrow bridge.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>four necessary conditions</li>
+<li>safe state</li>
+<li>n(m − 1) + 1 resources avoid deadlock</li>
+</ul>
 <h3 class="lvl-f" id="deadlock-foundation">Foundation</h3>
 <ul>
 <li id="deadlock--four-necessary-conditions"><strong>Four necessary conditions:</strong> mutual exclusion, hold and wait, no preemption, circular wait. Break any one to prevent deadlock.</li>
@@ -123,6 +163,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q55</td><td>Placing requests into memory holes with first fit, best fit or worst fit.</td><td>2</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2025-CS2</td><td>Q58</td><td>Splitting a logical address into two page-table indices and offset, and the table sizes.</td><td>2</td><td>NAT</td><td>11 to 11</td></tr><tr><td>2025-CS2</td><td>Q47</td><td>Number of page faults for a given reference string with three frames under a stated policy.</td><td>2</td><td>MSQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q54</td><td>Page-replacement variant of the optimal algorithm and counting its faults.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q14</td><td>Computing the number of frames or page-table entries in a demand-paging system from address and page sizes.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q64</td><td>Sizing a two-level page table: bits per level and table size for a 32-bit system.</td><td>2</td><td>NAT</td><td>1028 to 1028</td></tr><tr><td>2024-CS2</td><td>Q24</td><td>Which tasks the memory management unit is responsible for in a paged system.</td><td>1</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q62</td><td>Translating a virtual address to a physical address using a small page table with 2 KB pages.</td><td>2</td><td>NAT</td><td>6596 to 6596</td></tr><tr><td>2023</td><td>Q58</td><td>Page-table levels or sizes for a very large virtual address space with multi-level page tables.</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2022</td><td>Q64</td><td>Counting page faults for a reference string under LRU replacement with four frames.</td><td>2</td><td>NAT</td><td>0.6 to 0.6</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="memory-management-and-virtual-memory-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How memory is divided among programs, and how disk acts as extra memory.</p>
+<p><strong>Why it matters.</strong> The largest OS topic.</p>
+<p><strong>Picture it.</strong> A book split into pages with a table of which page sits on which shelf.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>page number and offset</li>
+<li>page table size = entries × entry size</li>
+<li>count page faults for FIFO and LRU</li>
+</ul>
 <h3 class="lvl-f" id="memory-management-and-virtual-memory-foundation">Foundation</h3>
 <ul>
 <li id="memory-management-and-virtual-memory--contiguous-allocation"><strong>Contiguous allocation:</strong> first fit, best fit, worst fit; <strong>external fragmentation</strong> (free space in small pieces) and <strong>internal fragmentation</strong> (waste inside an allocated block).</li>
@@ -146,6 +196,16 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q53</td><td>Comparing the space needed to track free blocks with a bitmap versus a linked list.</td><td>2</td><td>NAT</td><td>16417 to 16417</td></tr><tr><td>2025-CS1</td><td>Q51</td><td>Maximum file size or number of data blocks in a linked-allocation file with pointer overhead per block.</td><td>2</td><td>NAT</td><td>65468 to 65468</td></tr><tr><td>2022</td><td>Q63</td><td>Comparing disk-block operations needed to modify a file under contiguous versus linked allocation.</td><td>2</td><td>NAT</td><td>153 to 153</td></tr></tbody></table></div></div></details>
 
+<h3 class="lvl-s" id="file-systems-and-i-o-start">Start here: for beginners</h3>
+<p><strong>What it is.</strong> How files are stored on disk and how the disk arm is scheduled.</p>
+<p><strong>Why it matters.</strong> Disk and inode calculations.</p>
+<p><strong>Picture it.</strong> A library catalogue pointing to where each book is shelved.</p>
+<p><strong>Learn these first:</strong></p>
+<ul>
+<li>inode has direct and indirect pointers</li>
+<li>disk time = seek + rotation + transfer</li>
+<li>SCAN and SSTF</li>
+</ul>
 <h3 class="lvl-f" id="file-systems-and-i-o-foundation">Foundation</h3>
 <ul>
 <li id="file-systems-and-i-o--file-allocation"><strong>File allocation:</strong> contiguous, linked, indexed. <strong>Unix inode:</strong> direct pointers plus single, double and triple indirect blocks.</li>

@@ -175,7 +175,7 @@ s.topics.forEach(function(t){var subs=t.subs.filter(function(x){return !q||x.t.t
 var hit=!q||t.t.toLowerCase().indexOf(q)>-1||s.label.toLowerCase().indexOf(q)>-1;if(!hit&&!subs.length)return;
 var u=b+'notes/'+s.slug+'.html#';
 var list=(hit&&q&&!subs.length?t.subs:subs).map(function(x){return '<li><a href="'+u+x.id+'">'+esc(x.t)+'</a></li>'}).join('');
-tops+='<details class="mt"'+(q?' open':'')+'><summary>'+esc(t.t)+'</summary><div class="lvl"><a class="open" href="'+u+t.id+'">Open topic</a><a href="'+u+t.id+'-foundation">Foundation</a><a href="'+u+t.id+'-advancing">Advancing</a></div><ul>'+list+'</ul></details>'});
+tops+='<details class="mt"'+(q?' open':'')+'><summary>'+esc(t.t)+'</summary><div class="lvl"><a class="open" href="'+u+t.id+'">Open topic</a><a class="st" href="'+u+t.id+'-start">Start here</a><a href="'+u+t.id+'-foundation">Foundation</a><a href="'+u+t.id+'-advancing">Advancing</a></div><ul>'+list+'</ul></details>'});
 if(tops)h+='<section><h3><a href="'+b+'notes/'+s.slug+'.html">'+esc(s.label)+'</a></h3>'+tops+'</section>'});
 cols.innerHTML=h||'<p>No topic matches that filter.</p>'}
 m.addEventListener('toggle',function(){if(!m.open||loaded)return;loaded=true;
