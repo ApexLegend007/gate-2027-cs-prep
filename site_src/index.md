@@ -12,7 +12,7 @@
 <a class="btn" href="syllabus/index.html">2027 syllabus</a>
 </div>
 
-<ul class="statstrip" aria-label="What is on this site"><li><b>63</b> topics, 508 sub-topics</li><li><b>2,925</b> original questions</li><li><b>33</b> lessons</li><li><b>65 Q · 100 marks</b> mock tests</li></ul>
+<ul class="statstrip" aria-label="What is on this site"><li><b>63</b> topics, 508 sub-topics</li><li><b>3,227</b> original questions</li><li><b>33</b> lessons</li><li><b>65 Q · 100 marks</b> mock tests</li></ul>
 
 <div class="countdown" id="countdown" aria-live="off">
 <div class="tile"><b id="cd-d">42</b><span>days</span></div>
@@ -82,7 +82,7 @@
 
 <div class="grid">
 <a class="card" href="notes/index.html"><h3>Topic notes</h3><p class="muted">Every topic and sub-topic: a beginner "Start here", Foundation and Advancing notes, how often it was asked, and practice questions.</p></a>
-<a class="card" href="practice/question-bank.html"><h3>Question bank</h3><p class="muted">Over 2,900 original MCQ, MSQ and NAT questions, 396 with figures, at beginner, intermediate and advanced levels. Each has a worked solution, a shortcut and the usual mistake.</p></a>
+<a class="card" href="practice/question-bank.html"><h3>Question bank</h3><p class="muted">Over 3,200 original MCQ, MSQ and NAT questions, 506 with figures, at beginner, intermediate and advanced levels. Each has a worked solution, a shortcut and the usual mistake.</p></a>
 <a class="card" href="practice/mock-test.html"><h3>Mock test, GATE pattern</h3><p class="muted">65 questions, 100 marks, 3 hours, with the on-screen calculator, virtual keypad and question palette of the real exam.</p></a>
 <a class="card" href="plan/crash-course.html"><h3>14-day crash course</h3><p class="muted">Starting late or from zero? The highest-weight topics first, each linked to its beginner block and lesson.</p></a>
 <a class="card" href="learn/index.html"><h3>Learn from scratch</h3><p class="muted">33 lessons in learning order with worked examples and practice questions.</p></a>

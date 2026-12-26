@@ -319,7 +319,7 @@ def load_chapters(slug):
     topic = None; cur = None
     for ln in open(fp, encoding='utf-8').read().split('\n'):
         if ln.startswith('## '):
-            topic = ln[3:].strip(); out[topic] = []; cur = None
+            topic = ln[3:].strip(); out.setdefault(topic, []); cur = None
         elif ln.startswith('### ') and topic:
             cur = [ln[4:].strip(), []]; out[topic].append(cur)
         elif cur is not None:

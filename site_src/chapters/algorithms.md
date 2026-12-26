@@ -146,3 +146,51 @@ Divide into subproblems, conquer them recursively, combine. Cost comes from the 
 **Why Dijkstra fails with negative edges:** it finalises a vertex when popped and never reconsiders it. A later negative edge could have given a shorter path.
 
 **Bellman–Ford** relaxes all edges V − 1 times; one more pass that still improves something shows a negative cycle.
+
+## Asymptotic complexity and recurrences
+### Comparing functions
+Take logs or limits. n^(log n) vs 2ⁿ: log of the first is log² n, of the second n, so 2ⁿ grows faster. (log n)^k is slower than any positive power of n. n^k is slower than cⁿ for c > 1. Substituting n = 2^m turns messy comparisons into simple ones. Example: 2^(√(log n)) vs n: log₂ of the first is √(log n), which is smaller than log n, so it grows slower.
+
+### O(g)
+f(n) = O(g(n)) means f(n) ≤ c·g(n) for all n ≥ n₀ for some constants c, n₀. It is an upper bound only: n = O(n²) is true. Use Θ when you need both bounds. O(1) is constant time; O(n) + O(n²) = O(n²); a constant factor never matters.
+
+### log n! = Θ(n log n)
+log n! = log 1 + log 2 + … + log n ≤ n log n, and the top half of the terms are each at least log(n/2), so the sum is at least (n/2)·log(n/2). Both bounds are Θ(n log n). This gives the comparison-sort lower bound Ω(n log n).
+
+## Hashing
+### Questions
+Typical questions: insert a key sequence with linear or quadratic probing and report a slot; count collisions; compute expected probes from a load factor; find the maximum keys for a given probe limit; say what happens after a deletion. Always write the table with slot numbers and trace each key's probe sequence.
+
+## Greedy algorithms and minimum spanning trees
+### Complexity
+Kruskal: O(E log E) = O(E log V), dominated by sorting. Prim with a binary heap: O((V + E) log V); with a Fibonacci heap: O(E + V log V). Dijkstra has the same bounds as Prim. Huffman: O(n log n). Activity selection: O(n log n) to sort.
+
+### Counting MSTs
+If all weights are distinct, the MST is unique. With equal weights there may be several; Kruskal's choices among equal edges give different trees, but the total weight is always the same. To count, group edges by weight and count the ways to choose edges in each group that do not form a cycle after the cheaper groups are placed.
+
+## Dynamic programming
+### Complexities
+LCS and edit distance: O(mn) time and space (O(min(m, n)) space for the length only). 0/1 knapsack: O(nW), which is pseudo-polynomial. Matrix chain: O(n³) time, O(n²) space. Floyd–Warshall: O(V³). LIS: O(n²), or O(n log n) with binary search.
+
+### All-pairs shortest paths
+Floyd–Warshall: for each intermediate vertex k, for every pair (i, j): d[i][j] = min(d[i][j], d[i][k] + d[k][j]). After processing k, d uses only paths whose intermediate vertices are among the first k. A negative cycle appears as d[i][i] < 0. Alternative: run Dijkstra from each vertex, O(V·E log V).
+
+### Reading a DP question
+Identify the state (what changes between subproblems), the choice at each state, and the base case. Ask what the table cell means, which cells it depends on, and the fill order. Count the cells for the time bound, and the work per cell.
+
+## Graph traversal and shortest paths
+### BFS
+Queue-based, visits vertices in order of distance from the source (number of edges). It gives shortest paths in unweighted graphs and the BFS tree. O(V + E) with adjacency lists, O(V²) with a matrix. Checking bipartiteness: 2-colour by BFS level; an edge inside a level means an odd cycle.
+
+### DFS
+Stack or recursion, records discovery and finish times. Used for cycle detection, topological sort, SCCs and articulation points. In an undirected graph every non-tree edge is a back edge. Number of DFS trees (a forest) = number of connected components.
+
+### Typical questions
+Order of visit for a given graph and rule (alphabetical, lowest first); number of edges of each type; shortest-path distances after k relaxations of Bellman–Ford; the vertex Dijkstra extracts next; how many topological orders exist; why Dijkstra fails with a negative edge.
+
+## Searching and sorting
+### Searching
+Linear search: O(n), works on any list; average (n + 1)/2 comparisons for a successful search. Binary search: O(log n), needs a sorted array; at most ⌊log₂ n⌋ + 1 comparisons. Example: 1,000 items need at most 10 comparisons. Hash-based search is O(1) on average.
+
+### Sorting
+Choose by the data: nearly sorted favours insertion sort; guaranteed O(n log n) and stability favour merge sort; in-place speed favours quicksort; small integer keys favour counting or radix sort. Check the table in "Properties of the sorts" for the best, average and worst cases and for stability.

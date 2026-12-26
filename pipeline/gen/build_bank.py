@@ -4,7 +4,7 @@ import json, os, random, sys, importlib, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import REGISTRY
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for m in ('t_math_dl_coa', 't_pds_algo_toc_comp', 't_os_db_cn_apt', 't_extra', 't_figs'):
+for m in ('t_math_dl_coa', 't_pds_algo_toc_comp', 't_os_db_cn_apt', 't_extra', 't_figs', 't_more'):
     if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py')): importlib.import_module(m)
 import enrich  # noqa: F401  (registers the worked-solution writers)
 from tips import TIPS, LABELS

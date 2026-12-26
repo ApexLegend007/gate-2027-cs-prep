@@ -176,7 +176,7 @@ int main() {
 <ul class="traps"><li><b>C program: arrays and pointers.</b> Draw the array as boxes with indexes. A pointer p + j moves j ELEMENTS (not bytes). a[i] is the same as *(a + i). <span class="trap"><b>Trap:</b> Treating p + 1 as adding one byte or one to the value.</span></li><li><b>C program: call by value and pointers.</b> A plain parameter is a copy. A pointer parameter lets the function change the original. Trace the values after each call. <span class="trap"><b>Trap:</b> Thinking x = x + k changes the caller&#x27;s variable.</span></li><li><b>C program: static variables.</b> A static local lives for the whole program: write its value after every call in a small table. <span class="trap"><b>Trap:</b> Resetting the static variable to its initial value on each call.</span></li></ul>
 
 <h2 id="recursion">Recursion</h2>
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Recursion">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Recursion&tpl=p_recursion">Counting recursive calls</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Recursion">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Recursion&tpl=p_recursion">Counting recursive calls</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=PDS&topic=Recursion&tpl=p_rec_depth">Recursion: maximum stack depth</a> <span class="muted">(24)</span></li></ul></div>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 5.0 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/02-c-pointers.html">C pointers and "what is the output?" questions</a>.</p>
 </div>
@@ -204,7 +204,7 @@ int main() {
 <li id="recursion--mutual-recursion-and-side-effects"><strong>Mutual recursion and side effects</strong> (printing before or after the recursive call changes the output order).</li>
 </ul>
 <h3 class="lvl-c" id="recursion-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="recursion--ch1">
 <summary>Tracing a recursive function</summary>
 <p>Draw the <strong>call tree</strong>. Each node is a call with its arguments; the value flows back up. Write the base case first.</p>
@@ -221,8 +221,31 @@ int main() {
 <p>With global or static variables or pointer arguments, output order matters: print before the recursive call and you get pre-order; print after and you get post-order.</p>
 <p><strong>Worked example.</strong> <code>void p(int n){ if(n&gt;0){ printf("%d ", n); p(n-1); printf("%d ", n);} }</code> with <code>p(3)</code> prints <code>3 2 1 1 2 3</code>.</p>
 </details>
+<details class="chap" id="recursion--ch4">
+<summary>Parts</summary>
+<p>Every recursive function has a <strong>base case</strong> (stops recursion), a <strong>recursive case</strong> (calls itself on a smaller input) and progress toward the base case. Missing or unreachable base case gives infinite recursion and a stack overflow.</p>
+</details>
+<details class="chap" id="recursion--ch5">
+<summary>Examples</summary>
+<p><code>gcd(a, b) = b == 0 ? a : gcd(b, a % b)</code>: gcd(48, 18) → gcd(18, 12) → gcd(12, 6) → gcd(6, 0) = 6. Power: <code>pow(x, n) = n == 0 ? 1 : x * pow(x, n−1)</code> takes n calls; squaring halves n each time: O(log n). Sum of digits, binary representation and Hanoi (2ⁿ − 1 moves) are other staples.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
-<details class="worked"><summary>Example 1: Counting recursive calls <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many times is f called (including the first call) by this program?<br></p><pre><code>#include &lt;stdio.h&gt;
+<details class="worked"><summary>Example 1: Recursion: maximum stack depth <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>The program below tracks how many calls of f are active at once. What does it print (the maximum number of simultaneously active calls)?<br></p><pre><code>#include &lt;stdio.h&gt;
+int depth = 0, maxd = 0;
+int f(int n) {
+    depth++;
+    if (depth &gt; maxd) maxd = depth;
+    int r = 1;
+    if (n &gt; 2) r = f(n - 2) + f(n - 3);
+    depth--;
+    return r;
+}
+int main() {
+    f(12);
+    printf(&quot;%d&quot;, maxd);
+    return 0;
+}</code></pre></div><p class="ans"><b>Answer:</b> <b>6</b></p><h4>Worked solution</h4><ol class="steps"><li>Follow the deepest chain of calls: the branch that reduces n by the smaller step each time.</li><li>Starting at n = 12 and subtracting 2 each time, stop when n ≤ 2.</li><li>Number of frames on that chain = 6 (verified by running the program).</li></ol><p class="tip"><b>Shortcut.</b> Maximum depth follows the chain of calls that shrinks n slowest (the smaller subtraction step).</p></details>
+<details class="worked"><summary>Example 2: Counting recursive calls <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many times is f called (including the first call) by this program?<br></p><pre><code>#include &lt;stdio.h&gt;
 int calls = 0;
 int f(int n) {
     calls++;
@@ -235,7 +258,7 @@ int main() {
     return 0;
 }</code></pre></div><p class="ans"><b>Answer:</b> <b>17</b></p><h4>Worked solution</h4><ol class="steps"><li>Let C(m) be the number of calls made by f(m), counting itself. For m ≤ 2, C(m) = 1.</li><li>For larger m, C(m) = 1 + C(m − 1) + C(m − 3).</li><li>Values: C(0) = 1, C(1) = 1, C(2) = 1, C(3) = 3, C(4) = 5, C(5) = 7, C(6) = 11, C(7) = 17.</li><li>So f(7) causes 17 calls.</li></ol><p class="tip"><b>Shortcut.</b> Draw the call tree and count nodes. For f(n−a) + f(n−b) the number of calls grows roughly exponentially, so be systematic.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Counting recursive calls.</b> Draw the call tree and count nodes. For f(n−a) + f(n−b) the number of calls grows roughly exponentially, so be systematic. <span class="trap"><b>Trap:</b> Forgetting to count the base-case calls.</span></li></ul>
+<ul class="traps"><li><b>Counting recursive calls.</b> Draw the call tree and count nodes. For f(n−a) + f(n−b) the number of calls grows roughly exponentially, so be systematic. <span class="trap"><b>Trap:</b> Forgetting to count the base-case calls.</span></li><li><b>Recursion: maximum stack depth.</b> Maximum depth follows the chain of calls that shrinks n slowest (the smaller subtraction step). <span class="trap"><b>Trap:</b> Counting all calls instead of the deepest chain.</span></li></ul>
 
 <h2 id="arrays-stacks-and-queues">Arrays, stacks and queues</h2>
 <div class="stat">
@@ -243,7 +266,7 @@ int main() {
 </div>
 <details class="pyq"><summary>Official past questions on this topic (4, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q50</td><td>Possible outputs when elements are passed through a stack and a queue under a given rule.</td><td>2</td><td>MSQ</td><td>A;B</td></tr><tr><td>2025-CS2</td><td>Q45</td><td>Augmenting a stack so a query such as the maximum element can be answered in constant time.</td><td>2</td><td>MSQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q48</td><td>Which output sequences can be produced with two stacks of limited capacity and given allowed moves.</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2022</td><td>Q62</td><td>Simulating a stack-like behaviour using two queues and counting the operations required.</td><td>2</td><td>NAT</td><td>0 to 0</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Stacks%20%26%20queues">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Stacks%20%26%20queues&tpl=p_stack_perm">Possible stack pop orders</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Stacks%20%26%20queues">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Stacks%20%26%20queues&tpl=p_stack_perm">Possible stack pop orders</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=PDS&topic=Stacks%20%26%20queues&tpl=p_stackq_trace">Tracing a stack or queue</a> <span class="muted">(24)</span></li></ul></div>
 
 <h3 class="lvl-s" id="arrays-stacks-and-queues-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> Simple ways to store lists: by position, last-in-first-out, first-in-first-out.</p>
@@ -271,7 +294,7 @@ int main() {
 <li id="arrays-stacks-and-queues--circular-queue-full-test"><strong>Circular queue full test:</strong> with the rear/front convention that leaves one slot empty, full means (rear + 1) mod n = front.</li>
 </ul>
 <h3 class="lvl-c" id="arrays-stacks-and-queues-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="arrays-stacks-and-queues--ch1">
 <summary>Stack and queue operations</summary>
 <ul>
@@ -294,10 +317,15 @@ int main() {
 <li id="arrays-stacks-and-queues--stack-from-two-queues"><strong>Stack from two queues:</strong> push is O(1), pop O(n) (or the reverse).</li>
 </ul>
 </details>
+<details class="chap" id="arrays-stacks-and-queues--ch4">
+<summary>Capacity puzzles</summary>
+<p>A stack in an array of size n is full when top = n − 1. Two stacks sharing one array grow from opposite ends and overflow only when top₁ + 1 = top₂, so each can use the free space. A circular queue of n slots stores at most n − 1 items if you use the "one empty slot" rule.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
-<details class="worked"><summary>Example 1: Possible stack pop orders <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>The numbers 1, 2, 3, 4 are pushed onto a stack in this order, and pops may be done at any time. Which of these sequences can be the order in which they are popped?</p><ol type="A"><li>2314</li><li>4312</li><li>2431</li><li>1342</li></ol></div><p class="ans"><b>Answer:</b> <b>A</b>, <b>C</b>, <b>D</b></p><h4>Worked solution</h4><ol class="steps"><li>2314: push 1, push 2, pop 2, push 3, pop 3, pop 1, push 4, pop 4. Possible.</li><li>1342: push 1, pop 1, push 2, push 3, pop 3, push 4, pop 4, pop 2. Possible.</li><li>2431: push 1, push 2, pop 2, push 3, push 4, pop 4, pop 3, pop 1. Possible.</li><li>4312: push 1, push 2, push 3, push 4, pop 4, pop 3, cannot pop 1: top is 2. Impossible. TRUE: A) 2314; C) 2431; D) 1342.  FALSE: B) 4312.</li></ol><p class="tip"><b>Shortcut.</b> For n items the number of valid pop orders is the Catalan number (5 for n = 3, 14 for n = 4). A pop order is invalid if a smaller number would have to come out after a larger one that was pushed above it.</p></details>
+<details class="worked"><summary>Example 1: Tracing a stack or queue <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An initially empty queue is operated on as follows: enqueue(91), dequeue(), enqueue(30), dequeue(), enqueue(40), dequeue(), enqueue(70), enqueue(10), enqueue(32). What is the value returned by the 1st dequeue operation?</p></div><p class="ans"><b>Answer:</b> <b>91</b></p><h4>Worked solution</h4><ol class="steps"><li>First in, first out.</li><li>Track the contents after each operation: [91] [] [30] [] [40] [] [70] [70,10] [70,10,32].</li><li>The values removed, in order: [91, 30, 40]. The 1-th is 91.</li></ol><p class="tip"><b>Shortcut.</b> Write the contents after every operation. Stack removes the most recent; queue removes the oldest.</p></details>
+<details class="worked"><summary>Example 2: Possible stack pop orders <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>The numbers 1, 2, 3, 4 are pushed onto a stack in this order, and pops may be done at any time. Which of these sequences can be the order in which they are popped?</p><ol type="A"><li>2314</li><li>4312</li><li>2431</li><li>1342</li></ol></div><p class="ans"><b>Answer:</b> <b>A</b>, <b>C</b>, <b>D</b></p><h4>Worked solution</h4><ol class="steps"><li>2314: push 1, push 2, pop 2, push 3, pop 3, pop 1, push 4, pop 4. Possible.</li><li>1342: push 1, pop 1, push 2, push 3, pop 3, push 4, pop 4, pop 2. Possible.</li><li>2431: push 1, push 2, pop 2, push 3, push 4, pop 4, pop 3, pop 1. Possible.</li><li>4312: push 1, push 2, push 3, push 4, pop 4, pop 3, cannot pop 1: top is 2. Impossible. TRUE: A) 2314; C) 2431; D) 1342.  FALSE: B) 4312.</li></ol><p class="tip"><b>Shortcut.</b> For n items the number of valid pop orders is the Catalan number (5 for n = 3, 14 for n = 4). A pop order is invalid if a smaller number would have to come out after a larger one that was pushed above it.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Possible stack pop orders.</b> For n items the number of valid pop orders is the Catalan number (5 for n = 3, 14 for n = 4). A pop order is invalid if a smaller number would have to come out after a larger one that was pushed above it. <span class="trap"><b>Trap:</b> Forgetting that you cannot pop an item that is buried under items still on the stack.</span></li></ul>
+<ul class="traps"><li><b>Possible stack pop orders.</b> For n items the number of valid pop orders is the Catalan number (5 for n = 3, 14 for n = 4). A pop order is invalid if a smaller number would have to come out after a larger one that was pushed above it. <span class="trap"><b>Trap:</b> Forgetting that you cannot pop an item that is buried under items still on the stack.</span></li><li><b>Tracing a stack or queue.</b> Write the contents after every operation. Stack removes the most recent; queue removes the oldest. <span class="trap"><b>Trap:</b> Mixing up which end each structure removes from.</span></li></ul>
 
 <h2 id="linked-lists">Linked lists</h2>
 <div class="stat">
@@ -305,7 +333,7 @@ int main() {
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q62</td><td>Tracing pointer manipulation to concatenate or modify two linked lists.</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2023</td><td>Q13</td><td>Comparing the time to delete a node given only a pointer in a singly versus doubly linked list.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q15</td><td>Which statement is true about the time and space needed to reverse a singly linked list.</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Linked%20lists">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Linked%20lists&tpl=p_list">C program: linked list</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=PDS&topic=Linked%20lists">All 46 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=PDS&topic=Linked%20lists&tpl=p_list">C program: linked list</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=PDS&topic=Linked%20lists&tpl=p_ll_fig">Linked list figure: delete, insert, reverse</a> <span class="muted">(22)</span></li></ul></div>
 
 <h3 class="lvl-s" id="linked-lists-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> A chain of boxes, each pointing to the next.</p>
@@ -378,8 +406,9 @@ int main() {
     printf(&quot;%d&quot;, sum);
     return 0;
 }</code></pre></div><p class="ans"><b>Answer:</b> <b>130</b></p><h4>Worked solution</h4><ol class="steps"><li>The array is [19, 5, 16, 9, 7]. Inserting each at the FRONT gives the list [7, 9, 16, 5, 19].</li><li>Remove every node whose value is a multiple of 3: [7, 16, 5, 19].</li><li>Add position × value from the head: 1×7 + 2×16 + 3×5 + 4×19 = 130.</li></ol><p class="tip"><b>Shortcut.</b> Draw the list after each insertion. Insert-at-front reverses the order. A pointer-to-pointer removes a node without special-casing the head.</p></details>
+<details class="worked"><summary>Example 2: Linked list figure: delete, insert, reverse <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>The figure shows a singly linked list. The operations below are applied in order: reverse the list; delete the node holding 35; delete the node holding 44. After they finish, what is the value stored in the node at position 2 (counting the head as position 1)?</p><figure class="qfig"><svg viewBox="0 0 440 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs><rect x="10" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="30" y="28" text-anchor="middle" fill="#111">16</text><line x1="50" y1="23" x2="70" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="70" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="90" y="28" text-anchor="middle" fill="#111">35</text><line x1="110" y1="23" x2="130" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="130" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="150" y="28" text-anchor="middle" fill="#111">41</text><line x1="170" y1="23" x2="190" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="190" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="210" y="28" text-anchor="middle" fill="#111">10</text><line x1="230" y1="23" x2="250" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="250" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="270" y="28" text-anchor="middle" fill="#111">22</text><line x1="290" y1="23" x2="310" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="310" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="330" y="28" text-anchor="middle" fill="#111">44</text><line x1="350" y1="23" x2="370" y2="23" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="370" y="10" width="40" height="26" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="390" y="28" text-anchor="middle" fill="#111">1</text><text x="425" y="28" text-anchor="middle" fill="#111" font-size="12">∅</text><text x="30" y="56" text-anchor="middle" fill="#111" font-size="11">head</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>22</b></p><h4>Worked solution</h4><ol class="steps"><li>Start: [16, 35, 41, 10, 22, 44, 1].</li><li>After each operation: [1, 44, 22, 10, 41, 35, 16] → [1, 44, 22, 10, 41, 16] → [1, 22, 10, 41, 16].</li><li>Final list [1, 22, 10, 41, 16]; position 2 holds 22.</li></ol><p class="tip"><b>Shortcut.</b> Redraw the list after each operation; reverse flips the whole order.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>C program: linked list.</b> Draw the list after each insertion. Insert-at-front reverses the order. A pointer-to-pointer removes a node without special-casing the head. <span class="trap"><b>Trap:</b> Forgetting that the list is in reverse order of the array.</span></li></ul>
+<ul class="traps"><li><b>C program: linked list.</b> Draw the list after each insertion. Insert-at-front reverses the order. A pointer-to-pointer removes a node without special-casing the head. <span class="trap"><b>Trap:</b> Forgetting that the list is in reverse order of the array.</span></li><li><b>Linked list figure: delete, insert, reverse.</b> Redraw the list after each operation; reverse flips the whole order. <span class="trap"><b>Trap:</b> Applying operations to the original list instead of the updated one.</span></li></ul>
 
 <h2 id="trees-binary-search-trees-and-heaps">Trees, binary search trees and heaps</h2>
 <div class="stat">
@@ -416,7 +445,7 @@ int main() {
 <li id="trees-binary-search-trees-and-heaps--forms-of-questions"><strong>Forms of questions:</strong> which insertion order gives a complete tree, the height after a sequence of insertions, the array after heapify, the traversal printed by a given function.</li>
 </ul>
 <h3 class="lvl-c" id="trees-binary-search-trees-and-heaps-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>6 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="trees-binary-search-trees-and-heaps--ch1">
 <summary>Terms, traversals and counting</summary>
 <p>Height of a single node is 0 (or 1, if the question says so; read it). A binary tree with n nodes has at least ⌈log₂(n+1)⌉ − 1 height and at most n − 1.</p>
@@ -447,6 +476,14 @@ int main() {
 <details class="chap" id="trees-binary-search-trees-and-heaps--ch4">
 <summary>Balanced trees</summary>
 <p><strong>AVL:</strong> the balance factor (height of left − height of right) of every node is −1, 0 or 1. Height is O(log n). Rotations (LL, RR, LR, RL) restore balance after an insert or delete. The minimum number of nodes N(h) of an AVL tree of height h satisfies N(h) = N(h−1) + N(h−2) + 1.</p>
+</details>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch5">
+<summary>BST</summary>
+<p>For every node, keys in the left subtree are smaller and keys in the right subtree larger. Inorder traversal lists keys in order. Building from a sequence: insert left to right. Height depends on the insertion order: sorted input gives a chain of height n − 1, while a balanced order gives height about log₂ n. Different orders can give the same tree.</p>
+</details>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch6">
+<summary>Forms of questions</summary>
+<p>Typical forms: give traversals and ask for another; count trees; height after inserting a sequence; number of comparisons to search; heap after insertions or deletions; position of the k-th smallest. Draw the structure each time, never guess.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Binary search tree: traversals, height, leaves <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>The keys 18, 40, 46, 28, 21, 56, 33 are inserted, in this order, into an empty binary search tree (smaller keys go left). The figure shows the result. Which sequence is the preorder traversal?</p><figure class="qfig"><svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="30" y1="25" x2="190" y2="75" stroke="#555" stroke-width="1.5"/><line x1="190" y1="75" x2="110" y2="125" stroke="#555" stroke-width="1.5"/><line x1="110" y1="125" x2="70" y2="175" stroke="#555" stroke-width="1.5"/><line x1="110" y1="125" x2="150" y2="175" stroke="#555" stroke-width="1.5"/><line x1="190" y1="75" x2="230" y2="125" stroke="#555" stroke-width="1.5"/><line x1="230" y1="125" x2="270" y2="175" stroke="#555" stroke-width="1.5"/><circle cx="30" cy="25" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="30" y="29" text-anchor="middle" fill="#111">18</text><circle cx="190" cy="75" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="190" y="79" text-anchor="middle" fill="#111">40</text><circle cx="110" cy="125" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="110" y="129" text-anchor="middle" fill="#111">28</text><circle cx="70" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="70" y="179" text-anchor="middle" fill="#111">21</text><circle cx="150" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="150" y="179" text-anchor="middle" fill="#111">33</text><circle cx="230" cy="125" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="230" y="129" text-anchor="middle" fill="#111">46</text><circle cx="270" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="270" y="179" text-anchor="middle" fill="#111">56</text></svg></figure><ol type="A"><li>18, 40, 28, 21, 33, 46, 56</li><li>21, 33, 28, 56, 46, 40, 18</li><li>18, 21, 28, 33, 40, 46, 56</li><li>18, 40, 46, 56, 28, 33, 21</li></ol></div><p class="ans"><b>Answer:</b> <b>A.</b> 18, 40, 28, 21, 33, 46, 56</p><h4>Worked solution</h4><ol class="steps"><li>Insert 18, 40, 46, 28, 21, 56, 33 one by one; a smaller key goes left, a larger key goes right (this gives the figure).</li><li>Inorder (sorted): [18, 21, 28, 33, 40, 46, 56]. Preorder: [18, 40, 28, 21, 33, 46, 56]. Postorder: [21, 33, 28, 56, 46, 40, 18].</li><li>Height = 3 edges; leaves = 3.</li><li>Answer: 18, 40, 28, 21, 33, 46, 56.</li></ol><p class="tip"><b>Shortcut.</b> Inorder of a BST is sorted. Preorder is root-left-right, postorder is left-right-root. Height counts edges, so a single node has height 0.</p></details>
@@ -484,7 +521,7 @@ int main() {
 <li id="graphs-representations--incidence-matrix-and-edge-list"><strong>Incidence matrix and edge list</strong> are alternatives used in some algorithms (for example Kruskal sorts an edge list).</li>
 </ul>
 <h3 class="lvl-c" id="graphs-representations-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="graphs-representations--ch1">
 <summary>Matrix and list</summary>
 <ul>
@@ -497,6 +534,10 @@ int main() {
 <summary>Degrees, paths and matrix powers</summary>
 <p>Undirected: sum of degrees = 2e. Directed: sum of in-degrees = sum of out-degrees = e. Entry (i, j) of Aᵏ is the number of walks of length k from i to j.</p>
 <p><strong>Worked example.</strong> For a triangle (3 nodes, all connected), A² has diagonal entries 2 (each node has 2 walks of length 2 returning to itself) and off-diagonal entries 1.</p>
+</details>
+<details class="chap" id="graphs-representations--ch3">
+<summary>Choosing a representation</summary>
+<p>Choose by what you do most. Many edge look-ups on a dense graph: adjacency matrix. Walking neighbours on a sparse graph (BFS, DFS): adjacency list. Listing all edges: edge list. For n = 1,000 vertices and 5,000 edges, a matrix holds 1,000,000 cells and a list about 11,000 entries.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Array address (row-major, column-major) <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A two-dimensional array A[1..100][1..20] (100 rows and 20 columns) stores elements of 8 bytes in row-major order. If A[1][1] is at address 4000, what is the address of A[37][15]?</p></div><p class="ans"><b>Answer:</b> <b>9872</b></p><h4>Worked solution</h4><ol class="steps"><li>Row index from the start: 37 − 1 = 36; column index: 15 − 1 = 14.</li><li>Row-major: offset = (36 × 20 + 14) elements = 734 elements.</li><li>Address = 4000 + offset × 8 = 9872.</li></ol><p class="tip"><b>Shortcut.</b> Row-major: finish a whole row before the next; column-major: finish a whole column. Use zero-based offsets from the first element.</p></details>

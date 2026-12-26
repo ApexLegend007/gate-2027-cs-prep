@@ -182,3 +182,25 @@ LABELS.update({
  'k_regs_fig': 'Expression tree: minimum registers', 't_nfa_fig': 'NFA figure: states of the subset-construction DFA',
 })
 TIER3.update({'o_gantt_fig', 'c_cache_fig', 'o_rag_fig', 'k_regs_fig'}) if isinstance(TIER3, set) else None
+
+TIPS.update({
+ 'q_cubenet': ('In a straight row of four squares, the squares two apart are opposite. In a 2-2-2 or 3-3 staircase, track the fold or use the first and last squares of a row.', 'Counting adjacent squares as opposite faces.'),
+ 'd_expr_ones': ('Write the 8 rows, evaluate each product term separately, then OR them. Remember A\'B means (NOT A) AND B.', 'Treating the prime as applying to the whole product.'),
+ 'm_quant_fig': ('Read the pairs off the arrows first, then test each element against the condition one by one.', 'Reversing the direction of an arrow.'),
+ 'p_rec_depth': ('Maximum depth follows the chain of calls that shrinks n slowest (the smaller subtraction step).', 'Counting all calls instead of the deepest chain.'),
+ 'p_stackq_trace': ('Write the contents after every operation. Stack removes the most recent; queue removes the oldest.', 'Mixing up which end each structure removes from.'),
+ 'a_hash_chain_fig': ('Slot = key mod m; a successful search costs the key\'s position in its chain, an unsuccessful one the whole chain length.', 'Forgetting that new keys went to the end of the chain.'),
+ 't_regular_bank': ('A language is regular only if a bounded memory suffices. Unbounded equal counts, copying, primes and powers of two are not regular.', 'Calling a language regular because it looks simple; {aⁿbⁿ | n ≤ 100} is regular because it is finite.'),
+ 'k_tokcount': ('Scan left to right and always take the longest match; multi-character operators (>=, +=, --, &&, <<) are one token each.', 'Splitting >= or -- into two tokens, or counting white space.'),
+ 'n_path_fig': ('Total = (links + packets − 1) × time for one packet on one link. Convert KB to bits before dividing by the rate.', 'Multiplying by links × packets instead of pipelining.'),
+ 'q_verbal2': ('Find the true subject (ignore phrases such as "along with") and check number and tense.', 'Agreeing the verb with the nearest noun.'),
+ 'p_ll_fig': ('Redraw the list after each operation; reverse flips the whole order.', 'Applying operations to the original list instead of the updated one.'),
+ 'k_sdt_out': ('Parse with precedence first (* binds tighter), then print each operator after (postfix) or before (prefix) its operands.', 'Reading the input left to right and printing operators in the order they appear.'),
+ 'k_scopes': ('Static: look where the function is written. Dynamic: look at who called it, nearest first.', 'Using dynamic lookup for a statically scoped language.'),
+})
+LABELS.update({
+ 'q_cubenet': 'Cube nets: which face is opposite?', 'd_expr_ones': 'Evaluating a Boolean expression', 'm_quant_fig': 'Quantifiers over a relation drawn as a graph', 'p_rec_depth': 'Recursion: maximum stack depth',
+ 'p_stackq_trace': 'Tracing a stack or queue', 'a_hash_chain_fig': 'Hashing with chaining: chain lengths and search cost', 't_regular_bank': 'Which languages are regular?', 'k_tokcount': 'Counting tokens (maximal munch)',
+ 'n_path_fig': 'Store-and-forward delay with packets (figure)', 'q_verbal2': 'Sentence completion, grammar and word choice', 'p_ll_fig': 'Linked list figure: delete, insert, reverse', 'k_sdt_out': 'Translation scheme output (prefix and postfix)', 'k_scopes': 'Static and dynamic scope; activation records',
+})
+TIER3.update({'q_cubenet', 'p_rec_depth', 'n_path_fig'}) if isinstance(TIER3, set) else None

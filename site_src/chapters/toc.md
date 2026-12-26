@@ -68,3 +68,25 @@ The **halting problem** (does M halt on w?) is undecidable but r.e. To prove a p
 - Undecidable: whether a CFG is ambiguous; whether two CFGs generate the same language; whether the intersection of two CFLs is empty; Post correspondence problem.
 - Decidable: emptiness and membership for CFLs; everything about DFAs.
 - **Church–Turing thesis:** anything effectively computable is computable by a TM.
+
+## Regular languages: finite automata and regular expressions
+### DFA
+Five parts: states, alphabet, transition function, start state, accepting states. A DFA reads each symbol exactly once, so a string of length n takes n steps. To check a string, follow the transitions and test the last state. A DFA is complete when every state has a move on every symbol; add a dead state if needed.
+
+## Context-free grammars and pushdown automata
+### CFG
+A grammar G = (V, Σ, P, S). Example: S → aSb | ε generates {aⁿbⁿ}. Counting derivation steps: one step per production applied. A leftmost derivation expands the leftmost variable each time. To check ambiguity, find a string with two parse trees.
+
+### PDA
+A PDA moves on (state, input symbol or ε, stack top) and pushes a string. It accepts by final state or by empty stack (the two are equivalent in power). Design pattern: push for the first part, pop to match the second, accept when the stack returns to the bottom marker.
+
+## The Chomsky hierarchy and language classes
+### Counting questions
+Typical counts: the number of states in a minimal DFA for a language; the number of strings of length n in a language; the number of productions in CNF; the number of steps in a derivation. For strings of length n in a set defined by a rule, build a recurrence: for "no two consecutive a's" the counts follow Fibonacci (2, 3, 5, 8, …).
+
+## Turing machines and undecidability
+### Closure
+Recursive languages are closed under union, intersection, complement, concatenation and star. Recursively enumerable languages are closed under union, intersection, concatenation and star, but **not** under complement. A language and its complement both r.e. means the language is recursive.
+
+### Time complexity link
+P is the class of problems decidable in polynomial time on a deterministic TM; NP is solvable in polynomial time by a nondeterministic TM (or verifiable in polynomial time). P ⊆ NP; whether P = NP is open. NP-complete problems (SAT, clique, vertex cover, Hamiltonian cycle) are the hardest in NP: if one is in P, all are.

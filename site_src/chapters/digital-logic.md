@@ -64,3 +64,31 @@ Setup time and hold time must be respected. Minimum clock period T ≥ t_clk-to-
 
 ### BCD and Gray code
 **BCD** codes each decimal digit in 4 bits (the BCD adder adds 6 when the digit sum exceeds 9). **Gray code:** adjacent values differ in one bit. Binary to Gray: g = b ⊕ (b >> 1).
+
+## Boolean algebra and minimisation
+### SOP
+A **sum of products** ORs AND-terms. The canonical form lists every minterm. Convert from a truth table by writing a product for each row where F = 1 (variable if 1, complemented if 0). Minimise with a K-map. SOP maps directly to a two-level AND-OR (or NAND-NAND) circuit.
+
+## Combinational circuits
+### Implementing functions
+Any function can be built from: a truth table with a **decoder** plus OR gates; a **multiplexer** with the variables as select lines; or **NAND/NOR** only. To implement F of 3 variables with a 4:1 MUX, use two variables as selects and feed 0, 1, the third variable or its complement to the data inputs.
+
+### Decoder-based implementation
+An n-to-2ⁿ decoder produces every minterm. F = Σ m(...) is the OR of the chosen outputs; if more than half are needed, use a NOR (or NAND of active-low outputs) on the complement. A 3-to-8 decoder plus a 4-input OR gate builds F = Σ m(1, 2, 4, 7), a full-adder sum.
+
+### Gate-level tracing
+Label the output of each gate, then compute left to right for the given inputs, writing the value on every wire. Check NOT bubbles on inputs and outputs, and remember NAND and NOR are inverted AND and OR. For a truth table, repeat for all 2ⁿ rows or simplify the expression first.
+
+## Number representation and arithmetic
+### Overflow in 2's-complement addition
+Overflow happens when adding two numbers of the same sign gives a result of the opposite sign. Adding numbers of opposite signs never overflows. Hardware flag: V = carry into the sign bit XOR carry out of it. Example, 4 bits: 0111 + 0001 = 1000 overflows (7 + 1 = 8 is out of range −8..7).
+
+### Floating-point addition
+Steps: (1) align the smaller exponent to the larger by shifting its mantissa right; (2) add the mantissas; (3) normalise; (4) round. Bits shifted out are lost, so adding a very small number to a very large one may change nothing. Example: 1.5 × 2³ + 1.25 × 2¹: shift 1.25 right by 2 to get 0.3125 × 2³; sum = 1.8125 × 2³ = 14.5.
+
+### Fixed-point
+A fixed-point number has an implicit binary point. With k fractional bits, the value is the integer divided by 2ᵏ. Resolution = 2⁻ᵏ. Example: with 4 fractional bits, 0110.1100 = 6.75. Fixed-point addition is ordinary integer addition; for multiplication the result has twice the fractional bits.
+
+## Number representation and arithmetic
+### Arithmetic
+Binary addition: 0+0 = 0, 0+1 = 1, 1+1 = 10 (carry 1), 1+1+1 = 11. Subtraction in 2's complement is addition of the negated subtrahend. Multiplication is shift-and-add: for each 1 bit of the multiplier add the shifted multiplicand. An n-bit by n-bit product needs 2n bits. Division is repeated subtraction with shifts. Example: 0110 + 0011 = 1001 (6 + 3 = 9).

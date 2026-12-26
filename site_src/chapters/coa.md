@@ -151,3 +151,30 @@ Pipelining raises **throughput**, not the latency of one instruction.
 With several interrupts, a **priority** decides which is served first. A **daisy chain** passes the grant signal along the devices so the nearest one wins. **Bus arbitration** (centralised or distributed) decides who gets the bus. DMA requests are normally higher priority than the CPU for the bus.
 
 **Efficiency of interrupts vs polling.** If an ISR takes t_isr and a device interrupts every T, the CPU spends t_isr/T of its time on I/O.
+
+## Instruction set and addressing modes
+### Effective-address calculation
+Effective address (EA) is the address actually sent to memory. Direct: EA = A. Indirect: EA = M[A]. Register indirect: EA = R. Indexed: EA = A + X. Base-register: EA = B + offset. PC-relative: EA = PC + offset, with the PC already pointing past the current instruction (add the instruction length when the question says so). Example: PC = 2000, instruction length 4, offset +20 gives EA = 2024.
+
+## ALU and control unit
+### ALU
+An ALU combines an adder, logic gates and a shifter, with a **function-select** input choosing the operation. Subtraction uses the adder with B inverted and carry-in 1. The ALU outputs status flags (zero, carry, sign, overflow) that conditional branches test. The ALU's delay often sets the clock period.
+
+## Memory hierarchy and cache
+### Performance
+Hit ratio h and miss ratio 1 − h. With cache time tc and memory time tm: simultaneous access gives average = h·tc + (1 − h)·tm; hierarchical (look in cache first, then memory) gives h·tc + (1 − h)(tc + tm). Always check which model the question states.
+
+### Two-level caches
+Local miss rate (misses ÷ accesses to that level) differs from global miss rate (misses ÷ CPU accesses). Global L2 miss rate = m₁ × m₂(local). Example: m₁ = 10%, local m₂ = 40%: global = 4%.
+
+## Pipelining and hazards
+### CPI
+CPI = total cycles ÷ instructions. For a mix: CPI = Σ (fraction × cycles). Pipelined: CPI = 1 + stalls per instruction. Time = IC × CPI × cycle time. A processor with higher clock but higher CPI may be slower: compare IC × CPI ÷ clock rate.
+
+## I/O: interrupts and DMA
+### DMA
+The CPU sets the DMA controller registers (memory address, word count, direction) and continues. The controller requests the bus (HOLD), transfers, then interrupts when the count reaches 0. DMA is best for large, fast transfers; for a few bytes, interrupts are cheaper than setup.
+
+## Memory hierarchy and cache
+### Hierarchy
+Going down: registers, cache (L1, L2, L3), main memory (DRAM), disk. Each level is bigger, slower and cheaper per bit. It works because of **locality**: temporal (a used item is used again soon) and spatial (nearby items are used soon). The aim is an average access time close to the fastest level at a cost close to the slowest.

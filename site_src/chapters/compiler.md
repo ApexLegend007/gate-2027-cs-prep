@@ -53,3 +53,25 @@ Constant folding, constant propagation, common-subexpression elimination, dead-c
 
 ### Liveness and data-flow
 A variable is **live** at a point if its current value may be used later. Backward analysis: live-in(B) = use(B) ∪ (live-out(B) − def(B)), and live-out(B) = union of the live-in of successors. **Reaching definitions** is a forward analysis (union at joins). **Available expressions** is forward with intersection at joins. Iterate until nothing changes (a fixed point). Register allocation colours an **interference graph**: two variables that are live together get different registers.
+
+## Lexical analysis
+### Implementation
+Build a regular expression for each token, combine them into an NFA, convert to a DFA and run it on the input, keeping the last accepting position (maximal munch). Tools like lex do this automatically. Keywords are usually recognised as identifiers first and then looked up in a table.
+
+### Lookahead and buffering
+The scanner sometimes reads past the end of a token to know it has finished (for example, to tell `<` from `<=`). Two-buffer schemes with sentinels reduce the cost of checking the end of the buffer on every character; the lexeme is marked with a start pointer and a forward pointer.
+
+## Parsing (bottom-up)
+### LR(0) items
+An item is a production with a dot marking how much has been seen: A → α · β. The **closure** adds items for each non-terminal after a dot; the **goto** moves the dot over a symbol. The collection of item sets is the state set of the LR(0) automaton. A state with a complete item A → α · and another item with a dot before a terminal has a shift–reduce conflict.
+
+### SLR(1)
+Use the LR(0) automaton, but put a reduce A → α in column a only if a is in FOLLOW(A). This removes some conflicts of LR(0). Conflicts remain when FOLLOW(A) overlaps a shift symbol; LALR(1) and LR(1) use more precise lookaheads.
+
+## Syntax-directed translation
+### Typical questions
+Given a grammar with semantic rules, compute the attribute at the root for a given input; list the output of a translation scheme (print statements in actions); decide whether a definition is S-attributed or L-attributed; count the number of reductions or the value of a synthesised attribute. Draw the parse tree and annotate it bottom-up.
+
+## Local optimisation and data-flow analysis
+### Typical questions
+Count the instructions after constant folding and dead-code elimination; find the live variables at a point; compute IN and OUT sets for reaching definitions or available expressions after one or two iterations; find the number of registers needed from an interference graph; identify basic blocks and the edges of the flow graph.

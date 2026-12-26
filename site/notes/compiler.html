@@ -42,7 +42,7 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q35</td><td>Tokenising a given character string with a lexical analyser under longest-match rules.</td><td>1</td><td>NAT</td><td>13 to 13</td></tr><tr><td>2026-CS1</td><td>Q27</td><td>Which C string-literal and pointer declarations are valid.</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q21</td><td>Matching compiler phases to the structures they produce.</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Lexical%20analysis">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Lexical%20analysis&tpl=k_tokens">Counting tokens</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Lexical%20analysis">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Lexical%20analysis&tpl=k_tokens">Counting tokens</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=Compiler&topic=Lexical%20analysis&tpl=k_tokcount">Counting tokens (maximal munch)</a> <span class="muted">(24)</span></li></ul></div>
 
 <h3 class="lvl-s" id="lexical-analysis-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> Chopping a program's text into words (tokens).</p>
@@ -67,7 +67,7 @@
 <li id="lexical-analysis--errors-found-here"><strong>Errors found here:</strong> illegal characters and malformed numbers; a missing semicolon is a syntax error, not a lexical one.</li>
 </ul>
 <h3 class="lvl-c" id="lexical-analysis-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="lexical-analysis--ch1">
 <summary>Tokens, patterns and lexemes</summary>
 <p>A <strong>lexeme</strong> is the actual text matched (<code>count</code>), a <strong>token</strong> is its category (identifier), a <strong>pattern</strong> is the rule (letter followed by letters or digits). The scanner uses regular expressions turned into a DFA.</p>
@@ -77,10 +77,19 @@
 <p>The scanner takes the <strong>longest</strong> match: <code>a+++b</code> reads as <code>a</code>, <code>++</code>, <code>+</code>, <code>b</code>. Comments and white space are discarded.</p>
 <p><strong>Worked example.</strong> Count tokens in <code>if (x &gt;= 10) y = y + 1;</code>: <code>if</code>, <code>(</code>, <code>x</code>, <code>&gt;=</code>, <code>10</code>, <code>)</code>, <code>y</code>, <code>=</code>, <code>y</code>, <code>+</code>, <code>1</code>, <code>;</code> = 12. Lexical errors include illegal characters and unterminated strings; a missing semicolon is a <em>syntax</em> error.</p>
 </details>
+<details class="chap" id="lexical-analysis--ch3">
+<summary>Implementation</summary>
+<p>Build a regular expression for each token, combine them into an NFA, convert to a DFA and run it on the input, keeping the last accepting position (maximal munch). Tools like lex do this automatically. Keywords are usually recognised as identifiers first and then looked up in a table.</p>
+</details>
+<details class="chap" id="lexical-analysis--ch4">
+<summary>Lookahead and buffering</summary>
+<p>The scanner sometimes reads past the end of a token to know it has finished (for example, to tell <code>&lt;</code> from <code>&lt;=</code>). Two-buffer schemes with sentinels reduce the cost of checking the end of the buffer on every character; the lexeme is marked with a start pointer and a forward pointer.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
-<details class="worked"><summary>Example 1: Counting tokens <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many tokens does a lexical analyser produce for this statement?<br></p><pre><code>y = count - (x * 76);</code></pre></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Split the statement into tokens: y | = | count | - | ( | x | * | 76 | ) | ;.</li><li>That is 10 tokens.</li></ol><p class="tip"><b>Shortcut.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens.</p></details>
+<details class="worked"><summary>Example 1: Counting tokens (maximal munch) <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>A lexical analyser for C breaks the source into the longest possible tokens (keywords, identifiers, constants, string literals, operators and punctuation each count as one token; white space is ignored). How many tokens are in this fragment?<br></p><pre><code>if (x != n &amp;&amp; i &lt;= 4) return x &lt;&lt; 2;</code></pre></div><p class="ans"><b>Answer:</b> <b>15</b></p><h4>Worked solution</h4><ol class="steps"><li>Scan left to right, always taking the longest match (for example `&gt;=`, `+=`, `--`, `&amp;&amp;` and `&lt;&lt;` are single tokens).</li><li>Tokens: [if] [(] [x] [!=] [n] [&amp;&amp;] [i] [&lt;=] [4] [)] [return] [x] [&lt;&lt;] [2] [;].</li><li>Count = 15.</li></ol><p class="tip"><b>Shortcut.</b> Scan left to right and always take the longest match; multi-character operators (&gt;=, +=, --, &amp;&amp;, &lt;&lt;) are one token each.</p></details>
+<details class="worked"><summary>Example 2: Counting tokens <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many tokens does a lexical analyser produce for this statement?<br></p><pre><code>y = count - (x * 76);</code></pre></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Split the statement into tokens: y | = | count | - | ( | x | * | 76 | ) | ;.</li><li>That is 10 tokens.</li></ol><p class="tip"><b>Shortcut.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Counting tokens.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens. <span class="trap"><b>Trap:</b> Counting spaces or forgetting the semicolon.</span></li></ul>
+<ul class="traps"><li><b>Counting tokens.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens. <span class="trap"><b>Trap:</b> Counting spaces or forgetting the semicolon.</span></li><li><b>Counting tokens (maximal munch).</b> Scan left to right and always take the longest match; multi-character operators (&gt;=, +=, --, &amp;&amp;, &lt;&lt;) are one token each. <span class="trap"><b>Trap:</b> Splitting &gt;= or -- into two tokens, or counting white space.</span></li></ul>
 
 <h2 id="parsing-top-down">Parsing (top-down)</h2>
 <div class="stat">
@@ -168,7 +177,7 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li id="parsing-bottom-up--parsing-a-string"><strong>Parsing a string:</strong> write the stack, input and action in a table; check against a handle at each step.</li>
 </ul>
 <h3 class="lvl-c" id="parsing-bottom-up-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="parsing-bottom-up--ch1">
 <summary>Shift–reduce parsing</summary>
 <p>A bottom-up parser reduces the input toward the start symbol by finding a <strong>handle</strong> (the right side of a production that, when replaced, leads to a rightmost derivation in reverse). Actions: shift, reduce, accept, error.</p>
@@ -183,13 +192,21 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li>Every LL(1) grammar is LR(1). Operator precedence and associativity are encoded by the grammar structure (lower precedence closer to the start symbol).</li>
 </ul>
 </details>
+<details class="chap" id="parsing-bottom-up--ch3">
+<summary>LR(0) items</summary>
+<p>An item is a production with a dot marking how much has been seen: A → α · β. The <strong>closure</strong> adds items for each non-terminal after a dot; the <strong>goto</strong> moves the dot over a symbol. The collection of item sets is the state set of the LR(0) automaton. A state with a complete item A → α · and another item with a dot before a terminal has a shift–reduce conflict.</p>
+</details>
+<details class="chap" id="parsing-bottom-up--ch4">
+<summary>SLR(1)</summary>
+<p>Use the LR(0) automaton, but put a reduce A → α in column a only if a is in FOLLOW(A). This removes some conflicts of LR(0). Conflicts remain when FOLLOW(A) overlaps a shift symbol; LALR(1) and LR(1) use more precise lookaheads.</p>
+</details>
 <h2 id="syntax-directed-translation">Syntax-directed translation</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.2 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/31-compiler-dataflow-sdt.html">Basic blocks, liveness and syntax-directed translation</a>.</p>
 </div>
 <details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q53</td><td>Comparing two syntax-directed definitions for type declarations.</td><td>2</td><td>MSQ</td><td>A;B;D</td></tr><tr><td>2025-CS2</td><td>Q22</td><td>Determining whether given syntax-directed rules are S-attributed or L-attributed.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q29</td><td>Which statements about attribute grammars and attribute types are false.</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS1</td><td>Q37</td><td>Evaluating a syntax-directed definition that sums counts of repeated letters.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q60</td><td>Computing the value of a binary-string translation scheme with synthesised and inherited attributes.</td><td>2</td><td>NAT</td><td>2.374 to 2.376</td></tr><tr><td>2022</td><td>Q65</td><td>Evaluating a syntax-directed definition on a given input to obtain an attribute value.</td><td>2</td><td>NAT</td><td>80 to 80</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Syntax-directed%20translation">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Syntax-directed%20translation&tpl=k_sdd">Syntax-directed definition: computing a value</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Syntax-directed%20translation">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Syntax-directed%20translation&tpl=k_sdd">Syntax-directed definition: computing a value</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=Compiler&topic=Syntax-directed%20translation&tpl=k_sdt_out">Translation scheme output (prefix and postfix)</a> <span class="muted">(24)</span></li></ul></div>
 
 <h3 class="lvl-s" id="syntax-directed-translation-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> Attaching little calculations to grammar rules to compute values while parsing.</p>
@@ -213,16 +230,21 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li id="syntax-directed-translation--postfix-and-tree-output"><strong>Postfix and tree output</strong> for expressions as examples of translation.</li>
 </ul>
 <h3 class="lvl-c" id="syntax-directed-translation-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>1 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="syntax-directed-translation--ch1">
 <summary>Attributes and evaluation</summary>
 <p><strong>Synthesised</strong> attributes depend on children; <strong>inherited</strong> attributes depend on parent or siblings. An <strong>S-attributed</strong> definition uses only synthesised attributes and can be evaluated during bottom-up parsing; an <strong>L-attributed</strong> definition's inherited attributes depend only on the parent and left siblings.</p>
 <p><strong>Worked example.</strong> E → E₁ + T { E.val = E₁.val + T.val }, with the input 2 + 3 gives val = 5. Postfix output: emit the operator after both operands.</p>
 </details>
+<details class="chap" id="syntax-directed-translation--ch2">
+<summary>Typical questions</summary>
+<p>Given a grammar with semantic rules, compute the attribute at the root for a given input; list the output of a translation scheme (print statements in actions); decide whether a definition is S-attributed or L-attributed; count the number of reductions or the value of a synthesised attribute. Draw the parse tree and annotate it bottom-up.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Syntax-directed definition: computing a value <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A syntax-directed definition computes the value of a binary number with a fraction. Integer-part bits are processed left to right with val = 2·val + bit (a synthesised attribute), and fractional bits contribute bit × 2^(−position). What is the value S.val for the input 11101.111? (Give the decimal value.)</p></div><p class="ans"><b>Answer:</b> <b>29.875</b></p><h4>Worked solution</h4><ol class="steps"><li>Integer part: process the bits left to right with val = 2·val + bit.</li><li>Fractional part: add each bit × 2^(−position).</li><li>Total value = 29.875.</li></ol><p class="tip"><b>Shortcut.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, …</p></details>
+<details class="worked"><summary>Example 2: Translation scheme output (prefix and postfix) <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>In the translation scheme below, the print action in each rule is executed at the END of the right-hand side (bottom-up evaluation, as in an LR parser). What is printed when the input x*b*c is parsed?<br>E → E + T { print(&quot;+&quot;) } | T<br>T → T * F { print(&quot;*&quot;) } | F<br>F → id { print(id.name) }</p><ol type="A"><li>xbc**</li><li>xb*c*</li><li>*c*bx</li><li>**xbc</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> xb*c*</p><h4>Worked solution</h4><ol class="steps"><li>The grammar gives * higher precedence than + and both are left-associative, so x*b*c parses as ((x * b) * c).</li><li>Each operator is printed after its two operands have been printed, and identifiers print when reduced.</li><li>Output: xb*c* (postfix form).</li></ol><p class="tip"><b>Shortcut.</b> Parse with precedence first (* binds tighter), then print each operator after (postfix) or before (prefix) its operands.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Syntax-directed definition: computing a value.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, … <span class="trap"><b>Trap:</b> Treating the fractional bits like an integer.</span></li></ul>
+<ul class="traps"><li><b>Syntax-directed definition: computing a value.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, … <span class="trap"><b>Trap:</b> Treating the fractional bits like an integer.</span></li><li><b>Translation scheme output (prefix and postfix).</b> Parse with precedence first (* binds tighter), then print each operator after (postfix) or before (prefix) its operands. <span class="trap"><b>Trap:</b> Reading the input left to right and printing operators in the order they appear.</span></li></ul>
 
 <h2 id="runtime-environments-and-intermediate-code">Runtime environments and intermediate code</h2>
 <div class="stat">
@@ -230,7 +252,7 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 </div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q12</td><td>The false statement about the compiler&#x27;s symbol table.</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Runtime%20environments%20/%20symbol%20table">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Runtime%20environments%20/%20symbol%20table&tpl=k_scope">Static versus dynamic scope</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Compiler&topic=Runtime%20environments%20/%20symbol%20table">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Compiler&topic=Runtime%20environments%20/%20symbol%20table&tpl=k_scopes">Static and dynamic scope; activation records</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=Compiler&topic=Runtime%20environments%20/%20symbol%20table&tpl=k_scope">Static versus dynamic scope</a> <span class="muted">(24)</span></li></ul></div>
 
 <h3 class="lvl-s" id="runtime-environments-and-intermediate-code-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> How a running program uses memory, and the middle form the compiler produces.</p>
@@ -266,13 +288,14 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <p><strong>Counting:</strong> <code>x = a*b + c*d</code> needs 3 instructions and 3 temporaries (or 2 with reuse).</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
-<details class="worked"><summary>Example 1: Static versus dynamic scope <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Consider this program (print writes its argument). What is printed, in order, under static scoping?<br></p><pre><code>int x = 8;
+<details class="worked"><summary>Example 1: Static and dynamic scope; activation records <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A recursive function is defined as: fact(n) = (n ≤ 1) ? 1 : n × fact(n − 1). When main calls fact(5), what is the maximum number of activation records of fact on the stack at the same time?</p></div><p class="ans"><b>Answer:</b> <b>5</b></p><h4>Worked solution</h4><ol class="steps"><li>Each call of fact(n) with n &gt; 1 makes one more call before returning, so the calls pile up.</li><li>The calls are fact(5), fact(4), …, fact(1), all active together.</li><li>That is 5 activation records.</li></ol><p class="tip"><b>Shortcut.</b> Static: look where the function is written. Dynamic: look at who called it, nearest first.</p></details>
+<details class="worked"><summary>Example 2: Static versus dynamic scope <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Consider this program (print writes its argument). What is printed, in order, under static scoping?<br></p><pre><code>int x = 8;
 void f() { print(x); }
 void g() { int x = 1; f(); }
 void h() { int x = 3; g(); f(); }
 main() { h(); }</code></pre><ol type="A"><li>3, 8</li><li>8, 1</li><li>8, 8</li><li>1, 8</li></ol></div><p class="ans"><b>Answer:</b> <b>C.</b> 8, 8</p><h4>Worked solution</h4><ol class="steps"><li>Calls: main → h (x = 3) → g (x = 1) → f, then h calls f again.</li><li>Static scoping: f always uses the global x = 8, so it prints 8, 8.</li><li>Dynamic scoping: the first f uses the latest x on the call stack (1 from g), the second f uses h’s x (3): 1, 3.</li><li>Under static scoping the output is 8, 8.</li></ol><p class="tip"><b>Shortcut.</b> Static scope = look where the function was written; dynamic scope = look at who called it.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Static versus dynamic scope.</b> Static scope = look where the function was written; dynamic scope = look at who called it. <span class="trap"><b>Trap:</b> Using the caller chain under static scoping.</span></li></ul>
+<ul class="traps"><li><b>Static and dynamic scope; activation records.</b> Static: look where the function is written. Dynamic: look at who called it, nearest first. <span class="trap"><b>Trap:</b> Using dynamic lookup for a statically scoped language.</span></li><li><b>Static versus dynamic scope.</b> Static scope = look where the function was written; dynamic scope = look at who called it. <span class="trap"><b>Trap:</b> Using the caller chain under static scoping.</span></li></ul>
 
 <h2 id="local-optimisation-and-data-flow-analysis">Local optimisation and data-flow analysis</h2>
 <div class="stat">
@@ -304,7 +327,7 @@ main() { h(); }</code></pre><ol type="A"><li>3, 8</li><li>8, 1</li><li>8, 8</li>
 <li id="local-optimisation-and-data-flow-analysis--typical-questions"><strong>Typical questions:</strong> the live variables at a point, the number of registers needed, the value of a variable after constant propagation, the expressions available at a block entry.</li>
 </ul>
 <h3 class="lvl-c" id="local-optimisation-and-data-flow-analysis-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="local-optimisation-and-data-flow-analysis--ch1">
 <summary>Local optimisations</summary>
 <p>Constant folding, constant propagation, common-subexpression elimination, dead-code elimination, strength reduction (multiply by 2 → shift), loop-invariant code motion.</p>
@@ -312,6 +335,10 @@ main() { h(); }</code></pre><ol type="A"><li>3, 8</li><li>8, 1</li><li>8, 8</li>
 <details class="chap" id="local-optimisation-and-data-flow-analysis--ch2">
 <summary>Liveness and data-flow</summary>
 <p>A variable is <strong>live</strong> at a point if its current value may be used later. Backward analysis: live-in(B) = use(B) ∪ (live-out(B) − def(B)), and live-out(B) = union of the live-in of successors. <strong>Reaching definitions</strong> is a forward analysis (union at joins). <strong>Available expressions</strong> is forward with intersection at joins. Iterate until nothing changes (a fixed point). Register allocation colours an <strong>interference graph</strong>: two variables that are live together get different registers.</p>
+</details>
+<details class="chap" id="local-optimisation-and-data-flow-analysis--ch3">
+<summary>Typical questions</summary>
+<p>Count the instructions after constant folding and dead-code elimination; find the live variables at a point; compute IN and OUT sets for reaching definitions or available expressions after one or two iterations; find the number of registers needed from an interference graph; identify basic blocks and the edges of the flow graph.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Basic blocks in three-address code <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many basic blocks does this three-address code split into?<br></p><pre><code>1: t1 = x1 + 9

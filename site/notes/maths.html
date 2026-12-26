@@ -42,7 +42,7 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q11</td><td>Choosing the predicate-logic formula for &quot;someone knows nobody but is known by everyone&quot;.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q15</td><td>Which induction-style implication over natural numbers is valid.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q48</td><td>Predicate-logic formulas for &quot;everyone has exactly one mother&quot;.</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q12</td><td>Translating an English implication about grades into propositional logic.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q26</td><td>Which quantified formulas imply a statement of the form &quot;for every x with P there is a y with Q&quot;.</td><td>1</td><td>MSQ</td><td>B, C</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Maths&topic=Logic">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Maths&topic=Logic&tpl=m_logic">Propositional equivalences</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Maths&topic=Logic">All 46 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Maths&topic=Logic&tpl=m_logic">Propositional equivalences</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=Maths&topic=Logic&tpl=m_quant_fig">Quantifiers over a relation drawn as a graph</a> <span class="muted">(22)</span></li></ul></div>
 
 <h3 class="lvl-s" id="propositional-and-first-order-logic-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> Statements that are true or false, and rules for combining them with AND, OR, NOT, IF-THEN.</p>
@@ -96,8 +96,9 @@
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Propositional equivalences <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Which of the following equivalences hold?</p><ol type="A"><li>p → q  is equivalent to  ¬p ∨ q</li><li>¬(p ∧ q)  is equivalent to  ¬p ∧ ¬q</li><li>p → q  is equivalent to  q → p</li><li>p ∨ q  is equivalent to  p ∧ q</li></ol></div><p class="ans"><b>Answer:</b> <b>A</b></p><h4>Worked solution</h4><ol class="steps"><li>“p → q” and “¬p ∨ q” agree on all 8 rows of the truth table, so they ARE equivalent.</li><li>“p → q” and “q → p” differ, for example at p=0, q=1, r=0, so they are NOT equivalent.</li><li>“¬(p ∧ q)” and “¬p ∧ ¬q” differ, for example at p=0, q=1, r=0, so they are NOT equivalent.</li><li>“p ∨ q” and “p ∧ q” differ, for example at p=0, q=1, r=0, so they are NOT equivalent. TRUE: A) p → q  is equivalent to  ¬p ∨ q.  FALSE: B) ¬(p ∧ q)  is equivalent to  ¬p ∧ ¬q; C) p → q  is equivalent to  q → p; D) p ∨ q  is equivalent to  p ∧ q.</li></ol><p class="tip"><b>Shortcut.</b> Equivalence check: build the truth table, or use p → q ≡ ¬p ∨ q, De Morgan and the contrapositive. The converse is not equivalent.</p></details>
+<details class="worked"><summary>Example 2: Quantifiers over a relation drawn as a graph <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>A relation R on {1, 2, 3, 4} is drawn as a directed graph (an arrow from x to y means R(x, y)). How many elements y satisfy: for every x, R(x, y)?</p><figure class="qfig"><svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs><line x1="54.0" y1="67.0" x2="54.0" y2="121.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><line x1="68.62221209646712" y1="65.83216531506464" x2="141.86362283156916" y2="131.74943497665646" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><line x1="143.0" y1="44.0" x2="79.0" y2="44.0" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><path d="M152,34 C136,6 184,6 168,34" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><path d="M152,124 C136,96 184,96 168,124" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><circle cx="60" cy="50" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="60" y="54" text-anchor="middle" fill="#111">1</text><circle cx="160" cy="50" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="160" y="54" text-anchor="middle" fill="#111">2</text><circle cx="60" cy="140" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="60" y="144" text-anchor="middle" fill="#111">3</text><circle cx="160" cy="140" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="160" y="144" text-anchor="middle" fill="#111">4</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>0</b></p><h4>Worked solution</h4><ol class="steps"><li>Read the pairs from the figure: R = {(1,3), (1,4), (2,1), (2,2), (4,4)}.</li><li>Check the condition for each element in turn.</li><li>The count is 0.</li></ol><p class="tip"><b>Shortcut.</b> Read the pairs off the arrows first, then test each element against the condition one by one.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Propositional equivalences.</b> Equivalence check: build the truth table, or use p → q ≡ ¬p ∨ q, De Morgan and the contrapositive. The converse is not equivalent. <span class="trap"><b>Trap:</b> Treating the converse (q → p) as equal to p → q.</span></li></ul>
+<ul class="traps"><li><b>Propositional equivalences.</b> Equivalence check: build the truth table, or use p → q ≡ ¬p ∨ q, De Morgan and the contrapositive. The converse is not equivalent. <span class="trap"><b>Trap:</b> Treating the converse (q → p) as equal to p → q.</span></li><li><b>Quantifiers over a relation drawn as a graph.</b> Read the pairs off the arrows first, then test each element against the condition one by one. <span class="trap"><b>Trap:</b> Reversing the direction of an arrow.</span></li></ul>
 
 <h2 id="sets-relations-functions-partial-orders-and-lattices">Sets, relations, functions, partial orders and lattices</h2>
 <div class="stat">
@@ -243,7 +244,7 @@
 <li id="lattices-monoids-and-groups--groups-of-prime-order-are-cyclic"><strong>Groups of prime order are cyclic;</strong> a group of order 4 is either Z₄ or the Klein four-group.</li>
 </ul>
 <h3 class="lvl-c" id="lattices-monoids-and-groups-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="lattices-monoids-and-groups--ch1">
 <summary>Lattices</summary>
 <p>A <strong>lattice</strong> is a poset in which every two elements have a <strong>least upper bound (join)</strong> and a <strong>greatest lower bound (meet)</strong>. It is <strong>bounded</strong> if it has a least element 0 and greatest element 1. It is <strong>distributive</strong> if a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c). It is <strong>complemented</strong> if every element has a complement. A <strong>Boolean algebra</strong> is a complemented distributive lattice. The divisors of n under divisibility form a lattice; it is Boolean exactly when n is square-free.</p>
@@ -259,6 +260,10 @@
 <li>(Z_n, +) is a group; (Z_n \ {0}, ×) is a group if and only if n is prime.</li>
 </ul>
 <p><strong>Worked example.</strong> In Z₁₂ under addition, the element 8 has order 12/gcd(8,12) = 3.</p>
+</details>
+<details class="chap" id="lattices-monoids-and-groups--ch3">
+<summary>Properties from axioms</summary>
+<p>Proofs use only the axioms. In a group: the identity is unique; each inverse is unique; (ab)⁻¹ = b⁻¹a⁻¹; and cancellation holds (ab = ac ⇒ b = c). If every element satisfies x² = e, the group is abelian: ab = (ab)⁻¹ = b⁻¹a⁻¹ = ba. A group in which x² = e for all x has order a power of 2 (if finite).</p>
 </details>
 <h2 id="graphs-connectivity-matching-colouring">Graphs: connectivity, matching, colouring</h2>
 <div class="stat">
@@ -294,7 +299,7 @@
 <li id="graphs-connectivity-matching-colouring--colouring-bounds"><strong>Colouring bounds:</strong> χ ≤ Δ + 1; χ ≥ clique number; the Four Colour Theorem (planar graphs need at most 4 colours).</li>
 </ul>
 <h3 class="lvl-c" id="graphs-connectivity-matching-colouring-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>6 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="graphs-connectivity-matching-colouring--ch1">
 <summary>Basics and special graphs</summary>
 <ul>
@@ -326,6 +331,14 @@
 <li id="graphs-connectivity-matching-colouring--matching-2"><strong>Matching:</strong> a set of edges with no shared vertex. <strong>Perfect matching</strong> covers every vertex. <strong>Hall's condition</strong> for a bipartite graph to have a matching saturating X: every subset S ⊆ X has |N(S)| ≥ |S|. A bipartite regular graph (degree k ≥ 1) has a perfect matching.</li>
 <li>In a bipartite graph, maximum matching = minimum vertex cover (König).</li>
 </ul>
+</details>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch5">
+<summary>Trees</summary>
+<p>A tree with n vertices has n − 1 edges, one path between any two vertices, and at least 2 leaves (for n ≥ 2). The number of labelled trees on n vertices is nⁿ⁻² (Cayley). A rooted binary tree with height h has at most 2^(h+1) − 1 nodes. To count leaves, use the degree sum Σ degrees = 2(n − 1). Example: a tree has 3 vertices of degree 2, one of degree 3 and L leaves (degree 1). Then n = 4 + L and 6 + 3 + L = 2(n − 1) = 2(3 + L), so L = 3.</p>
+</details>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch6">
+<summary>Matchings</summary>
+<p>A matching in a graph is a set of edges with no common vertex. A <strong>maximum matching</strong> has the most edges; a <strong>perfect matching</strong> covers every vertex (needs an even number of vertices). Cₙ has a perfect matching when n is even. Kₙ has n!/(2^(n/2)(n/2)!) perfect matchings for even n; K₄ has 3.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Edges in a planar graph <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>What is the maximum number of edges in a simple planar graph with 9 vertices that has no triangles (no cycle of length 3)?</p></div><p class="ans"><b>Answer:</b> <b>14</b></p><h4>Worked solution</h4><ol class="steps"><li>For a simple planar graph, Euler’s formula V − E + F = 2 together with every face having at least 4 edges on its boundary gives the bound.</li><li>E ≤ 2n − 4 = 2×9 − 4 = 14.</li></ol><p class="tip"><b>Shortcut.</b> Simple planar graph: E ≤ 3n − 6; with no triangles E ≤ 2n − 4.</p></details>
@@ -366,7 +379,7 @@
 <li id="combinatorics-counting-recurrences-generating-functions--catalan-numbers"><strong>Catalan numbers</strong> count balanced parentheses, binary trees and stack sequences (1, 1, 2, 5, 14, 42).</li>
 </ul>
 <h3 class="lvl-c" id="combinatorics-counting-recurrences-generating-functions-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="combinatorics-counting-recurrences-generating-functions--ch1">
 <summary>Basic counting</summary>
 <ul>
@@ -392,6 +405,10 @@
 <li id="combinatorics-counting-recurrences-generating-functions--catalan"><strong>Catalan:</strong> Cₙ = C(2n, n)/(n + 1): 1, 1, 2, 5, 14, 42.</li>
 <li id="combinatorics-counting-recurrences-generating-functions--generating-function"><strong>Generating function</strong> of the sequence aₙ is Σ aₙxⁿ. 1/(1 − x) generates 1, 1, 1, … and 1/(1 − x)² generates 1, 2, 3, ….</li>
 </ul>
+</details>
+<details class="chap" id="combinatorics-counting-recurrences-generating-functions--ch4">
+<summary>Rules</summary>
+<p><strong>Sum rule:</strong> if tasks are exclusive, add the counts. <strong>Product rule:</strong> if choices are independent and sequential, multiply. <strong>Division rule:</strong> if each outcome is counted d times, divide by d. Example: a 3-letter word from 5 letters with repetition: 5³ = 125; without repetition: 5 × 4 × 3 = 60.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Sharing identical objects (stars and bars) <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>In how many ways can 10 identical sweets be given to 4 children if every child must get at least one?</p></div><p class="ans"><b>Answer:</b> <b>84</b></p><h4>Worked solution</h4><ol class="steps"><li>Picture 10 identical sweets as stars and 3 dividers as bars: an arrangement of stars and bars is one way to share them.</li><li>Every child must get at least one, so first give each child 1 sweet and share the remaining 6: C(6+4−1, 4−1) = C(9, 3).</li><li>= 84.</li></ol><p class="tip"><b>Shortcut.</b> Stars and bars: n identical items into r boxes is C(n+r−1, r−1); if every box must be non-empty first give one to each, giving C(n−1, r−1).</p></details>
@@ -433,7 +450,7 @@
 <li id="linear-algebra--singular-vs-inconsistent"><strong>Singular vs inconsistent:</strong> det A = 0 means the system has either no solution or infinitely many, not "no solution".</li>
 </ul>
 <h3 class="lvl-c" id="linear-algebra-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="linear-algebra--ch1">
 <summary>Matrices, determinant and rank</summary>
 <ul>
@@ -465,6 +482,10 @@
 <li>A real symmetric matrix has real eigenvalues, and eigenvectors for different eigenvalues are orthogonal.</li>
 </ul>
 <p><strong>Worked example.</strong> A = [[2, 1], [1, 2]]: trace 4, det 3, so λ² − 4λ + 3 = 0 and λ = 1, 3.</p>
+</details>
+<details class="chap" id="linear-algebra--ch4">
+<summary>LU decomposition</summary>
+<p>A = LU with L lower triangular (unit diagonal) and U upper triangular, found by Gaussian elimination without row swaps; the multipliers go into L. To solve Ax = b: solve Ly = b by forward substitution, then Ux = y by back substitution. det A = product of U's diagonal. Needs every leading pivot non-zero; otherwise use row swaps (PA = LU).</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -504,7 +525,7 @@
 <li id="calculus--improper-integrals"><strong>Improper integrals</strong> converge if the integrand decays fast enough (∫₁^∞ x⁻ᵖ dx converges iff p &gt; 1).</li>
 </ul>
 <h3 class="lvl-c" id="calculus-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="calculus--ch1">
 <summary>Limits and continuity</summary>
 <ul>
@@ -527,6 +548,10 @@
 <li id="calculus--improper-integral"><strong>Improper integral</strong> ∫₁^∞ 1/xᵖ dx converges iff p &gt; 1.</li>
 <li id="calculus--taylor"><strong>Taylor:</strong> eˣ = 1 + x + x²/2! + …, sin x = x − x³/3! + …, 1/(1 − x) = 1 + x + x² + … for |x| &lt; 1.</li>
 </ul>
+</details>
+<details class="chap" id="calculus--ch4">
+<summary>Piecewise functions</summary>
+<p>At the joining point check three things: the left limit, the right limit and the value. The function is continuous if all three agree; differentiable if the one-sided derivatives also agree. Example: f(x) = x² for x ≤ 1 and 2x − 1 for x &gt; 1: left limit 1, right limit 1, so continuous; derivatives 2 and 2, so differentiable.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Definite integral of a polynomial <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Evaluate the definite integral of (4x² + 1x + 2) from x = 0 to x = 3. (2 decimals)</p></div><p class="ans"><b>Answer:</b> <b>46.5</b></p><h4>Worked solution</h4><ol class="steps"><li>Antiderivative of 4x² + 1x + 2: 4x³/3 + 1x²/2 + 2x.</li><li>Evaluate at x = 3: 4·3³/3 + 1·3²/2 + 2·3 = 36 + 9/2 + 6.</li><li>At x = 0 the value is 0, so the integral is 46.5000 ≈ 46.5.</li></ol><p class="tip"><b>Shortcut.</b> Integrate each power by raising it and dividing by the new power: xⁿ becomes xⁿ⁺¹/(n+1).</p></details>
@@ -569,7 +594,7 @@
 <li id="probability-and-statistics--common-traps"><strong>Common traps:</strong> sampling with or without replacement, "at least one" as 1 − P(none), and confusing P(A | B) with P(B | A).</li>
 </ul>
 <h3 class="lvl-c" id="probability-and-statistics-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="probability-and-statistics--ch1">
 <summary>Axioms, conditional probability and Bayes</summary>
 <ul>
@@ -589,6 +614,10 @@
 <li id="probability-and-statistics--mean-median-mode"><strong>Mean, median, mode:</strong> for a right-skewed distribution mean &gt; median &gt; mode.</li>
 </ul>
 <p><strong>Worked example.</strong> Expected number of fixed points of a random permutation of n items is 1 (n indicator variables, each with probability 1/n).</p>
+</details>
+<details class="chap" id="probability-and-statistics--ch3">
+<summary>Common traps</summary>
+<p>Mutually exclusive does not mean independent. P(A | B) is not P(B | A). "At least one" is 1 − P(none). Sampling without replacement changes later probabilities. For a uniform choice among equal outcomes, count carefully (two dice: 36 outcomes, not 21). Var(X + Y) = Var X + Var Y only if X and Y are independent (or uncorrelated).</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Expected value and variance <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>A random variable X has this distribution.<br></p><pre><code>x        | 3    | 4    | 10   | 11  

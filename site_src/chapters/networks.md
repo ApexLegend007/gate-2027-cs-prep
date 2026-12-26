@@ -138,3 +138,15 @@ A page with a base file and N small objects, one RTT, negligible transfer time:
 - Add the DNS time at the start if the address is not cached.
 
 **Caching and proxies:** a web cache serves repeated requests locally. The conditional GET (If-Modified-Since) lets the server answer 304 Not Modified without resending the object.
+
+## Error detection
+### CRC strength
+With generator G of degree r, a CRC detects all burst errors of length ≤ r. It misses a burst of length r + 1 with probability 2^−(r−1) and longer bursts with probability 2^−r. A generator with the factor (x + 1) detects every odd number of bit errors. CRC-32 is used in Ethernet.
+
+## IP addressing and forwarding
+### Subnetting arithmetic
+To split a /24 into 8 subnets, borrow 3 bits: /27, each with 32 addresses (30 usable). The subnet increment is 2^(host bits) in the interesting octet. Variable-length subnetting: allocate the largest subnet first, then fit smaller ones in the leftover space without overlap. Example: 192.168.1.0/24 into 100, 50 and 20 hosts: /25 (128), /26 (64), /27 (32).
+
+## Transport layer: TCP
+### TCP header fields
+Source and destination ports (16 bits each), sequence number (32), acknowledgement number (32), header length, flags (SYN, ACK, FIN, RST, PSH, URG), window size (16), checksum, urgent pointer, options. The minimum header is 20 bytes. The 16-bit window field limits the window to 65,535 bytes unless the window-scale option is used.

@@ -615,6 +615,110 @@ def _(q):
             seen.add(frozenset(S))
     return len(seen)
 
+# ---------------- templates added for thin topics
+@ver('q_cubenet')
+def _(q):
+    d = q['data']; cells = {tuple(c) for c in d['cells']}; lab = {tuple(map(int, k.split(','))): v for k, v in d['lab'].items()}
+    start = min(cells); R = np.eye(3, dtype=int)            # body -> world; face ids are the body-frame axes +-x, +-y, +-z
+    def rot(axis, sign):                                      # 90-degree rotation matrices about world axes
+        c, s_ = 0, sign; m = np.eye(3, dtype=int)
+        i, j = [(1, 2), (2, 0), (0, 1)][axis]; m[i][i] = c; m[j][j] = c; m[i][j] = -s_; m[j][i] = s_; return m
+    def down(R): return next(f for f in range(6) if (R @ np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)][f]))[2] == -1)
+    face = {start: down(R)}; todo = [(start, R)]
+    while todo:
+        c, Rc = todo.pop()
+        for (dr, dc), (axis, sign) in {(0, 1): (1, 1), (0, -1): (1, -1), (1, 0): (0, -1), (-1, 0): (0, 1)}.items():
+            n = (c[0] + dr, c[1] + dc)
+            if n in cells and n not in face: Rn = rot(axis, sign) @ Rc; face[n] = down(Rn); todo.append((n, Rn))
+    inv = {f: c for c, f in face.items()}; tc = next(c for c, l in lab.items() if l == d['target']); f = face[tc]; return lab[inv[f ^ 1]]
+@ver('d_expr_ones')
+def _(q):
+    e = re.search(r'= (.*?)  \(juxtaposition', q['text']).group(1); n = 0
+    for bits in itertools.product((0, 1), repeat=3):
+        env = dict(zip('ABC', bits)); py = re.sub(r"([ABC])'", lambda m: str(1 - env[m.group(1)]), e); py = re.sub(r'([ABC])', lambda m: str(env[m.group(1)]), py)
+        total = 0
+        for term in py.split('+'): total |= int(all(ch == '1' for ch in term.strip().replace(' ', '')))
+        n += total
+    return n
+@ver('m_quant_fig')
+def _(q):
+    d = q['data']; R = {tuple(e) for e in d['E']}; X = range(4)
+    return {'exists_out': sum(1 for x in X if {y for (a, y) in R if a == x}), 'forall_in': sum(1 for y in X if {a for (a, b) in R if b == y} == set(X)),
+            'asym': sum(1 for x in X if any(a == x and (b, a) not in R for (a, b) in R))}[d['which']]
+@ver('p_rec_depth')
+def _(q):
+    base = int(re.search(r'if \(n > (\d+)\)', q['text']).group(1)); a, b = map(int, re.search(r'f\(n - (\d+)\) \+ f\(n - (\d+)\)', q['text']).groups()); n = int(re.search(r'f\((\d+)\);\n    printf', q['text']).group(1))
+    def depth(x): return 1 if x <= base else 1 + max(depth(x - a), depth(x - b))
+    return depth(n)
+@ver('p_stackq_trace')
+def _(q):
+    t = q['text']; ops = re.search(r'follows: (.*?)\. What is', t).group(1).split(', '); k = int(re.search(r'returned by the (\d+)', t).group(1)); dq = deque(); out = []
+    for o in ops:
+        if o.startswith(('push', 'enqueue')): dq.append(int(re.search(r'\((\d+)\)', o).group(1)))
+        else: out.append(dq.pop() if 'stack' in t.split('.')[0] else dq.popleft())
+    return out[k - 1]
+@ver('a_hash_chain_fig')
+def _(q):
+    d = q['data']; m = d['m']; ch = {}
+    for k in d['keys']: ch.setdefault(k % m, []).append(k)
+    if d['ask'] == 'longest': return max(map(len, ch.values()))
+    if d['ask'] == 'succ': return ch[d['tgt'] % m].index(d['tgt']) + 1
+    return len(ch.get(d['x'] % m, []))
+@ver('k_tokcount')
+def _(q):
+    code = re.search(r'```c\n(.*?)```', q['text'], re.S).group(1)
+    return len(re.findall(r'"[^"]*"|[A-Za-z_]\w*|\d+(?:\.\d+)?|<<=|>>=|\+\+|--|\+=|-=|==|!=|<=|>=|&&|\|\||<<|>>|->|\S', code))
+@ver('n_path_fig')
+def _(q):
+    d = q['data']; t = (d['M'] * 8000 / d['N'] + d['hdr'] * 8) / (d['R'] * 1e6) * 1000; fin = [[0.0] * (d['links'] + 1) for _ in range(d['N'] + 1)]
+    for p in range(1, d['N'] + 1):
+        for l in range(1, d['links'] + 1): fin[p][l] = max(fin[p - 1][l], fin[p][l - 1]) + t
+    return round(fin[d['N']][d['links']], 2)
+@ver('p_ll_fig')
+def _(q):
+    d = q['data']
+    class Node:
+        def __init__(s, v): s.v = v; s.nx = None
+    head = None
+    for v in reversed(d['vals']): n = Node(v); n.nx = head; head = n
+    for o in d['ops']:
+        if o.startswith('delete'):
+            v = int(o.split()[-1])
+            if head.v == v: head = head.nx
+            else:
+                c = head
+                while c.nx.v != v: c = c.nx
+                c.nx = c.nx.nx
+        elif o.startswith('insert'):
+            nv, after = map(int, re.search(r'holding (\d+) immediately after the node holding (\d+)', o).groups()); c = head
+            while c.v != after: c = c.nx
+            n = Node(nv); n.nx = c.nx; c.nx = n
+        else:
+            prev = None
+            while head: nxt = head.nx; head.nx = prev; prev = head; head = nxt
+            head = prev
+    c = head
+    for _ in range(d['k'] - 1): c = c.nx
+    return c.v
+@ver('k_sdt_out')
+def _(q):
+    t = q['text']; s = re.search(r'for the input (\w[\w+*]*)\?|when the input (\w[\w+*]*) is parsed', t); s = s.group(1) or s.group(2); pre = 'FIRST thing' in t
+    prec = {'+': 1, '*': 2}; out = []; st = []
+    toks = list(s); items = []
+    for c in toks:
+        if c.isalpha(): items.append(c)
+        else:
+            while st and prec[st[-1]] >= prec[c]: o = st.pop(); b = items.pop(); a = items.pop(); items.append((a, b, o))
+            st.append(c)
+    while st: o = st.pop(); b = items.pop(); a = items.pop(); items.append((a, b, o))
+    def walk(x): return x if isinstance(x, str) else (x[2] + walk(x[0]) + walk(x[1]) if pre else walk(x[0]) + walk(x[1]) + x[2])
+    return walk(items[0])
+@ver('k_scopes')
+def _(q):
+    t = q['text']
+    if 'activation records' in t: return int(re.search(r'fact\((\d+)\)', t).group(1))
+    a, b, c = map(int, re.findall(r'int x = (\d+);', t)); return a if 'STATIC' in t else b
+
 def main():
     res = []; fails = {}; counts = Counter()
     def check(ok, name): res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name)

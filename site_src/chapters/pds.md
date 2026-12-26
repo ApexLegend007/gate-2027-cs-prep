@@ -163,3 +163,25 @@ A binary heap is a complete binary tree stored in an array. Node i has children 
 Undirected: sum of degrees = 2e. Directed: sum of in-degrees = sum of out-degrees = e. Entry (i, j) of Aᵏ is the number of walks of length k from i to j.
 
 **Worked example.** For a triangle (3 nodes, all connected), A² has diagonal entries 2 (each node has 2 walks of length 2 returning to itself) and off-diagonal entries 1.
+
+## Recursion
+### Parts
+Every recursive function has a **base case** (stops recursion), a **recursive case** (calls itself on a smaller input) and progress toward the base case. Missing or unreachable base case gives infinite recursion and a stack overflow.
+
+### Examples
+`gcd(a, b) = b == 0 ? a : gcd(b, a % b)`: gcd(48, 18) → gcd(18, 12) → gcd(12, 6) → gcd(6, 0) = 6. Power: `pow(x, n) = n == 0 ? 1 : x * pow(x, n−1)` takes n calls; squaring halves n each time: O(log n). Sum of digits, binary representation and Hanoi (2ⁿ − 1 moves) are other staples.
+
+## Arrays, stacks and queues
+### Capacity puzzles
+A stack in an array of size n is full when top = n − 1. Two stacks sharing one array grow from opposite ends and overflow only when top₁ + 1 = top₂, so each can use the free space. A circular queue of n slots stores at most n − 1 items if you use the "one empty slot" rule.
+
+## Trees, binary search trees and heaps
+### BST
+For every node, keys in the left subtree are smaller and keys in the right subtree larger. Inorder traversal lists keys in order. Building from a sequence: insert left to right. Height depends on the insertion order: sorted input gives a chain of height n − 1, while a balanced order gives height about log₂ n. Different orders can give the same tree.
+
+### Forms of questions
+Typical forms: give traversals and ask for another; count trees; height after inserting a sequence; number of comparisons to search; heap after insertions or deletions; position of the k-th smallest. Draw the structure each time, never guess.
+
+## Graphs: representations
+### Choosing a representation
+Choose by what you do most. Many edge look-ups on a dense graph: adjacency matrix. Walking neighbours on a sparse graph (BFS, DFS): adjacency list. Listing all edges: edge list. For n = 1,000 vertices and 5,000 edges, a matrix holds 1,000,000 cells and a list about 11,000 entries.

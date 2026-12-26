@@ -70,7 +70,7 @@
 <li id="asymptotic-complexity-and-recurrences--amortised-analysis"><strong>Amortised analysis:</strong> the average cost per operation over a sequence (dynamic arrays double their size and have O(1) amortised append).</li>
 </ul>
 <h3 class="lvl-c" id="asymptotic-complexity-and-recurrences-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>7 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="asymptotic-complexity-and-recurrences--ch1">
 <summary>Notation and growth order</summary>
 <ul>
@@ -106,6 +106,18 @@
 <details class="chap" id="asymptotic-complexity-and-recurrences--ch4">
 <summary>Space and amortised analysis</summary>
 <p>Space counts extra memory, including the recursion stack. <strong>Amortised cost</strong> averages over a sequence. A dynamic array that doubles when full has O(1) amortised append: total copying 1 + 2 + 4 + … + n &lt; 2n over n appends. A binary counter has O(1) amortised increment (about 2 bit flips per increment).</p>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch5">
+<summary>Comparing functions</summary>
+<p>Take logs or limits. n^(log n) vs 2ⁿ: log of the first is log² n, of the second n, so 2ⁿ grows faster. (log n)^k is slower than any positive power of n. n^k is slower than cⁿ for c &gt; 1. Substituting n = 2^m turns messy comparisons into simple ones. Example: 2^(√(log n)) vs n: log₂ of the first is √(log n), which is smaller than log n, so it grows slower.</p>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch6">
+<summary>O(g)</summary>
+<p>f(n) = O(g(n)) means f(n) ≤ c·g(n) for all n ≥ n₀ for some constants c, n₀. It is an upper bound only: n = O(n²) is true. Use Θ when you need both bounds. O(1) is constant time; O(n) + O(n²) = O(n²); a constant factor never matters.</p>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch7">
+<summary>log n! = Θ(n log n)</summary>
+<p>log n! = log 1 + log 2 + … + log n ≤ n log n, and the top half of the terms are each at least log(n/2), so the sum is at least (n/2)·log(n/2). Both bounds are Θ(n log n). This gives the comparison-sort lower bound Ω(n log n).</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Ordering functions by growth <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Which list shows these functions in increasing order of asymptotic growth rate?</p><ol type="A"><li>n log n &lt; n³ &lt; log n &lt; 2ⁿ</li><li>log n &lt; n log n &lt; n³ &lt; 2ⁿ</li><li>n log n &lt; 2ⁿ &lt; n³ &lt; log n</li><li>2ⁿ &lt; log n &lt; n log n &lt; n³</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> log n &lt; n log n &lt; n³ &lt; 2ⁿ</p><h4>Worked solution</h4><ol class="steps"><li>Compare the functions at a large n, here n = 60 (or take logarithms).</li><li>n³ ≈ 2.16e+05, 2ⁿ ≈ 1.15e+18, n log n ≈ 354, log n ≈ 5.91.</li><li>Sorted: log n &lt; n log n &lt; n³ &lt; 2ⁿ.</li></ol><p class="tip"><b>Shortcut.</b> Order: log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; n^(log n) &lt; 2ⁿ &lt; n!. Compare at n = 60 or take logs.</p></details>
@@ -145,7 +157,7 @@
 <li id="searching-and-sorting--merging"><strong>Merging</strong> two sorted arrays of sizes m and n needs at most m + n − 1 comparisons.</li>
 </ul>
 <h3 class="lvl-c" id="searching-and-sorting-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="searching-and-sorting--ch1">
 <summary>Properties of the sorts</summary>
 <div class="tablewrap"><table>
@@ -244,6 +256,14 @@
 <li id="searching-and-sorting--merging-two-sorted-lists"><strong>Merging two sorted lists</strong> of sizes m and n takes at most m + n − 1 comparisons.</li>
 </ul>
 </details>
+<details class="chap" id="searching-and-sorting--ch4">
+<summary>Searching</summary>
+<p>Linear search: O(n), works on any list; average (n + 1)/2 comparisons for a successful search. Binary search: O(log n), needs a sorted array; at most ⌊log₂ n⌋ + 1 comparisons. Example: 1,000 items need at most 10 comparisons. Hash-based search is O(1) on average.</p>
+</details>
+<details class="chap" id="searching-and-sorting--ch5">
+<summary>Sorting</summary>
+<p>Choose by the data: nearly sorted favours insertion sort; guaranteed O(n log n) and stability favour merge sort; in-place speed favours quicksort; small integer keys favour counting or radix sort. Check the table in "Properties of the sorts" for the best, average and worst cases and for stability.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Bubble sort swaps and inversions <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Bubble sort is run on the array [17, 33, 32, 21, 22, 2, 34, 25, 28]. How many swaps does it perform in total?</p></div><p class="ans"><b>Answer:</b> <b>16</b></p><h4>Worked solution</h4><ol class="steps"><li>Array: [17, 33, 32, 21, 22, 2, 34, 25, 28].</li><li>An inversion is a pair in the wrong order. They are: [(17, 2), (33, 32), (33, 21), (33, 22), (33, 2), (33, 25), (33, 28), (32, 21), (32, 22), (32, 2), (32, 25), (32, 28), (21, 2), (22, 2), (34, 25), (34, 28)].</li><li>Each bubble-sort swap fixes exactly one inversion, so swaps = 16.</li></ol><p class="tip"><b>Shortcut.</b> Count pairs (i &lt; j) with a[i] &gt; a[j]; bubble sort swaps once per inversion.</p></details>
 <details class="worked"><summary>Example 2: Insertion sort: counting comparisons <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Insertion sort is run on the array [28, 26, 3, 16, 17, 12, 20]. Counting each comparison of the key with an element of the sorted part, how many key comparisons are made?</p></div><p class="ans"><b>Answer:</b> <b>17</b></p><h4>Worked solution</h4><ol class="steps"><li>Array: [28, 26, 3, 16, 17, 12, 20]; the first element is already a sorted part.</li><li>insert 26: 1 comparison(s) → [26, 28, 3, 16, 17, 12, 20]; insert 3: 2 comparison(s) → [3, 26, 28, 16, 17, 12, 20]; insert 16: 3 comparison(s) → [3, 16, 26, 28, 17, 12, 20]; insert 17: 3 comparison(s) → [3, 16, 17, 26, 28, 12, 20]; insert 12: 5 comparison(s) → [3, 12, 16, 17, 26, 28, 20]; insert 20: 3 comparison(s) → [3, 12, 16, 17, 20, 26, 28].</li><li>Total comparisons = 17.</li></ol><p class="tip"><b>Shortcut.</b> For each new element, count one comparison for every sorted element you compare with, including the one that stops the scan.</p></details>
@@ -256,7 +276,7 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q65</td><td>Slot sequence and placement of keys in a double-hashing table.</td><td>2</td><td>NAT</td><td>10 to 11</td></tr><tr><td>2023</td><td>Q20</td><td>Worst-case collisions in a hash table when an adversary chooses the keys.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q16</td><td>Expected number of keys per slot or collisions when two hash functions handle odd and even keys.</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Algorithms&topic=Hashing">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Algorithms&topic=Hashing&tpl=a_hash">Hash table with probing</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=Algorithms&topic=Hashing">All 46 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=Algorithms&topic=Hashing&tpl=a_hash">Hash table with probing</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=Algorithms&topic=Hashing&tpl=a_hash_chain_fig">Hashing with chaining: chain lengths and search cost</a> <span class="muted">(22)</span></li></ul></div>
 
 <h3 class="lvl-s" id="hashing-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> Turning a key into an array position so lookup is almost instant.</p>
@@ -282,7 +302,7 @@
 <li id="hashing--questions"><strong>Questions:</strong> the slot where a key lands, the number of collisions, the contents after a sequence of insertions: always apply the probe formula step by step.</li>
 </ul>
 <h3 class="lvl-c" id="hashing-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="hashing--ch1">
 <summary>Collision handling</summary>
 <p>A hash function maps a key into 0..m−1. Two methods:</p>
@@ -301,10 +321,15 @@
 <li id="hashing--clustering"><strong>Clustering:</strong> linear probing suffers primary clustering; quadratic suffers secondary clustering; double hashing suffers least.</li>
 </ul>
 </details>
+<details class="chap" id="hashing--ch3">
+<summary>Questions</summary>
+<p>Typical questions: insert a key sequence with linear or quadratic probing and report a slot; count collisions; compute expected probes from a load factor; find the maximum keys for a given probe limit; say what happens after a deletion. Always write the table with slot numbers and trace each key's probe sequence.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Hash table with probing <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A hash table has 13 slots (0 to 12) and h(k) = k mod 13. Collisions use linear probing: the i-th probe is (h(k) + i) mod 13. The keys 77, 99, 66, 18, 73, 25, 65 are inserted in this order. In which slot does 25 end up?</p></div><p class="ans"><b>Answer:</b> <b>0</b></p><h4>Worked solution</h4><ol class="steps"><li>Insert the keys in order; slot = (k mod 13 + probe step) mod 13.</li><li>Final slots: 77→12, 99→8, 66→1, 18→5, 73→9, 25→0, 65→2.</li><li>Table: [25, 66, 65, None, None, 18, None, None, 99, 73, None, None, 77].</li><li>25 ends in slot 0.</li></ol><p class="tip"><b>Shortcut.</b> Fill the table slot by slot in the insertion order; for each key try probe 0, 1, 2, … until the slot is empty.</p></details>
+<details class="worked"><summary>Example 2: Hashing with chaining: chain lengths and search cost <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>The figure shows a hash table with 7 slots using chaining, with the hash function h(k) = k mod 7. Keys were inserted at the END of each chain. What is the length of the longest chain?</p><figure class="qfig"><svg viewBox="0 0 224 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs><rect x="10" y="10" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="27" text-anchor="middle" fill="#111">0</text><rect x="10" y="40" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="57" text-anchor="middle" fill="#111">1</text><line x1="50" y1="52" x2="60" y2="52" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="40" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="57" text-anchor="middle" fill="#111">29</text><line x1="98" y1="52" x2="108" y2="52" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="108" y="40" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="127" y="57" text-anchor="middle" fill="#111">78</text><rect x="10" y="70" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="87" text-anchor="middle" fill="#111">2</text><line x1="50" y1="82" x2="60" y2="82" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="70" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="87" text-anchor="middle" fill="#111">65</text><rect x="10" y="100" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="117" text-anchor="middle" fill="#111">3</text><line x1="50" y1="112" x2="60" y2="112" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="100" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="117" text-anchor="middle" fill="#111">38</text><rect x="10" y="130" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="147" text-anchor="middle" fill="#111">4</text><line x1="50" y1="142" x2="60" y2="142" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="130" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="147" text-anchor="middle" fill="#111">60</text><line x1="98" y1="142" x2="108" y2="142" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="108" y="130" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="127" y="147" text-anchor="middle" fill="#111">95</text><rect x="10" y="160" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="177" text-anchor="middle" fill="#111">5</text><line x1="50" y1="172" x2="60" y2="172" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="160" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="177" text-anchor="middle" fill="#111">96</text><rect x="10" y="190" width="40" height="24" rx="4" fill="#f3f4f6" stroke="#555" stroke-width="1.5"/><text x="30" y="207" text-anchor="middle" fill="#111">6</text><line x1="50" y1="202" x2="60" y2="202" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="60" y="190" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="79" y="207" text-anchor="middle" fill="#111">62</text><line x1="98" y1="202" x2="108" y2="202" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="108" y="190" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="127" y="207" text-anchor="middle" fill="#111">13</text><line x1="146" y1="202" x2="156" y2="202" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/><rect x="156" y="190" width="38" height="24" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="175" y="207" text-anchor="middle" fill="#111">34</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>3</b></p><h4>Worked solution</h4><ol class="steps"><li>Each key goes to slot k mod 7.</li><li>Count the keys in each chain: slot 0: 0, slot 1: 2, slot 2: 1, slot 3: 1, slot 4: 2, slot 5: 1, slot 6: 3.</li><li>Longest = 3.</li></ol><p class="tip"><b>Shortcut.</b> Slot = key mod m; a successful search costs the key&#x27;s position in its chain, an unsuccessful one the whole chain length.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Hash table with probing.</b> Fill the table slot by slot in the insertion order; for each key try probe 0, 1, 2, … until the slot is empty. <span class="trap"><b>Trap:</b> Re-hashing keys that were already placed.</span></li></ul>
+<ul class="traps"><li><b>Hash table with probing.</b> Fill the table slot by slot in the insertion order; for each key try probe 0, 1, 2, … until the slot is empty. <span class="trap"><b>Trap:</b> Re-hashing keys that were already placed.</span></li><li><b>Hashing with chaining: chain lengths and search cost.</b> Slot = key mod m; a successful search costs the key&#x27;s position in its chain, an unsuccessful one the whole chain length. <span class="trap"><b>Trap:</b> Forgetting that new keys went to the end of the chain.</span></li></ul>
 
 <h2 id="greedy-algorithms-and-minimum-spanning-trees">Greedy algorithms and minimum spanning trees</h2>
 <div class="stat">
@@ -339,7 +364,7 @@
 <li id="greedy-algorithms-and-minimum-spanning-trees--greedy-fails"><strong>Greedy fails</strong> for 0/1 knapsack and for shortest paths with negative edges.</li>
 </ul>
 <h3 class="lvl-c" id="greedy-algorithms-and-minimum-spanning-trees-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="greedy-algorithms-and-minimum-spanning-trees--ch1">
 <summary>The greedy idea and MST</summary>
 <p>A greedy algorithm makes the best local choice and never reconsiders. It works only when the problem has the <strong>greedy-choice property</strong> and <strong>optimal substructure</strong>.</p>
@@ -361,6 +386,14 @@
 <li id="greedy-algorithms-and-minimum-spanning-trees--interval-scheduling"><strong>Interval scheduling:</strong> pick the job finishing earliest. <strong>Job sequencing with deadlines:</strong> sort by profit.</li>
 <li id="greedy-algorithms-and-minimum-spanning-trees--greedy-fails-2"><strong>Greedy fails</strong> for 0/1 knapsack, coin change with arbitrary denominations (coins 1, 3, 4 and amount 6: greedy gives 4 + 1 + 1 = 3 coins, optimal is 3 + 3 = 2).</li>
 </ul>
+</details>
+<details class="chap" id="greedy-algorithms-and-minimum-spanning-trees--ch3">
+<summary>Complexity</summary>
+<p>Kruskal: O(E log E) = O(E log V), dominated by sorting. Prim with a binary heap: O((V + E) log V); with a Fibonacci heap: O(E + V log V). Dijkstra has the same bounds as Prim. Huffman: O(n log n). Activity selection: O(n log n) to sort.</p>
+</details>
+<details class="chap" id="greedy-algorithms-and-minimum-spanning-trees--ch4">
+<summary>Counting MSTs</summary>
+<p>If all weights are distinct, the MST is unique. With equal weights there may be several; Kruskal's choices among equal edges give different trees, but the total weight is always the same. To count, group edges by weight and count the ways to choose edges in each group that do not form a cycle after the cheaper groups are placed.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Huffman coding cost <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Characters have frequencies 17, 6, 27, 3, 24. What is the total number of bits in the Huffman encoding of the whole text (sum over characters of frequency × code length)?</p></div><p class="ans"><b>Answer:</b> <b>162</b></p><h4>Worked solution</h4><ol class="steps"><li>Frequencies: [3, 6, 17, 24, 27].</li><li>Merge the two smallest repeatedly: 3 + 6 = 9; 9 + 17 = 26; 24 + 26 = 50; 27 + 50 = 77.</li><li>The total cost is the sum of the merge results: 9 + 26 + 50 + 77 = 162.</li></ol><p class="tip"><b>Shortcut.</b> The total cost equals the sum of every merged weight; you do not need to build the code table.</p></details>
@@ -401,7 +434,7 @@
 <li id="dynamic-programming--reading-a-dp-question"><strong>Reading a DP question:</strong> figure out what a table cell means from the recurrence given in the question, then compute the table by hand.</li>
 </ul>
 <h3 class="lvl-c" id="dynamic-programming-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="dynamic-programming--ch1">
 <summary>The recipe</summary>
 <ol>
@@ -458,6 +491,18 @@
 </table></div>
 <p><strong>Worked example (LCS).</strong> X = ABCB, Y = BDCAB. The LCS length is 3 (for example BCB).</p>
 <p><strong>Space reduction:</strong> if row i needs only row i − 1, keep two rows (LCS length in O(min(m, n)) space). <strong>Memoisation</strong> is top-down with a cache; <strong>tabulation</strong> is bottom-up. Both have the same asymptotic time.</p>
+</details>
+<details class="chap" id="dynamic-programming--ch3">
+<summary>Complexities</summary>
+<p>LCS and edit distance: O(mn) time and space (O(min(m, n)) space for the length only). 0/1 knapsack: O(nW), which is pseudo-polynomial. Matrix chain: O(n³) time, O(n²) space. Floyd–Warshall: O(V³). LIS: O(n²), or O(n log n) with binary search.</p>
+</details>
+<details class="chap" id="dynamic-programming--ch4">
+<summary>All-pairs shortest paths</summary>
+<p>Floyd–Warshall: for each intermediate vertex k, for every pair (i, j): d[i][j] = min(d[i][j], d[i][k] + d[k][j]). After processing k, d uses only paths whose intermediate vertices are among the first k. A negative cycle appears as d[i][i] &lt; 0. Alternative: run Dijkstra from each vertex, O(V·E log V).</p>
+</details>
+<details class="chap" id="dynamic-programming--ch5">
+<summary>Reading a DP question</summary>
+<p>Identify the state (what changes between subproblems), the choice at each state, and the base case. Ask what the table cell means, which cells it depends on, and the fill order. Count the cells for the time bound, and the work per cell.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: 0/1 knapsack <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>0/1 knapsack with capacity 11. Items as (weight, value): (2, 14), (6, 9), (3, 12), (5, 6). What is the maximum total value?</p></div><p class="ans"><b>Answer:</b> <b>35</b></p><h4>Worked solution</h4><ol class="steps"><li>Items (weight, value): [(2, 14), (6, 9), (3, 12), (5, 6)]; capacity 11.</li><li>Check which subsets fit and compare their values (or fill a table over items and capacities).</li><li>The best subset is [(2, 14), (6, 9), (3, 12)] with total weight 11 ≤ 11 and value 35.</li></ol><p class="tip"><b>Shortcut.</b> Try the best combinations that fit: list items by weight, and check which sets stay within the capacity.</p></details>
@@ -538,7 +583,7 @@
 <li id="graph-traversal-and-shortest-paths--typical-questions"><strong>Typical questions:</strong> shortest distance after Dijkstra, the order in which vertices are discovered, the number of MSTs or shortest paths, effects of changing one edge weight.</li>
 </ul>
 <h3 class="lvl-c" id="graph-traversal-and-shortest-paths-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="graph-traversal-and-shortest-paths--ch1">
 <summary>BFS, DFS and edge types</summary>
 <ul>
@@ -589,6 +634,18 @@
 <p><strong>Worked example (Dijkstra).</strong> Edges A–B 4, A–C 1, C–B 2, B–D 5. From A: C = 1, B = min(4, 1 + 2) = 3, D = 3 + 5 = 8.</p>
 <p><strong>Why Dijkstra fails with negative edges:</strong> it finalises a vertex when popped and never reconsiders it. A later negative edge could have given a shorter path.</p>
 <p><strong>Bellman–Ford</strong> relaxes all edges V − 1 times; one more pass that still improves something shows a negative cycle.</p>
+</details>
+<details class="chap" id="graph-traversal-and-shortest-paths--ch3">
+<summary>BFS</summary>
+<p>Queue-based, visits vertices in order of distance from the source (number of edges). It gives shortest paths in unweighted graphs and the BFS tree. O(V + E) with adjacency lists, O(V²) with a matrix. Checking bipartiteness: 2-colour by BFS level; an edge inside a level means an odd cycle.</p>
+</details>
+<details class="chap" id="graph-traversal-and-shortest-paths--ch4">
+<summary>DFS</summary>
+<p>Stack or recursion, records discovery and finish times. Used for cycle detection, topological sort, SCCs and articulation points. In an undirected graph every non-tree edge is a back edge. Number of DFS trees (a forest) = number of connected components.</p>
+</details>
+<details class="chap" id="graph-traversal-and-shortest-paths--ch5">
+<summary>Typical questions</summary>
+<p>Order of visit for a given graph and rule (alphabetical, lowest first); number of edges of each type; shortest-path distances after k relaxations of Bellman–Ford; the vertex Dijkstra extracts next; how many topological orders exist; why Dijkstra fails with a negative edge.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Breadth-first search levels <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>In the undirected graph in the figure, what is the largest distance (in edges) from vertex A to any other vertex?</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="133.85640646055103" y1="38.0" x2="184.08587988004845" y2="67.0" stroke="#555" stroke-width="1.5"/><line x1="112.0" y1="43.856406460551014" x2="50.057713659400534" y2="151.143593539449" stroke="#555" stroke-width="1.5"/><line x1="181.94228634059948" y1="165.0" x2="58.057713659400534" y2="165.00000000000003" stroke="#555" stroke-width="1.5"/><line x1="120.0" y1="46.0" x2="120.0" y2="194.0" stroke="#555" stroke-width="1.5"/><line x1="197.94228634059948" y1="91.0" x2="197.94228634059948" y2="149.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="157.0" x2="55.91412011995154" y2="83.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="83.0" x2="55.91412011995155" y2="157.00000000000003" stroke="#555" stroke-width="1.5"/><line x1="181.94228634059948" y1="75.0" x2="58.05771365940052" y2="75.0" stroke="#555" stroke-width="1.5"/><line x1="106.14359353944897" y1="202.0" x2="55.914120119951555" y2="173.00000000000003" stroke="#555" stroke-width="1.5"/><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="197.94228634059948" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="79.0" text-anchor="middle" fill="#111">B</text><circle cx="197.94228634059948" cy="165.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="169.0" text-anchor="middle" fill="#111">C</text><circle cx="120.0" cy="210.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="214.0" text-anchor="middle" fill="#111">D</text><circle cx="42.057713659400534" cy="165.00000000000003" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.057713659400534" y="169.00000000000003" text-anchor="middle" fill="#111">E</text><circle cx="42.05771365940052" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.05771365940052" y="79.0" text-anchor="middle" fill="#111">F</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>2</b></p><h4>Worked solution</h4><ol class="steps"><li>Edges: AB, AE, CE, AD, BC, CF, BE, BF, DE.</li><li>BFS from A by levels: level 0: [&#x27;A&#x27;]; level 1: [&#x27;B&#x27;, &#x27;D&#x27;, &#x27;E&#x27;]; level 2: [&#x27;C&#x27;, &#x27;F&#x27;].</li><li>Answer: 2.</li></ol><p class="tip"><b>Shortcut.</b> BFS from A: level 0 is A, level 1 are its neighbours, level 2 the new neighbours of those, and so on.</p></details>

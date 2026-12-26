@@ -93,3 +93,25 @@ A schedule is **conflict serializable** if its **precedence graph** has no cycle
 - **Timestamp ordering:** each transaction gets a timestamp; an operation arriving "too late" causes a rollback; no deadlocks.
 - **Number of schedules:** interleaving transactions with m and n operations gives C(m + n, m) schedules; a serial schedule count for n transactions is n!.
 - **Logging and recovery:** write-ahead log; undo uncommitted transactions and redo committed ones after a crash.
+
+## ER model and the relational model
+### ER concepts
+Attributes can be simple or composite, single-valued or multivalued, stored or derived. A multivalued attribute becomes its own table. A relationship can have attributes. Participation and cardinality constraints are shown on the diagram. Keys: each entity set needs a key, except weak entity sets, which use the owner's key plus a partial key.
+
+### Generalisation and specialisation
+Specialisation splits an entity set into subclasses (Employee into Manager and Engineer); generalisation merges similar sets into a superclass. Constraints: **disjoint** or **overlapping**, **total** or **partial**. Mapping options: one table per subclass with the superclass key, one table for everything with a type column, or tables only for subclasses.
+
+## Relational algebra and tuple calculus
+### Expressive power
+Relational algebra and safe tuple relational calculus have the same expressive power (Codd's theorem). Basic operators: select, project, union, difference, Cartesian product (rename too); the others (join, intersection, division) can be derived. Plain relational algebra cannot compute transitive closure or aggregates.
+
+### Typical questions
+Write a query for "students who took all courses" (division), "employees who earn more than all in a dept", "pairs with a common attribute" (rename and join); estimate result sizes; say which expressions are equivalent; find the minimum and maximum number of tuples in a join.
+
+## SQL
+### Division in SQL
+"Find students who took every course" is done with a double NOT EXISTS: select a student such that there does not exist a course for which there does not exist an enrolment of that student. Another way: GROUP BY student HAVING COUNT(DISTINCT course) = (SELECT COUNT(*) FROM courses).
+
+## Functional dependencies and normal forms
+### 1NF
+A relation is in first normal form if every attribute holds a single atomic value and there are no repeating groups. A table with a phone-numbers column holding several numbers violates it. Fix by splitting into rows or a separate table. Every relation in the relational model is in 1NF by definition; the interesting normal forms are 2NF and beyond.

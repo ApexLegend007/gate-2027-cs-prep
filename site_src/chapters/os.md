@@ -112,3 +112,27 @@ Disk time = seek + rotational latency + transfer. Average rotational latency = h
 **Worked example.** Head at 53, requests 98, 183, 37, 122, 14, 124, 65, 67. FCFS total movement = 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640 cylinders. SSTF: 53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183 = 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236.
 
 **Buffering, caching and spooling** hide the speed difference between devices and CPU.
+
+## System calls, processes and threads
+### IPC
+Shared memory: fast, no kernel call per access, but you need synchronisation. Message passing: the kernel copies data; simpler to reason about; slower. Pipes connect the output of one process to the input of another (unnamed pipes between related processes; named pipes (FIFOs) between unrelated ones). Sockets work across machines.
+
+## CPU scheduling
+### SJF
+Shortest job first picks the process with the smallest next CPU burst. Non-preemptive SJF is optimal for average waiting time when all processes arrive together. Burst times must be predicted (exponential average: τₙ₊₁ = α·tₙ + (1 − α)·τₙ). Long jobs can starve.
+
+## Concurrency and synchronization
+### Initialisation matters
+A semaphore initialised to 1 acts as a mutex. Initialised to 0, the first wait blocks until a signal. Initialised to N, it admits N processes. Wrong initial values cause deadlock (all wait) or lost mutual exclusion. When counting possible outputs of a semaphore program, first find which processes can run initially.
+
+## Deadlock
+### Detection and recovery
+Detection algorithm: like the banker's safety test, but with current requests instead of maximum needs. Processes that cannot finish are deadlocked. Recovery: terminate processes (all, or one at a time with a cost rule) or preempt resources and roll back a process. Running detection every request is costly; it is usually done periodically.
+
+## Memory management and virtual memory
+### TLB
+The TLB holds recent page-to-frame translations. A hit avoids the page-table memory access. TLB reach = entries × page size. On a context switch the TLB is flushed or tagged with address-space ids. EAT with a TLB hit ratio h: h(t_tlb + t_m) + (1 − h)(t_tlb + 2t_m) for a one-level table.
+
+## CPU scheduling
+### Real-time scheduling
+Hard real-time tasks must meet deadlines; soft real-time tasks should. **Rate-monotonic** (static priority, shorter period gets higher priority) is schedulable if utilisation Σ Cᵢ/Tᵢ ≤ n(2^(1/n) − 1) (about 69% for large n). **Earliest deadline first** (dynamic priority) is schedulable if utilisation ≤ 1. Example: tasks (C, T) = (1, 4) and (2, 6): utilisation 0.25 + 0.333 = 0.583, fine for both.

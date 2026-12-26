@@ -202,7 +202,7 @@ def test_interactions(b, base):
     check(pg.evaluate("document.getElementById('deadlock--ch3').open") and 'banker' in pg.inner_text('#deadlock--ch3').lower(), 'a link to a chapter opens it')
     pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
     pg.fill('#f-q', 'cache'); pg.wait_for_timeout(500)
-    n1 = int(pg.inner_text('#qcount').split()[0]); check(0 < n1 < 2925, f'bank keyword search narrows the questions ({n1})')
+    n1 = int(pg.inner_text('#qcount').split()[0]); check(0 < n1 < 3227, f'bank keyword search narrows the questions ({n1})')
     pg.fill('#f-q', 'zzzzqq'); pg.wait_for_timeout(500)
     check(pg.inner_text('#qcount').startswith('0 questions') and 'No question' in pg.inner_text('#qarea'), 'bank search with no match says so')
     pg.goto(base, wait_until='networkidle'); pg.fill('#q', "Banker's algorithm"); pg.wait_for_timeout(700)

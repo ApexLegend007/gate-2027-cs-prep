@@ -163,3 +163,30 @@ At a stationary point f′ = 0. If f″ > 0 it is a local minimum; f″ < 0, a l
 - **Mean, median, mode:** for a right-skewed distribution mean > median > mode.
 
 **Worked example.** Expected number of fixed points of a random permutation of n items is 1 (n indicator variables, each with probability 1/n).
+
+## Lattices, monoids and groups
+### Properties from axioms
+Proofs use only the axioms. In a group: the identity is unique; each inverse is unique; (ab)⁻¹ = b⁻¹a⁻¹; and cancellation holds (ab = ac ⇒ b = c). If every element satisfies x² = e, the group is abelian: ab = (ab)⁻¹ = b⁻¹a⁻¹ = ba. A group in which x² = e for all x has order a power of 2 (if finite).
+
+## Graphs: connectivity, matching, colouring
+### Trees
+A tree with n vertices has n − 1 edges, one path between any two vertices, and at least 2 leaves (for n ≥ 2). The number of labelled trees on n vertices is nⁿ⁻² (Cayley). A rooted binary tree with height h has at most 2^(h+1) − 1 nodes. To count leaves, use the degree sum Σ degrees = 2(n − 1). Example: a tree has 3 vertices of degree 2, one of degree 3 and L leaves (degree 1). Then n = 4 + L and 6 + 3 + L = 2(n − 1) = 2(3 + L), so L = 3.
+
+### Matchings
+A matching in a graph is a set of edges with no common vertex. A **maximum matching** has the most edges; a **perfect matching** covers every vertex (needs an even number of vertices). Cₙ has a perfect matching when n is even. Kₙ has n!/(2^(n/2)(n/2)!) perfect matchings for even n; K₄ has 3.
+
+## Combinatorics: counting, recurrences, generating functions
+### Rules
+**Sum rule:** if tasks are exclusive, add the counts. **Product rule:** if choices are independent and sequential, multiply. **Division rule:** if each outcome is counted d times, divide by d. Example: a 3-letter word from 5 letters with repetition: 5³ = 125; without repetition: 5 × 4 × 3 = 60.
+
+## Linear algebra
+### LU decomposition
+A = LU with L lower triangular (unit diagonal) and U upper triangular, found by Gaussian elimination without row swaps; the multipliers go into L. To solve Ax = b: solve Ly = b by forward substitution, then Ux = y by back substitution. det A = product of U's diagonal. Needs every leading pivot non-zero; otherwise use row swaps (PA = LU).
+
+## Calculus
+### Piecewise functions
+At the joining point check three things: the left limit, the right limit and the value. The function is continuous if all three agree; differentiable if the one-sided derivatives also agree. Example: f(x) = x² for x ≤ 1 and 2x − 1 for x > 1: left limit 1, right limit 1, so continuous; derivatives 2 and 2, so differentiable.
+
+## Probability and statistics
+### Common traps
+Mutually exclusive does not mean independent. P(A | B) is not P(B | A). "At least one" is 1 − P(none). Sampling without replacement changes later probabilities. For a uniform choice among equal outcomes, count carefully (two dice: 36 outcomes, not 21). Var(X + Y) = Var X + Var Y only if X and Y are independent (or uncorrelated).

@@ -68,7 +68,7 @@
 <li id="er-model-and-the-relational-model--generalisation-and-specialisation"><strong>Generalisation and specialisation:</strong> ways to map a hierarchy to tables.</li>
 </ul>
 <h3 class="lvl-c" id="er-model-and-the-relational-model-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="er-model-and-the-relational-model--ch1">
 <summary>Entities, relationships and keys</summary>
 <p>An <strong>entity</strong> is a thing, with <strong>attributes</strong>. A <strong>relationship</strong> links entities. <strong>Cardinality:</strong> 1:1, 1:N, M:N. <strong>Participation</strong> is total (every entity takes part) or partial. A <strong>weak entity</strong> has no key of its own and depends on an owner entity.</p>
@@ -84,6 +84,14 @@
 <li id="er-model-and-the-relational-model--minimum-number-of-tables-2"><strong>Minimum number of tables:</strong> merge 1:N and 1:1 relationships into entity tables; each M:N needs its own table.</li>
 <li id="er-model-and-the-relational-model--referential-actions-2"><strong>Referential actions</strong> on delete or update: CASCADE, SET NULL, SET DEFAULT, RESTRICT (or NO ACTION).</li>
 </ul>
+</details>
+<details class="chap" id="er-model-and-the-relational-model--ch3">
+<summary>ER concepts</summary>
+<p>Attributes can be simple or composite, single-valued or multivalued, stored or derived. A multivalued attribute becomes its own table. A relationship can have attributes. Participation and cardinality constraints are shown on the diagram. Keys: each entity set needs a key, except weak entity sets, which use the owner's key plus a partial key.</p>
+</details>
+<details class="chap" id="er-model-and-the-relational-model--ch4">
+<summary>Generalisation and specialisation</summary>
+<p>Specialisation splits an entity set into subclasses (Employee into Manager and Engineer); generalisation merges similar sets into a superclass. Constraints: <strong>disjoint</strong> or <strong>overlapping</strong>, <strong>total</strong> or <strong>partial</strong>. Mapping options: one table per subclass with the superclass key, one table for everything with a type column, or tables only for subclasses.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: ER diagram to tables <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An ER diagram has 4 strong entity sets, 3 many-to-many relationship set(s), 2 one-to-many relationship set(s) (always total on the &quot;many&quot; side) and 1 multivalued attribute(s) (each on a different entity). What is the minimum number of tables in the relational schema?</p></div><p class="ans"><b>Answer:</b> <b>8</b></p><h4>Worked solution</h4><ol class="steps"><li>Entity sets: 4 tables.</li><li>Many-to-many relationships: 3 extra tables.</li><li>Multivalued attributes: 1 extra tables.</li><li>One-to-many relationships need no table (a foreign key on the many side).</li><li>Total = 4 + 3 + 1 = 8.</li></ol><p class="tip"><b>Shortcut.</b> Entities → tables, M:N → tables, multivalued attributes → tables, 1:N → foreign key only.</p></details>
@@ -124,7 +132,7 @@
 <li id="relational-algebra-and-tuple-calculus--typical-questions"><strong>Typical questions:</strong> the number of rows returned, which expression finds a given set, whether two expressions are equivalent.</li>
 </ul>
 <h3 class="lvl-c" id="relational-algebra-and-tuple-calculus-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="relational-algebra-and-tuple-calculus--ch1">
 <summary>Operators and result sizes</summary>
 <ul>
@@ -141,6 +149,14 @@
 <details class="chap" id="relational-algebra-and-tuple-calculus--ch3">
 <summary>Tuple calculus and equivalences</summary>
 <p>{t | P(t)} gives the tuples satisfying P. It must be <strong>safe</strong> (finite). Optimisation uses equivalences: push selections down, combine σ and × into a join, cascade projections.</p>
+</details>
+<details class="chap" id="relational-algebra-and-tuple-calculus--ch4">
+<summary>Expressive power</summary>
+<p>Relational algebra and safe tuple relational calculus have the same expressive power (Codd's theorem). Basic operators: select, project, union, difference, Cartesian product (rename too); the others (join, intersection, division) can be derived. Plain relational algebra cannot compute transitive closure or aggregates.</p>
+</details>
+<details class="chap" id="relational-algebra-and-tuple-calculus--ch5">
+<summary>Typical questions</summary>
+<p>Write a query for "students who took all courses" (division), "employees who earn more than all in a dept", "pairs with a common attribute" (rename and join); estimate result sizes; say which expressions are equivalent; find the minimum and maximum number of tuples in a join.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Size of relational-algebra results <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Relation R has 35 tuples and relation S has 39 tuples. How many tuples are in R − S (union-compatible)? Give the MAXIMUM possible number of tuples.</p></div><p class="ans"><b>Answer:</b> <b>35</b></p><h4>Worked solution</h4><ol class="steps"><li>|R| = 35, |S| = 39.</li><li>R − S keeps R tuples not in S: at most all of R.</li><li>Answer: 35.</li></ol><p class="tip"><b>Shortcut.</b> Cartesian product |R|·|S|; union ≤ |R|+|S|; intersection ≤ min; difference ≤ |R|; join on a foreign key ≤ |R|.</p></details>
@@ -192,7 +208,7 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="sql--triggers-stored-procedures-and-cursors"><strong>Triggers, stored procedures and cursors</strong> are less common.</li>
 </ul>
 <h3 class="lvl-c" id="sql-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="sql--ch1">
 <summary>Query structure and evaluation order</summary>
 <p><code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY</code>. The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after aggregation.</p>
@@ -213,6 +229,10 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <details class="chap" id="sql--ch4">
 <summary>Set operators, constraints and updates</summary>
 <p><code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code> remove duplicates unless <code>ALL</code> is used. Constraints: PRIMARY KEY, UNIQUE, NOT NULL, CHECK, FOREIGN KEY. <strong>Triggers</strong> run automatically on an event. <strong>Stored procedures</strong> are saved programs. <strong>Cursors</strong> fetch rows one at a time.</p>
+</details>
+<details class="chap" id="sql--ch5">
+<summary>Division in SQL</summary>
+<p>"Find students who took every course" is done with a double NOT EXISTS: select a student such that there does not exist a course for which there does not exist an enrolment of that student. Another way: GROUP BY student HAVING COUNT(DISTINCT course) = (SELECT COUNT(*) FROM courses).</p>
 </details>
 <h2 id="functional-dependencies-and-normal-forms">Functional dependencies and normal forms</h2>
 <div class="stat">
@@ -248,7 +268,7 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="functional-dependencies-and-normal-forms--4nf-and-multivalued-dependencies"><strong>4NF and multivalued dependencies</strong> appear in a small number of questions.</li>
 </ul>
 <h3 class="lvl-c" id="functional-dependencies-and-normal-forms-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="functional-dependencies-and-normal-forms--ch1">
 <summary>FDs, closure and keys</summary>
 <p>X → Y means that equal X values imply equal Y values. <strong>Armstrong's axioms:</strong> reflexivity, augmentation, transitivity (plus union, decomposition and pseudo-transitivity derived).</p>
@@ -267,6 +287,10 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <details class="chap" id="functional-dependencies-and-normal-forms--ch3">
 <summary>Minimal cover and decomposition</summary>
 <p>A <strong>minimal cover</strong> has single-attribute right sides, no extraneous left-side attributes, and no redundant FD. A good decomposition is <strong>lossless</strong> (the join gives back the original: R₁ ∩ R₂ must be a key of R₁ or of R₂) and ideally <strong>dependency preserving</strong>. 3NF always has a lossless, dependency-preserving decomposition; BCNF is lossless but may lose dependencies. <strong>4NF</strong> removes non-trivial multivalued dependencies.</p>
+</details>
+<details class="chap" id="functional-dependencies-and-normal-forms--ch4">
+<summary>1NF</summary>
+<p>A relation is in first normal form if every attribute holds a single atomic value and there are no repeating groups. A table with a phone-numbers column holding several numbers violates it. Fix by splitting into rows or a separate table. Every relation in the relational model is in 1NF by definition; the interesting normal forms are 2NF and beyond.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Candidate keys and superkeys from dependencies <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Relation R(A, B, C, D, E) has the functional dependencies A → B; BC → D; D → E; E → A. How many superkeys does R have?</p></div><p class="ans"><b>Answer:</b> <b>15</b></p><h4>Worked solution</h4><ol class="steps"><li>FDs: A → B; BC → D; D → E; E → A.</li><li>Candidate keys (minimal sets with closure = all attributes): AC, BC, CD, CE.</li><li>A superkey is any set that contains a candidate key: 15 of the 31 non-empty subsets.</li></ol><p class="tip"><b>Shortcut.</b> Attributes that appear on no right-hand side must be in every key. Compute closures to test sets; a key must be minimal.</p></details>

@@ -42,7 +42,7 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (2, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q21</td><td>Time to transfer a file over three links of different bandwidth (bottleneck and pipelining).</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q36</td><td>Time to send a file in chunks across a path with a router (store-and-forward pipelining).</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=CN&topic=Layering/switching/metrics">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=CN&topic=Layering/switching/metrics&tpl=n_switch">Store-and-forward delay</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=CN&topic=Layering/switching/metrics">All 46 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=CN&topic=Layering/switching/metrics&tpl=n_switch">Store-and-forward delay</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=CN&topic=Layering/switching/metrics&tpl=n_path_fig">Store-and-forward delay with packets (figure)</a> <span class="muted">(22)</span></li></ul></div>
 
 <h3 class="lvl-s" id="layering-switching-and-performance-metrics-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> How network software is stacked, and how delay is calculated.</p>
@@ -97,8 +97,9 @@
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Store-and-forward delay <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A message of 24000 bits is sent as ONE packet over 3 store-and-forward links, each of rate 10 Mbps (ignore propagation and queueing). How long does the transfer take, in milliseconds?</p></div><p class="ans"><b>Answer:</b> <b>7.2</b></p><h4>Worked solution</h4><ol class="steps"><li>Packet size 24000 bits; link rate 10 Mbps.</li><li>Each link needs 2.4 ms to send the whole packet, and there are 3 links.</li><li>Total = 7.2 ms.</li></ol><p class="tip"><b>Shortcut.</b> Store-and-forward: a link cannot start sending a packet until it has received all of it. With N packets over k links the pipeline needs (N + k − 1) packet-times.</p></details>
+<details class="worked"><summary>Example 2: Store-and-forward delay with packets (figure) <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A message of 16 kilobytes (1 KB = 1000 bytes) is sent over the path shown (4 links, each with the rate marked). It is split into 2 equal packets, and every packet also carries a 100-byte header. Routers use store-and-forward; ignore propagation and queueing delay. How long does the whole message take to arrive, in milliseconds? (Give the answer to 2 decimals.)</p><figure class="qfig"><svg viewBox="0 0 480 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><rect x="15" y="40" width="50" height="36" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="40" y="63" text-anchor="middle" fill="#111" font-size="11">Host</text><line x1="65" y1="58" x2="115" y2="58" stroke="#555" stroke-width="1.5"/><text x="90" y="50" text-anchor="middle" fill="#111" font-size="11">2 Mbps</text><rect x="115" y="40" width="50" height="36" rx="4" fill="#fff4e6" stroke="#d9480f" stroke-width="1.5"/><text x="140" y="63" text-anchor="middle" fill="#111" font-size="11">Router 1</text><line x1="165" y1="58" x2="215" y2="58" stroke="#555" stroke-width="1.5"/><text x="190" y="50" text-anchor="middle" fill="#111" font-size="11">2 Mbps</text><rect x="215" y="40" width="50" height="36" rx="4" fill="#fff4e6" stroke="#d9480f" stroke-width="1.5"/><text x="240" y="63" text-anchor="middle" fill="#111" font-size="11">Router 2</text><line x1="265" y1="58" x2="315" y2="58" stroke="#555" stroke-width="1.5"/><text x="290" y="50" text-anchor="middle" fill="#111" font-size="11">2 Mbps</text><rect x="315" y="40" width="50" height="36" rx="4" fill="#fff4e6" stroke="#d9480f" stroke-width="1.5"/><text x="340" y="63" text-anchor="middle" fill="#111" font-size="11">Router 3</text><line x1="365" y1="58" x2="415" y2="58" stroke="#555" stroke-width="1.5"/><text x="390" y="50" text-anchor="middle" fill="#111" font-size="11">2 Mbps</text><rect x="415" y="40" width="50" height="36" rx="4" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="440" y="63" text-anchor="middle" fill="#111" font-size="11">Dest</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>162.0</b></p><h4>Worked solution</h4><ol class="steps"><li>Packet size = 16000 bytes ÷ 2 + 100 header = 8100 bytes = 64800 bits.</li><li>Time to send one packet on one link = 64800 ÷ 2×10⁶ = 32.4000 ms.</li><li>With 4 links and 2 packets pipelined, total = (4 + 2 − 1) × 32.4000 ms = 162.00 ms.</li></ol><p class="tip"><b>Shortcut.</b> Total = (links + packets − 1) × time for one packet on one link. Convert KB to bits before dividing by the rate.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Store-and-forward delay.</b> Store-and-forward: a link cannot start sending a packet until it has received all of it. With N packets over k links the pipeline needs (N + k − 1) packet-times. <span class="trap"><b>Trap:</b> Multiplying the number of packets by the number of links, which ignores the overlap.</span></li></ul>
+<ul class="traps"><li><b>Store-and-forward delay.</b> Store-and-forward: a link cannot start sending a packet until it has received all of it. With N packets over k links the pipeline needs (N + k − 1) packet-times. <span class="trap"><b>Trap:</b> Multiplying the number of packets by the number of links, which ignores the overlap.</span></li><li><b>Store-and-forward delay with packets (figure).</b> Total = (links + packets − 1) × time for one packet on one link. Convert KB to bits before dividing by the rate. <span class="trap"><b>Trap:</b> Multiplying by links × packets instead of pipelining.</span></li></ul>
 
 <h2 id="lan-technologies-and-ethernet">LAN technologies and Ethernet</h2>
 <div class="stat">
@@ -187,7 +188,7 @@
 <li id="error-detection--error-detection-vs-correction"><strong>Error detection vs correction:</strong> this syllabus names error <em>detection</em>; correcting codes (such as Hamming codes) are not named.</li>
 </ul>
 <h3 class="lvl-c" id="error-detection-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="error-detection--ch1">
 <summary>Parity and checksum</summary>
 <ul>
@@ -204,6 +205,10 @@
 <details class="chap" id="error-detection--ch3">
 <summary>Hamming distance</summary>
 <p>The Hamming distance between two codewords is the number of positions that differ. A code with minimum distance d <strong>detects</strong> up to d − 1 bit errors and <strong>corrects</strong> up to ⌊(d − 1)/2⌋.</p>
+</details>
+<details class="chap" id="error-detection--ch4">
+<summary>CRC strength</summary>
+<p>With generator G of degree r, a CRC detects all burst errors of length ≤ r. It misses a burst of length r + 1 with probability 2^−(r−1) and longer bursts with probability 2^−r. A generator with the factor (x + 1) detects every odd number of bit errors. CRC-32 is used in Ethernet.</p>
 </details>
 <h2 id="ip-addressing-and-forwarding">IP addressing and forwarding</h2>
 <div class="stat">
@@ -238,7 +243,7 @@
 <li id="ip-addressing-and-forwarding--private-addresses"><strong>Private addresses:</strong> 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are not routed on the public Internet, which is why NAT is needed.</li>
 </ul>
 <h3 class="lvl-c" id="ip-addressing-and-forwarding-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="ip-addressing-and-forwarding--ch1">
 <summary>IPv4 and CIDR</summary>
 <p>An IPv4 address has 32 bits. <strong>CIDR</strong> writes a network as address/prefix-length, for example 192.168.10.0/26: the first 26 bits are the network and the last 6 bits are for hosts.</p>
@@ -262,6 +267,10 @@
 <details class="chap" id="ip-addressing-and-forwarding--ch4">
 <summary>NAT</summary>
 <p>Network address translation lets many private hosts share one public address by rewriting the source address and port and keeping a table of translations. Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</p>
+</details>
+<details class="chap" id="ip-addressing-and-forwarding--ch5">
+<summary>Subnetting arithmetic</summary>
+<p>To split a /24 into 8 subnets, borrow 3 bits: /27, each with 32 addresses (30 usable). The subnet increment is 2^(host bits) in the interesting octet. Variable-length subnetting: allocate the largest subnet first, then fit smaller ones in the leftover space without overlap. Example: 192.168.1.0/24 into 100, 50 and 20 hosts: /25 (128), /26 (64), /27 (32).</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Subnets: hosts, network and broadcast addresses <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>What is the network address of the subnet containing 10.63.149.145/25?</p><ol type="A"><li>10.63.149.129</li><li>10.63.149.128</li><li>10.63.150.0</li><li>10.63.149.127</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> 10.63.149.128</p><h4>Worked solution</h4><ol class="steps"><li>/25 leaves 7 host bits: block size 128.</li><li>The subnet containing the address is 10.63.149.128/25.</li><li>Network address 10.63.149.128, broadcast 10.63.149.255, usable hosts 126.</li><li>Answer: 10.63.149.128.</li></ol><p class="tip"><b>Shortcut.</b> /n means n network bits: block size 2^(32−n). Usable hosts = block − 2. The network address is the address rounded down to a multiple of the block size.</p></details>
@@ -388,7 +397,7 @@
 <li id="transport-layer-tcp--connection-teardown"><strong>Connection teardown</strong> takes up to four segments; TIME_WAIT holds the connection for 2 × MSL.</li>
 </ul>
 <h3 class="lvl-c" id="transport-layer-tcp-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="transport-layer-tcp--ch1">
 <summary>Connection, sequence and acknowledgement numbers</summary>
 <p>TCP is reliable, connection-oriented and byte-stream based. A connection starts with a <strong>three-way handshake</strong> (SYN, SYN-ACK, ACK) and ends with FIN segments. Sequence numbers count <strong>bytes</strong>. The acknowledgement number is the next byte expected (cumulative).</p>
@@ -416,6 +425,10 @@
 <li id="transport-layer-tcp--timeout-estimation-2"><strong>Timeout estimation:</strong> EstimatedRTT = (1 − α)·EstimatedRTT + α·SampleRTT, with α = 0.125; the timeout is EstimatedRTT + 4 × DevRTT.</li>
 <li id="transport-layer-tcp--sequence-number-wrap-around-2"><strong>Sequence-number wrap-around:</strong> with 32-bit sequence numbers it takes 2³² bytes sent before they repeat; at 1 Gbps this is about 34 s, so the lifetime of old segments matters.</li>
 </ul>
+</details>
+<details class="chap" id="transport-layer-tcp--ch5">
+<summary>TCP header fields</summary>
+<p>Source and destination ports (16 bits each), sequence number (32), acknowledgement number (32), header length, flags (SYN, ACK, FIN, RST, PSH, URG), window size (16), checksum, urgent pointer, options. The minimum header is 20 bytes. The 16-bit window field limits the window to 65,535 bytes unless the window-scale option is used.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: TCP sequence and acknowledgement numbers <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A TCP receiver gets a segment with sequence number 8065 carrying 500 bytes of data. What acknowledgement number does it send back (cumulative acknowledgement, all earlier bytes received)?</p></div><p class="ans"><b>Answer:</b> <b>8565</b></p><h4>Worked solution</h4><ol class="steps"><li>SYN and FIN each use one sequence number; data uses one per byte.</li><li>ACK = next byte expected = 8065 + 500.</li><li>Answer: 8565.</li></ol><p class="tip"><b>Shortcut.</b> A SYN or FIN uses up one sequence number; data uses one per byte. The ACK number is always &quot;the next byte I expect&quot;.</p></details>

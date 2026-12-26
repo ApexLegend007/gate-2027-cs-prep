@@ -175,4 +175,17 @@ for s in tj:
     cf = os.path.join(ROOT, 'site_src', 'chapters', s['slug'] + '.md')
     got = {l[3:].strip() for l in open(cf, encoding='utf-8') if l.startswith('## ')} if os.path.exists(cf) else set()
     check(f"chapters cover every topic: {s['slug']}", sorted(heads - got), [])
+# every sub-topic in the menu is addressed in its topic's chapters (its key words appear there)
+miss = []
+for s_ in tj:
+    cf = os.path.join(ROOT, 'site_src', 'chapters', s_['slug'] + '.md'); by = {}
+    cur = None
+    for l in open(cf, encoding='utf-8'):
+        if l.startswith('## '): cur = l[3:].strip(); by.setdefault(cur, '')
+        elif cur: by[cur] += l.lower()
+    for t_ in s_['topics']:
+        for sub in t_['subs']:
+            w = re.findall(r'[a-z0-9+\-]{3,}', sub['t'].lower())
+            if w and not any(x in by.get(t_['t'], '') for x in w[:3]): miss.append((s_['slug'], sub['t']))
+check('every sub-topic is addressed by a chapter in its topic', miss, [])
 print(f'\n{ok} passed, {bad} failed, {ok + bad} checks'); sys.exit(1 if bad else 0)

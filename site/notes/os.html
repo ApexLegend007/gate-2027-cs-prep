@@ -70,7 +70,7 @@
 <li id="system-calls-processes-and-threads--multithreading-models"><strong>Multithreading models</strong> (many-to-one, one-to-one, many-to-many) and the cost of creating a thread vs a process.</li>
 </ul>
 <h3 class="lvl-c" id="system-calls-processes-and-threads-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="system-calls-processes-and-threads--ch1">
 <summary>Modes, system calls and processes</summary>
 <p>The CPU runs in <strong>user mode</strong> (restricted) or <strong>kernel mode</strong> (privileged). A <strong>system call</strong> is the controlled way for a program to ask the kernel for a service; it switches to kernel mode through a trap, and back on return.</p>
@@ -92,6 +92,10 @@
 <li id="system-calls-processes-and-threads--context-switch"><strong>Context switch:</strong> save the state of the old process and load the new one. Pure overhead.</li>
 <li id="system-calls-processes-and-threads--zombie"><strong>Zombie:</strong> the child has finished but the parent has not yet called <code>wait()</code>. <strong>Orphan:</strong> the parent ended first; init adopts the child.</li>
 </ul>
+</details>
+<details class="chap" id="system-calls-processes-and-threads--ch5">
+<summary>IPC</summary>
+<p>Shared memory: fast, no kernel call per access, but you need synchronisation. Message passing: the kernel copies data; simpler to reason about; slower. Pipes connect the output of one process to the input of another (unnamed pipes between related processes; named pipes (FIFOs) between unrelated ones). Sockets work across machines.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting processes made by fork() <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many times is &quot;x&quot; printed by this program, counting the output of every process created? (Assume all fork calls succeed.)<br></p><pre><code>#include &lt;stdio.h&gt;
@@ -138,7 +142,7 @@ int main() {
 <li id="cpu-scheduling--real-time-scheduling"><strong>Real-time scheduling:</strong> rate-monotonic (fixed priority by period) is schedulable if the utilisation is at most n(2^(1/n) − 1); EDF (earliest deadline first) if utilisation is at most 1.</li>
 </ul>
 <h3 class="lvl-c" id="cpu-scheduling-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="cpu-scheduling--ch1">
 <summary>Metrics and algorithms</summary>
 <ul>
@@ -162,6 +166,14 @@ int main() {
 <details class="chap" id="cpu-scheduling--ch3">
 <summary>Round-robin and overhead</summary>
 <p>With q = 4 and a context-switch cost s, the CPU efficiency is q/(q + s). <strong>Worked example.</strong> q = 4 ms, s = 1 ms gives 80%.</p>
+</details>
+<details class="chap" id="cpu-scheduling--ch4">
+<summary>SJF</summary>
+<p>Shortest job first picks the process with the smallest next CPU burst. Non-preemptive SJF is optimal for average waiting time when all processes arrive together. Burst times must be predicted (exponential average: τₙ₊₁ = α·tₙ + (1 − α)·τₙ). Long jobs can starve.</p>
+</details>
+<details class="chap" id="cpu-scheduling--ch5">
+<summary>Real-time scheduling</summary>
+<p>Hard real-time tasks must meet deadlines; soft real-time tasks should. <strong>Rate-monotonic</strong> (static priority, shorter period gets higher priority) is schedulable if utilisation Σ Cᵢ/Tᵢ ≤ n(2^(1/n) − 1) (about 69% for large n). <strong>Earliest deadline first</strong> (dynamic priority) is schedulable if utilisation ≤ 1. Example: tasks (C, T) = (1, 4) and (2, 6): utilisation 0.25 + 0.333 = 0.583, fine for both.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Reading a Gantt chart: waiting and turnaround time <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Processes arrive as shown. The Gantt chart (times in ms) shows the order in which the CPU actually ran them; each process runs until it finishes (the chart gives every burst).<br></p><pre><code>Process | Arrival time
@@ -212,7 +224,7 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <li id="concurrency-and-synchronization--monitors-and-condition-variables"><strong>Monitors and condition variables</strong> wrap mutual exclusion in a language construct.</li>
 </ul>
 <h3 class="lvl-c" id="concurrency-and-synchronization-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="concurrency-and-synchronization--ch1">
 <summary>Race condition and the critical section</summary>
 <p>A <strong>race condition</strong> occurs when the result depends on the order in which processes access shared data. A solution to the critical-section problem needs <strong>mutual exclusion</strong>, <strong>progress</strong> and <strong>bounded waiting</strong>.</p>
@@ -234,6 +246,10 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <details class="chap" id="concurrency-and-synchronization--ch4">
 <summary>Software and hardware solutions</summary>
 <p><strong>Peterson's algorithm</strong> (two processes) uses <code>flag[i]</code> and <code>turn</code> and achieves mutual exclusion, progress and bounded waiting with busy waiting. <strong>Test-and-set</strong> and <strong>compare-and-swap</strong> are atomic hardware instructions used to build locks. <strong>Monitors</strong> bundle data, procedures and condition variables with mutual exclusion built in.</p>
+</details>
+<details class="chap" id="concurrency-and-synchronization--ch5">
+<summary>Initialisation matters</summary>
+<p>A semaphore initialised to 1 acts as a mutex. Initialised to 0, the first wait blocks until a signal. Initialised to N, it admits N processes. Wrong initial values cause deadlock (all wait) or lost mutual exclusion. When counting possible outputs of a semaphore program, first find which processes can run initially.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Semaphore traces <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A counting semaphore is initialised to 0. Different processes execute these operations in this order (W = wait/P, S = signal/V): W S W S W S W W S W. A wait on a zero semaphore blocks the process; a signal wakes one blocked process if there is one, otherwise it increments the semaphore. How many processes are blocked at the end?</p></div><p class="ans"><b>Answer:</b> <b>2</b></p><h4>Worked solution</h4><ol class="steps"><li>Start: value = 0, blocked = 0.</li><li>After each operation: W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) W→(value 0, blocked 2) S→(value 0, blocked 1) W→(value 0, blocked 2).</li><li>Blocked at the end = 2.</li></ol><p class="tip"><b>Shortcut.</b> Write the semaphore value and the blocked count after every operation. A signal wakes a blocked process before it increments the value.</p></details>
@@ -272,7 +288,7 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <li id="deadlock--unsafe-is-not-the-same-as-deadlocked"><strong>Unsafe is not the same as deadlocked,</strong> but a deadlocked state is unsafe.</li>
 </ul>
 <h3 class="lvl-c" id="deadlock-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="deadlock--ch1">
 <summary>Four necessary conditions</summary>
 <p>All four must hold: <strong>mutual exclusion</strong>, <strong>hold and wait</strong>, <strong>no preemption</strong>, <strong>circular wait</strong>. Breaking any one prevents deadlock. Ordering resources breaks circular wait.</p>
@@ -292,6 +308,10 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <details class="chap" id="deadlock--ch4">
 <summary>Minimum resources to avoid deadlock</summary>
 <p>n processes each needing at most m units of one resource type: the system is deadlock-free if the total resources R satisfy <strong>R ≥ n(m − 1) + 1</strong>. Example: 4 processes each needing 3 resources need at least 4 × 2 + 1 = 9.</p>
+</details>
+<details class="chap" id="deadlock--ch5">
+<summary>Detection and recovery</summary>
+<p>Detection algorithm: like the banker's safety test, but with current requests instead of maximum needs. Processes that cannot finish are deadlocked. Recovery: terminate processes (all, or one at a time with a cost rule) or preempt resources and roll back a process. Running detection every request is costly; it is usually done periodically.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Resources that guarantee no deadlock <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>5 processes share identical units of one resource type. Each process needs at most 3 units at any time. What is the LARGEST number of units for which a deadlock is still possible?</p></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Worst case: every process holds 2 units and needs one more.</li><li>That uses 5 × 2 = 10 units and is a deadlock.</li><li>So deadlock is possible with up to 10 units.</li></ol><p class="tip"><b>Shortcut.</b> Worst case: each process holds (m − 1) units and waits for one more, giving n(m − 1) units in a deadlock.</p></details>
@@ -340,7 +360,7 @@ P3      | (3, 0)           | (4, 4)   </code></pre><p><br>Is the system in a saf
 <li id="memory-management-and-virtual-memory--segmentation"><strong>Segmentation</strong> and <strong>inverted page tables</strong> appear occasionally; demand paging brings a page in only when it is first referenced.</li>
 </ul>
 <h3 class="lvl-c" id="memory-management-and-virtual-memory-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="memory-management-and-virtual-memory--ch1">
 <summary>Paging and page-table size</summary>
 <p>Logical address = page number + offset; physical address = frame number + offset. Page size = frame size, a power of 2.</p>
@@ -364,6 +384,10 @@ P3      | (3, 0)           | (4, 4)   </code></pre><p><br>Is the system in a saf
 <details class="chap" id="memory-management-and-virtual-memory--ch4">
 <summary>Contiguous allocation and segmentation</summary>
 <p>First-fit, best-fit and worst-fit place a process into a free hole. External fragmentation leaves small unusable holes (fix: compaction). Paging avoids external fragmentation but has <strong>internal</strong> fragmentation in the last page. <strong>Segmentation</strong> divides memory by logical units (code, stack, heap) with a base and limit for each.</p>
+</details>
+<details class="chap" id="memory-management-and-virtual-memory--ch5">
+<summary>TLB</summary>
+<p>The TLB holds recent page-to-frame translations. A hit avoids the page-table memory access. TLB reach = entries × page size. On a context switch the TLB is flushed or tagged with address-space ids. EAT with a TLB hit ratio h: h(t_tlb + t_m) + (1 − h)(t_tlb + 2t_m) for a one-level table.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Page-table size and entries <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A system has 36-bit virtual addresses, 4 KB pages and 8-byte page-table entries. What is the size of a single-level page table in megabytes?</p></div><p class="ans"><b>Answer:</b> <b>128</b></p><h4>Worked solution</h4><ol class="steps"><li>offset bits = log₂(page size); page-number bits = address bits − offset bits.</li><li>Here: 36 − 12 = 24 page-number bits, so 2^24 entries.</li><li>Answer: 128.</li></ol><p class="tip"><b>Shortcut.</b> virtual address = page number | offset. Offset bits = log₂(page size). Entries = 2^(page-number bits). Table size = entries × entry size.</p></details>

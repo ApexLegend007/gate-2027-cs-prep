@@ -71,7 +71,7 @@
 <li id="regular-languages-finite-automata-and-regular-expressions--converting"><strong>Converting:</strong> DFA to regular expression by state elimination; regular expression to ε-NFA by Thompson's construction.</li>
 </ul>
 <h3 class="lvl-c" id="regular-languages-finite-automata-and-regular-expressions-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>6 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="regular-languages-finite-automata-and-regular-expressions--ch1">
 <summary>DFA and NFA</summary>
 <p>A <strong>DFA</strong> has states, an alphabet, one transition for each (state, symbol), a start state and accepting states. An <strong>NFA</strong> may have several or no transitions per symbol (and ε-moves). They accept the same languages (the regular ones), but converting an NFA with n states can need up to <strong>2ⁿ</strong> DFA states.</p>
@@ -101,6 +101,10 @@
 <summary>Pumping lemma</summary>
 <p>If L is regular, there is a length p such that every string w in L with |w| ≥ p can be split w = xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for every i ≥ 0. It is used only to <strong>prove a language is not regular</strong>.</p>
 <p><strong>Worked example.</strong> L = {aⁿbⁿ}: take w = aᵖbᵖ. Then y is all a's, so xy²z has more a's than b's and is not in L. So L is not regular.</p>
+</details>
+<details class="chap" id="regular-languages-finite-automata-and-regular-expressions--ch6">
+<summary>DFA</summary>
+<p>Five parts: states, alphabet, transition function, start state, accepting states. A DFA reads each symbol exactly once, so a string of length n takes n steps. To check a string, follow the transitions and test the last state. A DFA is complete when every state has a move on every symbol; add a dead state if needed.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting strings that avoid a pattern <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>How many strings of length 6 over {a, b} do NOT contain &quot;bb&quot; as a substring?</p></div><p class="ans"><b>Answer:</b> <b>21</b></p><h4>Worked solution</h4><ol class="steps"><li>Count the strings of each length that avoid “bb”.</li><li>Counts for lengths 1 to 6: 2, 3, 5, 8, 13, 21.</li><li>For length 6 the answer is 21.</li></ol><p class="tip"><b>Shortcut.</b> Let f(n) be the count; build the recurrence from the last letters, or list f(1), f(2), f(3) and look for a Fibonacci-style pattern.</p></details>
@@ -142,7 +146,7 @@
 <li id="context-free-grammars-and-pushdown-automata--deterministic-cfls"><strong>Deterministic CFLs</strong> are closed under complement but not under union or intersection. Equivalence of two CFGs is undecidable; emptiness, finiteness and membership are decidable.</li>
 </ul>
 <h3 class="lvl-c" id="context-free-grammars-and-pushdown-automata-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>6 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="context-free-grammars-and-pushdown-automata--ch1">
 <summary>CFG, derivations and ambiguity</summary>
 <p>A CFG has variables, terminals, productions and a start symbol. A derivation builds a string; a parse tree shows its structure. A grammar is <strong>ambiguous</strong> if some string has two parse trees (or two leftmost derivations). Ambiguity belongs to the grammar; <strong>inherent ambiguity</strong> belongs to the language (every grammar for it is ambiguous).</p>
@@ -160,6 +164,14 @@
 <summary>Pumping lemma for CFLs</summary>
 <p>Every long string z splits into uvwxy with |vwx| ≤ p, |vx| ≥ 1, and uvⁱwxⁱy in L for all i ≥ 0. Used to show a language is not context-free, for instance {aⁿbⁿcⁿ} and {ww}.</p>
 </details>
+<details class="chap" id="context-free-grammars-and-pushdown-automata--ch5">
+<summary>CFG</summary>
+<p>A grammar G = (V, Σ, P, S). Example: S → aSb | ε generates {aⁿbⁿ}. Counting derivation steps: one step per production applied. A leftmost derivation expands the leftmost variable each time. To check ambiguity, find a string with two parse trees.</p>
+</details>
+<details class="chap" id="context-free-grammars-and-pushdown-automata--ch6">
+<summary>PDA</summary>
+<p>A PDA moves on (state, input symbol or ε, stack top) and pushes a string. It accepts by final state or by empty stack (the two are equivalent in power). Design pattern: push for the first part, pop to match the second, accept when the stack returns to the bottom marker.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Derivation steps in Chomsky normal form <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A context-free grammar in Chomsky normal form (rules A → BC or A → a) derives a string of length 6. How many derivation steps (rule applications) does it take?</p></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked solution</h4><ol class="steps"><li>To get 6 terminals from the start symbol using rules A → BC we need 5 binary splits.</li><li>Each of the 6 terminals needs one rule A → a.</li><li>Total 5 + 6 = 11 steps.</li></ol><p class="tip"><b>Shortcut.</b> In Chomsky normal form a string of length n needs exactly 2n − 1 steps.</p></details>
 <details class="worked"><summary>Example 2: Counting palindromes <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>How many palindromes of length 3 are there over the alphabet {a, b}? (These are the strings generated by the grammar S → aSa | bSb | a | b | ε, restricted to length 3.)</p></div><p class="ans"><b>Answer:</b> <b>4</b></p><h4>Worked solution</h4><ol class="steps"><li>A palindrome of length 3 is fixed by its first ⌈3/2⌉ = 2 letters; the rest mirror them.</li><li>Each of those letters is a or b: 2^2 = 4.</li></ol><p class="tip"><b>Shortcut.</b> The first half decides everything: 2^⌈n/2⌉ palindromes of length n over two letters.</p></details>
@@ -172,7 +184,7 @@
 </div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q48</td><td>Which equality constraints on exponents keep a four-block language context-free.</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2026-CS1</td><td>Q51</td><td>What follows about regularity of two languages when their intersection and one of them are regular.</td><td>2</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q45</td><td>Classifying two counted a-b-c languages with a sum relation as context-free or not.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q44</td><td>Whether two languages built from repeated-block patterns are regular, context-free or neither.</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS1</td><td>Q23</td><td>Which statements about unions, intersections and equality of regular and non-regular languages always hold.</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2023</td><td>Q24</td><td>True statements about intersection and other closure properties of regular and context-free languages.</td><td>1</td><td>MSQ</td><td>A, C, D</td></tr><tr><td>2022</td><td>Q48</td><td>Which statements about the closure and class of three languages (copy language, counted a-b-c patterns) are false.</td><td>2</td><td>MSQ</td><td>B,C,D</td></tr><tr><td>2022</td><td>Q47</td><td>Whether two languages built from palindrome-like and counted patterns are regular, context-free or neither.</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
-<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=TOC&topic=Pumping%20lemma%20%26%20closure%20properties">All 24 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=TOC&topic=Pumping%20lemma%20%26%20closure%20properties&tpl=t_facts">Closure and decidability facts</a> <span class="muted">(24)</span></li></ul></div>
+<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="../practice/question-bank.html?subj=TOC&topic=Pumping%20lemma%20%26%20closure%20properties">All 48 questions</a></p><p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul><li><a href="../practice/question-bank.html?subj=TOC&topic=Pumping%20lemma%20%26%20closure%20properties&tpl=t_facts">Closure and decidability facts</a> <span class="muted">(24)</span></li><li><a href="../practice/question-bank.html?subj=TOC&topic=Pumping%20lemma%20%26%20closure%20properties&tpl=t_regular_bank">Which languages are regular?</a> <span class="muted">(24)</span></li></ul></div>
 
 <h3 class="lvl-s" id="the-chomsky-hierarchy-and-language-classes-start">Start here: for beginners</h3>
 <p><strong>What it is.</strong> A ladder of language types from simple to powerful.</p>
@@ -196,7 +208,7 @@
 <li id="the-chomsky-hierarchy-and-language-classes--identifying-the-class-of-a-given-languag"><strong>Identifying the class of a given language:</strong> try to build a DFA, then a PDA, then argue with a pumping lemma; remember that a finite language is always regular.</li>
 </ul>
 <h3 class="lvl-c" id="the-chomsky-hierarchy-and-language-classes-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="the-chomsky-hierarchy-and-language-classes--ch1">
 <summary>Hierarchy and machines</summary>
 <div class="tablewrap"><table>
@@ -241,9 +253,13 @@
 <li>The closure table: regular is closed under all the usual operations; CFL is not under intersection and complement; recursive languages are closed under complement and intersection; r.e. languages are not closed under complement.</li>
 </ul>
 </details>
+<details class="chap" id="the-chomsky-hierarchy-and-language-classes--ch3">
+<summary>Counting questions</summary>
+<p>Typical counts: the number of states in a minimal DFA for a language; the number of strings of length n in a language; the number of productions in CNF; the number of steps in a derivation. For strings of length n in a set defined by a rule, build a recurrence: for "no two consecutive a's" the counts follow Fibonacci (2, 3, 5, 8, …).</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <h3 class="lvl-w">Shortcuts and traps</h3>
-<ul class="traps"><li><b>Closure and decidability facts.</b> Memorise the closure table: regular languages are closed under everything standard; CFLs are not closed under intersection or complement; decidable languages are closed under complement. <span class="trap"><b>Trap:</b> Assuming CFLs are closed under intersection because regular languages are.</span></li></ul>
+<ul class="traps"><li><b>Closure and decidability facts.</b> Memorise the closure table: regular languages are closed under everything standard; CFLs are not closed under intersection or complement; decidable languages are closed under complement. <span class="trap"><b>Trap:</b> Assuming CFLs are closed under intersection because regular languages are.</span></li><li><b>Which languages are regular?.</b> A language is regular only if a bounded memory suffices. Unbounded equal counts, copying, primes and powers of two are not regular. <span class="trap"><b>Trap:</b> Calling a language regular because it looks simple; {aⁿbⁿ | n ≤ 100} is regular because it is finite.</span></li></ul>
 
 <h2 id="turing-machines-and-undecidability">Turing machines and undecidability</h2>
 <div class="stat">
@@ -279,7 +295,7 @@
 <li id="turing-machines-and-undecidability--time-complexity-link"><strong>Time complexity link:</strong> P, NP, NP-complete, and the idea that SAT is NP-complete are the bridge between this subject and Algorithms.</li>
 </ul>
 <h3 class="lvl-c" id="turing-machines-and-undecidability-chapters">Chapter notes: sub-topics in depth</h3>
-<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
 <details class="chap" id="turing-machines-and-undecidability--ch1">
 <summary>Machines and decidability</summary>
 <p>A TM has an infinite tape, a head and a finite control. A language is <strong>recursive (decidable)</strong> if some TM halts on every input and accepts exactly its members. It is <strong>recursively enumerable</strong> if some TM accepts exactly its members (it may loop on non-members). A language is recursive if and only if both it and its complement are r.e.</p>
@@ -295,6 +311,14 @@
 <li>Decidable: emptiness and membership for CFLs; everything about DFAs.</li>
 <li id="turing-machines-and-undecidability--church-turing-thesis-2"><strong>Church–Turing thesis:</strong> anything effectively computable is computable by a TM.</li>
 </ul>
+</details>
+<details class="chap" id="turing-machines-and-undecidability--ch4">
+<summary>Closure</summary>
+<p>Recursive languages are closed under union, intersection, complement, concatenation and star. Recursively enumerable languages are closed under union, intersection, concatenation and star, but <strong>not</strong> under complement. A language and its complement both r.e. means the language is recursive.</p>
+</details>
+<details class="chap" id="turing-machines-and-undecidability--ch5">
+<summary>Time complexity link</summary>
+<p>P is the class of problems decidable in polynomial time on a deterministic TM; NP is solvable in polynomial time by a nondeterministic TM (or verifiable in polynomial time). P ⊆ NP; whether P = NP is open. NP-complete problems (SAT, clique, vertex cover, Hamiltonian cycle) are the hardest in NP: if one is in P, all are.</p>
 </details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting Turing-machine steps <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A Turing machine (blank is _, accepting state acc) has these transitions; any missing transition rejects.<br></p><pre><code>State | Read | Write | Move | Next

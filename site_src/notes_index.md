@@ -4,7 +4,7 @@ Every topic of the GATE 2027 CS syllabus has a short note written at **two level
 
 - **Foundation:** what you must know first: definitions, the basic rules and the standard formulas. If you are new to a topic, start here and do the practice in the matching lesson.
 - **Advancing:** what comes next: deeper results, the edge cases that cause wrong answers, and the twists GATE questions use. Read it once you can do the foundation level without looking.
-- **Chapter notes:** under each topic, 188 collapsible chapters explain the sub-topics in full, with definitions, worked examples, shortcuts and traps. Open one at a time, or use the search box to jump straight to a chapter.
+- **Chapter notes:** under each topic, 260 collapsible chapters explain the sub-topics in full, with definitions, worked examples, shortcuts and traps. Open one at a time, or use the search box to jump straight to a chapter.
 
 Under each topic heading you will see how often the topic was asked in the 2022–2026 papers (from my tagging; questions on topics removed in 2027 are not counted) and, where one exists, a link to the worked lesson with verified examples.
 

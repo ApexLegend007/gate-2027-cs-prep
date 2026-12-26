@@ -45,3 +45,15 @@
 - **Cubes:** a cube has 6 faces, 12 edges, 8 corners. Opposite faces never meet. A 3 × 3 × 3 cube painted outside has 8 cubes with 3 painted faces, 12 with 2, 6 with 1, and 1 with none. In general, for n × n × n: 8, 12(n − 2), 6(n − 2)², (n − 2)³.
 - **Nets:** a valid net of a cube folds with no two squares overlapping; find the opposite pairs (squares separated by one square in a row).
 - **Counting small cubes** in a 3-D view: count layer by layer from the front and top views.
+
+## Verbal aptitude
+### Vocabulary
+Word-meaning questions give a word in a sentence and ask for the closest meaning or the best fit. Use the sentence: decide whether the blank needs a positive or negative word, then check each option. Learn roots (bene = good, mal = bad, anti = against), watch for **words that signal contrast** (but, although, despite) or **continuation** (and, moreover). Eliminate options with the wrong tone first.
+
+## Analytical aptitude
+### Deduction and induction
+**Deduction** goes from general rules to a certain conclusion: all primes above 2 are odd; 7 is prime; so 7 is odd. If the premises are true, the conclusion must be. **Induction** goes from examples to a likely rule: the first five terms double, so the next probably does. Induction can be wrong. In a GATE question about "what follows", pick only conclusions that are forced by the statements.
+
+## Spatial aptitude
+### Assembling and grouping shapes
+Count the unit squares in each piece, then check the total matches the target figure. Try placing the piece with the most distinctive shape first (an L, a T). Pieces can be rotated but not reflected unless the question says so. Eliminate options whose corners or holes do not match.
