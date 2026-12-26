@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Theory of Computation</h1>
 <p>The syllabus: regular expressions and finite automata; context-free grammars and pushdown automata; regular and context-free languages, pumping lemma; Turing machines and undecidability.</p>
-<details class="toc"><summary>Jump to a topic (5)</summary><ol><li><a href="#regular-languages-finite-automata-and-regular-expressions">Regular languages: finite automata and regular expressions</a></li><li><a href="#context-free-grammars-and-pushdown-automata">Context-free grammars and pushdown automata</a></li><li><a href="#the-chomsky-hierarchy-and-language-classes">The Chomsky hierarchy and language classes</a></li><li><a href="#turing-machines-and-undecidability">Turing machines and undecidability</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (5)</summary><ol><li><a href="#regular-languages-finite-automata-and-regular-expressions">Regular languages: finite automata and regular expressions</a></li><li><a href="#context-free-grammars-and-pushdown-automata">Context-free grammars and pushdown automata</a></li><li><a href="#the-chomsky-hierarchy-and-language-classes">The Chomsky hierarchy and language classes</a></li><li><a href="#turing-machines-and-undecidability">Turing machines and undecidability</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="regular-languages-finite-automata-and-regular-expressions">Regular languages: finite automata and regular expressions</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.9 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/26-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (15, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q47</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2026-CS1</td><td>Q26</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2025-CS2</td><td>Q60</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q50</td><td>2</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q30</td><td>1</td><td>NAT</td><td>195 to 195</td></tr><tr><td>2025-CS1</td><td>Q28</td><td>1</td><td>MSQ</td><td>D</td></tr><tr><td>2024-CS2</td><td>Q62</td><td>2</td><td>NAT</td><td>15 to 15</td></tr><tr><td>2024-CS2</td><td>Q41</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q22</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q61</td><td>2</td><td>NAT</td><td>44 to 44</td></tr><tr><td>2024-CS1</td><td>Q50</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2023</td><td>Q63</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2023</td><td>Q19</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q14</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q12</td><td>1</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>DFA:</strong> states, an alphabet, one transition per state and symbol, a start state and accepting states. <strong>NFA:</strong> may have several or no transitions per symbol (and ε-moves). Both accept exactly the regular languages.</li>
 <li><strong>Regular expressions:</strong> ∅, ε, symbols, union (+ or |), concatenation, Kleene star. Know the identities (r*)* = r*, (r + s)* = (r*s*)*.</li>
 <li><strong>Building DFAs:</strong> decide what the machine must remember (last symbols, count modulo k, a flag) and make one state per possible memory value.</li>
 <li><strong>Closure:</strong> regular languages are closed under union, intersection, complement, concatenation, star, reversal and difference.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Subset construction:</strong> an NFA with n states gives a DFA with at most 2ⁿ states (and this is tight for some languages).</li>
 <li><strong>Minimisation:</strong> merge indistinguishable states by partition refinement; the minimal DFA is unique. The number of states in the minimal DFA is the number of Myhill–Nerode classes.</li>
@@ -57,17 +59,19 @@
 <li><strong>Converting:</strong> DFA to regular expression by state elimination; regular expression to ε-NFA by Thompson's construction.</li>
 </ul>
 <h2 id="context-free-grammars-and-pushdown-automata">Context-free grammars and pushdown automata</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/27-grammars-pda.html">Context-free grammars, pushdown automata and decidability</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q29</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2026-CS1</td><td>Q52</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2026-CS1</td><td>Q25</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q52</td><td>2</td><td>MSQ</td><td>A;C</td></tr><tr><td>2025-CS2</td><td>Q24</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q19</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q52</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q59</td><td>2</td><td>NAT</td><td>179 to 179</td></tr><tr><td>2023</td><td>Q40</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q39</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>CFG:</strong> variables, terminals, productions and a start symbol; a derivation produces strings; a parse tree shows the structure.</li>
 <li><strong>PDA:</strong> a finite automaton with a stack; nondeterministic PDAs accept exactly the context-free languages. Deterministic PDAs accept a smaller class (DCFLs).</li>
 <li><strong>Examples:</strong> aⁿbⁿ, balanced parentheses and palindromes are context-free; wwᴿ needs nondeterminism (guess the middle).</li>
 <li><strong>Closure:</strong> context-free languages are closed under union, concatenation, star and reversal, but <strong>not</strong> under intersection or complement.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Ambiguity:</strong> a grammar is ambiguous if some string has two parse trees (leftmost derivations). Some languages are inherently ambiguous. Deciding ambiguity is undecidable.</li>
 <li><strong>Intersection with a regular language</strong> is context-free; this helps both in proofs and in showing a language is not context-free.</li>
@@ -76,33 +80,37 @@
 <li><strong>Deterministic CFLs</strong> are closed under complement but not under union or intersection. Equivalence of two CFGs is undecidable; emptiness, finiteness and membership are decidable.</li>
 </ul>
 <h2 id="the-chomsky-hierarchy-and-language-classes">The Chomsky hierarchy and language classes</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em></p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q48</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2026-CS1</td><td>Q51</td><td>2</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q45</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q44</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS1</td><td>Q23</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2023</td><td>Q24</td><td>1</td><td>MSQ</td><td>A, C, D</td></tr><tr><td>2022</td><td>Q48</td><td>2</td><td>MSQ</td><td>B,C,D</td></tr><tr><td>2022</td><td>Q47</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Hierarchy:</strong> regular ⊂ context-free ⊂ context-sensitive ⊂ recursive ⊂ recursively enumerable.</li>
 <li><strong>Machines:</strong> finite automaton, pushdown automaton, linearly bounded automaton, Turing machine (decider), Turing machine.</li>
 <li><strong>Quick tests:</strong> one counter compared with another (aⁿbⁿ) is not regular; two counters compared (aⁿbⁿcⁿ) is not context-free; an unbounded memory of any kind is more than regular.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Closure table:</strong> regular is closed under everything standard; CFL is not closed under intersection or complement; recursive languages are closed under complement; recursively enumerable languages are not.</li>
 <li><strong>Counting questions:</strong> the number of strings of length n in a language, the number of states in a minimal DFA, whether a language is finite.</li>
 <li><strong>Identifying the class of a given language:</strong> try to build a DFA, then a PDA, then argue with a pumping lemma; remember that a finite language is always regular.</li>
 </ul>
 <h2 id="turing-machines-and-undecidability">Turing machines and undecidability</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.8 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/28-turing-machines.html">Turing machines, simulation and undecidability</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q13</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q30</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS2</td><td>Q25</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q46</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr><tr><td>2022</td><td>Q23</td><td>1</td><td>MSQ</td><td>B,C,D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Turing machine:</strong> a finite control, an infinite tape and a head that reads, writes and moves; it accepts, rejects or loops.</li>
 <li><strong>Decidable (recursive)</strong> languages have a machine that always halts; <strong>semi-decidable (recursively enumerable)</strong> languages have a machine that accepts exactly the members.</li>
 <li><strong>Church–Turing thesis:</strong> everything algorithmically computable is Turing-computable. Variants (multi-tape, nondeterministic) have the same power.</li>
 <li><strong>Halting problem:</strong> undecidable (but semi-decidable).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Reductions:</strong> to prove B undecidable, reduce a known undecidable A to B. The direction matters.</li>
 <li><strong>Rice's theorem:</strong> every non-trivial property of the language of a Turing machine is undecidable. It does not apply to properties of the machine itself (number of states).</li>

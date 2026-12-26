@@ -34,35 +34,39 @@
 <article class="prose">
 <h1>Notes: Compiler Design</h1>
 <p>The syllabus: lexical analysis, parsing, syntax-directed translation, runtime environments, intermediate code generation, local optimisation, and data-flow analyses (constant propagation, liveness, common subexpression elimination).</p>
-<details class="toc"><summary>Jump to a topic (7)</summary><ol><li><a href="#lexical-analysis">Lexical analysis</a></li><li><a href="#parsing-top-down">Parsing (top-down)</a></li><li><a href="#parsing-bottom-up">Parsing (bottom-up)</a></li><li><a href="#syntax-directed-translation">Syntax-directed translation</a></li><li><a href="#runtime-environments-and-intermediate-code">Runtime environments and intermediate code</a></li><li><a href="#local-optimisation-and-data-flow-analysis">Local optimisation and data-flow analysis</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (7)</summary><ol><li><a href="#lexical-analysis">Lexical analysis</a></li><li><a href="#parsing-top-down">Parsing (top-down)</a></li><li><a href="#parsing-bottom-up">Parsing (bottom-up)</a></li><li><a href="#syntax-directed-translation">Syntax-directed translation</a></li><li><a href="#runtime-environments-and-intermediate-code">Runtime environments and intermediate code</a></li><li><a href="#local-optimisation-and-data-flow-analysis">Local optimisation and data-flow analysis</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="lexical-analysis">Lexical analysis</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.4 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/29-lexical-runtime.html">Lexical analysis and runtime environments</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q35</td><td>1</td><td>NAT</td><td>13 to 13</td></tr><tr><td>2026-CS1</td><td>Q27</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q21</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Tokens, patterns and lexemes:</strong> a token class (identifier), its pattern (a regular expression) and the actual text matched (the lexeme).</li>
 <li><strong>Maximal munch:</strong> take the longest possible match; ties go to the pattern listed first.</li>
 <li><strong>Implementation:</strong> regular expressions become an NFA, then a DFA; the scanner runs the DFA.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Counting tokens in a code fragment</strong> (do not count white space or comments; multi-character operators are single tokens).</li>
 <li><strong>Lookahead and buffering;</strong> the symbol table stores names with their attributes and is shared by later phases.</li>
 <li><strong>Errors found here:</strong> illegal characters and malformed numbers; a missing semicolon is a syntax error, not a lexical one.</li>
 </ul>
 <h2 id="parsing-top-down">Parsing (top-down)</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (11, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q41</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q28</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2025-CS2</td><td>Q51</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS2</td><td>Q40</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q46</td><td>2</td><td>MSQ</td><td>A;D</td></tr><tr><td>2024-CS2</td><td>Q65</td><td>2</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2024-CS2</td><td>Q40</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q26</td><td>1</td><td>MSQ</td><td>A;D</td></tr><tr><td>2022</td><td>Q29</td><td>1</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2022</td><td>Q13</td><td>1</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>FIRST(α):</strong> the terminals that can begin a string derived from α (add ε if α can vanish). <strong>FOLLOW(A):</strong> the terminals that can come right after A in some sentential form (add $ for the start symbol).</li>
 <li><strong>LL(1) condition:</strong> for A → α | β, FIRST(α) and FIRST(β) are disjoint, at most one of them derives ε, and if β derives ε then FIRST(α) and FOLLOW(A) are disjoint.</li>
 <li><strong>Removing left recursion:</strong> A → Aα | β becomes A → βA′, A′ → αA′ | ε. <strong>Left factoring</strong> removes a common prefix.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Predictive parsing table:</strong> place A → α in row A under each terminal of FIRST(α) (and under FOLLOW(A) if α derives ε); two entries in a cell means the grammar is not LL(1).</li>
 <li><strong>An LL(1) grammar is never ambiguous or left-recursive.</strong></li>
@@ -70,14 +74,16 @@
 <li><strong>Computing FIRST and FOLLOW:</strong> iterate until nothing changes; the common mistake is to forget propagating FOLLOW through a nullable suffix.</li>
 </ul>
 <h2 id="parsing-bottom-up">Parsing (bottom-up)</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a>.</p>
-<h3>Foundation</h3>
+</div>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Shift–reduce parsing:</strong> a stack and an input; shift moves a symbol onto the stack, reduce replaces a handle (the right side of a production) by its left side. The result is a rightmost derivation in reverse.</li>
 <li><strong>LR(0) items</strong> (A → α · β) and the canonical collection of item sets drive the parser. <strong>Parsers:</strong> LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1) in power.</li>
 <li><strong>Conflicts:</strong> shift–reduce and reduce–reduce.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>SLR(1):</strong> reduce A → α only on terminals in FOLLOW(A); LR(1) uses a finer look-ahead per item, and LALR(1) merges LR(1) states with the same core (it can add reduce–reduce conflicts but never shift–reduce ones).</li>
 <li><strong>State counts:</strong> SLR(1), LALR(1) and LR(0) automata have the same number of states; canonical LR(1) can have more.</li>
@@ -86,46 +92,52 @@
 <li><strong>Parsing a string:</strong> write the stack, input and action in a table; check against a handle at each step.</li>
 </ul>
 <h2 id="syntax-directed-translation">Syntax-directed translation</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.2 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/31-compiler-dataflow-sdt.html">Basic blocks, liveness and syntax-directed translation</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q53</td><td>2</td><td>MSQ</td><td>A;B;D</td></tr><tr><td>2025-CS2</td><td>Q22</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q29</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS1</td><td>Q37</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q60</td><td>2</td><td>NAT</td><td>2.374 to 2.376</td></tr><tr><td>2022</td><td>Q65</td><td>2</td><td>NAT</td><td>80 to 80</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Attributes:</strong> <strong>synthesised</strong> attributes are computed from children; <strong>inherited</strong> attributes from the parent or siblings. An <strong>S-attributed</strong> definition uses only synthesised attributes and fits bottom-up parsing; an <strong>L-attributed</strong> definition also allows inherited ones that depend on the left siblings and fits top-down parsing.</li>
 <li><strong>Evaluation:</strong> build the parse tree, then evaluate attributes in a dependency order.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Translation schemes</strong> put semantic actions in the right-hand sides; where an action sits decides when it runs.</li>
 <li><strong>Typical questions:</strong> the value computed for an expression, the number of times a particular action runs, or whether a definition is S- or L-attributed.</li>
 <li><strong>Postfix and tree output</strong> for expressions as examples of translation.</li>
 </ul>
 <h2 id="runtime-environments-and-intermediate-code">Runtime environments and intermediate code</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.1 marks per paper, asked in 1 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/29-lexical-runtime.html">Lexical analysis and runtime environments</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q12</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Activation records</strong> hold parameters, return address, saved registers, locals and links; frames live on a stack.</li>
 <li><strong>Static vs dynamic scope;</strong> parameter passing by value, reference, copy-restore and name.</li>
 <li><strong>Intermediate code:</strong> three-address code (x = y op z), quadruples, triples; a <strong>basic block</strong> is straight-line code with one entry and one exit.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Counting:</strong> the number of temporaries or instructions generated for an expression, and the number of basic blocks (find the leaders: the first instruction, every jump target, and every instruction after a jump).</li>
 <li><strong>Control-flow graph:</strong> nodes are basic blocks and edges are possible jumps; loops appear as back edges.</li>
 <li><strong>Register allocation</strong> by graph colouring: variables that are live at the same time interfere and need different registers.</li>
 </ul>
 <h2 id="local-optimisation-and-data-flow-analysis">Local optimisation and data-flow analysis</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.9 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/31-compiler-dataflow-sdt.html">Basic blocks, liveness and syntax-directed translation</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q45</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q42</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q21</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q52</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q13</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q43</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q39</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q37</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q11</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Local optimisations:</strong> constant folding, common-subexpression elimination, copy propagation, dead-code elimination, strength reduction.</li>
 <li><strong>Liveness:</strong> a variable is live at a point if its current value may be used later. <strong>Constant propagation</strong> tracks variables with known constant values.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Data-flow equations:</strong> reaching definitions are a forward may-analysis (out = gen ∪ (in − kill), in = union of the predecessors' out); live variables are a backward may-analysis (in = use ∪ (out − def)); available expressions are a forward <strong>must</strong> analysis (in = intersection).</li>
 <li><strong>Iterate to a fixed point;</strong> the order of visiting blocks changes the speed, not the result.</li>

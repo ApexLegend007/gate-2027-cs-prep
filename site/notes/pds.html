@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Programming and Data Structures</h1>
 <p>The syllabus: programming in C, recursion, arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps and graphs. This is the subject with the largest share of past-paper marks, and most of its numerical questions are "what does this program print".</p>
-<details class="toc"><summary>Jump to a topic (7)</summary><ol><li><a href="#programming-in-c">Programming in C</a></li><li><a href="#recursion">Recursion</a></li><li><a href="#arrays-stacks-and-queues">Arrays, stacks and queues</a></li><li><a href="#linked-lists">Linked lists</a></li><li><a href="#trees-binary-search-trees-and-heaps">Trees, binary search trees and heaps</a></li><li><a href="#graphs-representations">Graphs: representations</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (7)</summary><ol><li><a href="#programming-in-c">Programming in C</a></li><li><a href="#recursion">Recursion</a></li><li><a href="#arrays-stacks-and-queues">Arrays, stacks and queues</a></li><li><a href="#linked-lists">Linked lists</a></li><li><a href="#trees-binary-search-trees-and-heaps">Trees, binary search trees and heaps</a></li><li><a href="#graphs-representations">Graphs: representations</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="programming-in-c">Programming in C</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 5.0 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/02-c-pointers.html">C pointers and "what is the output?" questions</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (27, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q61</td><td>2</td><td>NAT</td><td>1 to 1</td></tr><tr><td>2026-CS2</td><td>Q60</td><td>2</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2026-CS2</td><td>Q19</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS2</td><td>Q17</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2026-CS1</td><td>Q61</td><td>2</td><td>NAT</td><td>65536 to 65536</td></tr><tr><td>2026-CS1</td><td>Q34</td><td>1</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2025-CS2</td><td>Q63</td><td>2</td><td>NAT</td><td>46 to 46</td></tr><tr><td>2025-CS2</td><td>Q62</td><td>2</td><td>NAT</td><td>111 to 111</td></tr><tr><td>2025-CS2</td><td>Q33</td><td>1</td><td>NAT</td><td>21 to 21</td></tr><tr><td>2025-CS2</td><td>Q19</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q63</td><td>2</td><td>NAT</td><td>46 to 46</td></tr><tr><td>2025-CS1</td><td>Q61</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2025-CS1</td><td>Q34</td><td>1</td><td>NAT</td><td>25 to 25</td></tr><tr><td>2025-CS1</td><td>Q33</td><td>1</td><td>NAT</td><td>435 to 435</td></tr><tr><td>2024-CS2</td><td>Q36</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q33</td><td>1</td><td>MSQ</td><td>A;B;D</td></tr><tr><td>2024-CS2</td><td>Q13</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q48</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS1</td><td>Q33</td><td>1</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2024-CS1</td><td>Q19</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS1</td><td>Q18</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q57</td><td>2</td><td>NAT</td><td>4096 to 4096</td></tr><tr><td>2023</td><td>Q36</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q35</td><td>1</td><td>NAT</td><td>7 to 7</td></tr><tr><td>2022</td><td>Q44</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q43</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q21</td><td>1</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Types and operators:</strong> <code>int</code> (usually 32 bits), <code>char</code> (1 byte), <code>float</code>, <code>double</code>; integer division truncates; <code>%</code> takes the sign of the dividend; <code>&amp;&amp;</code>, <code>||</code> short-circuit.</li>
 <li><strong>Pointers:</strong> <code>&amp;x</code> is the address of x, <code>*p</code> the object p points to; <code>p + 1</code> moves by one <strong>element</strong>; <code>a[i]</code> is <code>*(a + i)</code>; an array name decays to a pointer to its first element.</li>
 <li><strong>Storage:</strong> local variables on the stack, <code>static</code> variables keep their value between calls, global variables live for the whole program, <code>malloc</code> allocates on the heap.</li>
 <li><strong>Functions:</strong> arguments are passed <strong>by value</strong>; to modify a caller's variable pass its address.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Evaluation order:</strong> the order of evaluating function arguments and of operands in an expression is unspecified in C; a question that depends on it will state an assumption. <code>i = i++ + 1</code> is undefined behaviour.</li>
 <li><strong>Arrays:</strong> row-major layout for <code>a[i][j]</code> (address = base + (i·columns + j)·size); <code>sizeof</code> of an array parameter inside a function is the pointer size.</li>
@@ -56,14 +58,16 @@
 <li><strong>Common pitfalls:</strong> pointer to a local variable returned from a function (dangling), integer overflow, uninitialised variables, off-by-one in loops, <code>sizeof(int *)</code> vs <code>sizeof(int)</code>.</li>
 </ul>
 <h2 id="recursion">Recursion</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 5.0 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/02-c-pointers.html">C pointers and "what is the output?" questions</a>.</p>
-<h3>Foundation</h3>
+</div>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Parts:</strong> a base case and a recursive case that moves towards it; each call gets its own stack frame.</li>
 <li><strong>Tracing:</strong> write the call tree or a table of (call, returned value); evaluate from the base case upwards.</li>
 <li><strong>Examples:</strong> factorial, Fibonacci, sum of digits, gcd (Euclid), binary search, tree traversals.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Cost of a recursive function:</strong> write the recurrence (for example T(n) = T(n − 1) + O(1) is linear; T(n) = 2T(n − 1) + 1 is exponential) and solve it.</li>
 <li><strong>Stack depth:</strong> the number of simultaneously active frames; deep recursion can overflow the stack.</li>
@@ -71,17 +75,19 @@
 <li><strong>Mutual recursion and side effects</strong> (printing before or after the recursive call changes the output order).</li>
 </ul>
 <h2 id="arrays-stacks-and-queues">Arrays, stacks and queues</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.0 marks per paper, asked in 4 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/03-data-structures.html">Stacks, queues, linked lists, trees and heaps</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (4, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q50</td><td>2</td><td>MSQ</td><td>A;B</td></tr><tr><td>2025-CS2</td><td>Q45</td><td>2</td><td>MSQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q48</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2022</td><td>Q62</td><td>2</td><td>NAT</td><td>0 to 0</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Array:</strong> O(1) access by index; insertion or deletion in the middle costs O(n) shifts.</li>
 <li><strong>Stack (LIFO):</strong> push, pop, peek; uses: expression evaluation, recursion, undo, balanced brackets.</li>
 <li><strong>Queue (FIFO):</strong> enqueue, dequeue; circular array implementation uses (rear + 1) mod n; uses: scheduling, BFS.</li>
 <li><strong>Postfix evaluation:</strong> push operands, apply operators to the top two items.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Counting stack outputs:</strong> pushing 1, …, n in order, the number of obtainable pop sequences is the Catalan number (5 for n = 3, 14 for n = 4).</li>
 <li><strong>Queue with two stacks</strong> and <strong>stack with two queues</strong>; amortised costs.</li>
@@ -90,16 +96,18 @@
 <li><strong>Circular queue full test:</strong> with the rear/front convention that leaves one slot empty, full means (rear + 1) mod n = front.</li>
 </ul>
 <h2 id="linked-lists">Linked lists</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.5 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/03-data-structures.html">Stacks, queues, linked lists, trees and heaps</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q62</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2023</td><td>Q13</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q15</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Singly linked list:</strong> each node has data and a next pointer; insertion at the head is O(1); search is O(n).</li>
 <li><strong>Doubly linked list:</strong> previous and next pointers; deletion of a given node is O(1).</li>
 <li><strong>Circular lists</strong> link the last node to the first.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Reversal</strong> with three pointers in O(n) time and O(1) space.</li>
 <li><strong>Cycle detection</strong> with a slow and a fast pointer; the middle node with the same trick.</li>
@@ -107,17 +115,19 @@
 <li><strong>Pointer code tracing:</strong> draw the list and update boxes after each statement; watch the order of pointer assignments.</li>
 </ul>
 <h2 id="trees-binary-search-trees-and-heaps">Trees, binary search trees and heaps</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 3.2 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/03-data-structures.html">Stacks, queues, linked lists, trees and heaps</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (17, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q49</td><td>2</td><td>MSQ</td><td>A;C</td></tr><tr><td>2026-CS2</td><td>Q12</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q62</td><td>2</td><td>NAT</td><td>7 to 7</td></tr><tr><td>2026-CS1</td><td>Q40</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q39</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q33</td><td>1</td><td>NAT</td><td>11 to 11</td></tr><tr><td>2026-CS1</td><td>Q23</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS2</td><td>Q13</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS1</td><td>Q35</td><td>1</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2025-CS1</td><td>Q26</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS2</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q43</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q41</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q47</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q46</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2023</td><td>Q12</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2022</td><td>Q28</td><td>1</td><td>NAT</td><td>509 to 509</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Binary tree terms:</strong> root, leaf, height (edges or nodes, as the question defines), depth, complete, full, perfect.</li>
 <li><strong>Traversals:</strong> preorder (root, left, right), inorder (left, root, right), postorder, level order.</li>
 <li><strong>BST:</strong> left &lt; root &lt; right; inorder gives sorted order; search, insert and delete take O(height).</li>
 <li><strong>Binary heap:</strong> a complete binary tree in an array with the heap property; parent of i is ⌊i/2⌋, children 2i and 2i + 1 (1-based).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Counting:</strong> a binary tree with n nodes has n + 1 null pointers; a full binary tree has one more leaf than internal nodes; the number of different binary trees (or BSTs) with n nodes is the Catalan number.</li>
 <li><strong>Reconstruction:</strong> preorder (or postorder) with inorder identifies a binary tree; the preorder of a BST alone does.</li>
@@ -127,15 +137,17 @@
 <li><strong>Forms of questions:</strong> which insertion order gives a complete tree, the height after a sequence of insertions, the array after heapify, the traversal printed by a given function.</li>
 </ul>
 <h2 id="graphs-representations">Graphs: representations</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.9 marks per paper, asked in 4 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q30</td><td>1</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2026-CS1</td><td>Q24</td><td>1</td><td>MSQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q42</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q35</td><td>1</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2023</td><td>Q59</td><td>2</td><td>NAT</td><td>8 to 8</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Adjacency matrix:</strong> O(V²) space, O(1) edge test; <strong>adjacency list:</strong> O(V + E) space, good for sparse graphs.</li>
 <li><strong>Degrees and paths:</strong> in a simple undirected graph the sum of degrees is 2E; the adjacency matrix is symmetric.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Matrix powers:</strong> the (i, j) entry of Aᵏ counts walks of length k from i to j; the trace of A³ is six times the number of triangles in a simple undirected graph.</li>
 <li><strong>Choosing a representation:</strong> dense graph or frequent edge tests favour the matrix; BFS and DFS in O(V + E) need lists.</li>

@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Algorithms</h1>
 <p>The syllabus: searching, sorting, hashing; asymptotic worst-case time and space complexity; design techniques (greedy, dynamic programming, divide and conquer); graph traversals, minimum spanning trees, shortest paths.</p>
-<details class="toc"><summary>Jump to a topic (8)</summary><ol><li><a href="#asymptotic-complexity-and-recurrences">Asymptotic complexity and recurrences</a></li><li><a href="#searching-and-sorting">Searching and sorting</a></li><li><a href="#hashing">Hashing</a></li><li><a href="#greedy-algorithms-and-minimum-spanning-trees">Greedy algorithms and minimum spanning trees</a></li><li><a href="#dynamic-programming">Dynamic programming</a></li><li><a href="#divide-and-conquer">Divide and conquer</a></li><li><a href="#graph-traversal-and-shortest-paths">Graph traversal and shortest paths</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (8)</summary><ol><li><a href="#asymptotic-complexity-and-recurrences">Asymptotic complexity and recurrences</a></li><li><a href="#searching-and-sorting">Searching and sorting</a></li><li><a href="#hashing">Hashing</a></li><li><a href="#greedy-algorithms-and-minimum-spanning-trees">Greedy algorithms and minimum spanning trees</a></li><li><a href="#dynamic-programming">Dynamic programming</a></li><li><a href="#divide-and-conquer">Divide and conquer</a></li><li><a href="#graph-traversal-and-shortest-paths">Graph traversal and shortest paths</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="asymptotic-complexity-and-recurrences">Asymptotic complexity and recurrences</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.6 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q25</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2026-CS2</td><td>Q24</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q17</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q15</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q42</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q54</td><td>2</td><td>MSQ</td><td>A, D</td></tr><tr><td>2023</td><td>Q29</td><td>1</td><td>MSQ</td><td>A, C</td></tr><tr><td>2022</td><td>Q51</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr><tr><td>2022</td><td>Q11</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Notation:</strong> O (upper bound), Ω (lower bound), Θ (tight). Drop constants and lower-order terms.</li>
 <li><strong>Growth order:</strong> 1 ≪ log n ≪ √n ≪ n ≪ n log n ≪ n² ≪ n³ ≪ 2ⁿ ≪ n!.</li>
 <li><strong>Loop analysis:</strong> nested loops multiply; a loop that halves or doubles its counter runs log n times.</li>
 <li><strong>Recurrences by expansion or the master theorem:</strong> T(n) = aT(n/b) + f(n) compares f(n) with n^(log_b a).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Master theorem cases:</strong> f smaller by a polynomial factor gives Θ(n^(log_b a)); equal order gives Θ(n^(log_b a) log n); larger (with regularity) gives Θ(f).</li>
 <li><strong>Other recurrences:</strong> T(n) = T(n − 1) + n is Θ(n²); T(n) = 2T(n − 1) + 1 is Θ(2ⁿ); T(n) = T(√n) + 1 is Θ(log log n); T(n) = T(n/2) + n is Θ(n); a recurrence with unequal splits (T(n/3) + T(2n/3) + n) is Θ(n log n) by the recursion tree.</li>
@@ -56,16 +58,18 @@
 <li><strong>Amortised analysis:</strong> the average cost per operation over a sequence (dynamic arrays double their size and have O(1) amortised append).</li>
 </ul>
 <h2 id="searching-and-sorting">Searching and sorting</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.2 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/15-sorting-searching.html">Sorting and searching: comparison counts and bounds</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (7, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS2</td><td>Q32</td><td>1</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2025-CS2</td><td>Q41</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS2</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q35</td><td>1</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2025-CS2</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q17</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Searching:</strong> linear O(n); binary search on a sorted array needs at most ⌊log₂ n⌋ + 1 comparisons.</li>
 <li><strong>Sorting:</strong> insertion, selection, bubble (O(n²)); merge sort, heap sort (O(n log n) worst case); quicksort (O(n log n) average, O(n²) worst).</li>
 <li><strong>Properties:</strong> a sort is <strong>stable</strong> if equal keys keep their order (insertion, merge, counting are stable; selection, quick, heap are not); <strong>in place</strong> if it uses O(1) extra space.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Lower bound:</strong> any comparison sort needs ⌈log₂ n!⌉ = Ω(n log n) comparisons; counting, radix and bucket sort beat this by not comparing keys.</li>
 <li><strong>Quicksort:</strong> the partition step and the choice of pivot; a sorted array with the last element as pivot is the worst case. Randomised pivots give expected O(n log n).</li>
@@ -74,16 +78,18 @@
 <li><strong>Merging</strong> two sorted arrays of sizes m and n needs at most m + n − 1 comparisons.</li>
 </ul>
 <h2 id="hashing">Hashing</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.5 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/16-hashing-dynamic-programming.html">Hashing, dynamic programming and greedy examples</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q65</td><td>2</td><td>NAT</td><td>10 to 11</td></tr><tr><td>2023</td><td>Q20</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q16</td><td>1</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Hash table:</strong> a hash function maps a key to a slot; collisions are resolved by chaining or open addressing.</li>
 <li><strong>Open addressing:</strong> linear probing (h + i), quadratic probing (h + i²), double hashing (h₁ + i·h₂). Load factor α = n/m.</li>
 <li><strong>Search cost:</strong> with chaining about 1 + α/2 comparisons on average for a successful search.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Open addressing expected probes:</strong> about 1/(1 − α) for an unsuccessful search (uniform hashing assumption); linear probing suffers <strong>primary clustering</strong>, quadratic probing secondary clustering.</li>
 <li><strong>Deletion in open addressing</strong> needs a "deleted" marker (tombstone), otherwise later searches stop too early.</li>
@@ -91,16 +97,18 @@
 <li><strong>Questions:</strong> the slot where a key lands, the number of collisions, the contents after a sequence of insertions: always apply the probe formula step by step.</li>
 </ul>
 <h2 id="greedy-algorithms-and-minimum-spanning-trees">Greedy algorithms and minimum spanning trees</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.6 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (7, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q49</td><td>2</td><td>MSQ</td><td>A;D</td></tr><tr><td>2025-CS2</td><td>Q37</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q64</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2025-CS1</td><td>Q18</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q59</td><td>2</td><td>NAT</td><td>9 to 9</td></tr><tr><td>2024-CS2</td><td>Q51</td><td>2</td><td>MSQ</td><td>D</td></tr><tr><td>2022</td><td>Q49</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Greedy idea:</strong> make the locally best choice at each step; it works when the problem has the greedy-choice property and optimal substructure.</li>
 <li><strong>Minimum spanning tree:</strong> a spanning tree of least total weight. <strong>Kruskal:</strong> sort edges, add an edge if it joins two different components (union–find). <strong>Prim:</strong> grow one tree by adding the cheapest edge leaving it.</li>
 <li><strong>Other greedy algorithms:</strong> Huffman coding, activity selection, fractional knapsack.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Cut and cycle properties:</strong> the lightest edge crossing a cut belongs to some MST; the heaviest edge on a cycle (if unique) belongs to no MST. If all weights are distinct, the MST is unique.</li>
 <li><strong>Complexity:</strong> Kruskal O(E log E); Prim O(E log V) with a heap.</li>
@@ -109,16 +117,18 @@
 <li><strong>Greedy fails</strong> for 0/1 knapsack and for shortest paths with negative edges.</li>
 </ul>
 <h2 id="dynamic-programming">Dynamic programming</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.2 marks per paper, asked in 1 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/16-hashing-dynamic-programming.html">Hashing, dynamic programming and greedy examples</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Recipe:</strong> define the subproblem, write the recurrence with base cases, fill a table in dependency order, read the answer.</li>
 <li><strong>Classic problems:</strong> longest common subsequence, 0/1 knapsack, matrix-chain multiplication, edit distance, coin change, longest increasing subsequence.</li>
 <li><strong>When to use:</strong> overlapping subproblems and optimal substructure.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Complexities:</strong> LCS and edit distance O(mn); 0/1 knapsack O(nW) (pseudo-polynomial); matrix-chain O(n³).</li>
 <li><strong>Space reduction:</strong> keep only the previous row when a row depends only on the one before.</li>
@@ -127,30 +137,34 @@
 <li><strong>Reading a DP question:</strong> figure out what a table cell means from the recurrence given in the question, then compute the table by hand.</li>
 </ul>
 <h2 id="divide-and-conquer">Divide and conquer</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.6 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
-<h3>Foundation</h3>
+</div>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Pattern:</strong> split into subproblems, solve recursively, combine. Examples: merge sort, quicksort, binary search, Strassen's matrix multiplication, finding the maximum subarray.</li>
 <li><strong>Cost</strong> is analysed with the recurrence T(n) = aT(n/b) + f(n).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Merge sort</strong> is Θ(n log n) in every case; <strong>Strassen</strong> multiplies matrices in about n^2.81 time (7 multiplications of half-size blocks).</li>
 <li><strong>Closest pair of points</strong> and <strong>median of medians</strong> are further divide-and-conquer algorithms with O(n log n) and O(n) worst-case times.</li>
 <li><strong>Choosing the split:</strong> unbalanced splits make the recursion deeper, which is why a bad quicksort pivot costs O(n²).</li>
 </ul>
 <h2 id="graph-traversal-and-shortest-paths">Graph traversal and shortest paths</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.9 marks per paper, asked in 4 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q37</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2026-CS1</td><td>Q55</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2026-CS1</td><td>Q50</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2026-CS1</td><td>Q41</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q59</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS2</td><td>Q29</td><td>1</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q60</td><td>2</td><td>NAT</td><td>60 to 60</td></tr><tr><td>2024-CS1</td><td>Q45</td><td>2</td><td>MSQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>BFS</strong> (queue) and <strong>DFS</strong> (stack or recursion) take O(V + E) with adjacency lists. BFS finds shortest paths in unweighted graphs.</li>
 <li><strong>Dijkstra:</strong> shortest paths from one source when all weights are non-negative; O((V + E) log V) with a heap.</li>
 <li><strong>Bellman–Ford:</strong> single source with negative edges allowed, O(VE); detects negative cycles.</li>
 <li><strong>Topological order</strong> of a DAG from DFS finishing times.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>DFS edge types</strong> in directed graphs: tree, back (to an ancestor, means a cycle), forward, cross. A directed graph is acyclic iff DFS finds no back edge.</li>
 <li><strong>Shortest paths in a DAG</strong> in O(V + E) by relaxing edges in topological order.</li>

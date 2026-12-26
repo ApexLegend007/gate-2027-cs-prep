@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Computer Organization and Architecture</h1>
 <p>The 2027 syllabus: instruction set and addressing modes, design of ALU, design of control unit (hardwired and microprogrammed), memory interfacing and hierarchy (performance, cache memory mapping), I/O interface (interrupt and DMA), instruction pipelining and hazards.</p>
-<details class="toc"><summary>Jump to a topic (6)</summary><ol><li><a href="#instruction-set-and-addressing-modes">Instruction set and addressing modes</a></li><li><a href="#alu-and-control-unit">ALU and control unit</a></li><li><a href="#memory-hierarchy-and-cache">Memory hierarchy and cache</a></li><li><a href="#pipelining-and-hazards">Pipelining and hazards</a></li><li><a href="#i-o-interrupts-and-dma">I/O: interrupts and DMA</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (6)</summary><ol><li><a href="#instruction-set-and-addressing-modes">Instruction set and addressing modes</a></li><li><a href="#alu-and-control-unit">ALU and control unit</a></li><li><a href="#memory-hierarchy-and-cache">Memory hierarchy and cache</a></li><li><a href="#pipelining-and-hazards">Pipelining and hazards</a></li><li><a href="#i-o-interrupts-and-dma">I/O: interrupts and DMA</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="instruction-set-and-addressing-modes">Instruction set and addressing modes</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/11-instructions-io.html">Instruction formats, addressing modes, memory interfacing, DMA and control units</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q44</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q15</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q14</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q28</td><td>1</td><td>MSQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q37</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS2</td><td>Q61</td><td>2</td><td>NAT</td><td>34 to 34</td></tr><tr><td>2024-CS2</td><td>Q57</td><td>2</td><td>NAT</td><td>32 to 32</td></tr><tr><td>2024-CS2</td><td>Q31</td><td>1</td><td>MSQ</td><td>A</td></tr><tr><td>2023</td><td>Q41</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Instruction format:</strong> opcode plus operand fields. Field widths come from the number of choices: ⌈log₂ N⌉ bits.</li>
 <li><strong>Instruction types:</strong> data transfer, arithmetic/logic, control flow (branch, call, return), I/O. <strong>Load–store (RISC)</strong> architectures access memory only through load and store; <strong>CISC</strong> allows memory operands in many instructions.</li>
 <li><strong>Addressing modes:</strong> immediate, direct, indirect, register, register-indirect, indexed, base-plus-offset, PC-relative, stack.</li>
 <li><strong>Number of addresses:</strong> 0-address (stack machines), 1-address (accumulator), 2-address, 3-address instructions.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Effective-address calculation:</strong> base + offset, address + index, PC + offset (the PC usually already points to the next instruction). Indirect modes need an extra memory access.</li>
 <li><strong>Expanding opcodes:</strong> shorter instructions leave unused codes that longer ones reuse; count the free codes at each level.</li>
@@ -56,16 +58,18 @@
 <li><strong>Procedure calls</strong> push the return address (and often registers) on the stack.</li>
 </ul>
 <h2 id="alu-and-control-unit">ALU and control unit</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.1 marks per paper, asked in 1 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/11-instructions-io.html">Instruction formats, addressing modes, memory interfacing, DMA and control units</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (1, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS1</td><td>Q27</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>ALU:</strong> performs arithmetic and logic operations and sets status flags (zero, carry, sign, overflow).</li>
 <li><strong>Datapath:</strong> registers, ALU and buses; an instruction executes in steps: fetch, decode, execute, memory access, write back.</li>
 <li><strong>Control unit</strong> generates the control signals for each step. <strong>Hardwired:</strong> logic gates, fast, hard to change. <strong>Microprogrammed:</strong> a control store holds microinstructions; flexible, slower.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Microprogram size:</strong> control store = number of microinstructions × microinstruction width; horizontal microcode uses wide words with little decoding, vertical microcode encodes the fields and needs decoders.</li>
 <li><strong>Adders:</strong> ripple-carry delay grows with n; carry-lookahead uses generate/propagate terms; carry-select and carry-skip are intermediate designs.</li>
@@ -73,17 +77,19 @@
 <li><strong>Datapath questions:</strong> trace which multiplexers and register-enable signals are active for each instruction type (register, load, store, branch).</li>
 </ul>
 <h2 id="memory-hierarchy-and-cache">Memory hierarchy and cache</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 4.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/12-cache-memory.html">Cache memory — address split, mapping and AMAT</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (17, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q56</td><td>2</td><td>NAT</td><td>128 to 128</td></tr><tr><td>2026-CS2</td><td>Q54</td><td>2</td><td>NAT</td><td>1536 to 1536</td></tr><tr><td>2026-CS2</td><td>Q52</td><td>2</td><td>MSQ</td><td>A;B</td></tr><tr><td>2026-CS1</td><td>Q54</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2026-CS1</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q55</td><td>2</td><td>NAT</td><td>4.0 to 4.0</td></tr><tr><td>2025-CS2</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q53</td><td>2</td><td>NAT</td><td>11.83 to 11.87</td></tr><tr><td>2025-CS1</td><td>Q36</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q56</td><td>2</td><td>NAT</td><td>3.00 to 3.00</td></tr><tr><td>2024-CS1</td><td>Q53</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2023</td><td>Q64</td><td>2</td><td>NAT</td><td>19 to 19</td></tr><tr><td>2023</td><td>Q42</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q54</td><td>2</td><td>MSQ</td><td>A,B,D</td></tr><tr><td>2022</td><td>Q38</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q33</td><td>1</td><td>NAT</td><td>0.85 to 0.85</td></tr><tr><td>2022</td><td>Q24</td><td>1</td><td>MSQ</td><td>A,B,D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Hierarchy:</strong> registers, cache, main memory, secondary storage; faster is smaller and costlier. Locality of reference (temporal and spatial) makes caches work.</li>
 <li><strong>Cache address split:</strong> tag | index | offset. Offset = log₂(block size); index = log₂(number of sets); tag = the remaining bits.</li>
 <li><strong>Mapping:</strong> direct-mapped (one line per block), k-way set-associative, fully associative (no index).</li>
 <li><strong>Performance:</strong> hit ratio, miss penalty, average memory access time AMAT = hit time + miss rate × miss penalty.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Two-level caches:</strong> AMAT = H₁ + m₁(H₂ + m₂ · memory time) with m₂ the local miss rate of L2.</li>
 <li><strong>Write policies:</strong> write-through (memory updated at every write) vs write-back (dirty bit, memory updated on replacement); write-allocate vs no-write-allocate.</li>
@@ -94,17 +100,19 @@
 <li><strong>Memory interfacing:</strong> chips = capacity/chip capacity; the high address bits drive a decoder that selects the chip, the low bits go to all chips.</li>
 </ul>
 <h2 id="pipelining-and-hazards">Pipelining and hazards</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/13-pipelining.html">Pipelining, hazards and CPU performance</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q57</td><td>2</td><td>NAT</td><td>2.30 to 2.40</td></tr><tr><td>2026-CS1</td><td>Q60</td><td>2</td><td>NAT</td><td>95 to 95</td></tr><tr><td>2026-CS1</td><td>Q16</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q61</td><td>2</td><td>NAT</td><td>3.0 to 3.0</td></tr><tr><td>2025-CS2</td><td>Q56</td><td>2</td><td>NAT</td><td>260.20 to 261.20</td></tr><tr><td>2025-CS1</td><td>Q11</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q58</td><td>2</td><td>NAT</td><td>2.9 to 3.1</td></tr><tr><td>2024-CS1</td><td>Q55</td><td>2</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2024-CS1</td><td>Q30</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2023</td><td>Q33</td><td>1</td><td>NAT</td><td>2040 to 2040</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Time:</strong> k stages and n instructions take k + n − 1 cycles; speedup over non-pipelined n·k is n·k/(k + n − 1), approaching k.</li>
 <li><strong>Clock period</strong> = slowest stage + register overhead.</li>
 <li><strong>Hazards:</strong> structural (resource conflict), data (RAW, WAR, WAW) and control (branches). Remedies: stalls, forwarding (bypassing), branch prediction.</li>
 <li><strong>CPI</strong> = 1 + average stall cycles per instruction; execution time = instruction count × CPI × clock period.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>RAW hazard stalls</strong> depend on the design (with or without forwarding, when the register file is written and read); a load followed by an instruction that uses its result still needs a stall even with forwarding (the load-use hazard).</li>
 <li><strong>Branch penalty:</strong> CPI = 1 + (branch frequency × misprediction rate × penalty).</li>
@@ -113,16 +121,18 @@
 <li><strong>Performance comparison:</strong> compare time per instruction = CPI/clock rate, not clock rate alone; MIPS = clock rate/(CPI × 10⁶).</li>
 </ul>
 <h2 id="i-o-interrupts-and-dma">I/O: interrupts and DMA</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.6 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/11-instructions-io.html">Instruction formats, addressing modes, memory interfacing, DMA and control units</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q18</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q11</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS1</td><td>Q15</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q34</td><td>1</td><td>NAT</td><td>10.2 to 10.2</td></tr><tr><td>2022</td><td>Q17</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Programmed I/O</strong> polls the device in a loop; <strong>interrupt-driven I/O</strong> lets the device interrupt the CPU; <strong>DMA</strong> moves blocks between a device and memory without the CPU handling each word.</li>
 <li><strong>Interrupt handling:</strong> finish the current instruction, save state, find the service routine (vectored interrupts carry its address), run it, restore state.</li>
 <li><strong>DMA modes:</strong> burst (holds the bus for the whole block) and cycle stealing (one bus cycle at a time).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Priorities:</strong> daisy chaining, a priority encoder, or masking decide which interrupt is served first.</li>
 <li><strong>Cycle stealing arithmetic:</strong> data rate = (stolen cycles per second) × (bytes per cycle); the fraction of CPU time lost equals the fraction of stolen cycles.</li>

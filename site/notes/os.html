@@ -34,13 +34,15 @@
 <article class="prose">
 <h1>Notes: Operating System</h1>
 <p>The syllabus: system calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, file systems.</p>
-<details class="toc"><summary>Jump to a topic (7)</summary><ol><li><a href="#system-calls-processes-and-threads">System calls, processes and threads</a></li><li><a href="#cpu-scheduling">CPU scheduling</a></li><li><a href="#concurrency-and-synchronization">Concurrency and synchronization</a></li><li><a href="#deadlock">Deadlock</a></li><li><a href="#memory-management-and-virtual-memory">Memory management and virtual memory</a></li><li><a href="#file-systems-and-i-o">File systems and I/O</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (7)</summary><ol><li><a href="#system-calls-processes-and-threads">System calls, processes and threads</a></li><li><a href="#cpu-scheduling">CPU scheduling</a></li><li><a href="#concurrency-and-synchronization">Concurrency and synchronization</a></li><li><a href="#deadlock">Deadlock</a></li><li><a href="#memory-management-and-virtual-memory">Memory management and virtual memory</a></li><li><a href="#file-systems-and-i-o">File systems and I/O</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="system-calls-processes-and-threads">System calls, processes and threads</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.2 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/17-processes-file-systems.html">Processes, threads, memory allocation and file systems</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q63</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2025-CS1</td><td>Q29</td><td>1</td><td>NAT</td><td>21 to 21</td></tr><tr><td>2024-CS2</td><td>Q25</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q57</td><td>2</td><td>NAT</td><td>14 to 14</td></tr><tr><td>2024-CS1</td><td>Q25</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q24</td><td>1</td><td>MSQ</td><td>D</td></tr><tr><td>2023</td><td>Q23</td><td>1</td><td>MSQ</td><td>C, D</td></tr><tr><td>2023</td><td>Q22</td><td>1</td><td>MSQ</td><td>B, C, D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>User mode and kernel mode;</strong> a <strong>system call</strong> is a controlled entry into the kernel (a trap).</li>
 <li><strong>Process:</strong> a program in execution with its own address space and a <strong>process control block</strong> (PCB). States: new, ready, running, waiting, terminated.</li>
@@ -48,7 +50,7 @@
 <li><strong>fork():</strong> returns 0 in the child and the child's id in the parent; k successive forks give 2ᵏ processes.</li>
 <li><strong>IPC:</strong> pipes, message queues, shared memory, sockets.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Context switch cost</strong> includes saving and restoring registers and (for processes) switching address spaces, which can flush the TLB.</li>
 <li><strong>Zombie and orphan processes;</strong> <code>wait()</code> collects a child's exit status.</li>
@@ -56,16 +58,18 @@
 <li><strong>Multithreading models</strong> (many-to-one, one-to-one, many-to-many) and the cost of creating a thread vs a process.</li>
 </ul>
 <h2 id="cpu-scheduling">CPU scheduling</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.9 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/19-cpu-scheduling-deadlock.html">CPU scheduling, disk scheduling, synchronization and deadlock</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q23</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q64</td><td>2</td><td>NAT</td><td>9.5 to 9.5</td></tr><tr><td>2026-CS1</td><td>Q59</td><td>2</td><td>NAT</td><td>77.3 to 77.3</td></tr><tr><td>2025-CS2</td><td>Q26</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q53</td><td>2</td><td>NAT</td><td>29.50 to 30.50</td></tr><tr><td>2024-CS2</td><td>Q37</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2023</td><td>Q27</td><td>1</td><td>MSQ</td><td>A, C, D or C, D</td></tr><tr><td>2022</td><td>Q42</td><td>2</td><td>MCQ</td><td>D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Metrics:</strong> turnaround time = completion − arrival; waiting time = turnaround − burst; response time = first run − arrival.</li>
 <li><strong>Algorithms:</strong> FCFS, SJF (non-preemptive), SRTF (preemptive SJF), round robin with a time quantum, priority scheduling.</li>
 <li><strong>SJF/SRTF minimise average waiting time</strong>; round robin gives good response time; FCFS suffers the convoy effect.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Gantt-chart procedure:</strong> at every event (arrival or completion or quantum expiry) choose the next process by the rule; list the ready queue explicitly. Tie-breaking rules (arrival order) are stated in the question.</li>
 <li><strong>Round robin details:</strong> a new arrival that coincides with a quantum expiry normally enters the queue before the preempted process (check the question's convention).</li>
@@ -74,17 +78,19 @@
 <li><strong>Real-time scheduling:</strong> rate-monotonic (fixed priority by period) is schedulable if the utilisation is at most n(2^(1/n) − 1); EDF (earliest deadline first) if utilisation is at most 1.</li>
 </ul>
 <h2 id="concurrency-and-synchronization">Concurrency and synchronization</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.1 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/19-cpu-scheduling-deadlock.html">CPU scheduling, disk scheduling, synchronization and deadlock</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q51</td><td>2</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2024-CS2</td><td>Q46</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q40</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q38</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2022</td><td>Q19</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Race condition:</strong> the result depends on the interleaving of operations on shared data. The <strong>critical section</strong> must be accessed with mutual exclusion.</li>
 <li><strong>Requirements for a solution:</strong> mutual exclusion, progress, bounded waiting.</li>
 <li><strong>Semaphores:</strong> wait (P) decrements and blocks at 0; signal (V) increments or wakes a waiter. A binary semaphore works as a mutex; a counting semaphore tracks a number of resources.</li>
 <li><strong>Classic problems:</strong> producer–consumer (bounded buffer), readers–writers, dining philosophers.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Software solutions:</strong> Peterson's algorithm (flags and a turn variable) satisfies all three requirements for two processes; a naïve flag-only solution can deadlock; a turn-only solution forces alternation and violates progress.</li>
 <li><strong>Hardware support:</strong> test-and-set and compare-and-swap give atomic operations; spinlocks waste CPU while waiting.</li>
@@ -93,16 +99,18 @@
 <li><strong>Monitors and condition variables</strong> wrap mutual exclusion in a language construct.</li>
 </ul>
 <h2 id="deadlock">Deadlock</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.6 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/19-cpu-scheduling-deadlock.html">CPU scheduling, disk scheduling, synchronization and deadlock</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (4, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q35</td><td>1</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2026-CS1</td><td>Q29</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2025-CS2</td><td>Q48</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2022</td><td>Q26</td><td>1</td><td>MSQ</td><td>A,D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Four necessary conditions:</strong> mutual exclusion, hold and wait, no preemption, circular wait. Break any one to prevent deadlock.</li>
 <li><strong>Resource-allocation graph:</strong> a cycle is necessary for deadlock; with single-instance resources it is also sufficient.</li>
 <li><strong>Safe state:</strong> there exists an order in which every process can finish. <strong>Banker's algorithm</strong> avoids deadlock by granting a request only if the state stays safe.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Minimum resources to guarantee no deadlock:</strong> with n processes each needing at most m units, the system is deadlock-free if the total R ≥ n(m − 1) + 1.</li>
 <li><strong>Banker's algorithm steps:</strong> compute the Need matrix (Max − Allocation); repeatedly find a process whose need fits in the available vector, finish it, add its allocation back; the order found is a safe sequence (there may be several).</li>
@@ -110,10 +118,12 @@
 <li><strong>Unsafe is not the same as deadlocked,</strong> but a deadlocked state is unsafe.</li>
 </ul>
 <h2 id="memory-management-and-virtual-memory">Memory management and virtual memory</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/18-virtual-memory.html">Virtual memory and page replacement</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q55</td><td>2</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2025-CS2</td><td>Q58</td><td>2</td><td>NAT</td><td>11 to 11</td></tr><tr><td>2025-CS2</td><td>Q47</td><td>2</td><td>MSQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q54</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2025-CS1</td><td>Q14</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q64</td><td>2</td><td>NAT</td><td>1028 to 1028</td></tr><tr><td>2024-CS2</td><td>Q24</td><td>1</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q62</td><td>2</td><td>NAT</td><td>6596 to 6596</td></tr><tr><td>2023</td><td>Q58</td><td>2</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2022</td><td>Q64</td><td>2</td><td>NAT</td><td>0.6 to 0.6</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Contiguous allocation:</strong> first fit, best fit, worst fit; <strong>external fragmentation</strong> (free space in small pieces) and <strong>internal fragmentation</strong> (waste inside an allocated block).</li>
 <li><strong>Paging:</strong> the logical address splits into page number and offset; the page table maps pages to frames; the number of page-table entries is the number of pages; the page size equals the frame size.</li>
@@ -121,7 +131,7 @@
 <li><strong>Page replacement:</strong> FIFO, optimal, LRU; a page fault occurs when a needed page is not in memory.</li>
 <li><strong>Effective access time</strong> EAT = (1 − p)·memory time + p·fault service time.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>TLB:</strong> EAT with a TLB = hit ratio × (TLB + memory) + miss ratio × (TLB + 2 × memory) for a single-level page table, and more levels add more memory accesses on a miss.</li>
 <li><strong>Belady's anomaly:</strong> FIFO can have more faults with more frames; LRU and optimal are stack algorithms and never show it.</li>
@@ -131,16 +141,18 @@
 <li><strong>Segmentation</strong> and <strong>inverted page tables</strong> appear occasionally; demand paging brings a page in only when it is first referenced.</li>
 </ul>
 <h2 id="file-systems-and-i-o">File systems and I/O</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.8 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/17-processes-file-systems.html">Processes, threads, memory allocation and file systems</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q53</td><td>2</td><td>NAT</td><td>16417 to 16417</td></tr><tr><td>2025-CS1</td><td>Q51</td><td>2</td><td>NAT</td><td>65468 to 65468</td></tr><tr><td>2022</td><td>Q63</td><td>2</td><td>NAT</td><td>153 to 153</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>File allocation:</strong> contiguous, linked, indexed. <strong>Unix inode:</strong> direct pointers plus single, double and triple indirect blocks.</li>
 <li><strong>Directory structures</strong> (single level, tree, acyclic graph) and <strong>free-space management</strong> (bitmap, linked list).</li>
 <li><strong>Disk scheduling:</strong> FCFS, SSTF, SCAN (elevator), C-SCAN, LOOK; <strong>disk access time</strong> = seek + rotational latency + transfer time.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Maximum file size</strong> with an inode: (direct + P + P² + P³) blocks of data, with P = block size / pointer size; use only the levels the question allows.</li>
 <li><strong>Disk-scheduling trace:</strong> compute the total head movement from the sequence of cylinders; SCAN goes to the end of the disk (LOOK stops at the last request).</li>

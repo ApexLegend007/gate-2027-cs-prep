@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Computer Networks</h1>
 <p>The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were removed, only the idea of layering remains); LAN technologies (Ethernet); flow and error control techniques, switching; IPv4/IPv6, routers and routing algorithms (distance vector, link state); TCP, congestion control; application layer protocols (DNS, HTTP, etc.). UDP, ARP, DHCP, ICMP, SMTP and FTP are <strong>not</strong> listed and the notes leave them out.</p>
-<details class="toc"><summary>Jump to a topic (8)</summary><ol><li><a href="#layering-switching-and-performance-metrics">Layering, switching and performance metrics</a></li><li><a href="#lan-technologies-and-ethernet">LAN technologies and Ethernet</a></li><li><a href="#flow-and-error-control">Flow and error control</a></li><li><a href="#ip-addressing-and-forwarding">IP addressing and forwarding</a></li><li><a href="#routing">Routing</a></li><li><a href="#transport-layer-tcp">Transport layer: TCP</a></li><li><a href="#application-layer-dns-and-http">Application layer: DNS and HTTP</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (8)</summary><ol><li><a href="#layering-switching-and-performance-metrics">Layering, switching and performance metrics</a></li><li><a href="#lan-technologies-and-ethernet">LAN technologies and Ethernet</a></li><li><a href="#flow-and-error-control">Flow and error control</a></li><li><a href="#ip-addressing-and-forwarding">IP addressing and forwarding</a></li><li><a href="#routing">Routing</a></li><li><a href="#transport-layer-tcp">Transport layer: TCP</a></li><li><a href="#application-layer-dns-and-http">Application layer: DNS and HTTP</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="layering-switching-and-performance-metrics">Layering, switching and performance metrics</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.4 marks per paper, asked in 2 of 8 papers (questions on removed 2027 topics not counted).</em></p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (2, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q21</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q36</td><td>2</td><td>MCQ</td><td>B</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Layering:</strong> each layer provides a service to the one above and uses the one below; a header is added to each layer's data on the way down (encapsulation). The 2027 syllabus asks only for the principles, not the OSI or TCP/IP layer lists.</li>
 <li><strong>Switching:</strong> <strong>circuit switching</strong> reserves a path for the whole call (no queueing, wasted capacity when idle); <strong>packet switching</strong> sends independent packets that share links (efficient, with queueing delay).</li>
 <li><strong>Delay:</strong> total delay of a packet on a link = transmission time (L/R) + propagation time (d/s) + queueing + processing. For a message of L bits over k links of rate R, store-and-forward packet delivery takes k·L/R (ignoring propagation).</li>
 <li><strong>Bandwidth–delay product</strong> = bandwidth × round-trip (or one-way) delay: the number of bits in flight on the link.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Splitting into packets pipelines the transfer:</strong> a message of N packets over k store-and-forward links takes (N + k − 1)·(L_packet/R) in total, much less than sending it whole.</li>
 <li><strong>Packet vs circuit switching, quantitatively:</strong> with n users each active a fraction p of the time, packet switching supports more users on the same link because the chance that many are active at once is small.</li>
@@ -55,15 +57,17 @@
 <li><strong>Units:</strong> 1 Mbps = 10⁶ bits/s; 1 KB = 1024 or 1000 bytes depending on the question (read the convention).</li>
 </ul>
 <h2 id="lan-technologies-and-ethernet">LAN technologies and Ethernet</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/25-data-link-tcp.html">Data link and TCP: windows, errors and congestion</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q65</td><td>2</td><td>NAT</td><td>30 to 30</td></tr><tr><td>2026-CS2</td><td>Q43</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q45</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q36</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q55</td><td>2</td><td>NAT</td><td>500 to 500</td></tr><tr><td>2023</td><td>Q17</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2022</td><td>Q59</td><td>2</td><td>NAT</td><td>7.07 to 7.09</td></tr><tr><td>2022</td><td>Q22</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Ethernet:</strong> frames carry source and destination MAC addresses (48 bits); a hub repeats bits to all ports, a <strong>switch</strong> learns which MAC address is on which port and forwards frames only there.</li>
 <li><strong>CSMA/CD</strong> (classic Ethernet): listen before sending, detect collisions, back off for a random time. The minimum frame size must be at least 2 × propagation delay × bandwidth so a collision is detected before sending ends.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Minimum frame size:</strong> L ≥ 2 · (distance/speed) · bandwidth; doubling the bandwidth doubles the minimum size for the same distance.</li>
 <li><strong>Binary exponential backoff:</strong> after the k-th collision pick a slot at random from 0 to 2ᵏ − 1.</li>
@@ -71,13 +75,15 @@
 <li><strong>Collision and broadcast domains:</strong> each switch port is its own collision domain; a router (or a VLAN) separates broadcast domains.</li>
 </ul>
 <h2 id="flow-and-error-control">Flow and error control</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/25-data-link-tcp.html">Data link and TCP: windows, errors and congestion</a>.</p>
-<h3>Foundation</h3>
+</div>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Error detection:</strong> parity, checksum, <strong>CRC</strong> (divide the message with n appended zeros by the generator polynomial; the remainder is the check value). <strong>Hamming distance</strong> d detects d − 1 errors and corrects ⌊(d − 1)/2⌋.</li>
 <li><strong>Flow control:</strong> stop-and-wait, go-back-N and selective repeat. Utilisation = transmission time of a window / (transmission time + 2 × propagation delay).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Window size limits:</strong> sequence-number space of n bits allows a go-back-N window of 2ⁿ − 1 and a selective-repeat window of 2ⁿ⁻¹.</li>
 <li><strong>Efficiency of sliding window:</strong> efficiency = min(1, N · L/B / (L/B + 2 · tprop)); the best window is the bandwidth–delay product plus one.</li>
@@ -86,17 +92,19 @@
 <li><em>Scope note:</em> the 2027 syllabus names flow and error control as a topic heading in the older text; treat these items as lower priority than TCP, IP and routing.</li>
 </ul>
 <h2 id="ip-addressing-and-forwarding">IP addressing and forwarding</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.6 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/23-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (13, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q33</td><td>1</td><td>NAT</td><td>4094 to 4094</td></tr><tr><td>2026-CS1</td><td>Q56</td><td>2</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q23</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q57</td><td>2</td><td>NAT</td><td>7 to 7</td></tr><tr><td>2025-CS1</td><td>Q40</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q38</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q32</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2024-CS2</td><td>Q28</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q65</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2024-CS1</td><td>Q58</td><td>2</td><td>NAT</td><td>40 to 40</td></tr><tr><td>2024-CS1</td><td>Q31</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2023</td><td>Q65</td><td>2</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2022</td><td>Q55</td><td>2</td><td>MSQ</td><td>B,D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>IPv4:</strong> 32-bit addresses; classes A, B, C by the first bits (old); <strong>CIDR</strong> a.b.c.d/n with n network bits; subnet mask; the network address (host bits 0) and broadcast address (host bits 1); a /n network has 2^(32−n) − 2 usable hosts.</li>
 <li><strong>Forwarding:</strong> a router matches the destination against the routing table and uses the <strong>longest prefix match</strong>; a default route catches the rest.</li>
 <li><strong>IPv4 header:</strong> total length, identification, flags, fragment offset (in units of 8 bytes), TTL, protocol, header checksum; <strong>fragmentation</strong> splits a datagram to fit the link MTU.</li>
 <li><strong>IPv6:</strong> 128-bit addresses, a fixed 40-byte header, no router fragmentation, no header checksum.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Subnetting arithmetic:</strong> given a block and the number of hosts needed per subnet, allocate the largest subnets first; check that the blocks are aligned and do not overlap.</li>
 <li><strong>Route aggregation:</strong> combine contiguous blocks into one shorter prefix if they are aligned.</li>
@@ -105,15 +113,17 @@
 <li><strong>IPv6 vs IPv4 differences</strong> and tunnelling are asked occasionally.</li>
 </ul>
 <h2 id="routing">Routing</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.5 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/24-routing-dns-http.html">Distance-vector and link-state routing, DNS and HTTP</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2025-CS2</td><td>Q17</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q25</td><td>1</td><td>MSQ</td><td>A, C</td></tr><tr><td>2022</td><td>Q57</td><td>2</td><td>NAT</td><td>0.5 to 0.5</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Distance vector (Bellman–Ford):</strong> each router shares its table with neighbours; update with min(cost to neighbour + neighbour's distance). RIP is a distance-vector protocol.</li>
 <li><strong>Link state (Dijkstra):</strong> each router floods its own link costs so all hold the full map, then runs Dijkstra. OSPF is a link-state protocol.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Count to infinity,</strong> split horizon and poisoned reverse for distance-vector routing.</li>
 <li><strong>Updating tables after a link-cost change</strong> step by step: apply the exchange rule in rounds.</li>
@@ -121,17 +131,19 @@
 <li><strong>Hierarchical routing:</strong> autonomous systems use an interior protocol inside (RIP, OSPF) and BGP between them (path vector).</li>
 </ul>
 <h2 id="transport-layer-tcp">Transport layer: TCP</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.8 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/25-data-link-tcp.html">Data link and TCP: windows, errors and congestion</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q58</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2026-CS1</td><td>Q44</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q18</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q22</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q54</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2024-CS1</td><td>Q29</td><td>1</td><td>MSQ</td><td>A;D</td></tr><tr><td>2024-CS1</td><td>Q16</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2023</td><td>Q50</td><td>2</td><td>MSQ</td><td>B, C, D</td></tr><tr><td>2022</td><td>Q60</td><td>2</td><td>NAT</td><td>33 to 33</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>TCP:</strong> reliable, connection-oriented byte stream. Three-way handshake (SYN, SYN+ACK, ACK) opens a connection; FIN or RST closes it.</li>
 <li><strong>Sequence and acknowledgement numbers</strong> count bytes; the ACK number is the next byte expected (cumulative).</li>
 <li><strong>Flow control:</strong> the receiver advertises a window (rwnd); the sender never has more than min(cwnd, rwnd) bytes in flight.</li>
 <li><strong>Congestion control:</strong> slow start (cwnd doubles per round trip up to ssthresh), then congestion avoidance (+1 MSS per round trip); on a timeout ssthresh = cwnd/2 and cwnd = 1 MSS; on three duplicate ACKs (fast retransmit and recovery) cwnd is halved.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Throughput limits:</strong> throughput ≤ window/RTT; to fill a link, the window must be at least bandwidth × RTT.</li>
 <li><strong>Timeout estimation:</strong> the retransmission timeout follows the smoothed RTT and its variance.</li>
@@ -141,15 +153,17 @@
 <li><strong>Connection teardown</strong> takes up to four segments; TIME_WAIT holds the connection for 2 × MSL.</li>
 </ul>
 <h2 id="application-layer-dns-and-http">Application layer: DNS and HTTP</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.5 marks per paper, asked in 3 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/24-routing-dns-http.html">Distance-vector and link-state routing, DNS and HTTP</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (3, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q19</td><td>1</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2023</td><td>Q52</td><td>2</td><td>MSQ</td><td>C, D</td></tr><tr><td>2022</td><td>Q35</td><td>1</td><td>NAT</td><td>4 to 4</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>DNS</strong> resolves names to addresses through a hierarchy: root, top-level domain and authoritative servers; resolvers cache answers.</li>
 <li><strong>HTTP:</strong> request–response over TCP; GET and POST; stateless (cookies add state). HTTP/1.1 uses persistent connections by default.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Page-load time arithmetic:</strong> non-persistent connections cost 2 round trips per object; persistent without pipelining 1 + objects; persistent with pipelining about 3 round trips for a base page plus all its objects.</li>
 <li><strong>DNS resolution time:</strong> add the round trips to each server asked; caching skips levels; iterative vs recursive queries differ in who does the work.</li>

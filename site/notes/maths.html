@@ -34,20 +34,22 @@
 <article class="prose">
 <h1>Notes: Engineering Mathematics</h1>
 <p>The official pattern gives Engineering Mathematics 13 nominal marks; counting discrete maths with it, my tagging of the real papers gives more (see the syllabus page). Follow the official order: discrete mathematics, linear algebra, calculus, probability and statistics.</p>
-<details class="toc"><summary>Jump to a topic (9)</summary><ol><li><a href="#propositional-and-first-order-logic">Propositional and first-order logic</a></li><li><a href="#sets-relations-functions-partial-orders-and-lattices">Sets, relations, functions, partial orders and lattices</a></li><li><a href="#lattices-monoids-and-groups">Lattices, monoids and groups</a></li><li><a href="#graphs-connectivity-matching-colouring">Graphs: connectivity, matching, colouring</a></li><li><a href="#combinatorics-counting-recurrences-generating-functions">Combinatorics: counting, recurrences, generating functions</a></li><li><a href="#linear-algebra">Linear algebra</a></li><li><a href="#calculus">Calculus</a></li><li><a href="#probability-and-statistics">Probability and statistics</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+<details class="toc" open><summary>Jump to a topic (9)</summary><ol><li><a href="#propositional-and-first-order-logic">Propositional and first-order logic</a></li><li><a href="#sets-relations-functions-partial-orders-and-lattices">Sets, relations, functions, partial orders and lattices</a></li><li><a href="#lattices-monoids-and-groups">Lattices, monoids and groups</a></li><li><a href="#graphs-connectivity-matching-colouring">Graphs: connectivity, matching, colouring</a></li><li><a href="#combinatorics-counting-recurrences-generating-functions">Combinatorics: counting, recurrences, generating functions</a></li><li><a href="#linear-algebra">Linear algebra</a></li><li><a href="#calculus">Calculus</a></li><li><a href="#probability-and-statistics">Probability and statistics</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
 
 <h2 id="propositional-and-first-order-logic">Propositional and first-order logic</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 0.8 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/06-discrete-math.html">Logic, sets, relations, functions, lattices and groups</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q11</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q15</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q48</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q12</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q26</td><td>1</td><td>MSQ</td><td>B, C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Connectives:</strong> ¬, ∧, ∨, →, ↔. p → q is false only when p is true and q is false; it equals ¬p ∨ q.</li>
 <li><strong>Equivalences:</strong> De Morgan (¬(p ∧ q) = ¬p ∨ ¬q), contrapositive (p → q ≡ ¬q → ¬p), distribution. The converse q → p is <strong>not</strong> equivalent.</li>
 <li><strong>Tautology, contradiction, satisfiable:</strong> always true, always false, true for some assignment.</li>
 <li><strong>Quantifiers:</strong> ∀ (for all), ∃ (there exists); ¬∀x P ≡ ∃x ¬P and ¬∃x P ≡ ∀x ¬P.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Order of mixed quantifiers matters:</strong> ∀x ∃y (y &gt; x) differs from ∃y ∀x (y &gt; x).</li>
 <li><strong>Translating English:</strong> "every student who studies passes" is ∀x (Student(x) ∧ Studies(x) → Passes(x)); an ∧ directly under ∀ (instead of →) is the classic mistake.</li>
@@ -55,17 +57,19 @@
 <li><strong>Validity and entailment:</strong> a formula is valid iff its negation is unsatisfiable; use truth tables for few variables and equivalences for many.</li>
 </ul>
 <h2 id="sets-relations-functions-partial-orders-and-lattices">Sets, relations, functions, partial orders and lattices</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.4 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/06-discrete-math.html">Logic, sets, relations, functions, lattices and groups</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (12, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q64</td><td>2</td><td>NAT</td><td>40 to 40</td></tr><tr><td>2026-CS2</td><td>Q26</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q42</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS1</td><td>Q49</td><td>2</td><td>MSQ</td><td>B</td></tr><tr><td>2025-CS1</td><td>Q17</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2024-CS2</td><td>Q63</td><td>2</td><td>NAT</td><td>4 to 4</td></tr><tr><td>2024-CS2</td><td>Q34</td><td>1</td><td>NAT</td><td>5 to 5</td></tr><tr><td>2024-CS1</td><td>Q52</td><td>2</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS1</td><td>Q32</td><td>1</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2023</td><td>Q51</td><td>2</td><td>MSQ</td><td>A, D</td></tr><tr><td>2023</td><td>Q49</td><td>2</td><td>MSQ</td><td>B, C, D</td></tr><tr><td>2022</td><td>Q27</td><td>1</td><td>MSQ</td><td>A,B,C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Sets:</strong> union, intersection, complement, power set (size 2ⁿ), Cartesian product (size |A||B|), inclusion–exclusion |A ∪ B| = |A| + |B| − |A ∩ B|.</li>
 <li><strong>Relations:</strong> reflexive, symmetric, antisymmetric, transitive. An <strong>equivalence relation</strong> is reflexive, symmetric and transitive and partitions the set. A <strong>partial order</strong> is reflexive, antisymmetric and transitive.</li>
 <li><strong>Functions:</strong> one-to-one (injective), onto (surjective), bijective; composition; inverse exists iff bijective.</li>
 <li><strong>Counting on an n-element set:</strong> relations 2^(n²), reflexive 2^(n²−n), symmetric 2^(n(n+1)/2), functions A→B |B|^|A|, injective P(|B|, |A|).</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Equivalence relations on n elements = set partitions</strong> (Bell numbers 1, 2, 5, 15, 52).</li>
 <li><strong>Onto functions</strong> from m to n elements: inclusion–exclusion, Σ (−1)ᵏ C(n,k)(n − k)ᵐ (for 4 → 3 this gives 36).</li>
@@ -74,14 +78,16 @@
 <li><strong>Pigeonhole principle:</strong> n + 1 objects in n boxes means some box holds two.</li>
 </ul>
 <h2 id="lattices-monoids-and-groups">Lattices, monoids and groups</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.4 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/06-discrete-math.html">Logic, sets, relations, functions, lattices and groups</a>.</p>
-<h3>Foundation</h3>
+</div>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Lattice:</strong> a poset in which every pair has a least upper bound (join) and a greatest lower bound (meet). Divisors of n under divisibility (join = lcm, meet = gcd) form a lattice.</li>
 <li><strong>Monoid:</strong> closed, associative operation with an identity. <strong>Group:</strong> a monoid where every element has an inverse. <strong>Abelian:</strong> also commutative.</li>
 <li><strong>Order of a group</strong> is its number of elements; <strong>Lagrange:</strong> the order of a subgroup divides the group's order.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Bounded and complemented lattices;</strong> a Boolean lattice is distributive and complemented, and has 2ⁿ elements.</li>
 <li><strong>Cyclic groups:</strong> Zₙ has φ(n) generators and exactly one subgroup for each divisor of n.</li>
@@ -89,17 +95,19 @@
 <li><strong>Groups of prime order are cyclic;</strong> a group of order 4 is either Z₄ or the Klein four-group.</li>
 </ul>
 <h2 id="graphs-connectivity-matching-colouring">Graphs: connectivity, matching, colouring</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 3.5 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/07-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (16, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q36</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2026-CS1</td><td>Q57</td><td>2</td><td>NAT</td><td>34 to 34</td></tr><tr><td>2026-CS1</td><td>Q47</td><td>2</td><td>MSQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q43</td><td>2</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q60</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2024-CS2</td><td>Q17</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q51</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q34</td><td>1</td><td>NAT</td><td>16 to 16</td></tr><tr><td>2023</td><td>Q56</td><td>2</td><td>NAT</td><td>5040 to 5040</td></tr><tr><td>2023</td><td>Q55</td><td>2</td><td>MSQ</td><td>A, B</td></tr><tr><td>2023</td><td>Q30</td><td>1</td><td>NAT</td><td>2 to 2 OR 4 to 4</td></tr><tr><td>2022</td><td>Q58</td><td>2</td><td>NAT</td><td>24 to 24</td></tr><tr><td>2022</td><td>Q52</td><td>2</td><td>MSQ</td><td>A</td></tr><tr><td>2022</td><td>Q50</td><td>2</td><td>MSQ</td><td>A,B,C</td></tr><tr><td>2022</td><td>Q37</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q30</td><td>1</td><td>NAT</td><td>36 to 36</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Basics:</strong> degree, handshake lemma (sum of degrees = 2E), paths, cycles, connected components, trees (n − 1 edges, connected, acyclic).</li>
 <li><strong>Special graphs:</strong> complete graph Kₙ (n(n−1)/2 edges), bipartite graphs (no odd cycle), complete bipartite K_{m,n}.</li>
 <li><strong>Colouring:</strong> chromatic number χ; Kₙ needs n, odd cycles need 3, bipartite graphs need 2.</li>
 <li><strong>Matching:</strong> a set of edges with no common vertex.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Planarity:</strong> for simple planar graphs E ≤ 3V − 6 (and E ≤ 2V − 4 if there are no triangles); K₅ and K₃,₃ are not planar; Euler: V − E + F = 2.</li>
 <li><strong>Euler and Hamilton:</strong> an Euler circuit exists in a connected graph iff all degrees are even; there is no simple test for Hamiltonian cycles.</li>
@@ -108,16 +116,18 @@
 <li><strong>Colouring bounds:</strong> χ ≤ Δ + 1; χ ≥ clique number; the Four Colour Theorem (planar graphs need at most 4 colours).</li>
 </ul>
 <h2 id="combinatorics-counting-recurrences-generating-functions">Combinatorics: counting, recurrences, generating functions</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.0 marks per paper, asked in 4 of 8 papers (questions on removed 2027 topics not counted).</em></p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q12</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q28</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2023</td><td>Q48</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q15</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q36</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q32</td><td>1</td><td>NAT</td><td>7 to 7</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Rules:</strong> sum rule (either/or), product rule (and). Permutations n!/(n−r)!, combinations C(n, r) = n!/(r!(n−r)!). Arrangements with repeats: n!/(p! q! ...).</li>
 <li><strong>Binomial theorem:</strong> (x + y)ⁿ = Σ C(n, k) xᵏ yⁿ⁻ᵏ; C(n, 0) + ... + C(n, n) = 2ⁿ.</li>
 <li><strong>Recurrence relations:</strong> a recurrence plus initial values defines a sequence, for example Fibonacci.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Inclusion–exclusion</strong> for "none of the properties" and for derangements (n!·(1 − 1/1! + 1/2! − ...)).</li>
 <li><strong>Distributing identical objects:</strong> n identical objects into r distinct boxes is C(n + r − 1, r − 1).</li>
@@ -126,17 +136,19 @@
 <li><strong>Catalan numbers</strong> count balanced parentheses, binary trees and stack sequences (1, 1, 2, 5, 14, 42).</li>
 </ul>
 <h2 id="linear-algebra">Linear algebra</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.9 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/05-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (16, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q62</td><td>2</td><td>NAT</td><td>48 to 48</td></tr><tr><td>2026-CS2</td><td>Q31</td><td>1</td><td>NAT</td><td>24 to 24</td></tr><tr><td>2026-CS1</td><td>Q20</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2026-CS1</td><td>Q13</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q44</td><td>2</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2025-CS2</td><td>Q14</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q11</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2025-CS1</td><td>Q41</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2025-CS1</td><td>Q23</td><td>1</td><td>MSQ</td><td>A;D</td></tr><tr><td>2024-CS2</td><td>Q47</td><td>2</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q49</td><td>2</td><td>MSQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q12</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2023</td><td>Q18</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2022</td><td>Q53</td><td>2</td><td>MSQ</td><td>A,C,D</td></tr><tr><td>2022</td><td>Q45</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2022</td><td>Q20</td><td>1</td><td>MCQ</td><td>C</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Matrices:</strong> addition, multiplication (rows by columns, not commutative), transpose, identity, inverse (exists iff det ≠ 0).</li>
 <li><strong>Determinant:</strong> det(AB) = det A det B, det(kA) = kⁿ det A for n × n, swapping two rows changes the sign, a zero row or two equal rows give 0.</li>
 <li><strong>Systems Ax = b:</strong> solve by row reduction; consistent iff rank A = rank [A | b]; unique solution iff that rank equals the number of unknowns.</li>
 <li><strong>Eigenvalues:</strong> roots of det(A − λI) = 0; the sum is the trace and the product is the determinant.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Rank–nullity:</strong> rank + nullity = number of columns. A homogeneous system with more unknowns than equations has non-trivial solutions.</li>
 <li><strong>Eigen facts:</strong> eigenvalues of Aᵏ are λᵏ, of A⁻¹ are 1/λ; triangular matrices have their diagonal as eigenvalues; eigenvectors for different eigenvalues are independent; symmetric real matrices have real eigenvalues.</li>
@@ -145,17 +157,19 @@
 <li><strong>Singular vs inconsistent:</strong> det A = 0 means the system has either no solution or infinitely many, not "no solution".</li>
 </ul>
 <h2 id="calculus">Calculus</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 1.6 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/08-calculus.html">Calculus: limits, continuity, maxima and minima, integration</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (11, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q27</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2026-CS1</td><td>Q46</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2026-CS1</td><td>Q32</td><td>1</td><td>NAT</td><td>3 to 3</td></tr><tr><td>2025-CS2</td><td>Q64</td><td>2</td><td>NAT</td><td>0.5 to 0.5</td></tr><tr><td>2025-CS2</td><td>Q12</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS1</td><td>Q31</td><td>1</td><td>NAT</td><td>-2.1 to -1.9</td></tr><tr><td>2024-CS2</td><td>Q16</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q11</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q31</td><td>1</td><td>NAT</td><td>0 to 0</td></tr><tr><td>2023</td><td>Q28</td><td>1</td><td>MSQ</td><td>B, D</td></tr><tr><td>2022</td><td>Q34</td><td>1</td><td>NAT</td><td>-0.5 to -0.5</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Limits:</strong> standard limits (sin x / x → 1 as x → 0, (1 + 1/n)ⁿ → e); factor or use L'Hôpital for 0/0.</li>
 <li><strong>Continuity and differentiability:</strong> differentiable implies continuous, not the reverse (|x| at 0).</li>
 <li><strong>Maxima and minima:</strong> solve f′ = 0, then f″ &lt; 0 (max) or f″ &gt; 0 (min); check end points on closed intervals.</li>
 <li><strong>Integration:</strong> standard antiderivatives, substitution, by parts.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Mean value theorem and Rolle's theorem:</strong> conditions are continuity on [a, b] and differentiability on (a, b).</li>
 <li><strong>Definite integrals with symmetry:</strong> odd functions integrate to 0 over [−a, a]; ∫₀^a f(x)dx = ∫₀^a f(a − x)dx.</li>
@@ -164,10 +178,12 @@
 <li><strong>Improper integrals</strong> converge if the integrand decays fast enough (∫₁^∞ x⁻ᵖ dx converges iff p &gt; 1).</li>
 </ul>
 <h2 id="probability-and-statistics">Probability and statistics</h2>
+<div class="stat">
 <p><em>Past papers 2022–2026: average 2.8 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/04-probability.html">Probability: conditional probability, Bayes and expectation</a>.</p>
+</div>
 <details class="pyq"><summary>Official past questions on this topic (14, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q63</td><td>2</td><td>NAT</td><td>0.5 to 0.5</td></tr><tr><td>2026-CS2</td><td>Q14</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2026-CS1</td><td>Q58</td><td>2</td><td>NAT</td><td>4.24 to 4.26</td></tr><tr><td>2026-CS1</td><td>Q11</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q65</td><td>2</td><td>NAT</td><td>0.70 to 0.80</td></tr><tr><td>2025-CS1</td><td>Q58</td><td>2</td><td>NAT</td><td>0.300 to 0.302</td></tr><tr><td>2025-CS1</td><td>Q56</td><td>2</td><td>NAT</td><td>0.949 to 0.952</td></tr><tr><td>2025-CS1</td><td>Q32</td><td>1</td><td>NAT</td><td>0.49 to 0.51</td></tr><tr><td>2024-CS2</td><td>Q44</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2024-CS2</td><td>Q18</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q63</td><td>2</td><td>NAT</td><td>0.370 to 0.380</td></tr><tr><td>2024-CS1</td><td>Q27</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS1</td><td>Q14</td><td>1</td><td>MCQ</td><td>B</td></tr><tr><td>2023</td><td>Q53</td><td>2</td><td>MSQ</td><td>C, D</td></tr></tbody></table></div></div></details>
 
-<h3>Foundation</h3>
+<h3 class="lvl-f">Foundation</h3>
 <ul>
 <li><strong>Axioms and counting:</strong> P(A) = favourable/total for equally likely outcomes; P(Aᶜ) = 1 − P(A); P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
 <li><strong>Conditional probability and independence:</strong> P(A | B) = P(A ∩ B)/P(B); independent iff P(A ∩ B) = P(A)P(B).</li>
@@ -175,7 +191,7 @@
 <li><strong>Random variables:</strong> expectation E[X] = Σ x P(x), variance Var X = E[X²] − (E X)², standard deviation. Mean, median and mode of a data set.</li>
 <li><strong>Distributions:</strong> uniform, binomial (np, np(1 − p)), Poisson (mean = variance = λ), exponential (mean 1/λ), normal.</li>
 </ul>
-<h3>Advancing</h3>
+<h3 class="lvl-a">Advancing</h3>
 <ul>
 <li><strong>Linearity of expectation</strong> holds even without independence; Var(X + Y) = Var X + Var Y only when X, Y are uncorrelated.</li>
 <li><strong>Binomial → Poisson:</strong> for large n and small p, Binomial(n, p) ≈ Poisson(np).</li>

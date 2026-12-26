@@ -183,3 +183,13 @@ details.toc li{break-inside:avoid;margin:.15rem 0}
 html{scroll-behavior:smooth}
 h2[id]{scroll-margin-top:5rem}
 @media print{header,nav,.pager,details summary{display:none!important}details[open]>*{display:block}.prose{max-width:none}}
+
+/* notes: frequency badge, level labels, side contents panel */
+.stat{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;margin:.2rem 0 .8rem;padding:.55rem .85rem;border-radius:10px;background:var(--accent-soft,#eef1ff);font-size:.92rem}
+.stat p{margin:0}.stat em{font-style:normal;font-weight:600}
+h3.lvl-f,h3.lvl-a{display:inline-block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .65rem;border-radius:999px;margin:1rem 0 .3rem}
+h3.lvl-f{background:#dcfce7;color:#14532d}h3.lvl-a{background:#fee2e2;color:#7f1d1d}
+[data-theme=dark] h3.lvl-f{background:#14532d;color:#dcfce7}[data-theme=dark] h3.lvl-a{background:#7f1d1d;color:#fee2e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h3.lvl-f{background:#14532d;color:#dcfce7}:root:not([data-theme=light]) h3.lvl-a{background:#7f1d1d;color:#fee2e2}}
+details.toc a.on{font-weight:700;text-decoration:none}
+@media (min-width:1200px){details.toc{position:fixed;right:1.5rem;top:9rem;width:260px;max-height:calc(100vh - 11rem);overflow:auto;margin:0;z-index:5}details.toc ol{columns:1;padding-left:1.1rem}}

@@ -156,3 +156,11 @@
     doc.addEventListener('click', function (e) { if (!box.contains(e.target) && e.target !== q) box.hidden = true; });
   }
 })();
+
+/* notes contents panel: closed by default on small screens, highlights the section being read */
+(function(){var t=document.querySelector('details.toc');if(!t)return;
+if(!window.matchMedia('(min-width:1200px)').matches)t.removeAttribute('open');
+var links=[].slice.call(t.querySelectorAll('a')),hs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+function mark(){var cur=-1;hs.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<window.innerHeight*0.3)cur=i});
+links.forEach(function(a,i){var on=i===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){mark();tick=false})}},{passive:true});mark()})();

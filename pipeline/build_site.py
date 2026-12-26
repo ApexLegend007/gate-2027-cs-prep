@@ -307,7 +307,7 @@ def expand_directives(text):
             raise SystemExit(f'notes: unknown stat tag {subj}|{tag}')
         tail = m.group(3)
         line = f'*Past papers 2022–2026: average {v["avg_marks"]:.1f} marks per paper, asked in {v["papers_present"]} of 8 papers (questions on removed 2027 topics not counted).*'
-        line += tail
+        line = '<div class="stat" markdown="1">\n' + line + tail + '\n</div>'
         if (subj, tag) not in _SEEN:
             _SEEN.add((subj, tag))
             line += '\n\n' + pyq_block(subj, tag) + '\n'
@@ -425,10 +425,11 @@ def main():
         if not os.path.exists(np_):
             continue
         txt = expand_directives(read(np_))
+        txt = txt.replace('\n### Foundation\n', '\n### Foundation {.lvl-f}\n').replace('\n### Advancing\n', '\n### Advancing {.lvl-a}\n')
         heads = re.findall(r'^## (.+)$', txt, flags=re.M)
         ids = {h: re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-') for h in heads}
         txt = re.sub(r'^## (.+)$', lambda m: f'## {m.group(1)} {{#{ids[m.group(1)]}}}', txt, flags=re.M)
-        toc = '<details class="toc"><summary>Jump to a topic (' + str(len(heads)) + ')</summary><ol>' + ''.join(f'<li><a href="#{ids[h]}">{html.escape(h)}</a></li>' for h in heads) + '</ol></details>\n\n'
+        toc = '<details class="toc" open><summary>Jump to a topic (' + str(len(heads)) + ')</summary><ol>' + ''.join(f'<li><a href="#{ids[h]}">{html.escape(h)}</a></li>' for h in heads) + '</ol></details>\n\n'
         first = txt.index('\n## ')
         txt = txt[:first] + '\n\n' + toc + txt[first:]
         i = [x for x, _, _ in SUBJECTS].index(slug)
