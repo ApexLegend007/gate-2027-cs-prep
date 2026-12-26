@@ -17,6 +17,7 @@ The syllabus: programming in C, recursion, arrays, stacks, queues, linked lists,
 - **Common pitfalls:** pointer to a local variable returned from a function (dangling), integer overflow, uninitialised variables, off-by-one in loops, `sizeof(int *)` vs `sizeof(int)`.
 
 ## Recursion
+{{practice PDS|Recursion}}
 {{stat PDS|C programming (pointers, recursion, output)}} {{lesson c-pointers}}
 ### Foundation
 - **Parts:** a base case and a recursive case that moves towards it; each call gets its own stack frame.

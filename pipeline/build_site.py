@@ -326,6 +326,21 @@ def pyq_block(subj, tag):
             f'<div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody>{body}</tbody></table></div></details>')
 
 
+TYPES = json.load(open(os.path.join(ROOT, 'site', 'data', 'types.json')))
+_PSEEN = set()
+
+
+def practice_box(subj, tag):
+    from urllib.parse import quote
+    ts = sorted(((k, v) for k, v in TYPES.items() if v['subj'] == subj and v['topic'] == tag), key=lambda kv: kv[1]['label'])
+    if not ts or (subj, tag) in _PSEEN:
+        return ''
+    _PSEEN.add((subj, tag)); total = sum(v['n'] for _, v in ts); q = f'../practice/question-bank.html?subj={quote(subj)}&topic={quote(tag)}'
+    items = ''.join(f'<li><a href="{q}&tpl={k}">{html.escape(v["label"])}</a> <span class="muted">({v["n"]})</span></li>' for k, v in ts)
+    return (f'<div class="practice-box"><p><b>Practise this topic</b>: <a class="btn small" href="{q}">All {total} questions</a></p>'
+            f'<p class="muted">Or pick a question type (each opens the question bank on just that type, with fresh numbers every time):</p><ul>{items}</ul></div>')
+
+
 _SEEN = set()
 
 
@@ -341,12 +356,13 @@ def expand_directives(text):
         line = '<div class="stat" markdown="1">\n' + line + tail + '\n</div>'
         if (subj, tag) not in _SEEN:
             _SEEN.add((subj, tag))
-            line += '\n\n' + pyq_block(subj, tag) + '\n'
+            line += '\n\n' + pyq_block(subj, tag) + '\n\n' + practice_box(subj, tag) + '\n'
         return line
     def lesson(m):
         slug = m.group(1).strip()
         hit = next((n for n in LESSON_TITLES if slug in n[3:]), None)
         return f'Worked lesson: [{LESSON_TITLES[hit]}](../learn/{hit}.html).' if hit else ''
+    text = re.sub(r'\{\{practice ([^|}]+)\|([^}]+)\}\}', lambda m: practice_box(m.group(1).strip(), m.group(2).strip()), text)
     text = re.sub(r'\{\{lesson ([^}]+)\}\}', lesson, text)
     return re.sub(r'\{\{stat ([^|}]+)\|([^}]+)\}\}([^\n]*)', stat, text)
 

@@ -183,6 +183,15 @@ def test_interactions(b, base):
     with pg.expect_navigation():
         pg.locator('.mega-cols a', has_text='DMA modes').first.click()
     check('#' in pg.url and pg.evaluate("!!document.querySelector(':target')"), 'sub-topic link jumps to its anchor', pg.url)
+    # notes -> practice: each topic links to its own questions, and the bank opens already filtered
+    pg.goto(base + 'notes/coa.html', wait_until='networkidle')
+    check(pg.locator('.practice-box').count() >= 4, 'COA notes: each topic has a "Practise this topic" box')
+    with pg.expect_navigation():
+        pg.locator('.practice-box a', has_text='Cache address split').first.click()
+    pg.wait_for_selector('.qcard')
+    check('subj=COA' in pg.url and 'tpl=c_cachebits' in pg.url and pg.input_value('#f-s') == 'COA' and pg.input_value('#f-p') == 'c_cachebits', 'a question-type link opens the bank filtered to that subject and type', pg.url)
+    check('tag' in pg.inner_text('.qtext').lower() or 'cache' in pg.inner_text('.qtext').lower(), 'the question shown belongs to the chosen type')
+    check(pg.locator('#f-t').input_value() == 'Cache & memory hierarchy', 'the topic filter is preselected from the link')
     # practice: question bank, calculator, mock test with keypad and palette
     pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
     pg.wait_for_selector('.qcard')

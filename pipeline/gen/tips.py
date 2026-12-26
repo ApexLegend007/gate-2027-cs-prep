@@ -134,3 +134,33 @@ TIPS = {
 }
 
 TIER3 = {'a_dijkstra', 'a_mst', 'a_knap', 'a_lcs', 'd_kmap', 'c_hazard', 'o_sched', 'o_pagerep', 'o_banker', 'b_serial', 'b_nf', 'k_first_follow', 'm_graph_fig', 'n_tcp', 'n_dv_fig', 't_tmsteps', 'p_recursion', 'p_list', 'm_bayes', 'm_recur', 'c_pipe_fig', 'b_sql', 'm_onto', 'm_eigen', 'm_solutions', 'p_bst_fig', 'p_heap', 'o_disk', 'a_hash', 'a_bfs_fig', 'm_euler_fig', 'b_keys', 'n_frag', 'n_crc', 'p_c_array', 'm_extrema', 'a_huffman', 'k_blocks', 'o_memalloc', 't_dfa'}
+
+# plain-English name of each question type (shown in the notes and in the question bank filter)
+LABELS = {
+ 'm_relations': 'Counting relations on a set', 'm_onto': 'Counting onto functions', 'm_eigen': 'Powers of a 2×2 matrix and eigenvalues', 'm_solutions': 'How many solutions does a linear system have?',
+ 'm_bayes': 'Bayes\' rule', 'm_dist': 'Poisson, binomial and uniform distributions', 'm_graph_fig': 'Reading a graph: colouring, spanning trees, degrees', 'm_stars': 'Sharing identical objects (stars and bars)',
+ 'm_recur': 'Evaluating a recurrence', 'm_lattice': 'Divisor lattices: size, join, meet', 'm_integral': 'Definite integral of a polynomial', 'm_logic': 'Propositional equivalences',
+ 'd_overflow': 'Two\'s-complement overflow', 'd_ieee': 'Decoding an IEEE-754 number', 'd_radix': 'Converting between number bases', 'd_counter': 'Ripple counter frequency', 'd_shiftreg': 'Shift register with feedback: cycle length',
+ 'd_kmap': 'Karnaugh map: prime implicants and minimal cover', 'c_cachebits': 'Cache address split: tag, index bits', 'c_amat': 'Average memory access time (two-level cache)', 'c_dm_hits': 'Counting hits in a direct-mapped cache',
+ 'c_pipe_fig': 'Pipeline speedup with unequal stages', 'c_instr': 'Instruction format: bits for each field', 'c_dma': 'DMA cycle-stealing transfer rate', 'p_c_array': 'C program: arrays and pointers',
+ 'p_c_static': 'C program: static variables', 'p_recursion': 'Counting recursive calls', 'p_bst_fig': 'Binary search tree: traversals, height, leaves', 'p_heap': 'Building a heap by insertion',
+ 'p_stack_perm': 'Possible stack pop orders', 'a_master': 'Solving recurrences (master theorem)', 'a_hash': 'Hash table with probing', 'a_dijkstra': 'Shortest path (Dijkstra)', 'a_mst': 'Minimum spanning tree weight',
+ 'a_huffman': 'Huffman coding cost', 'a_lcs': 'Longest common subsequence', 'a_knap': '0/1 knapsack', 'a_sortcmp': 'Insertion sort: counting comparisons', 't_dfa': 'Reading a DFA: which strings are accepted?',
+ 't_count_strings': 'Counting strings that avoid a pattern', 't_min_states': 'States of a minimal DFA', 't_facts': 'Closure and decidability facts', 'k_first_follow': 'FIRST and FOLLOW sets', 'k_blocks': 'Basic blocks in three-address code',
+ 'k_tokens': 'Counting tokens', 'k_facts': 'Parsing and data-flow facts', 'a_bfs_fig': 'Breadth-first search levels', 'm_euler_fig': 'Euler paths and circuits', 'o_sched': 'CPU scheduling: average waiting time',
+ 'o_pagerep': 'Page replacement: counting faults', 'o_pagetable': 'Page-table size and entries', 'o_banker': 'Banker\'s algorithm: safe state?', 'o_disk': 'Disk scheduling: head movement', 'o_fork': 'Counting processes made by fork()',
+ 'o_facts': 'Scheduling, deadlock and memory facts', 'b_keys': 'Candidate keys and superkeys from dependencies', 'b_nf': 'Highest normal form', 'b_serial': 'Conflict serializability', 'b_index': 'B+ tree order and file blocks',
+ 'b_sql': 'Predicting the result of an SQL query', 'b_facts': 'Normal forms and relational facts', 'n_subnet': 'Subnets: hosts, network and broadcast addresses', 'n_lpm': 'Longest-prefix match', 'n_frag': 'IP fragmentation',
+ 'n_crc': 'CRC remainder', 'n_tcp': 'TCP congestion window trace', 'n_tcpthru': 'TCP throughput from window and RTT', 'n_handshake': 'TCP sequence and acknowledgement numbers', 'n_switch': 'Store-and-forward delay',
+ 'n_nat': 'Network address translation facts', 'n_socket': 'Socket API facts', 'n_http': 'HTTP page-load round trips', 'n_facts': 'Routing, TCP and HTTP facts', 'q_percent': 'Successive percentage changes', 'q_work': 'Work and time',
+ 'q_speed': 'Average speed', 'q_arrange': 'Arranging letters with repeats', 'q_dice': 'Dice probability', 'q_series': 'Number series', 'q_cubes': 'Painted-cube counting', 'q_verbal': 'Grammar: choose the right word',
+ 'c_addrmode': 'Effective address in each addressing mode', 'c_ripple': 'Ripple-carry adder delay', 'c_controlstore': 'Microprogram control-store size', 'c_chips': 'Memory interfacing: how many chips?', 'c_hazard': 'Pipeline data hazards: total cycles',
+ 'c_polling': 'Polling overhead', 'p_list': 'C program: linked list', 'p_rowmajor': 'Array address (row-major, column-major)', 'p_byvalue': 'C program: call by value and pointers', 'a_inversions': 'Bubble sort swaps and inversions',
+ 'a_bsearch': 'Binary search comparisons', 'a_growth': 'Ordering functions by growth', 't_palin': 'Counting palindromes', 't_cnf': 'Derivation steps in Chomsky normal form', 't_cfg_facts': 'Grammar and PDA facts',
+ 't_tm_facts': 'Turing machine and undecidability facts', 't_tmsteps': 'Counting Turing-machine steps', 'k_sdd': 'Syntax-directed definition: computing a value', 'k_scope': 'Static versus dynamic scope', 'k_lr0items': 'Counting LR(0) items',
+ 'o_sem': 'Semaphore traces', 'o_dlmin': 'Resources that guarantee no deadlock', 'o_inode': 'Maximum file size with an inode', 'o_memalloc': 'First, best and worst fit', 'o_thr_facts': 'Process and thread facts',
+ 'b_er': 'ER diagram to tables', 'b_ra': 'Size of relational-algebra results', 'b_btree': 'B+ tree capacity', 'b_tx_facts': 'Transaction and schedule facts', 'n_csma': 'CSMA/CD minimum frame size', 'n_hamming': 'Hamming distance and error detection',
+ 'n_dns': 'DNS resolution time', 'n_dv_fig': 'Distance-vector routing rounds', 'd_blocks': 'Building multiplexers from smaller ones', 'd_ffcount': 'Flip-flops needed for a counter or state machine', 'm_det3': 'Determinant of a 3×3 matrix',
+ 'm_extrema': 'Local maximum and minimum of a cubic', 'm_expect': 'Expected value and variance', 'm_group': 'Self-inverse elements of a group', 'm_planar': 'Edges in a planar graph', 'q_interest': 'Compound versus simple interest',
+ 'q_mixture': 'Mixtures (alligation)', 'q_syll': 'Syllogisms', 'd_muxfunc': 'Function realised by a multiplexer', 'd_adder': 'Binary adder: sum and carry', 'd_decoder': 'Decoder outputs',
+}

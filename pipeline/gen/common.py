@@ -7,6 +7,7 @@ REGISTRY = []
 
 import sys, functools
 ENRICH = {}
+DATA = {}
 
 def template(subj, topic, level='F'):
     """Registers a template. While it runs, its local variables are captured so that enrich.py can write a worked solution from the question's own numbers."""
@@ -26,6 +27,8 @@ def template(subj, topic, level='F'):
             try: q = fn(rng)
             finally: sys.settrace(old)
             if q.get('_done'): return q
+            dt = DATA.get(fn.__name__)
+            if dt and cap: q['data'] = dt(cap)
             en = ENRICH.get(fn.__name__)
             if en:
                 try: q['explain'] = en(cap, q)

@@ -364,3 +364,8 @@ details.lessonmenu{border:0!important;padding:0!important;margin:0!important;bac
   .keypad{grid-template-columns:repeat(4,1fr);max-width:20rem}
   .exambtns button{flex:1 1 45%}
 }
+
+.practice-box{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;background:var(--surface)}
+.practice-box p{margin:.3rem 0}.practice-box ul{columns:2;column-gap:2rem;margin:.4rem 0 0;padding-left:1.2rem}.practice-box li{break-inside:avoid;margin:.2rem 0}
+.btn.small{padding:.25rem .7rem;font-size:.9rem;display:inline-block;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)!important;text-decoration:none;font-weight:650}
+@media (max-width:640px){.practice-box ul{columns:1}}

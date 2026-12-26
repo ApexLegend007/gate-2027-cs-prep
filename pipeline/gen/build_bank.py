@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 for m in ('t_math_dl_coa', 't_pds_algo_toc_comp', 't_os_db_cn_apt', 't_extra'):
     if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py')): importlib.import_module(m)
 import enrich  # noqa: F401  (registers the worked-solution writers)
-from tips import TIPS
+from tips import TIPS, LABELS
 import re as _re
 SRC = os.path.join(ROOT, 'site_src')
 def _slugid(h): return _re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
@@ -50,7 +50,7 @@ def main():
             if key in seen: continue
             seen.add(key); n += 1
             tip, mistake = TIPS.get(name, ('', ''))
-            q.pop('_done', None); q.update(id=f'{name}-{tries}', subj=subj, topic=topic, level=level, tip=tip, mistake=mistake); q['tier'] = _tier(q, name); ni = _noteinfo(subj, topic)
+            q.pop('_done', None); q['tpl'] = name; q.update(id=f'{name}-{tries}', subj=subj, topic=topic, level=level, tip=tip, mistake=mistake); q['tier'] = _tier(q, name); ni = _noteinfo(subj, topic)
             if ni: q.update(ni)
             q.setdefault('tol', 0); bank.append(q)
             if n >= want: break
@@ -63,6 +63,13 @@ def main():
     for day in range(60):
         subj = order[day % len(order)]; pool = [q for q in bank if q['subj'] == subj and q['tier'] <= 2 and len(q.get('svg') or '') < 4000]; daily.append(pool[rngd.randrange(len(pool))])
     json.dump(daily, open(os.path.join(ROOT, 'site', 'data', 'daily.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    miss = [n for n, *_ in REGISTRY if n not in LABELS]
+    if miss: problems.append(('missing label', miss))
+    types = {}
+    for q in bank:
+        t = types.setdefault(q['tpl'], {'label': LABELS.get(q['tpl'], q['tpl']), 'subj': q['subj'], 'topic': q['topic'], 'n': 0, 'tiers': set()}); t['n'] += 1; t['tiers'].add(q['tier'])
+    for t in types.values(): t['tiers'] = sorted(t['tiers'])
+    json.dump(types, open(os.path.join(ROOT, 'site', 'data', 'types.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     kinds = {}; subs = {}
     for q in bank: kinds[q['kind']] = kinds.get(q['kind'], 0) + 1; subs[q['subj']] = subs.get(q['subj'], 0) + 1
     print(f'{len(bank)} questions from {len(REGISTRY)} templates;', kinds, subs, f'{os.path.getsize(out)//1024} KB')

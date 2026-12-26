@@ -24,6 +24,12 @@ check(not any(any(r[0] == o['paper'] and r[1] == o['q'] for s in TQ.values() for
 import glob as _g
 tops = json.load(open(J('site', 'data', 'topics.json'))); nt = sum(len(x['topics']) for x in tops)
 check(nt >= 63 and sum(open(f).read().count('>Start here: for beginners<') for f in _g.glob(J('site', 'notes', '*.html')) if not f.endswith('index.html')) == nt, f'every one of the {nt} topics has a beginner "Start here" block')
+TYPES = json.load(open(J('site', 'data', 'types.json'))); BANK = json.load(open(J('site', 'data', 'bank.json')))
+check(set(TYPES) == {q['tpl'] for q in BANK} and all(v['label'] and v['n'] > 0 for v in TYPES.values()), 'every question type has a plain-English label and questions')
+htmls = {s_: open(J('site', 'notes', s_ + '.html')).read() for s_ in subjects}
+tag_subj = {'maths': 'Maths', 'digital-logic': 'Digital Logic', 'coa': 'COA', 'pds': 'PDS', 'algorithms': 'Algorithms', 'toc': 'TOC', 'compiler': 'Compiler', 'os': 'OS', 'databases': 'DBMS', 'networks': 'CN', 'aptitude': 'Aptitude'}
+unreach = [f'{v["subj"]}|{v["topic"]}|{k}' for k, v in TYPES.items() if f'tpl={k}"' not in htmls[next(s_ for s_, sj in tag_subj.items() if sj == v['subj'])]]
+check(not unreach, f'every question type is linked from the notes of its subject {unreach[:5]}')
 IDEAS = json.load(open(J('analysis', 'question_ideas.json')))
 need = {f'{p}|{q}' for s in TQ.values() for v in s.values() for p, q, *_ in v}
 check(set(IDEAS) == need and all(len(v.split()) >= 5 for v in IDEAS.values()), 'every indexed question has an original summary and nothing else does')

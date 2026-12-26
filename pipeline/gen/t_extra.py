@@ -301,7 +301,8 @@ def m_extrema(rng):
     f = lambda x: x ** 3 - F(3 * (p + q), 2) * x ** 2 + 3 * p * q * x
     lo, hi = min(p, q), max(p, q); ask = rng.choice(['max', 'min'])
     v = f(lo) if ask == 'max' else f(hi)
-    return nat(f'For f(x) = x³ − {F(3*(p+q),2)}x² + {3*p*q}x, what is the value of f at its local {"maximum" if ask == "max" else "minimum"}?', float(v), f'f′(x) = 3(x − {p})(x − {q}), so the critical points are x = {p} and x = {q}; the smaller one is the local maximum.'.replace('{', '').replace('}', ''), tol=0.01)
+    c2s = F(3 * (p + q), 2); poly = 'x³' + (f' − {c2s}x²' if c2s > 0 else f' + {-c2s}x²' if c2s < 0 else '') + (f' + {3 * p * q}x' if 3 * p * q > 0 else f' − {-3 * p * q}x' if 3 * p * q < 0 else '')
+    return nat(f'For f(x) = {poly}, what is the value of f at its local {"maximum" if ask == "max" else "minimum"}?', float(v), f'f′(x) = 3(x − {p})(x − {q}), so the critical points are x = {p} and x = {q}; the smaller one is the local maximum.'.replace('{', '').replace('}', ''), tol=0.01)
 
 @template('Maths', 'Probability & statistics')
 def m_expect(rng):

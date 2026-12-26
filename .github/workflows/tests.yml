@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 pipeline/gen/build_bank.py
           python3 tests/test_bank.py
+          python3 tests/test_bank_independent.py
       - name: Black-box browser tests
         run: python3 tests/test_site.py
       - name: Responsive layout audit (phone, tablet, laptop, desktop)

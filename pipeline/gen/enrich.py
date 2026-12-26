@@ -384,3 +384,47 @@ def _(L, q):
     return steps(f'The correct word is “{L["r"]}”.', rules[L['r']], 'The other options break that rule.')
 @reg('q_percent')
 def _(L, q): a, b, up = L['a'], L['b'], L['up']; return steps(f'A {"rise" if up else "fall"} of {a}% multiplies the price by {L["f1"]:g}.', f'A fall of {b}% multiplies it by {1 - b / 100:g}.', f'Overall factor = {L["f1"]:g} × {1 - b / 100:g} = {L["net"]:.4f}.', f'Change = {L["net"]:.4f} − 1 = {L["net"] - 1:+.4f} = {ans(q)}%.')
+
+# ---------------- machine-readable data kept with figure questions, so tests can recompute the answer with a different algorithm
+from common import DATA
+def data(name):
+    def d(fn): DATA[name] = fn; return fn
+    return d
+@data('a_dijkstra')
+def _(L): return {'n': L['n'], 'E': [[u, v, w] for (u, v), w in L['E'].items()], 'tgt': L['tgt']}
+@data('a_mst')
+def _(L): return {'n': L['n'], 'E': [[u, v, w] for (u, v), w in L['E'].items()]}
+@data('a_bfs_fig')
+def _(L): return {'n': L['n'], 'E': [list(e) for e in L['E']], 'which': L['which'], 'd': L.get('d')}
+@data('m_graph_fig')
+def _(L): return {'n': L['n'], 'E': [list(e) for e in L['E']], 'which': L['which']}
+@data('m_euler_fig')
+def _(L): return {'n': L['n'], 'E': [list(e) for e in L['E']]}
+@data('n_dv_fig')
+def _(L): return {'n': L['n'], 'E': [[u, v, w] for (u, v), w in L['E'].items()], 'rounds': L['rounds'], 'tgt': L['tgt']}
+@data('d_kmap')
+def _(L): return {'ones': L['ones'], 'which': L['which']}
+@data('p_bst_fig')
+def _(L): return {'keys': L['keys'], 'which': L['which']}
+@data('c_pipe_fig')
+def _(L): return {'d': L['d'], 'lat': L['lat'], 'n': L['n']}
+@data('t_dfa')
+def _(L): return {'n': L['n'], 'trans': [[s, c, t] for (s, c), t in L['trans'].items()], 'acc': sorted(L['acc'])}
+@data('b_serial')
+def _(L): return {'seq': [[t, a, x] for t, a, x in L['seq']]}
+@data('o_sched')
+def _(L): return {'ps': L['ps'], 'algo': L['algo'], 'q': L['q']}
+@data('c_hazard')
+def _(L): return {'ins': [[d, s] for d, s in L['ins']]}
+@data('k_first_follow')
+def _(L): return {'G': L['G'], 'start': L['start'], 'X': L['X'], 'which': L['which']}
+@data('b_nf')
+def _(L): return {'R': L['R'], 'fds': L['fds']}
+@data('b_keys')
+def _(L): return {'R': L['R'], 'fds': L['fds'], 'which': L['which']}
+@data('o_banker')
+def _(L): return {'alloc': L['alloc'], 'mx': L['mx'], 'avail': L['avail']}
+@data('c_dm_hits')
+def _(L): return {'L': L['L'], 'seq': L['seq']}
+@data('n_lpm')
+def _(L): return {'table': [[str(n[0]), n[1]] for n in L['net']], 'dest': L['dest']}
