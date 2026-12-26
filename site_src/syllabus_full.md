@@ -16,7 +16,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 ---
 
-## Section 1 — Engineering Mathematics (PYQ avg ≈ 15 marks incl. discrete maths; unchanged from 2026)
+## Section 1 — Engineering Mathematics (PYQ avg ≈ 15.0 marks incl. discrete maths; unchanged from 2026)
 
 **Official text**
 - Discrete Mathematics: Propositional and first order logic. Sets, relations, functions, partial orders and lattices. Monoids, Groups. Graphs: connectivity, matching, colouring. Combinatorics: counting, recurrence relations, generating functions.
@@ -32,7 +32,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 | Probability & statistics | conditional probability, Bayes, expectation, variance, standard distributions, density functions, coin/dice/urn problems | 2.8 | 7 |
 | Sets, relations, functions, groups, lattices | equivalence/partial order, Hasse diagrams, lattices, one-to-one/onto, counting functions, monoids and groups | 2.4 | 7 |
 | Calculus | limits, continuity, differentiability, maxima/minima, mean value theorem, definite integrals | 1.6 | 8 |
-| Combinatorics & recurrences | counting, pigeonhole, recurrence relations, generating functions | 0.9 | 3 |
+| Combinatorics & recurrences | counting, pigeonhole, recurrence relations, generating functions | 1.0 | 4 |
 | Propositional & first-order logic | translating English to predicates, validity, equivalence | 0.8 | 5 |
 
 ---
@@ -51,7 +51,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 ---
 
-## Section 3 — Computer Organization and Architecture (PYQ avg ≈ 8.8 marks) — changed for 2027
+## Section 3 — Computer Organization and Architecture (PYQ avg ≈ 8.5 marks) — changed for 2027
 
 **Official text (2027)**: Instruction set and addressing modes. Design of arithmetic and logic unit (ALU). Design of control unit – hardwired and microprogrammed. Memory interfacing and hierarchy: performance, cache memory mapping. I/O interface (interrupt and DMA). Instruction pipelining, pipeline hazards.
 
@@ -61,7 +61,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 | Cache & memory hierarchy | direct/set-associative/fully associative mapping, tag/index/offset bits, hit ratio, AMAT, write policies, memory interfacing, TLB, byte-addressable layout | 4.0 | 7 |
 | Pipelining, hazards, CPU performance | stage delays, speedup, structural/data/control hazards, forwarding, stalls, CPI, execution time | 2.0 | 7 |
 | Instructions & addressing modes | instruction formats, opcode/register field sizing, addressing modes, ISA | 1.8 | 6 |
-| I/O | interrupts, DMA (burst, cycle stealing), disk timing | 0.9 | 5 |
+| I/O | interrupts, DMA (burst, cycle stealing), disk timing | 0.6 | 5 |
 | ALU / control unit | ALU design, **hardwired vs microprogrammed control** | 0.1 | 1 |
 
 ---
@@ -103,7 +103,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 | Topic | Checklist | PYQ avg | In n/8 |
 |---|---|---|---|
-| Regular languages, DFA/NFA, regex | DFA/NFA construction and minimisation, regex equivalence, counting states, epsilon-NFA | 2.8 | 8 |
+| Regular languages, DFA/NFA, regex | DFA/NFA construction and minimisation, regex equivalence, counting states, epsilon-NFA | 2.9 | 8 |
 | CFG & PDA | CFG design, ambiguity, Chomsky normal form, PDA/DPDA | 2.0 | 7 |
 | Pumping lemma & closure properties | closure of regular/CFL/decidable classes, non-regular and non-CFL proofs | 1.8 | 6 |
 | Turing machines & undecidability | decidable vs RE, reductions, Rice's theorem, halting problem | 0.8 | 3 |
@@ -153,18 +153,18 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 ---
 
-## Section 10 — Computer Networks (PYQ avg ≈ 8.1 marks) — changed for 2027
+## Section 10 — Computer Networks (PYQ avg ≈ 7.5 marks) — changed for 2027
 
 **Official text (2027)**: Principles of Layering; Basics of switching (circuit, packet and virtual circuit) and performance metrics; Data link layer: error detection, Medium Access Control, Ethernet; Distance vector and link state routing; IPv4 - Fragmentation, CIDR Notation, Network Address Translation; TCP- flow control and congestion control, socket API; DNS and HTTP.
 
 | Topic | Checklist | PYQ avg | In n/8 |
 |---|---|---|---|
-| IP (fragmentation, CIDR, NAT) | IPv4 addressing, subnetting, CIDR aggregation, forwarding-table lookup, fragmentation arithmetic, NAT header changes | 3.0 | 8 |
-| Transport (TCP) | handshake, sequence numbers, flow control, slow start/congestion avoidance, throughput, socket API | 1.9 | 7 |
+| IP (fragmentation, CIDR, NAT) | IPv4 addressing, subnetting, CIDR aggregation, forwarding-table lookup, fragmentation arithmetic, NAT header changes | 2.6 | 8 |
+| Transport (TCP) | handshake, sequence numbers, flow control, slow start/congestion avoidance, throughput, socket API | 1.8 | 7 |
 | Data link | CRC/checksum/parity, MAC (CSMA/CD), Ethernet, sliding window arithmetic | 1.8 | 6 |
 | Application (DNS, HTTP) | DNS resolution, HTTP request/response, persistent connections | 0.5 | 3 |
 | Routing | distance vector and link state | 0.5 | 3 |
-| Layering / switching / metrics | delays (transmission, propagation), throughput, packet vs circuit switching | 0.5 | 3 |
+| Layering / switching / metrics | delays (transmission, propagation), throughput, packet vs circuit switching | 0.4 | 2 |
 
 ---
 

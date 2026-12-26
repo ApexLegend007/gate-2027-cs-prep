@@ -349,14 +349,15 @@ P(id='cn-1', subject='Computer Networks', topic='IP addressing',
 P(id='cn-2', subject='Computer Networks', topic='subnetting',
   text='Into how many equal /27 subnets can a /24 network be divided?',
   answer=2 ** (27 - 24), solution='2^(27−24) = **8** subnets.', verify=lambda: 2 ** 3)
-P(id='cn-3', subject='Computer Networks', topic='stop-and-wait',
-  text='A link has bandwidth 1 Mbps and one-way propagation delay 20 ms. Frames are 1000 bits and acknowledgements are negligible. What is the link utilisation of Stop-and-Wait as a percentage (two decimal places)?',
-  answer=round(100 * 1 / (1 + 2 * 20), 2),
-  solution='Transmission time = 1000 / 10⁶ s = 1 ms. Utilisation = Tt / (Tt + 2Tp) = 1 / (1 + 40) = 1/41 = **2.44%**.',
-  verify=lambda: round(float(100 * Fraction(1, 41)), 2))
-P(id='cn-4', subject='Computer Networks', topic='sliding window',
-  text='With the same link (transmission time 1 ms, one-way propagation 20 ms), what is the smallest Go-Back-N window size that keeps the sender busy all the time?',
-  answer=1 + 2 * 20, solution='Window = 1 + 2·(Tp/Tt) = 1 + 2 × 20 = **41** frames.', verify=lambda: 1 + 2 * 20)
+P(id='cn-3', subject='Computer Networks', topic='TCP flow control',
+  text='A TCP connection has a receiver-advertised window of 64 KB (1 KB = 1024 bytes) and a round-trip time of 100 ms. Ignoring congestion and header overhead, what is the maximum throughput in Mbps (two decimal places)? (1 Mbps = 10⁶ bits per second)',
+  answer=round(65536 * 8 / 0.1 / 1e6, 2),
+  solution='At most one window of data can be sent per round trip: 65536 bytes × 8 = 524288 bits every 0.1 s, i.e. 5,242,880 bits/s = **5.24** Mbps.',
+  verify=lambda: round(65536 * 8 / 0.1 / 1e6, 2))
+P(id='cn-4', subject='Computer Networks', topic='TCP window size',
+  text='A path has bandwidth 1 Gbps and round-trip time 20 ms. What is the smallest window, in megabytes (1 MB = 10⁶ bytes), that lets one TCP sender keep the link fully busy?',
+  answer=2.5, solution='The window must cover the bandwidth-delay product: 10⁹ bits/s × 0.02 s = 2 × 10⁷ bits = 2.5 × 10⁶ bytes = **2.5** MB.',
+  verify=lambda: 1e9 * 0.02 / 8 / 1e6)
 P(id='cn-5', subject='Computer Networks', topic='TCP congestion control',
   text='A TCP sender starts slow start with cwnd = 1 MSS and ssthresh = 16 MSS. Assume no loss and that cwnd doubles every RTT. After how many RTTs does cwnd first reach 16 MSS?',
   answer=4, solution='cwnd: 1 → 2 → 4 → 8 → 16, which takes **4** RTTs.', verify=lambda: int(math.log2(16)))

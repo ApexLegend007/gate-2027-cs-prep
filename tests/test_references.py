@@ -39,6 +39,7 @@ CLAIMS = [
     ('2026-CS1', 10, 'dice'), ('2026-CS1', 23, 'minheap'), ('2026-CS1', 25, 'grammar'), ('2026-CS1', 38, 'physical address space'),
     ('2026-CS1', 40, 'binary search tree'), ('2026-CS1', 42, 'control flow graph'), ('2026-CS1', 48, 'minterm'), ('2026-CS1', 51, 'languages'),
     ('2026-CS1', 56, 'ISP'), ('2026-CS1', 62, 'preorder'),
+    ('2024-CS1', 54, 'hard disk'), ('2024-CS2', 23, 'MAC'), ('2025-CS1', 16, 'OSI'), ('2025-CS2', 16, 'ARP'), ('2025-CS2', 18, 'ICMP'), ('2026-CS2', 22, 'DHCP'),
     ('2026-CS2', 10, 'dice'), ('2026-CS2', 29, 'ambiguous'), ('2026-CS2', 33, 'subnet mask'), ('2026-CS2', 40, 'Boolean'),
     ('2026-CS2', 45, 'control flow graph'), ('2026-CS2', 47, 'finite automata'), ('2026-CS2', 52, 'direct mapped'), ('2026-CS2', 57, 'non-pipelined'),
 ]

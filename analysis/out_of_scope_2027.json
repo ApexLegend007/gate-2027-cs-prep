@@ -1,0 +1,50 @@
+[
+ {
+  "paper": "2024-CS1",
+  "q": 54,
+  "subject": "COA",
+  "marks": 2,
+  "type": "NAT",
+  "reason": "Secondary storage (hard-disk geometry) is no longer named in the 2027 Computer Organization syllabus"
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 23,
+  "subject": "CN",
+  "marks": 1,
+  "type": "MSQ",
+  "reason": "Depends on ARP and link-layer (MAC) addressing across a switch; ARP and Ethernet bridging were removed in 2027"
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 16,
+  "subject": "CN",
+  "marks": 1,
+  "type": "MCQ",
+  "reason": "OSI layer matching; the OSI and TCP/IP protocol stacks were replaced by \"Principles of Layering\" in 2027"
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 16,
+  "subject": "CN",
+  "marks": 1,
+  "type": "MCQ",
+  "reason": "Statement on ARP; ARP was removed in 2027"
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 18,
+  "subject": "CN",
+  "marks": 1,
+  "type": "MCQ",
+  "reason": "Needs ICMP, IGMP, OSPF and RIP as protocols above IP; ICMP and IP support protocols were removed in 2027"
+ },
+ {
+  "paper": "2026-CS2",
+  "q": 22,
+  "subject": "CN",
+  "marks": 1,
+  "type": "MCQ",
+  "reason": "Asks which of SMTP, FTP, DHCP, HTTP broadcasts; SMTP, FTP and DHCP were removed in 2027"
+ }
+]

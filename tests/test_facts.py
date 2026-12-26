@@ -8,6 +8,7 @@ Then asserts that every key fact written on the site has evidence in those docum
 
 Usage: python3 tests/test_facts.py        (needs: pip install pypdf)
 """
+import json
 import os
 import re
 import sys
@@ -171,6 +172,16 @@ def main():
     check('cs1' in ov and 'cs2' in ov and 'cs3' in ov and norm('6 february (forenoon)') in ov and norm('7 february (forenoon)') in ov, 'site: CS1/CS2/CS3 sessions and days stated')
     check('211,020' in sc and '259,922' in sc and norm('30 (general), 27 (obc-ncl/ews) and 20 (sc/st/pwd)') in sc, 'site: 2026 CS statistics and qualifying marks stated')
     check('soft copy' in ex and norm('aadhaar-uid (preferable)') in ex and 'digilocker' in ex, 'site: hard-copy admit card, FAQ photo-ID list and DigiLocker notice stated')
+
+
+    # ---- questions on topics removed in 2027 must not appear in the question lists or statistics
+    out = json.load(open(os.path.join(ROOT, 'analysis', 'out_of_scope_2027.json')))
+    for rel in ('practice/repeats.html', 'practice/figures.html', 'practice/types.html', 'practice/patterns.html', 'learn/16-data-link-tcp.html'):
+        txt = page_text(rel)
+        hits = [f"{r['paper'].replace('-', ' ')} Q{r['q']}" for r in out if re.search(r"\b" + re.escape(r['paper'].replace('-', ' ')) + r" Q" + str(r['q']) + r"\b", txt)]
+        check(not hits, f'{rel} does not cite questions on topics removed in 2027', str(hits))
+    skip = norm(page_text('practice/papers.html'))
+    check(all(f"q{r['q']}" in skip for r in out) and 'questions to skip' in skip, 'papers page lists every excluded question')
 
     print(f'\n{sum(results)} passed, {len(results) - sum(results)} failed, {len(results)} checks')
     sys.exit(0 if all(results) else 1)

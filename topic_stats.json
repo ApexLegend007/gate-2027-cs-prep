@@ -111,7 +111,7 @@
  },
  "COA": {
   "I/O (interrupt, DMA, disk)": {
-   "avg_marks": 0.875,
+   "avg_marks": 0.625,
    "papers_present": 5
   },
   "Cache & memory hierarchy": {
@@ -219,7 +219,7 @@
    "papers_present": 3
   },
   "IP (fragmentation, CIDR, NAT)": {
-   "avg_marks": 3.0,
+   "avg_marks": 2.625,
    "papers_present": 8
   },
   "Routing (DV/LS)": {
@@ -227,12 +227,12 @@
    "papers_present": 3
   },
   "Transport (TCP flow/congestion, sockets)": {
-   "avg_marks": 1.875,
+   "avg_marks": 1.75,
    "papers_present": 7
   },
   "Layering/switching/metrics": {
-   "avg_marks": 0.5,
-   "papers_present": 3
+   "avg_marks": 0.375,
+   "papers_present": 2
   }
  }
 }

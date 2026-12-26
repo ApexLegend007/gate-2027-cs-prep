@@ -1,7 +1,7 @@
 <!-- short: IPv4 and CIDR -->
 <!-- subject: Computer Networks -->
 <!-- subjectslug: networks -->
-<!-- weight: about 3 marks per paper, appeared in all 8 past papers -->
+<!-- weight: about 2.6 marks per paper, appeared in all 8 past papers -->
 # IPv4 addresses, CIDR, forwarding and fragmentation
 
 **Why it matters:** IP addressing questions appeared in every paper from 2022 to 2026, and the 2027 syllabus keeps IPv4 fragmentation, CIDR and NAT. (ARP, DHCP and ICMP were removed in 2027, so skip them.)

@@ -38,6 +38,25 @@ def segment(text):
     return {q: re.sub(r'\s+', ' ', b).strip() for q, b in best.items() if len(re.sub(r'\s+', ' ', b).strip()) > 40}
 
 
+def segment_labelled(text, pattern, offset_on_restart=0):
+    """Layouts such as 'Question Number : 9' (2015, 2017) and 'Q.No. 9' (2020). Returns a list of sessions
+    (one dict question -> text each): the numbering restarting means a new session (2015 has three) or, when
+    offset_on_restart is set, a new section whose numbers continue after the previous one (2020: GA then CS)."""
+    ms = list(re.finditer(pattern, text))
+    sessions, cur, last = [], {}, 0
+    for i, m in enumerate(ms):
+        q = int(m.group(1))
+        body = re.sub(r'\s+', ' ', text[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(text)]).strip()
+        if q <= last and last > 0 and offset_on_restart == 0:
+            sessions.append(cur); cur = {}
+        if q <= last and offset_on_restart:
+            q += offset_on_restart
+        last = q if offset_on_restart else q
+        if len(body) > 40 and q not in cur: cur[q] = body
+    sessions.append(cur)
+    return [x for x in sessions if len(x) >= 40]
+
+
 def toks(s):
     s = re.sub(r'\d+', '#', s.lower())
     w = [x for x in re.findall(r'[a-z#]+', s) if x not in STOP and len(x) > 1]
@@ -49,6 +68,20 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, 'work', 'ocr', '*.json'))):
         name = re.sub(r'_CS(\d?)$', lambda m: '-CS' + m.group(1) if m.group(1) else '', os.path.basename(f)[:-5])
         text = '\n'.join(p['text'] for p in json.load(open(f, encoding='utf-8')))
+        stem = os.path.basename(f)[:-5]
+        if stem in ('2015_CS', '2017_CS1', '2017_CS2'):
+            sess = segment_labelled(text, r'Question Number\s*:\s*(\d+)')
+            names = [f'{name}-S{k + 1}' for k in range(len(sess))] if len(sess) > 1 else [name]
+            for nm, seg in zip(names, sess):
+                for q, t in seg.items(): qs[(nm, q)] = t
+            print('read', stem, 'as', len(sess), 'session(s):', [len(x) for x in sess])
+            continue
+        if stem == '2020_CS':
+            sess = segment_labelled(text, r'Q\.No\.\s*(\d+)', offset_on_restart=10)
+            for seg in sess:
+                for q, t in seg.items(): qs[(name, q)] = t
+            print('read 2020 as', [len(x) for x in sess])
+            continue
         seg = segment(text)
         if name == '2023':
             # In the 2023 PDF the "Q.n" label of each CS question is printed after its text, so the split above is one too low

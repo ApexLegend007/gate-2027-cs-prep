@@ -6,20 +6,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 K = json.load(open(os.path.join(ROOT, 'analysis', 'answer_keys.json')))
 Q = json.load(open(os.path.join(ROOT, 'text', 'questions.json')))
 G = {'Eng.Math': 'Maths', 'Disc.Math': 'Maths'}
+OUT = json.load(open(os.path.join(ROOT, 'analysis', 'out_of_scope_2027.json')))
+OUTSET = {(r['paper'], r['q']) for r in OUT}
 NAMES = {'Maths': 'Engineering & discrete maths', 'Digital Logic': 'Digital Logic', 'COA': 'Computer Organization', 'PDS': 'Programming & Data Structures',
          'Algorithms': 'Algorithms', 'TOC': 'Theory of Computation', 'Compiler': 'Compiler Design', 'OS': 'Operating System', 'DBMS': 'Databases', 'CN': 'Computer Networks'}
 papers = list(K)
 per_paper = {}
 for p, rows in K.items():
     c = defaultdict(lambda: [0, 0])
-    for r in rows.values():
+    for q_, r in rows.items():
+        if (p, int(q_)) in OUTSET: continue
         c[r['type']][0] += 1; c[r['type']][1] += r['marks']
     per_paper[p] = c
 sub = defaultdict(lambda: defaultdict(lambda: [0, 0])); top = defaultdict(lambda: defaultdict(lambda: [0, 0]))
 for p, rows in K.items():
     meta = {x['q']: x for x in Q[p]}
     for q, r in rows.items():
-        if r['section'] == 'GA': continue
+        if r['section'] == 'GA' or (p, int(q)) in OUTSET: continue
         x = meta[int(q)]; s = G.get(x['subj'], x['subj'])
         sub[s][r['type']][0] += 1; sub[s][r['type']][1] += r['marks']
         top[(s, x.get('topic'))][r['type']][0] += 1; top[(s, x.get('topic'))][r['type']][1] += r['marks']
@@ -30,7 +33,8 @@ subject_marks = sum(v[1] for v in tot.values())
 msq = Counter(); letters = Counter(); per_paper_a = {}; nat_dec = nat_rng = 0; nat_n = 0
 for p, rows in K.items():
     lc = Counter()
-    for r in rows.values():
+    for q_, r in rows.items():
+        if (p, int(q_)) in OUTSET: continue
         if r['type'] == 'MSQ': msq[len(re.findall('[A-D]', r['key'].split(' or ')[0]))] += 1
         if r['type'] == 'MCQ' and re.fullmatch('[A-D]', r['key']): letters[r['key']] += 1; lc[r['key']] += 1
         if r['type'] == 'NAT':
@@ -51,7 +55,7 @@ L.append('## Per paper (questions / marks)\n')
 L.append('| Paper | MCQ | MSQ | NAT | MSQ + NAT marks (of 100) |\n|---|---|---|---|---|')
 for p in papers:
     c = per_paper[p]; L.append(f'| {p} | {c["MCQ"][0]} / {c["MCQ"][1]} | {c["MSQ"][0]} / {c["MSQ"][1]} | {c["NAT"][0]} / {c["NAT"][1]} | {c["MSQ"][1] + c["NAT"][1]} |')
-L.append('\nMCQ includes the 10 General Aptitude questions (15 marks) in every paper.\n')
+L.append('\nMCQ includes the 10 General Aptitude questions (15 marks) in every paper. Questions on topics removed from the 2027 syllabus are not counted (see [questions to skip](papers.html)), so a row can be a little under 100.\n')
 L.append('## By subject (8 papers combined: questions / marks)\n')
 L.append('| Subject | MCQ | MSQ | NAT | Share of marks with no negative marking |\n|---|---|---|---|---|')
 for s, d in sorted(sub.items(), key=lambda kv: -(kv[1]['MSQ'][1] + kv[1]['NAT'][1]) / sum(v[1] for v in kv[1].values())):

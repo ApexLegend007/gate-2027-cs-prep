@@ -78,18 +78,19 @@ SHORT = {'aptitude': 'Aptitude', 'maths': 'Maths', 'digital-logic': 'Digital Log
          'toc': 'Theory of Comp.', 'compiler': 'Compilers', 'os': 'OS', 'databases': 'Databases', 'networks': 'Networks'}
 
 # slug -> (average marks per paper 2022-26, status chip class, status label)
+_AV = json.load(open(os.path.join(ROOT, 'analysis', 'subject_avgs.json')))
 SUBJECT_META = {
-    'aptitude': ('15', 'same', 'Unchanged'),
-    'maths': ('≈15', 'same', 'Unchanged'),
-    'digital-logic': ('7.1', 'reword', 'Reworded'),
-    'coa': ('8.8', 'changed', 'Changed for 2027'),
-    'pds': ('10.6', 'same', 'Unchanged'),
-    'algorithms': ('7.1', 'same', 'Unchanged'),
-    'toc': ('7.4', 'same', 'Unchanged'),
-    'compiler': ('5.9', 'same', 'Unchanged'),
-    'os': ('7.9', 'same', 'Unchanged'),
-    'databases': ('7.1', 'same', 'Unchanged'),
-    'networks': ('8.1', 'changed', 'Changed for 2027'),
+    'aptitude': (_AV['aptitude'], 'same', 'Unchanged'),
+    'maths': (_AV['maths'], 'same', 'Unchanged'),
+    'digital-logic': (_AV['digital-logic'], 'reword', 'Reworded'),
+    'coa': (_AV['coa'], 'changed', 'Changed for 2027'),
+    'pds': (_AV['pds'], 'same', 'Unchanged'),
+    'algorithms': (_AV['algorithms'], 'same', 'Unchanged'),
+    'toc': (_AV['toc'], 'same', 'Unchanged'),
+    'compiler': (_AV['compiler'], 'same', 'Unchanged'),
+    'os': (_AV['os'], 'same', 'Unchanged'),
+    'databases': (_AV['databases'], 'same', 'Unchanged'),
+    'networks': (_AV['networks'], 'changed', 'Changed for 2027'),
 }
 
 TEMPLATE = """<!doctype html>

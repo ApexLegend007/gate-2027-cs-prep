@@ -1,12 +1,14 @@
 <!-- short: Data link and TCP -->
 <!-- subject: Computer Networks -->
 <!-- subjectslug: networks -->
-<!-- weight: data link about 1.8 and TCP about 1.9 marks per paper, in 6 and 7 of 8 past papers -->
+<!-- weight: data link about 1.8 and TCP about 1.8 marks per paper, in 6 and 7 of 8 past papers -->
 # Data link and TCP: windows, errors and congestion
 
 **Why it matters:** data-link topics (error detection, MAC, Ethernet, sliding windows) appeared in 6 of the 8 papers and TCP in 7. The 2027 syllabus lists "error detection, Medium Access Control, Ethernet" and "TCP: flow control and congestion control". (UDP, framing and bridging were removed.)
 
 ## 1. Stop-and-Wait and sliding window
+> **Scope note.** The 2027 syllabus names flow control only for **TCP**; Stop-and-Wait, Go-Back-N and Selective Repeat at the data-link layer are not named. The window arithmetic below is the same one TCP flow control uses, so learn it, but give TCP windows priority.
+
 Let Tt be the time to transmit one frame and Tp the one-way propagation delay. Define a = Tp / Tt.
 - **Stop-and-Wait utilisation** = Tt / (Tt + 2Tp) = 1 / (1 + 2a).
 - A sender with window W frames has utilisation min(1, W / (1 + 2a)). To keep the link busy you need **W = 1 + 2a**.

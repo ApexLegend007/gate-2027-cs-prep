@@ -4,7 +4,7 @@ Past papers are the best guide to the style of GATE questions, but the exact que
 
 ## 1. Before you start
 - Finish a subject first. Then solve only that subject's questions from the last 5 to 8 papers.
-- Use the [syllabus page](../syllabus/index.html) to skip questions on topics removed in 2027 (UDP, ARP, DHCP, ICMP, SMTP, FTP).
+- Skip questions on topics removed in 2027 (UDP, ARP, DHCP, ICMP, SMTP, FTP, OSI layers). The six affected questions from 2022–2026 are listed on the [official papers page](papers.html) and are not counted anywhere on this site.
 
 ## 2. Topic-wise pass
 - Solve 10 to 15 questions per topic with the answer key closed.

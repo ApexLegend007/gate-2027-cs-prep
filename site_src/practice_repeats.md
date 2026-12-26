@@ -66,7 +66,7 @@ These lists come from reading the questions in the 8 recent papers.
 - Forwarding-table lookup: 2022 Q55, 2023 Q65, 2024 CS1 Q58, 2025 CS1 Q40.
 - Fragmentation arithmetic: 2024 CS1 Q65, 2025 CS1 Q57, 2025 CS2 Q23 (a UDP payload over Ethernet frames of 1500 bytes: count the fragments and the size of the last one); statements about fragmentation: 2024 CS2 Q28.
 - CIDR: a prefix for an address range (2024 CS2 Q38), an ISP block assigned to a client (2026 CS1 Q56), hosts from a subnet mask (2026 CS2 Q33).
-- Header fields: which change at a NAT box (2024 CS1 Q31), which change at every router (2024 CS2 Q32), the protocol field (2025 CS2 Q18).
+- Header fields: which change at a NAT box (2024 CS1 Q31), which change at every router (2024 CS2 Q32).
 
 **Regular languages and automata (every paper)**
 - DFA to regular expression (2022 Q12; 2024 CS2 Q22); NFA with epsilon moves to a regular expression (2024 CS2 Q41); properties of a DFA (2024 CS1 Q50; 2025 CS1 Q50); counting strings or states (2024 CS1 Q61; 2024 CS2 Q62; 2025 CS1 Q30; 2025 CS2 Q60); NFA-to-DFA state bounds (2025 CS1 Q28; 2026 CS1 Q26); a language by constraint such as "no three consecutive" (2023 Q63); a lexical token as a regular expression (2023 Q19); equivalence of two DFAs (2026 CS2 Q47).
