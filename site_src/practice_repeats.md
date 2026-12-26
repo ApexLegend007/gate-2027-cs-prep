@@ -3,15 +3,27 @@
 **Short answer:** an exact question almost never comes back, but **the same idea comes back again and again in a new costume**: new numbers, a new figure, a different question type (MCQ, MSQ or NAT), or a flipped ask. Learning the *template* is worth more than memorising answers.
 
 ## What I did (and what I could not do)
-- I compared **every question with every other question** using text similarity, across **20 papers** (2007 to 2014, 2016, 2018, 2019, 2021, and 2022 to 2026 with the two sessions of 2024, 2025 and 2026 counted as separate papers): about 1,240 questions.
+- I compared **every question with every other question** using text similarity, across **26 papers and sessions** (every year from 2007 to 2021 that I could read, including the three sessions of 2015 and the two of 2017, plus 2022 to 2026 with the two sessions of 2024, 2025 and 2026 counted separately): about 1,590 questions.
 - For every strong match I **read both questions** before calling it a repeat. The match list (paper and question numbers only) is in the [GitHub repo](https://github.com/ApexLegend007/gate-2027-cs-prep/blob/main/analysis/similar_question_pairs.csv).
-- **Not covered:** 2015, 2017 (CS1 and CS2) and 2020, because the scans were too poorly read to split into questions. OCR errors also lower similarity scores, so everything below is a **lower bound**. Questions that depend on a figure can be missed.
-- I do not know how the several *sets* of a single day in older years related to each other: the official archive gives one file per year, so I make no claim about sets.
+- **Partly covered:** the 2017 scans yielded only about 48 of 65 questions per session and 2020 yielded 61 of 65, because of poor OCR. OCR errors also lower similarity scores, so everything below is a **lower bound**. Questions that depend on a figure can be missed.
 
 ## The numbers
-- Only **16 pairs** out of about 1,240 questions reach a similarity of 0.5, and only **6** reach 0.6, so near-identical questions are rare.
+- Only **31 pairs** out of about 1,590 questions reach a text similarity of 0.5, and only **8** reach 0.6, so near-identical questions are rare.
 - The one **fully identical** pair I found: the same two transaction schedules appear in **2007 Q64 and 2021 Q32**, 14 years apart (both ask which are conflict serializable). The same family (a few schedules, which are conflict serializable) also appears in **2009 Q43**.
 - Everything else is a variation. The next sections show the kinds.
+
+## Do different sessions of one year share questions?
+No, almost never. For every pair of sessions of the same year that I could read, I counted how many questions of one session have a counterpart in the other:
+
+| Year and sessions | Questions compared | Counterpart at similarity ≥ 0.6 (same template) | At ≥ 0.5 |
+|---|---|---|---|
+| 2015 (three sessions) | 63 to 64 each | 0 for every pair | 1 for every pair |
+| 2017 CS1 and CS2 | 48 each (poor scans) | 0 | 0 |
+| 2024 CS1 and CS2 | 65 each | 0 | 1 |
+| 2025 CS1 and CS2 | 65 each | 0 | 0 |
+| 2026 CS1 and CS2 | 65 each | 1 (a General Aptitude dice question) | 2 |
+
+So the sessions are **independent papers on the same syllabus**. What they share is topics, not questions, which matches the "same idea in both sessions" examples below. The 2015 and 2017 rows rest on noisy scans and are lower bounds; the 2024 to 2026 rows come from clean text. (2015 and 2017 were fully measured by `pipeline/session_overlap.py`.)
 
 ## Type 1: same template, new numbers
 | What is asked | Where it appeared |

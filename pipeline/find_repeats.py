@@ -47,11 +47,11 @@ def segment_labelled(text, pattern, offset_on_restart=0):
     for i, m in enumerate(ms):
         q = int(m.group(1))
         body = re.sub(r'\s+', ' ', text[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(text)]).strip()
-        if q <= last and last > 0 and offset_on_restart == 0:
+        if q < last - 20 and last > 0 and offset_on_restart == 0:      # a big drop means a new session (small swaps are OCR/layout noise)
             sessions.append(cur); cur = {}
         if q <= last and offset_on_restart:
             q += offset_on_restart
-        last = q if offset_on_restart else q
+        last = q
         if len(body) > 40 and q not in cur: cur[q] = body
     sessions.append(cur)
     return [x for x in sessions if len(x) >= 40]
@@ -63,7 +63,7 @@ def toks(s):
     return w + [a + '_' + b for a, b in zip(w, w[1:])]
 
 
-def main():
+def load_corpus():
     qs = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'work', 'ocr', '*.json'))):
         name = re.sub(r'_CS(\d?)$', lambda m: '-CS' + m.group(1) if m.group(1) else '', os.path.basename(f)[:-5])
@@ -92,6 +92,10 @@ def main():
             continue
         for q, t in seg.items():
             qs[(name, q)] = t
+    return qs
+
+
+def similarity(qs):
     keys = sorted(qs)
     docs = [Counter(toks(qs[k])) for k in keys]
     df = Counter(t for d in docs for t in d)
@@ -102,7 +106,13 @@ def main():
         for t, c in d.items():
             m[i, vocab[t]] = (1 + math.log(c)) * math.log(n / df[t])
     m /= np.linalg.norm(m, axis=1, keepdims=True) + 1e-9
-    s = m @ m.T
+    return keys, m @ m.T
+
+
+def main():
+    qs = load_corpus()
+    keys, s = similarity(qs)
+    n = len(keys)
     rows = [(keys[i][0], keys[i][1], keys[j][0], keys[j][1], round(float(s[i, j]), 3))
             for i in range(n) for j in range(i + 1, n) if keys[i][0] != keys[j][0] and s[i, j] >= THRESH]
     rows.sort(key=lambda r: -r[4])

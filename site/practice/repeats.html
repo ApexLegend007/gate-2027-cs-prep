@@ -36,17 +36,61 @@
 <p><strong>Short answer:</strong> an exact question almost never comes back, but <strong>the same idea comes back again and again in a new costume</strong>: new numbers, a new figure, a different question type (MCQ, MSQ or NAT), or a flipped ask. Learning the <em>template</em> is worth more than memorising answers.</p>
 <h2>What I did (and what I could not do)</h2>
 <ul>
-<li>I compared <strong>every question with every other question</strong> using text similarity, across <strong>20 papers</strong> (2007 to 2014, 2016, 2018, 2019, 2021, and 2022 to 2026 with the two sessions of 2024, 2025 and 2026 counted as separate papers): about 1,240 questions.</li>
+<li>I compared <strong>every question with every other question</strong> using text similarity, across <strong>26 papers and sessions</strong> (every year from 2007 to 2021 that I could read, including the three sessions of 2015 and the two of 2017, plus 2022 to 2026 with the two sessions of 2024, 2025 and 2026 counted separately): about 1,590 questions.</li>
 <li>For every strong match I <strong>read both questions</strong> before calling it a repeat. The match list (paper and question numbers only) is in the <a href="https://github.com/ApexLegend007/gate-2027-cs-prep/blob/main/analysis/similar_question_pairs.csv">GitHub repo</a>.</li>
-<li><strong>Not covered:</strong> 2015, 2017 (CS1 and CS2) and 2020, because the scans were too poorly read to split into questions. OCR errors also lower similarity scores, so everything below is a <strong>lower bound</strong>. Questions that depend on a figure can be missed.</li>
-<li>I do not know how the several <em>sets</em> of a single day in older years related to each other: the official archive gives one file per year, so I make no claim about sets.</li>
+<li><strong>Partly covered:</strong> the 2017 scans yielded only about 48 of 65 questions per session and 2020 yielded 61 of 65, because of poor OCR. OCR errors also lower similarity scores, so everything below is a <strong>lower bound</strong>. Questions that depend on a figure can be missed.</li>
 </ul>
 <h2>The numbers</h2>
 <ul>
-<li>Only <strong>16 pairs</strong> out of about 1,240 questions reach a similarity of 0.5, and only <strong>6</strong> reach 0.6, so near-identical questions are rare.</li>
+<li>Only <strong>31 pairs</strong> out of about 1,590 questions reach a text similarity of 0.5, and only <strong>8</strong> reach 0.6, so near-identical questions are rare.</li>
 <li>The one <strong>fully identical</strong> pair I found: the same two transaction schedules appear in <strong>2007 Q64 and 2021 Q32</strong>, 14 years apart (both ask which are conflict serializable). The same family (a few schedules, which are conflict serializable) also appears in <strong>2009 Q43</strong>.</li>
 <li>Everything else is a variation. The next sections show the kinds.</li>
 </ul>
+<h2>Do different sessions of one year share questions?</h2>
+<p>No, almost never. For every pair of sessions of the same year that I could read, I counted how many questions of one session have a counterpart in the other:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Year and sessions</th>
+<th>Questions compared</th>
+<th>Counterpart at similarity ≥ 0.6 (same template)</th>
+<th>At ≥ 0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015 (three sessions)</td>
+<td>63 to 64 each</td>
+<td>0 for every pair</td>
+<td>1 for every pair</td>
+</tr>
+<tr>
+<td>2017 CS1 and CS2</td>
+<td>48 each (poor scans)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2024 CS1 and CS2</td>
+<td>65 each</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2025 CS1 and CS2</td>
+<td>65 each</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2026 CS1 and CS2</td>
+<td>65 each</td>
+<td>1 (a General Aptitude dice question)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the sessions are <strong>independent papers on the same syllabus</strong>. What they share is topics, not questions, which matches the "same idea in both sessions" examples below. The 2015 and 2017 rows rest on noisy scans and are lower bounds; the 2024 to 2026 rows come from clean text. (2015 and 2017 were fully measured by <code>pipeline/session_overlap.py</code>.)</p>
 <h2>Type 1: same template, new numbers</h2>
 <div class="tablewrap"><table>
 <thead>

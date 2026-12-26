@@ -26,6 +26,6 @@ Past papers are the best guide to the style of GATE questions, but the exact que
 - Keep a one-page "mistake list" per subject.
 
 ## 6. Same-year sessions
-In 2024, 2025 and 2026 the CS paper was held in two sessions (CS1 and CS2) with different questions on the same syllabus. Solving both sessions of a year is a good way to see how one topic gets asked in different ways. (Some earlier years had several *sets*; I have not verified how those sets related to each other, so I make no claim about them.)
+In 2024, 2025 and 2026 the CS paper was held in two sessions (CS1 and CS2) with different questions on the same syllabus. Solving both sessions of a year is a good way to see how one topic gets asked in different ways. I compared sessions of the same year (2015, 2017, 2024, 2025, 2026): they share almost no questions, only topics, so solving one session does not give you the other's questions.
 
 See [repeated questions](repeats.html) for how templates come back, [patterns](patterns.html) for the topic frequencies and [official papers](papers.html) for the files.
