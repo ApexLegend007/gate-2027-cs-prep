@@ -50,6 +50,10 @@ def main():
         name = re.sub(r'_CS(\d?)$', lambda m: '-CS' + m.group(1) if m.group(1) else '', os.path.basename(f)[:-5])
         text = '\n'.join(p['text'] for p in json.load(open(f, encoding='utf-8')))
         seg = segment(text)
+        if name == '2023':
+            # In the 2023 PDF the "Q.n" label of each CS question is printed after its text, so the split above is one too low
+            # (and official Q11 is attached to Q10). Renumber CS questions 11..64 -> 12..65; official Q11 is dropped here.
+            seg = {(q + 1 if q >= 11 else q): t for q, t in seg.items() if q <= 64}
         if len(seg) < 40:
             print('skipped', name, '(only', len(seg), 'questions found)')
             continue

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure and table questions: what the diagrams are and how to read them · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Figure and table questions: what the diagrams are and how to read them">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Figure and table questions: what the diagrams are and how to read them · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Figure and table questions: what the diagrams are and how to read them">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html" aria-current="page">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../practice/papers.html">Official papers</a><a href="../practice/how-to.html">How to use past papers</a><a href="../practice/repeats.html">Repeated questions</a><a href="../practice/types.html">MCQ, MSQ, NAT</a><a href="../practice/numericals.html">Numerical practice</a><a href="../practice/figures.html" aria-current="page">Figure questions</a><a href="../practice/timer.html">Mock timer</a><a href="../practice/patterns.html">Patterns in 2022–2026</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../practice/papers.html">Practice</a> › <span>Figure and table questions: what the diagrams are and how to read them</span></nav>
+<article class="prose">
+<h1>Figure and table questions: what the diagrams are and how to read them</h1>
+<p>Some GATE questions cannot be answered without reading a <strong>diagram or a table</strong>: a circuit, an automaton, a graph, a control-flow graph, a routing table. I went through the eight official papers from 2022 to 2026 and looked at the question pages. I confirmed <strong>49 figure or table questions worth 87 marks</strong> (out of 800 marks in eight papers). This site does not reproduce the figures; open the <a href="papers.html">official papers</a> to see them.</p>
+<blockquote>
+<p><strong>How complete is this?</strong> The list was built by looking at question pages that automatic checks flagged (pictures, vector drawings, words like "shown" or "figure"). I know the automatic detector missed some figures, so the true number is a little higher. Plain data tables (database tables, routing tables, state tables) are included because they are read the same way as a figure.</p>
+</blockquote>
+<h2>What the figures are</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Questions</th>
+<th>Marks</th>
+<th>Where (paper and question)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data table</td>
+<td>10</td>
+<td>20</td>
+<td>2022 Q55, 2022 Q56, 2023 Q61, 2023 Q65, 2024-CS1 Q58, 2025-CS1 Q40, 2025-CS1 Q55, 2025-CS1 Q59, 2025-CS2 Q53, 2026-CS1 Q37</td>
+</tr>
+<tr>
+<td>logic circuit</td>
+<td>9</td>
+<td>15</td>
+<td>2023 Q21, 2023 Q43, 2023 Q44, 2024-CS1 Q28, 2024-CS1 Q64, 2024-CS2 Q50, 2025-CS1 Q60, 2025-CS2 Q31, 2026-CS2 Q59</td>
+</tr>
+<tr>
+<td>automaton diagram</td>
+<td>8</td>
+<td>12</td>
+<td>2022 Q12, 2023 Q14, 2023 Q19, 2024-CS1 Q50, 2024-CS2 Q22, 2024-CS2 Q41, 2025-CS1 Q50, 2026-CS2 Q47</td>
+</tr>
+<tr>
+<td>block diagram</td>
+<td>5</td>
+<td>9</td>
+<td>2022 Q40, 2023 Q42, 2023 Q62, 2025-CS1 Q27, 2025-CS1 Q53</td>
+</tr>
+<tr>
+<td>graph drawing</td>
+<td>4</td>
+<td>8</td>
+<td>2022 Q50, 2024-CS2 Q59, 2024-CS2 Q60, 2025-CS1 Q64</td>
+</tr>
+<tr>
+<td>control-flow graph</td>
+<td>3</td>
+<td>6</td>
+<td>2023 Q37, 2026-CS1 Q42, 2026-CS2 Q45</td>
+</tr>
+<tr>
+<td>tree drawing</td>
+<td>3</td>
+<td>5</td>
+<td>2023 Q47, 2025-CS1 Q21, 2025-CS2 Q59</td>
+</tr>
+<tr>
+<td>network diagram</td>
+<td>2</td>
+<td>3</td>
+<td>2022 Q22, 2025-CS1 Q57</td>
+</tr>
+<tr>
+<td>state diagram</td>
+<td>2</td>
+<td>4</td>
+<td>2022 Q62, 2024-CS2 Q48</td>
+</tr>
+<tr>
+<td>ER diagram</td>
+<td>1</td>
+<td>1</td>
+<td>2024-CS1 Q20</td>
+</tr>
+<tr>
+<td>linked-list drawing</td>
+<td>1</td>
+<td>2</td>
+<td>2025-CS1 Q62</td>
+</tr>
+<tr>
+<td>Karnaugh map</td>
+<td>1</td>
+<td>2</td>
+<td>2025-CS2 Q43</td>
+</tr>
+</tbody>
+</table></div>
+<h2>By subject</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Figure or table questions</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Logic</td>
+<td>13</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Theory of Computation</td>
+<td>7</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Databases</td>
+<td>7</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Computer Networks</td>
+<td>6</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Programming &amp; Data Structures</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Compiler Design</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Computer Organization</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Algorithms</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Maths</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>By question type: 18 MCQ, 13 MSQ and 18 NAT. So figure questions are <strong>not</strong> only multiple-choice: 63% of them are MSQ or NAT, which have no negative marking.</p>
+<h2>Per paper</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Count</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>7</td>
+<td>Q12 automaton diagram, Q22 network diagram, Q40 block diagram, Q50 graph drawing, Q55 data table, Q56 data table, Q62 state diagram (queues)</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>11</td>
+<td>Q14 automaton diagram, Q19 automaton diagram, Q21 logic circuit, Q37 control-flow graph, Q42 block diagram, Q43 logic circuit, Q44 logic circuit, Q47 tree drawing, Q61 data table, Q62 block diagram, Q65 data table</td>
+</tr>
+<tr>
+<td>2024-CS1</td>
+<td>5</td>
+<td>Q20 ER diagram, Q28 logic circuit, Q50 automaton diagram, Q58 data table, Q64 logic circuit</td>
+</tr>
+<tr>
+<td>2024-CS2</td>
+<td>6</td>
+<td>Q22 automaton diagram, Q41 automaton diagram, Q48 state diagram (stacks), Q50 logic circuit, Q59 graph drawing, Q60 graph drawing</td>
+</tr>
+<tr>
+<td>2025-CS1</td>
+<td>11</td>
+<td>Q21 tree drawing (B+ tree), Q27 block diagram, Q40 data table, Q50 automaton diagram, Q53 block diagram, Q55 data table, Q57 network diagram, Q59 data table, Q60 logic circuit, Q62 linked-list drawing, Q64 graph drawing</td>
+</tr>
+<tr>
+<td>2025-CS2</td>
+<td>4</td>
+<td>Q31 logic circuit, Q43 Karnaugh map, Q53 data table, Q59 tree drawing</td>
+</tr>
+<tr>
+<td>2026-CS1</td>
+<td>2</td>
+<td>Q37 data table, Q42 control-flow graph</td>
+</tr>
+<tr>
+<td>2026-CS2</td>
+<td>3</td>
+<td>Q45 control-flow graph, Q47 automaton diagram, Q59 logic circuit</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 2026 papers had the fewest confirmed figure questions (2 and 3), the 2023 and 2025 CS1 papers the most (11 each). Do not read a trend into eight papers.</p>
+<h2>How to read each kind of figure</h2>
+<ul>
+<li><strong>Logic circuits.</strong> Give every gate output a name and write its expression, working from the inputs to the output. Mark each NOT bubble. For multiplexers, write which input is passed for each select value. For a <strong>sequential</strong> circuit write the next-state equations first, then trace the sequence of states from the stated start state. If the question mentions propagation delays or glitches, draw the waveform for the input change. Lesson: <a href="../learn/05-number-representation.html">Number representation and K-maps</a>.</li>
+<li><strong>Automaton diagrams (DFA/NFA).</strong> Turn the picture into a table: one row per state, one column per symbol. Mark the start state (arrow) and accepting states (double circle). Then do what the question asks: test sample strings, build the language description, or find equivalent states. Lesson: <a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a>.</li>
+<li><strong>Data tables (database, routing, state tables).</strong> Copy the table to your rough sheet in your own order. For a routing or forwarding table, convert each prefix to its address range and apply <strong>longest prefix match</strong>. For SQL, evaluate the query row by row (join first, then WHERE, then GROUP BY). For an FSM table, list the output for each state and look for states with identical rows. Lesson: <a href="../learn/11-ipv4-cidr.html">IPv4 and CIDR</a>, <a href="../learn/10-sql-normal-forms.html">SQL and normal forms</a>.</li>
+<li><strong>Block diagrams (memory, data path, systems).</strong> Follow the address and data paths. Write down the widths in bits on each line, and compute sizes from them. For a decoder driving chip selects, list which address pattern enables which block. Lesson: <a href="../learn/06-cache-memory.html">Cache memory</a>.</li>
+<li><strong>Graph drawings.</strong> Write the adjacency list and the degree of every vertex. For colouring, matching, spanning-tree or shortest-path questions, work on the list instead of the picture. Check for odd cycles (colouring) and for edges with equal weights (several minimum spanning trees). Lesson: <a href="../learn/04-graph-theory.html">Graph theory</a>, <a href="../learn/08-algorithms.html">Algorithms</a>.</li>
+<li><strong>Control-flow graphs.</strong> For each basic block write the variables it <strong>uses</strong> before defining and the variables it <strong>defines</strong>. Liveness runs <strong>backwards</strong> (live-out of a block is the union of live-in of its successors). Common subexpressions run <strong>forwards</strong>. Lesson: <a href="../learn/13-parsing-first-follow.html">Parsing and compilers</a>.</li>
+<li><strong>Tree drawings.</strong> For B+ trees write the maximum keys per node and apply the split rule, then redraw. For binary trees write the traversal orders. For BFS or DFS write the distance or discovery order of each vertex. Lesson: <a href="../learn/08-algorithms.html">Algorithms</a>.</li>
+<li><strong>Network, state, ER and list drawings.</strong> Count first (subnets, states, entities), then compute. For linked lists and stacks, redraw the structure after each operation.</li>
+</ul>
+<h2>Practice</h2>
+<ol>
+<li>For every figure question in the table above, redo it once, <strong>writing the table or list first</strong>.</li>
+<li>In an exam, copy the figure into your own notation on the scribble pad before solving. It is slower for 30 seconds and faster overall.</li>
+<li>Figures are where careless reading costs marks: re-read the labels (which input is which, which state is final, which edge weight) before submitting.</li>
+</ol>
+</article>
+
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

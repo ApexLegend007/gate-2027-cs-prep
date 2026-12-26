@@ -28,7 +28,7 @@
     <div id="results" role="listbox" hidden></div>
   </div>
 </header>
-<nav class="subnav" aria-label="In this section"><a href="../practice/papers.html">Official papers</a><a href="../practice/how-to.html">How to use past papers</a><a href="../practice/repeats.html">Repeated questions</a><a href="../practice/timer.html">Mock timer</a><a href="../practice/patterns.html" aria-current="page">Patterns in 2022–2026</a></nav>
+<nav class="subnav" aria-label="In this section"><a href="../practice/papers.html">Official papers</a><a href="../practice/how-to.html">How to use past papers</a><a href="../practice/repeats.html">Repeated questions</a><a href="../practice/types.html">MCQ, MSQ, NAT</a><a href="../practice/numericals.html">Numerical practice</a><a href="../practice/figures.html">Figure questions</a><a href="../practice/timer.html">Mock timer</a><a href="../practice/patterns.html" aria-current="page">Patterns in 2022–2026</a></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../practice/papers.html">Practice</a> › <span>What 2022–2026 papers tell us</span></nav>
 <article class="prose">
@@ -37,7 +37,7 @@
 <ul>
 <li>Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). Papers from 2007 to 2021 are in the official archive and have been text-extracted (with OCR for scanned ones), but they are <strong>not analysed here yet</strong>, because their questions still need to be checked and tagged by hand.</li>
 <li>Text was extracted with <code>pypdf</code>, split into 65 questions per paper, and tagged by subject and topic with keyword rules, then about 150 questions were corrected by hand from their text.</li>
-<li><strong>Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).</strong> Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).</li>
+<li><strong>Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).</strong> About 49 questions in the eight papers depend on a figure or table (see the <a href="figures.html">figure questions page</a>); the text extraction cannot see figures, so those were tagged from their words alone.</li>
 <li>Answer keys were downloaded but not used in this analysis.</li>
 </ul>
 <h2>Fixed structure of every paper (2022–2026)</h2>
@@ -87,10 +87,10 @@
 <td>18</td>
 <td>8</td>
 <td>8</td>
-<td>12</td>
+<td>13</td>
 <td>4</td>
 <td>9</td>
-<td>4</td>
+<td>5</td>
 <td>7</td>
 <td>5</td>
 <td>8</td>
@@ -185,10 +185,10 @@
 <td>15.0</td>
 <td>7.1</td>
 <td>8.8</td>
-<td>10.5</td>
+<td>10.6</td>
 <td>7.1</td>
 <td>7.4</td>
-<td>5.8</td>
+<td>5.9</td>
 <td>7.9</td>
 <td>7.1</td>
 <td>8.1</td>
@@ -198,7 +198,7 @@
 <p>Maths = Engineering Mathematics + Discrete Mathematics (the official syllabus puts both under Section 1). The official nominal split is Engineering Mathematics 13; my tagging gives Maths about 15 on average, including some years at 18–19 (2022–2023) and a steadier 13 since 2024.</p>
 <h2>Patterns that held across the papers</h2>
 <ol>
-<li><strong>Subjects:</strong> PDS (10.5) and Maths (15) are the biggest. Every subject averages at least 5.8 marks, so none is skippable.</li>
+<li><strong>Subjects:</strong> PDS (10.6) and Maths (15) are the biggest. Every subject averages at least 5.9 marks, so none is skippable.</li>
 <li><strong>Topics present in all 8 papers:</strong> linear algebra, calculus, C programming/output tracing, trees/BST/heaps, regular languages/DFA/NFA, number representation (Digital Logic), IP addressing/CIDR/NAT.</li>
 <li><strong>Topics in 7 of 8 papers:</strong> graph theory, probability, cache/memory hierarchy, pipelining, asymptotics/recurrences, CFG/PDA, parsing, intermediate code/optimisation, virtual memory, CPU scheduling, SQL/relational algebra, normal forms, TCP.</li>
 <li><strong>Rarely tested (3 or fewer of 8 papers):</strong> deadlock, file systems, lexical analysis, runtime environments, dynamic programming, hashing, Turing machines/undecidability, linked lists, ALU/control-unit design, DNS/HTTP, routing protocols.</li>

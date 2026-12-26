@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical-answer (NAT) practice · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Original NAT-style practice problems with verified answers">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Numerical-answer (NAT) practice · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Original NAT-style practice problems with verified answers">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html" aria-current="page">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../practice/papers.html">Official papers</a><a href="../practice/how-to.html">How to use past papers</a><a href="../practice/repeats.html">Repeated questions</a><a href="../practice/types.html">MCQ, MSQ, NAT</a><a href="../practice/numericals.html" aria-current="page">Numerical practice</a><a href="../practice/figures.html">Figure questions</a><a href="../practice/timer.html">Mock timer</a><a href="../practice/patterns.html">Patterns in 2022–2026</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../practice/papers.html">Practice</a> › <span>Numerical-answer (NAT) practice</span></nav>
+<article class="prose">
+<h1>Numerical-answer (NAT) practice</h1>
+<p>43 original problems in the style of GATE numerical-answer questions, grouped by subject. Try each one on paper first, then open the answer. <strong>Every answer on this page was recomputed by a program</strong> (the C programs were compiled and run, the SQL was run in SQLite, the rest was calculated in Python), and the test suite checks it on every change. The problems are mine, not copied from any paper.</p>
+<p>Remember the rules from the <a href="../exam/overview.html">exam overview</a>: type the number on the on-screen keypad, give exactly the number of decimal places the question asks for, and round only at the very end. There is no negative marking for NAT, so always type an answer. The <a href="types.html">question types page</a> shows which topics produce the most NAT marks.</p>
+<h2>Programming and Data Structures</h2>
+<h3>Problem 1: C pointers</h3>
+<p>What does this program print?</p>
+<pre><code class="language-c">int a[] = {5, 10, 15, 20, 25};
+int *p = a + 1;
+int *q = a + 4;
+printf(&quot;%d&quot;, (int)(q - p) + *(p + 1));
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 18</strong></p>
+<p><code>q - p</code> is the distance in <strong>elements</strong>: 4 − 1 = 3. <code>*(p + 1)</code> is <code>a[2]</code> = 15. Total 3 + 15 = <strong>18</strong>.</p>
+</details>
+<h3>Problem 2: static variables</h3>
+<p>What does this program print?</p>
+<pre><code class="language-c">int f() { static int c = 0; c += 2; return c; }
+int main() { int s = 0; for (int i = 0; i &lt; 4; i++) s += f(); printf(&quot;%d&quot;, s); }
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 20</strong></p>
+<p><code>c</code> keeps its value between calls, so <code>f()</code> returns 2, 4, 6, 8. The sum is <strong>20</strong>.</p>
+</details>
+<h3>Problem 3: recursion</h3>
+<p>What is printed?</p>
+<pre><code class="language-c">int g(int n) { if (n &lt; 2) return n; return g(n - 1) + g(n - 2); }
+printf(&quot;%d&quot;, g(10));
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 55</strong></p>
+<p>This is the Fibonacci function: g(0)=0, g(1)=1, g(2)=1, g(3)=2, g(4)=3, g(5)=5, g(6)=8, g(7)=13, g(8)=21, g(9)=34, g(10)=<strong>55</strong>.</p>
+</details>
+<h3>Problem 4: loops and integer division</h3>
+<p>What is the output?</p>
+<pre><code class="language-c">int x = 7, y = 0;
+while (x &gt; 0) { y += x % 3; x /= 2; }
+printf(&quot;%d&quot;, y);
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 2</strong></p>
+<p>x = 7: y += 1, x = 3. x = 3: y += 0, x = 1. x = 1: y += 1, x = 0. So y = <strong>2</strong>.</p>
+</details>
+<h3>Problem 5: 2-D arrays</h3>
+<p>What is printed?</p>
+<pre><code class="language-c">int m[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+int s = 0;
+for (int i = 0; i &lt; 3; i++) s += (i + 1) * m[i][i];
+printf(&quot;%d&quot;, s);
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 38</strong></p>
+<p>The diagonal elements are 1, 5, 9 with weights 1, 2, 3: 1 + 10 + 27 = <strong>38</strong>.</p>
+</details>
+<h3>Problem 6: bit operations</h3>
+<p>What is printed?</p>
+<pre><code class="language-c">unsigned x = 181; int c = 0;
+while (x) { c += x &amp; 1; x &gt;&gt;= 1; }
+printf(&quot;%d&quot;, c);
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 5</strong></p>
+<p>The loop counts the 1-bits of 181 = 10110101₂, which has <strong>5</strong> ones.</p>
+</details>
+<h3>Problem 7: binary heaps</h3>
+<p>Keys 12, 7, 15, 3, 9, 1 are inserted one by one into an initially empty <strong>binary min-heap</strong> stored in an array with indices starting at 1. What is the value stored at index 3 after all insertions?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3</strong></p>
+<p>Insert at the end and sift up while the parent is larger. [12] → [7,12] → [7,12,15] → insert 3: swaps with 12 then 7 → [3,7,15,12] → insert 9: stays → [3,7,15,12,9] → insert 1: swaps with 15 then 3 → [1,7,3,12,9,15]. Index 3 (1-based) holds <strong>3</strong>.</p>
+</details>
+<h3>Problem 8: binary search trees</h3>
+<p>Keys 50, 30, 70, 20, 40, 60, 80, 35, 45 are inserted in this order into an empty binary search tree. What is the height of the tree, counted in <strong>edges</strong>?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3</strong></p>
+<p>The longest root-to-leaf path is 50 → 30 → 40 → 35 (or 45), which has <strong>3</strong> edges.</p>
+</details>
+<h3>Problem 9: hashing</h3>
+<p>A hash table of size 13 uses h(k) = k mod 13 with <strong>linear probing</strong>. Keys 12, 25, 38, 51, 64, 77 are inserted in this order. In which slot (0 to 12) does key 77 end up?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 4</strong></p>
+<p>Every key is congruent to 12 (mod 13), so each insertion starts at slot 12 and probes forward with wrap-around. Key 12 takes slot 12, 25 takes slot 0, 38 takes slot 1, 51 takes slot 2, 64 takes slot 3 and 77 takes slot <strong>4</strong>.</p>
+</details>
+<h2>Algorithms</h2>
+<h3>Problem 10: recurrences</h3>
+<p>T(1) = 1 and T(n) = 2T(n/2) + n for n a power of 2. What is T(64)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 448</strong></p>
+<p>T(n) = n·log₂n + n for powers of two. With n = 64: 64·6 + 64 = <strong>448</strong>.</p>
+</details>
+<h3>Problem 11: shortest paths</h3>
+<p>An undirected graph has edges (weights): S–A 4, S–B 2, B–A 1, A–C 5, B–C 8, C–T 3, A–T 9. What is the shortest distance from S to T?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 11</strong></p>
+<p>S–B 2, B–A 3 (via B), A–C 8, C–T 11; the direct A–T route gives 3 + 9 = 12. The shortest path is S–B–A–C–T = <strong>11</strong>.</p>
+</details>
+<h3>Problem 12: minimum spanning tree</h3>
+<p>Edges of a weighted undirected graph: (A,B,6), (A,C,3), (B,C,2), (B,D,5), (C,D,3), (C,E,4), (D,E,2), (D,F,7), (E,F,6). What is the weight of a minimum spanning tree?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 16</strong></p>
+<p>Kruskal: B–C 2, D–E 2, A–C 3, C–D 3, (C–E 4 and B–D 5 would form cycles), then E–F 6. Total 2 + 2 + 3 + 3 + 6 = <strong>16</strong>.</p>
+</details>
+<h3>Problem 13: sorting</h3>
+<p>Bubble sort is run on [5, 1, 4, 2, 8, 3]. The total number of swaps it performs equals the number of inversions. How many swaps?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 7</strong></p>
+<p>Inversions: (5,1), (5,4), (5,2), (5,3), (4,2), (4,3), (8,3) = <strong>7</strong>.</p>
+</details>
+<h3>Problem 14: divide and conquer</h3>
+<p>What is the maximum number of element comparisons merge sort makes on an array of 8 distinct elements?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 17</strong></p>
+<p>Worst case for n = 2ᵏ is n·log₂n − n + 1 = 8·3 − 8 + 1 = <strong>17</strong>.</p>
+</details>
+<h2>Theory of Computation</h2>
+<h3>Problem 15: DFA minimisation</h3>
+<p>What is the number of states in the minimal DFA for the language of binary strings in which the number of 1s is divisible by 3?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3</strong></p>
+<p>Only the count of 1s modulo 3 matters, so 3 states (0, 1, 2 ones mod 3) are enough, and they are all distinguishable: <strong>3</strong>.</p>
+</details>
+<h3>Problem 16: counting strings</h3>
+<p>How many strings of length 4 over {a, b} contain no two consecutive a's?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 8</strong></p>
+<p>The counts follow Fibonacci numbers: lengths 1, 2, 3, 4 give 2, 3, 5, <strong>8</strong>.</p>
+</details>
+<h3>Problem 17: NFA to DFA</h3>
+<p>An NFA has 5 states. What is the maximum number of states in the DFA obtained by the subset construction (counting the empty set)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 32</strong></p>
+<p>Each DFA state is a subset of the NFA states: 2⁵ = <strong>32</strong>.</p>
+</details>
+<h2>Computer Organization</h2>
+<h3>Problem 18: cache</h3>
+<p>A byte-addressable machine has 32-bit addresses and an 8 KB, 2-way set-associative cache with 32-byte blocks. How many bits are in the tag?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 20</strong></p>
+<p>Blocks: 8192 / 32 = 256; sets = 256 / 2 = 128, so the index has 7 bits. Offset: 5 bits. Tag = 32 − 7 − 5 = <strong>20</strong> bits.</p>
+</details>
+<h3>Problem 19: pipelining</h3>
+<p>A 5-stage pipeline runs 1000 instructions with no stalls. How many clock cycles does it need in total?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 1004</strong></p>
+<p>k + n − 1 = 5 + 1000 − 1 = <strong>1004</strong> cycles.</p>
+</details>
+<h3>Problem 20: CPI</h3>
+<p>In a program 25% of the instructions are loads. 40% of the loads cause a 2-cycle stall. All other instructions take 1 cycle. What is the average CPI (one decimal place)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 1.2</strong></p>
+<p>CPI = 1 + 0.25 × 0.4 × 2 = 1 + 0.2 = <strong>1.2</strong>.</p>
+</details>
+<h3>Problem 21: average memory access time</h3>
+<p>L1 hit time 2 ns, L1 miss rate 10%; L2 hit time 10 ns, L2 local miss rate 20%; main memory access 100 ns. What is the average memory access time in ns?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 5</strong></p>
+<p>AMAT = 2 + 0.1 × (10 + 0.2 × 100) = 2 + 0.1 × 30 = <strong>5</strong> ns.</p>
+</details>
+<h2>Operating Systems</h2>
+<h3>Problem 22: page replacement</h3>
+<p>A process has 3 frames (initially empty) and references pages 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2. How many page faults occur under <strong>FIFO</strong>?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 9</strong></p>
+<p>Trace (frames listed oldest first): 2: fault → [2]; 3: fault → [2, 3]; 2: hit; 1: fault → [2, 3, 1]; 5: fault, evicts 2 → [3, 1, 5]; 2: fault, evicts 3 → [1, 5, 2]; 4: fault, evicts 1 → [5, 2, 4]; 5: hit; 3: fault, evicts 5 → [2, 4, 3]; 2: hit; 5: fault, evicts 2 → [4, 3, 5]; 2: fault, evicts 4 → [3, 5, 2]. Total <strong>9</strong> faults.</p>
+</details>
+<h3>Problem 23: CPU scheduling</h3>
+<p>Three processes (arrival, burst): P1 (0, 5), P2 (1, 3), P3 (2, 1). Round robin with time quantum 2. What is the average waiting time (two decimal places)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3.33</strong></p>
+<p>Timeline: P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–9. Completion: P1 9, P2 8, P3 5. Waiting = completion − arrival − burst: 4, 4, 2. Average = 10/3 = <strong>3.33</strong>. (Convention: a process that arrives at the same moment a quantum ends is queued before the pre-empted process.)</p>
+</details>
+<h3>Problem 24: page tables</h3>
+<p>A system has 32-bit virtual addresses and 4 KB pages. How many entries does a single-level page table have?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 1048576</strong></p>
+<p>The offset is 12 bits, leaving 20 bits for the page number: 2²⁰ = <strong>1048576</strong> entries.</p>
+</details>
+<h3>Problem 25: fork</h3>
+<p>How many <strong>child</strong> processes are created in total by this code?</p>
+<pre><code class="language-c">fork(); fork(); fork();
+</code></pre>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 7</strong></p>
+<p>Each <code>fork</code> doubles the number of processes: 2³ = 8 processes in all, so 8 − 1 = <strong>7</strong> are children of the original.</p>
+</details>
+<h2>Databases</h2>
+<h3>Problem 26: candidate keys</h3>
+<p>R(A, B, C, D) has the functional dependencies AB → C, C → D, D → A. How many candidate keys does R have?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3</strong></p>
+<p>The candidate keys are AB, BC, BD: each has closure {A,B,C,D} and no proper subset of it does. So <strong>3</strong> candidate keys.</p>
+</details>
+<h3>Problem 27: B+ trees</h3>
+<p>A B+ tree node occupies one 1024-byte block. A key takes 8 bytes and a block pointer takes 4 bytes. An internal node with k keys holds k + 1 pointers. What is the largest k that fits?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 85</strong></p>
+<p>We need 4(k + 1) + 8k ≤ 1024, so 12k + 4 ≤ 1024 and k ≤ 85. The largest k is <strong>85</strong>.</p>
+</details>
+<h3>Problem 28: SQL</h3>
+<p>Table E(id, dept, sal) has rows (1,cs,50), (2,cs,60), (3,ee,40), (4,me,70), (5,ee,55). Table D(dept, city) has rows (cs,x), (ee,y), (ce,z). How many rows does <code>SELECT * FROM E JOIN D ON E.dept = D.dept WHERE E.sal &gt; 45</code> return?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 3</strong></p>
+<p>Employees with sal &gt; 45: ids 1, 2, 4, 5. Department <code>me</code> is not in D, so id 4 does not join. Rows: 1, 2 (cs) and 5 (ee) = <strong>3</strong>.</p>
+</details>
+<h2>Computer Networks</h2>
+<h3>Problem 29: IP addressing</h3>
+<p>How many usable host addresses does the subnet 192.168.5.0/26 have?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 62</strong></p>
+<p>2⁶ = 64 addresses, minus the network and broadcast addresses: <strong>62</strong>.</p>
+</details>
+<h3>Problem 30: subnetting</h3>
+<p>Into how many equal /27 subnets can a /24 network be divided?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 8</strong></p>
+<p>2^(27−24) = <strong>8</strong> subnets.</p>
+</details>
+<h3>Problem 31: stop-and-wait</h3>
+<p>A link has bandwidth 1 Mbps and one-way propagation delay 20 ms. Frames are 1000 bits and acknowledgements are negligible. What is the link utilisation of Stop-and-Wait as a percentage (two decimal places)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 2.44</strong></p>
+<p>Transmission time = 1000 / 10⁶ s = 1 ms. Utilisation = Tt / (Tt + 2Tp) = 1 / (1 + 40) = 1/41 = <strong>2.44%</strong>.</p>
+</details>
+<h3>Problem 32: sliding window</h3>
+<p>With the same link (transmission time 1 ms, one-way propagation 20 ms), what is the smallest Go-Back-N window size that keeps the sender busy all the time?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 41</strong></p>
+<p>Window = 1 + 2·(Tp/Tt) = 1 + 2 × 20 = <strong>41</strong> frames.</p>
+</details>
+<h3>Problem 33: TCP congestion control</h3>
+<p>A TCP sender starts slow start with cwnd = 1 MSS and ssthresh = 16 MSS. Assume no loss and that cwnd doubles every RTT. After how many RTTs does cwnd first reach 16 MSS?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 4</strong></p>
+<p>cwnd: 1 → 2 → 4 → 8 → 16, which takes <strong>4</strong> RTTs.</p>
+</details>
+<h3>Problem 34: error detection</h3>
+<p>The data word 1101011011 is sent with the CRC generator 10011 (x⁴ + x + 1). What is the 4-bit remainder (CRC), written as a decimal number?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 14</strong></p>
+<p>Append four zeros, divide by 10011 using XOR (mod-2 division). The remainder is 1110₂ = <strong>14</strong>.</p>
+</details>
+<h2>Engineering Mathematics</h2>
+<h3>Problem 35: probability</h3>
+<p>Two fair dice are rolled. What is the probability that the sum is 9? Give the answer correct to two decimal places.</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 0.11</strong></p>
+<p>The pairs (3,6), (4,5), (5,4), (6,3) give 4 of 36 outcomes: 4/36 = <strong>0.11</strong>.</p>
+</details>
+<h3>Problem 36: determinants</h3>
+<p>What is the determinant of the matrix [[2, 1, 0], [1, 3, 1], [0, 1, 4]]?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 18</strong></p>
+<p>Expand along the first row: 2(3·4 − 1·1) − 1(1·4 − 1·0) + 0 = 2·11 − 4 = <strong>18</strong>.</p>
+</details>
+<h3>Problem 37: eigenvalues</h3>
+<p>What is the larger eigenvalue of [[3, 1], [2, 4]]?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 5</strong></p>
+<p>Trace 7, determinant 10, so λ² − 7λ + 10 = 0 and λ = 5 or 2. The larger is <strong>5</strong>.</p>
+</details>
+<h3>Problem 38: graph theory</h3>
+<p>A simple graph has 9 vertices, each of degree 4. How many edges does it have?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 18</strong></p>
+<p>Sum of degrees = 36 = 2E, so E = <strong>18</strong>.</p>
+</details>
+<h3>Problem 39: spanning trees</h3>
+<p>How many labelled spanning trees does the complete graph K₆ have?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 1296</strong></p>
+<p>Cayley: nⁿ⁻² = 6⁴ = <strong>1296</strong>.</p>
+</details>
+<h2>Digital Logic</h2>
+<h3>Problem 40: minterms</h3>
+<p>F(A, B, C) = A′B + AC. For how many of the 8 input combinations is F = 1?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 4</strong></p>
+<p>A′B is 1 for 2 combinations (A = 0, B = 1, C any). AC is 1 for 2 combinations (A = 1, C = 1, B any). They do not overlap, so <strong>4</strong>.</p>
+</details>
+<h3>Problem 41: IEEE 754</h3>
+<p>The 32-bit IEEE 754 single-precision pattern 0x41200000 represents what decimal value?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 10</strong></p>
+<p>Sign 0, exponent 0x82 = 130 → 2³, fraction 0.25 → 1.25 × 8 = <strong>10</strong>.</p>
+</details>
+<h3>Problem 42: two's complement</h3>
+<p>The 8-bit two's complement pattern 10110100 represents what decimal value?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: -76</strong></p>
+<p>The sign bit is 1. Invert and add one: 01001011 + 1 = 01001100 = 76. So the value is <strong>−76</strong>.</p>
+</details>
+<h2>Compiler Design</h2>
+<h3>Problem 43: lexical analysis</h3>
+<p>How many tokens does a lexical analyser produce for the statement <code>a = b + 10 * (c - 2);</code> (identifiers, numbers, operators and punctuation each count as one token)?</p>
+<details>
+<summary>Answer and solution</summary>
+<p><strong>Answer: 12</strong></p>
+<p>Tokens: a, =, b, +, 10, *, (, c, −, 2, ), ; which is <strong>12</strong>.</p>
+</details>
+</article>
+
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

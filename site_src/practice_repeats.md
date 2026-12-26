@@ -28,14 +28,14 @@
 
 ## Type 2: same concept, different question type
 - **Chromatic number:** 2018 Q18 (number from a figure), 2024 CS1 Q51 (which statements are always true, MSQ) and 2024 CS2 Q60 (number from a figure again). The two 2024 sessions even share the same opening definition.
-- **Stop-and-Wait protocol:** 2016 Q55 (numeric efficiency), 2023 Q16 (which scenario gives the lowest utilisation, conceptual) and 2025 CS2 Q36 (numeric again).
+- **Stop-and-Wait protocol:** 2016 Q55 (numeric efficiency), 2023 Q17 (which scenario gives the lowest utilisation, conceptual) and 2025 CS2 Q36 (numeric again).
 - **Write-back versus write-through caches:** 2022 Q24 and 2024 CS1 Q53 (compare two set-associative designs, multiple select).
-- **Closure properties of regular languages:** 2023 Q23, 2024 CS1 Q23 and 2026 CS1 Q51 (all "which statements are correct", MSQ).
+- **Closure properties of regular languages:** 2023 Q24, 2024 CS1 Q23 and 2026 CS1 Q51 (all "which statements are correct", MSQ).
 - **Conflict serializability:** 2007, 2009 and 2021 (find the serializable schedules), later seen as 2024–2025 transaction questions.
 - **IEEE 754 single precision:** 2021 Q4 (smallest normalised number) and 2024 CS2 Q14 (largest number among the options).
 
 ## Type 3: same figure style, different ask
-- **Control-flow graph questions:** 2023 Q36 asks for live variables at the exit of each block; 2026 CS2 Q45 asks the same; **2026 CS1 Q42 flips it** to redundant (common) subexpressions in the same kind of figure.
+- **Control-flow graph questions:** 2023 Q37 asks for live variables at the exit of each block; 2026 CS2 Q45 asks the same; **2026 CS1 Q42 flips it** to redundant (common) subexpressions in the same kind of figure.
 - **Boolean functions given as sums of minterms:** 2019 Q30 (a circuit with an AND and XOR gate combines three functions) and 2024 CS2 Q50 (a circuit combines four functions; pick the correct form of the output). 2026 CS1 Q48 (minimal SOP, pick all that are minimal) and 2026 CS2 Q40 (minimal SOP, pick one) are the same skill.
 - **FIRST and FOLLOW sets:** 2012 Q52 (choose the correct sets) and 2024 CS1 Q38 (a grammar with missing productions, given the sets).
 
@@ -54,31 +54,31 @@ The CS1 and CS2 papers of one year are different papers, but they share ideas. P
 These lists come from reading the questions in the 8 recent papers.
 
 **C programs (appear in every paper)**
-- "What is printed?" with pointers, arrays and `char` arithmetic (2022 Q21, Q44); a 3-D array index (2022 Q43); a `static` counter (2023 Q34); order of function calls (2023 Q35; 2024 CS2 Q13 states parameters are evaluated right to left); a 2-D array in row-major order (2023 Q56).
+- "What is printed?" with pointers, arrays and `char` arithmetic (2022 Q21, Q44); a 3-D array index (2022 Q43); a `static` counter (2023 Q35); order of function calls (2023 Q36; 2024 CS2 Q13 states parameters are evaluated right to left); a 2-D array in row-major order (2023 Q57).
 - Loops with integer division (2024 CS1 Q18); operator precedence from a table (2024 CS1 Q33); "what does this function compute" as multiple select (2024 CS1 Q48; 2024 CS2 Q33 on string length with pointers); pointer arithmetic on doubles (2024 CS2 Q36).
 - Bubble-sort pseudocode (2025 CS1 Q33); passing a pointer to a function (2025 CS1 Q34); recursion over an array (2025 CS1 Q61); string copy (2025 CS2 Q19); a subtraction loop on 126 and 105, which computes their gcd (2025 CS2 Q33).
 - Variable scope and shadowing (2026 CS1 Q34; 2026 CS2 Q19 with a global and a local both named `a`); what lives on the heap (2026 CS2 Q17).
 
 **Trees and heaps (every paper)**
-- Is this array a max-heap (2023 Q11); priority-queue operation costs (2023 Q45); the array after heapify (2024 CS1 Q41); the index of the maximum in a min-heap (2024 CS1 Q43, and a variant with odd n in 2026 CS1 Q23); BSTs built from insertion orders (2024 CS2 Q39; 2026 CS1 Q40, which asks which element can never be inserted third if the tree must be complete); a BST from its preorder sequence (2026 CS1 Q62); a complete BST stored in an array (2022 Q28); height of full binary trees (2025 CS1 Q35; 2026 CS1 Q33); matching traversals (2026 CS2 Q12).
+- Is this array a max-heap (2023 Q12); priority-queue operation costs (2023 Q46); the array after heapify (2024 CS1 Q41); the index of the maximum in a min-heap (2024 CS1 Q43, and a variant with odd n in 2026 CS1 Q23); BSTs built from insertion orders (2024 CS2 Q39; 2026 CS1 Q40, which asks which element can never be inserted third if the tree must be complete); a BST from its preorder sequence (2026 CS1 Q62); a complete BST stored in an array (2022 Q28); height of full binary trees (2025 CS1 Q35; 2026 CS1 Q33); matching traversals (2026 CS2 Q12).
 
 **IP networking (every paper)**
-- Forwarding-table lookup: 2022 Q55, 2023 Q64, 2024 CS1 Q58, 2025 CS1 Q40.
+- Forwarding-table lookup: 2022 Q55, 2023 Q65, 2024 CS1 Q58, 2025 CS1 Q40.
 - Fragmentation arithmetic: 2024 CS1 Q65, 2025 CS1 Q57, 2025 CS2 Q23 (a UDP payload over Ethernet frames of 1500 bytes: count the fragments and the size of the last one); statements about fragmentation: 2024 CS2 Q28.
 - CIDR: a prefix for an address range (2024 CS2 Q38), an ISP block assigned to a client (2026 CS1 Q56), hosts from a subnet mask (2026 CS2 Q33).
 - Header fields: which change at a NAT box (2024 CS1 Q31), which change at every router (2024 CS2 Q32), the protocol field (2025 CS2 Q18).
 
 **Regular languages and automata (every paper)**
-- DFA to regular expression (2022 Q12; 2024 CS2 Q22); NFA with epsilon moves to a regular expression (2024 CS2 Q41); properties of a DFA (2024 CS1 Q50; 2025 CS1 Q50); counting strings or states (2024 CS1 Q61; 2024 CS2 Q62; 2025 CS1 Q30; 2025 CS2 Q60); NFA-to-DFA state bounds (2025 CS1 Q28; 2026 CS1 Q26); a language by constraint such as "no three consecutive" (2023 Q62); a lexical token as a regular expression (2023 Q18); equivalence of two DFAs (2026 CS2 Q47).
+- DFA to regular expression (2022 Q12; 2024 CS2 Q22); NFA with epsilon moves to a regular expression (2024 CS2 Q41); properties of a DFA (2024 CS1 Q50; 2025 CS1 Q50); counting strings or states (2024 CS1 Q61; 2024 CS2 Q62; 2025 CS1 Q30; 2025 CS2 Q60); NFA-to-DFA state bounds (2025 CS1 Q28; 2026 CS1 Q26); a language by constraint such as "no three consecutive" (2023 Q63); a lexical token as a regular expression (2023 Q19); equivalence of two DFAs (2026 CS2 Q47).
 
 **Cache and memory (7 of 8 papers)**
-- Address-bit questions: tag bits of an 8-way cache (2023 Q63), total tag-storage bits for a direct-mapped cache (2025 CS1 Q36), cache size from tag and index bits (2025 CS2 Q39), tag length for direct versus K-way (2026 CS1 Q38), a direct-mapped cache over 1 MB of memory (2026 CS2 Q56); the P, Q, R, S hit/miss pattern (2022 Q54; 2026 CS2 Q52); average access time (2022 Q33; 2025 CS1 Q53; 2025 CS2 Q55); with CPI and memory stalls (2024 CS1 Q56); write policies (2022 Q24; 2024 CS1 Q53); TLB (2022 Q38 statements; 2026 CS2 Q54 TLB reach; 2026 CS1 Q54 cache with MMU).
+- Address-bit questions: tag bits of an 8-way cache (2023 Q64), total tag-storage bits for a direct-mapped cache (2025 CS1 Q36), cache size from tag and index bits (2025 CS2 Q39), tag length for direct versus K-way (2026 CS1 Q38), a direct-mapped cache over 1 MB of memory (2026 CS2 Q56); the P, Q, R, S hit/miss pattern (2022 Q54; 2026 CS2 Q52); average access time (2022 Q33; 2025 CS1 Q53; 2025 CS2 Q55); with CPI and memory stalls (2024 CS1 Q56); write policies (2022 Q24; 2024 CS1 Q53); TLB (2022 Q38 statements; 2026 CS2 Q54 TLB reach; 2026 CS1 Q54 cache with MMU).
 
 **Pipelining and CPU performance (7 of 8 papers)**
-- Stage delays and clock (2023 Q32; 2025 CS2 Q56); hazard statements (2024 CS1 Q30; 2026 CS1 Q16, Q60); non-pipelined versus pipelined with stalls (2024 CS2 Q58; 2026 CS2 Q57); instruction mixes and CPI (2025 CS2 Q61).
+- Stage delays and clock (2023 Q33; 2025 CS2 Q56); hazard statements (2024 CS1 Q30; 2026 CS1 Q16, Q60); non-pipelined versus pipelined with stalls (2024 CS2 Q58; 2026 CS2 Q57); instruction mixes and CPI (2025 CS2 Q61).
 
 **Context-free grammars and closure (7 of 8 papers)**
-- Ambiguity (2026 CS1 Q25; 2026 CS2 Q29); Chomsky normal form counting (2024 CS1 Q59); properties of derivations (2024 CS2 Q52); which languages a deterministic PDA accepts (2025 CS2 Q24); tracing a PDA (2023 Q39); showing a language is not regular or not context-free (2022 Q47, Q48; 2025 CS1 Q44, Q45); which constraint makes a language regular (2026 CS2 Q48).
+- Ambiguity (2026 CS1 Q25; 2026 CS2 Q29); Chomsky normal form counting (2024 CS1 Q59); properties of derivations (2024 CS2 Q52); which languages a deterministic PDA accepts (2025 CS2 Q24); tracing a PDA (2023 Q40); showing a language is not regular or not context-free (2022 Q47, Q48; 2025 CS1 Q44, Q45); which constraint makes a language regular (2026 CS2 Q48).
 
 ## How to use this
 1. Study each **template** until you can solve it with any numbers, then practise with the variants listed above (the question numbers point into the [official papers](papers.html)).

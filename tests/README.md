@@ -1,20 +1,24 @@
 # Tests
 
-Three independent suites. All must pass before a change is published.
+Five independent suites. All must pass before a change is published.
 
 | Suite | What it checks | Needs |
 |---|---|---|
 | `test_site.py` | **Black-box tests in a real browser** (headless Chromium): every page loads with no console errors, one `h1`, unique titles, no leftover Markdown, valid internal links and anchors, no horizontal scroll at 360/768/1280/1920 px, accessibility with axe-core (light and dark theme), and the interactive features (menu, theme, search, countdown, charts, saved checklists, home progress, answer toggles, timer, keyboard skip link). `--external` also checks every outside link. | `playwright`, Chromium |
 | `test_facts.py` | **Fact check against the official documents**: reads the GATE 2027 brochure and the 2027/2026 syllabus PDFs and asserts every key fact on the site (dates, pattern, marks, rules, formulas) has evidence there, that each subject page reproduces the official 2027 syllabus text, and that the "unchanged" and "changed" claims are true. | `pypdf`, internet |
+| `test_numericals.py` | **Recomputes every numerical practice problem** (C compiled and run, SQL run, the rest calculated) and checks the page states the same answer. | `numpy`, a C compiler |
+| `test_references.py` | **Checks every question cited on the repeated-questions page** by opening the official PDF and looking for the expected wording next to the question number (this is the guard against numbering slips). | `pymupdf`, internet |
 | `test_lessons.py` | **Recomputes every worked example and practice answer** (C code is compiled and run, SQL is run in SQLite, cache, paging, networking, probability, automata and parsing results are calculated) and checks the lesson text states the same answer. | `numpy`, a C compiler |
 
 Run everything:
 
-    pip install markdown numpy pypdf playwright && python3 -m playwright install chromium
+    pip install markdown numpy pypdf playwright pymupdf && python3 -m playwright install chromium
     python3 pipeline/build_site.py
     python3 tests/test_site.py            # add --external for outside links; pass a URL to test a live site
     python3 tests/test_facts.py
     python3 tests/test_lessons.py
+    python3 tests/test_numericals.py
+    python3 tests/test_references.py
 
 A test that cannot fail is useless, so the suites were checked by breaking things on purpose (for example, changing "40 minutes" to "45 minutes" makes `test_facts.py` fail).
 

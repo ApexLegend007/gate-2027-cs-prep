@@ -62,8 +62,12 @@
 <p><a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf">GATE 2027 CS syllabus</a> against <a href="https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf">GATE 2026 CS syllabus</a>, and the <a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf">2027 General Aptitude syllabus</a> against the 2026 one. Changes are in Digital Logic (wording), Computer Organization and Computer Networks. General Aptitude and all other sections are word-for-word identical.</p>
 <h2>My own analysis (not official)</h2>
 <ul>
-<li>Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions). Keyword rules plus about 150 manual corrections. On a random sample of 40 questions, 40 had the right subject tag and 38 the right topic tag (judged from text only). Between 7 and 19 questions per paper depend on figures that text extraction cannot see, so those were tagged from words only. One question (2023 Q65, 2 marks) could not be read.</li>
+<li>Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions). Keyword rules plus about 150 manual corrections. On a random sample of 40 questions, 40 had the right subject tag and 38 the right topic tag (judged from text only). About 49 questions depend on a figure or table; I looked at those question pages myself, but the text extraction cannot see figures, so topic tags for them came from their wording.</li>
 <li>Repeated-question study: text similarity over about 1,240 questions from 20 papers (2007–2014, 2016, 2018, 2019, 2021, 2022–2026), then I read both questions of every pair I describe. Papers from 2015, 2017 and 2020 could not be split into questions (poor scans), so they are not covered. OCR errors make the counts lower bounds. Method: <code>pipeline/find_repeats.py</code>; pair list: <code>analysis/similar_question_pairs.csv</code>.</li>
+<li>Question types (MCQ, MSQ, NAT) and mark shares: parsed from the official answer keys of the eight papers (each parses to 65 questions and 100 marks, which is a built-in consistency check).</li>
+<li>Figure and table questions: found by looking at the question pages. The list is not guaranteed complete.</li>
+<li>Numerical practice problems: written by me; every answer is recomputed by a program on every test run.</li>
+<li>A correction I made: the 2023 paper prints each question's number label after its text, so my first extraction numbered 2023 questions one too low. This is fixed, and <code>tests/test_references.py</code> now checks every cited question number against the official PDFs.</li>
 <li>Study checklists on subject pages are my expansion of the official wording.</li>
 <li>Lesson examples: arithmetic checked with scripts, C code compiled and run.</li>
 </ul>
@@ -77,7 +81,7 @@
 <ul>
 <li>Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done. 2015, 2017 and 2020 are not covered at all.</li>
 <li>13 lessons are written; many syllabus topics (for example OS scheduling and synchronization, TCP, transactions, compiler optimisation, syntax-directed translation) still have none.</li>
-<li>Figure-based questions have not been reviewed one by one.</li>
+<li>Figure and table questions were reviewed by eye, but the list may be missing a few.</li>
 </ul>
 <h2>Reuse note</h2>
 <p>GATE papers are published by the organising institutes. The GATE 2023 site's terms say not to republish its material, so this site links to the official files. The site is free and non-commercial (Vercel's free plan is for personal, non-commercial use).</p>

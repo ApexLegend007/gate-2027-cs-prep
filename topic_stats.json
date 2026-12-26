@@ -53,7 +53,7 @@
    "papers_present": 6
   },
   "Intermediate code, optimisation, data flow": {
-   "avg_marks": 1.75,
+   "avg_marks": 1.875,
    "papers_present": 7
   },
   "Lexical analysis": {
@@ -93,7 +93,7 @@
    "papers_present": 3
   },
   "C programming (pointers, recursion, output)": {
-   "avg_marks": 4.875,
+   "avg_marks": 5.0,
    "papers_present": 8
   },
   "Trees, BST, heaps": {
@@ -233,12 +233,6 @@
   "Layering/switching/metrics": {
    "avg_marks": 0.5,
    "papers_present": 3
-  }
- },
- "Unclassified": {
-  "UNTAGGED": {
-   "avg_marks": 0.25,
-   "papers_present": 1
   }
  }
 }

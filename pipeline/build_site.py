@@ -20,6 +20,10 @@ import re
 import shutil
 
 import markdown
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numericals  # noqa: E402  (original NAT practice problems with machine-checked answers)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'site_src')
@@ -41,6 +45,9 @@ SECTIONS = [
         ('practice/papers.html', 'Official papers'),
         ('practice/how-to.html', 'How to use past papers'),
         ('practice/repeats.html', 'Repeated questions'),
+        ('practice/types.html', 'MCQ, MSQ, NAT'),
+        ('practice/numericals.html', 'Numerical practice'),
+        ('practice/figures.html', 'Figure questions'),
         ('practice/timer.html', 'Mock timer'),
         ('practice/patterns.html', 'Patterns in 2022–2026')]),
     ('plan', 'Plan', 'plan/six-weeks.html', [
@@ -76,10 +83,10 @@ SUBJECT_META = {
     'maths': ('≈15', 'same', 'Unchanged'),
     'digital-logic': ('7.1', 'reword', 'Reworded'),
     'coa': ('8.8', 'changed', 'Changed for 2027'),
-    'pds': ('10.5', 'same', 'Unchanged'),
+    'pds': ('10.6', 'same', 'Unchanged'),
     'algorithms': ('7.1', 'same', 'Unchanged'),
     'toc': ('7.4', 'same', 'Unchanged'),
-    'compiler': ('5.8', 'same', 'Unchanged'),
+    'compiler': ('5.9', 'same', 'Unchanged'),
     'os': ('7.9', 'same', 'Unchanged'),
     'databases': ('7.1', 'same', 'Unchanged'),
     'networks': ('8.1', 'changed', 'Changed for 2027'),
@@ -267,6 +274,31 @@ def split_syllabus(text):
     return intro, pages, diff
 
 
+def fmt_answer(a):
+    return str(int(a)) if isinstance(a, float) and a == int(a) else str(a)
+
+
+def numericals_md():
+    groups = {}
+    for p in numericals.PROBLEMS:
+        groups.setdefault(p['subject'], []).append(p)
+    out = ['# Numerical-answer (NAT) practice\n',
+           f'{len(numericals.PROBLEMS)} original problems in the style of GATE numerical-answer questions, grouped by subject. '
+           'Try each one on paper first, then open the answer. **Every answer on this page was recomputed by a program** (the C programs were compiled and run, the SQL was run in SQLite, '
+           'the rest was calculated in Python), and the test suite checks it on every change. The problems are mine, not copied from any paper.\n',
+           'Remember the rules from the [exam overview](../exam/overview.html): type the number on the on-screen keypad, give exactly the number of decimal places the question asks for, '
+           'and round only at the very end. There is no negative marking for NAT, so always type an answer. '
+           'The [question types page](types.html) shows which topics produce the most NAT marks.\n']
+    n = 0
+    for subj, lst in groups.items():
+        out.append(f'## {subj}\n')
+        for p in lst:
+            n += 1
+            out.append(f'### Problem {n}: {p["topic"]}\n\n{p["text"]}\n\n<details markdown="1"><summary>Answer and solution</summary>\n\n'
+                       f'**Answer: {fmt_answer(p["answer"])}**\n\n{p["solution"]}\n\n</details>\n')
+    return '\n'.join(out)
+
+
 def main():
     # remove previously generated pages (keep assets and data)
     for d in os.listdir(OUT) if os.path.isdir(OUT) else []:
@@ -347,7 +379,7 @@ def main():
         'index.md': 'index.html',
         'exam_overview.md': 'exam/overview.html', 'exam_day.md': 'exam/exam-day.html',
         'exam_scoring.md': 'exam/scoring.html', 'exam_after.md': 'exam/after-gate.html', 'exam_faq.md': 'exam/faq.html',
-        'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html', 'practice_repeats.md': 'practice/repeats.html',
+        'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html', 'practice_repeats.md': 'practice/repeats.html', 'practice_types.md': 'practice/types.html', 'practice_figures.md': 'practice/figures.html',
         'practice_patterns.md': 'practice/patterns.html',
         'plan_six_weeks.md': 'plan/six-weeks.html', 'plan_longer.md': 'plan/longer.html',
         'more_resources.md': 'more/resources.html', 'more_sources.md': 'more/sources.html', 'more_about.md': 'more/about.html',
@@ -363,6 +395,8 @@ def main():
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
     with open(os.path.join(OUT, 'data', 'search.json'), 'w', encoding='utf-8') as f:
         json.dump(SEARCH, f, ensure_ascii=False, separators=(',', ':'))
+    nm = numericals_md()
+    write_page('practice/numericals.html', 'Numerical-answer (NAT) practice', nm, extra, desc='Original NAT-style practice problems with verified answers')
     print(f'built {len(plain)} pages, {len(subj_pages)} subject pages, {len(lessons)} lessons')
 
 

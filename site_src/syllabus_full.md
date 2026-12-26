@@ -66,13 +66,13 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 ---
 
-## Section 4 — Programming and Data Structures (PYQ avg ≈ 10.5 marks; unchanged)
+## Section 4 — Programming and Data Structures (PYQ avg ≈ 10.6 marks; unchanged)
 
 **Official text**: Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs.
 
 | Topic | Checklist | PYQ avg | In n/8 |
 |---|---|---|---|
-| C programming (pointers, recursion, output) | pointers and pointer arithmetic, arrays/strings, static/global variables, scope, parameter passing, recursion tracing, "what is the output" questions | 4.9 | 8 |
+| C programming (pointers, recursion, output) | pointers and pointer arithmetic, arrays/strings, static/global variables, scope, parameter passing, recursion tracing, "what is the output" questions | 5.0 | 8 |
 | Trees, BST, heaps | BST insert/delete/traversals, height/leaves properties, binary heap (array indexing, heapify, insert/delete), tree properties | 3.2 | 8 |
 | Stacks & queues | push/pop/enqueue sequences, implementing a queue with stacks, capacity puzzles | 1.0 | 4 |
 | Arrays & hashing | array manipulation, hash tables and collisions | 0.9 | 4 |
@@ -110,14 +110,14 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 
 ---
 
-## Section 7 — Compiler Design (PYQ avg ≈ 5.8 marks; unchanged)
+## Section 7 — Compiler Design (PYQ avg ≈ 5.9 marks; unchanged)
 
 **Official text**: Lexical analysis, parsing, syntax-directed translation. Runtime environments. Intermediate code generation. Local optimisation, Data flow analyses: constant propagation, liveness analysis, common sub expression elimination.
 
 | Topic | Checklist | PYQ avg | In n/8 |
 |---|---|---|---|
 | Parsing | FIRST/FOLLOW, LL(1) tables, LR(0)/SLR/LALR/LR(1), conflicts, shift-reduce, bottom-up vs top-down | 2.2 | 7 |
-| Intermediate code, optimisation, data flow | three-address code, basic blocks, control-flow graphs, liveness, constant propagation, common subexpression elimination, backpatching | 1.8 | 7 |
+| Intermediate code, optimisation, data flow | three-address code, basic blocks, control-flow graphs, liveness, constant propagation, common subexpression elimination, backpatching | 1.9 | 7 |
 | Syntax-directed translation | S/L-attributed SDDs, translation schemes, evaluating attributes | 1.2 | 6 |
 | Lexical analysis | tokens, regex for lexemes, scanner behaviour | 0.4 | 3 |
 | Runtime environments | activation records, symbol table, scope, parameter passing | 0.1 | 1 |

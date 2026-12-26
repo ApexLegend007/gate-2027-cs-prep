@@ -4,7 +4,7 @@
 ## Method and honest limits
 - Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). Papers from 2007 to 2021 are in the official archive and have been text-extracted (with OCR for scanned ones), but they are **not analysed here yet**, because their questions still need to be checked and tagged by hand.
 - Text was extracted with `pypdf`, split into 65 questions per paper, and tagged by subject and topic with keyword rules, then about 150 questions were corrected by hand from their text.
-- **Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).** Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).
+- **Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).** About 49 questions in the eight papers depend on a figure or table (see the [figure questions page](figures.html)); the text extraction cannot see figures, so those were tagged from their words alone.
 - Answer keys were downloaded but not used in this analysis.
 
 ## Fixed structure of every paper (2022–2026)
@@ -19,19 +19,19 @@
 | Paper | Apt | Maths | DL | COA | PDS | Algo | TOC | Comp | OS | DBMS | CN |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2022 | 15 | 19 | 7 | 7 | 9 | 6 | 8 | 4 | 8 | 7 | 10 |
-| 2023 | 15 | 18 | 8 | 8 | 12 | 4 | 9 | 4 | 7 | 5 | 8 |
+| 2023 | 15 | 18 | 8 | 8 | 13 | 4 | 9 | 5 | 7 | 5 | 8 |
 | 2024-CS1 | 15 | 15 | 5 | 10 | 9 | 7 | 7 | 7 | 8 | 8 | 9 |
 | 2024-CS2 | 15 | 13 | 6 | 8 | 11 | 5 | 7 | 8 | 10 | 8 | 9 |
 | 2025-CS1 | 15 | 16 | 8 | 8 | 10 | 6 | 9 | 6 | 8 | 8 | 6 |
 | 2025-CS2 | 15 | 13 | 8 | 9 | 9 | 11 | 7 | 6 | 7 | 9 | 6 |
 | 2026-CS1 | 15 | 13 | 8 | 9 | 12 | 9 | 6 | 6 | 8 | 6 | 8 |
 | 2026-CS2 | 15 | 13 | 7 | 11 | 12 | 9 | 6 | 5 | 7 | 6 | 9 |
-| **Avg** | 15 | 15.0 | 7.1 | 8.8 | 10.5 | 7.1 | 7.4 | 5.8 | 7.9 | 7.1 | 8.1 |
+| **Avg** | 15 | 15.0 | 7.1 | 8.8 | 10.6 | 7.1 | 7.4 | 5.9 | 7.9 | 7.1 | 8.1 |
 
 Maths = Engineering Mathematics + Discrete Mathematics (the official syllabus puts both under Section 1). The official nominal split is Engineering Mathematics 13; my tagging gives Maths about 15 on average, including some years at 18–19 (2022–2023) and a steadier 13 since 2024.
 
 ## Patterns that held across the papers
-1. **Subjects:** PDS (10.5) and Maths (15) are the biggest. Every subject averages at least 5.8 marks, so none is skippable.
+1. **Subjects:** PDS (10.6) and Maths (15) are the biggest. Every subject averages at least 5.9 marks, so none is skippable.
 2. **Topics present in all 8 papers:** linear algebra, calculus, C programming/output tracing, trees/BST/heaps, regular languages/DFA/NFA, number representation (Digital Logic), IP addressing/CIDR/NAT.
 3. **Topics in 7 of 8 papers:** graph theory, probability, cache/memory hierarchy, pipelining, asymptotics/recurrences, CFG/PDA, parsing, intermediate code/optimisation, virtual memory, CPU scheduling, SQL/relational algebra, normal forms, TCP.
 4. **Rarely tested (3 or fewer of 8 papers):** deadlock, file systems, lexical analysis, runtime environments, dynamic programming, hashing, Turing machines/undecidability, linked lists, ALU/control-unit design, DNS/HTTP, routing protocols.

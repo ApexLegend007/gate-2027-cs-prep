@@ -1,0 +1,394 @@
+[
+ {
+  "paper": "2022",
+  "q": 12,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2022",
+  "q": 22,
+  "figure": "network diagram",
+  "subject": "CN",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2022",
+  "q": 40,
+  "figure": "block diagram",
+  "subject": "Digital Logic",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2022",
+  "q": 50,
+  "figure": "graph drawing",
+  "subject": "Maths",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2022",
+  "q": 55,
+  "figure": "data table",
+  "subject": "CN",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2022",
+  "q": 56,
+  "figure": "data table",
+  "subject": "DBMS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2022",
+  "q": 62,
+  "figure": "state diagram (queues)",
+  "subject": "PDS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 14,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2023",
+  "q": 19,
+  "figure": "automaton diagram",
+  "subject": "Compiler",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2023",
+  "q": 21,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2023",
+  "q": 37,
+  "figure": "control-flow graph",
+  "subject": "Compiler",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 42,
+  "figure": "block diagram",
+  "subject": "COA",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 43,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 44,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 47,
+  "figure": "tree drawing",
+  "subject": "PDS",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 61,
+  "figure": "data table",
+  "subject": "DBMS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 62,
+  "figure": "block diagram",
+  "subject": "DBMS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2023",
+  "q": 65,
+  "figure": "data table",
+  "subject": "CN",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS1",
+  "q": 20,
+  "figure": "ER diagram",
+  "subject": "DBMS",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2024-CS1",
+  "q": 28,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MSQ",
+  "marks": 1
+ },
+ {
+  "paper": "2024-CS1",
+  "q": 50,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS1",
+  "q": 58,
+  "figure": "data table",
+  "subject": "CN",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS1",
+  "q": 64,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 22,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MCQ",
+  "marks": 1
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 41,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 48,
+  "figure": "state diagram (stacks)",
+  "subject": "PDS",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 50,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 59,
+  "figure": "graph drawing",
+  "subject": "Algorithms",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2024-CS2",
+  "q": 60,
+  "figure": "graph drawing",
+  "subject": "Maths",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 21,
+  "figure": "tree drawing (B+ tree)",
+  "subject": "DBMS",
+  "type": "MSQ",
+  "marks": 1
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 27,
+  "figure": "block diagram",
+  "subject": "COA",
+  "type": "MSQ",
+  "marks": 1
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 40,
+  "figure": "data table",
+  "subject": "CN",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 50,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 53,
+  "figure": "block diagram",
+  "subject": "COA",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 55,
+  "figure": "data table",
+  "subject": "DBMS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 57,
+  "figure": "network diagram",
+  "subject": "CN",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 59,
+  "figure": "data table",
+  "subject": "Digital Logic",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 60,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 62,
+  "figure": "linked-list drawing",
+  "subject": "PDS",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS1",
+  "q": 64,
+  "figure": "graph drawing",
+  "subject": "Algorithms",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 31,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "MSQ",
+  "marks": 1
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 43,
+  "figure": "Karnaugh map",
+  "subject": "Digital Logic",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 53,
+  "figure": "data table",
+  "subject": "DBMS",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2025-CS2",
+  "q": 59,
+  "figure": "tree drawing",
+  "subject": "Algorithms",
+  "type": "NAT",
+  "marks": 2
+ },
+ {
+  "paper": "2026-CS1",
+  "q": 37,
+  "figure": "data table",
+  "subject": "Digital Logic",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2026-CS1",
+  "q": 42,
+  "figure": "control-flow graph",
+  "subject": "Compiler",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2026-CS2",
+  "q": 45,
+  "figure": "control-flow graph",
+  "subject": "Compiler",
+  "type": "MCQ",
+  "marks": 2
+ },
+ {
+  "paper": "2026-CS2",
+  "q": 47,
+  "figure": "automaton diagram",
+  "subject": "TOC",
+  "type": "MSQ",
+  "marks": 2
+ },
+ {
+  "paper": "2026-CS2",
+  "q": 59,
+  "figure": "logic circuit",
+  "subject": "Digital Logic",
+  "type": "NAT",
+  "marks": 2
+ }
+]
