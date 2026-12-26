@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown numpy pypdf playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - name: Site is up to date with its sources
+        run: |
+          python3 pipeline/build_site.py
+          git diff --exit-code -- site || (echo "site/ is out of date; run pipeline/build_site.py and commit" && exit 1)
+      - name: Lesson examples
+        run: python3 tests/test_lessons.py
+      - name: Black-box browser tests
+        run: python3 tests/test_site.py
+      - name: Fact check against official documents
+        run: python3 tests/test_facts.py

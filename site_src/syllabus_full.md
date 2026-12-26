@@ -184,4 +184,4 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 | 9 Databases | Identical |
 | 10 Computer Networks | **Changed.** Removed: OSI and TCP/IP protocol stacks (now "Principles of Layering"), framing, Ethernet bridging, shortest-path routing and flooding, IP support protocols (ARP, DHCP, ICMP), UDP, application protocols SMTP, FTP and email. Added: "performance metrics". Kept: switching, error detection, MAC, Ethernet, distance vector and link state routing, IPv4 fragmentation, CIDR, NAT, TCP flow and congestion control, sockets, DNS, HTTP. |
 
-So the two blogs I read earlier were each partly right. The AspirantMitraa description of COA and the GO Classes list of removed networking protocols both match the official text. The claims about new AI/ML content in the CS paper are **not** supported by the official CS syllabus.
+Third-party websites disagreed about what changed. The official PDFs settle it: the changes are only in Digital Logic (wording), Computer Organization and Computer Networks. Claims of new AI or machine-learning content in the CS paper are **not** supported by the official CS syllabus.

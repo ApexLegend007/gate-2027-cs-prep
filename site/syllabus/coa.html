@@ -5,16 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer Organization and Architecture · GATE 2027 CS/IT prep</title>
 <meta name="description" content="GATE 2027 CS/IT syllabus: Computer Organization and Architecture">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Computer Organization and Architecture · GATE 2027 CS/IT prep">
+<meta property="og:description" content="GATE 2027 CS/IT syllabus: Computer Organization and Architecture">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body>
+<body data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html" aria-current="page">Syllabus</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
 </header>
-<nav class="subnav" aria-label="In this section"><a href="../syllabus/index.html">Overview</a><a href="../syllabus/aptitude.html">General Aptitude</a><a href="../syllabus/maths.html">Engineering Mathematics</a><a href="../syllabus/digital-logic.html">Digital Logic</a><a href="../syllabus/coa.html" aria-current="page">Computer Organization and Architecture</a><a href="../syllabus/pds.html">Programming and Data Structures</a><a href="../syllabus/algorithms.html">Algorithms</a><a href="../syllabus/toc.html">Theory of Computation</a><a href="../syllabus/compiler.html">Compiler Design</a><a href="../syllabus/os.html">Operating System</a><a href="../syllabus/databases.html">Databases</a><a href="../syllabus/networks.html">Computer Networks</a></nav>
+<nav class="subnav" aria-label="In this section"><a href="../syllabus/index.html">Overview</a><a href="../syllabus/aptitude.html">Aptitude</a><a href="../syllabus/maths.html">Maths</a><a href="../syllabus/digital-logic.html">Digital Logic</a><a href="../syllabus/coa.html" aria-current="page">Computer Org.</a><a href="../syllabus/pds.html">Prog. &amp; DS</a><a href="../syllabus/algorithms.html">Algorithms</a><a href="../syllabus/toc.html">Theory of Comp.</a><a href="../syllabus/compiler.html">Compilers</a><a href="../syllabus/os.html">OS</a><a href="../syllabus/databases.html">Databases</a><a href="../syllabus/networks.html">Networks</a></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../syllabus/index.html">Syllabus</a> › <span>Computer Organization and Architecture</span></nav>
 <article class="prose">
@@ -22,21 +36,57 @@
 <p class="muted">PYQ avg ≈ 8.8 marks — changed for 2027</p>
 
 <p><strong>Official text (2027)</strong>: Instruction set and addressing modes. Design of arithmetic and logic unit (ALU). Design of control unit – hardwired and microprogrammed. Memory interfacing and hierarchy: performance, cache memory mapping. I/O interface (interrupt and DMA). Instruction pipelining, pipeline hazards.</p>
-<p><strong>Study checklist and PYQ frequency</strong>
-| Topic | Checklist | PYQ avg | In n/8 |
-|---|---|---|---|
-| Cache &amp; memory hierarchy | direct/set-associative/fully associative mapping, tag/index/offset bits, hit ratio, AMAT, write policies, memory interfacing, TLB, byte-addressable layout | 4.0 | 7 |
-| Pipelining, hazards, CPU performance | stage delays, speedup, structural/data/control hazards, forwarding, stalls, CPI, execution time | 2.0 | 7 |
-| Instructions &amp; addressing modes | instruction formats, opcode/register field sizing, addressing modes, ISA | 1.8 | 6 |
-| I/O | interrupts, DMA (burst, cycle stealing), disk timing | 0.9 | 5 |
-| ALU / control unit | ALU design, <strong>hardwired vs microprogrammed control</strong> | 0.1 | 1 |</p><h2>Lessons for this subject</h2><ul><li><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a></li><li><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a></li></ul>
+<p><strong>Study checklist and PYQ frequency</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Checklist</th>
+<th>PYQ avg</th>
+<th>In n/8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache &amp; memory hierarchy</td>
+<td>direct/set-associative/fully associative mapping, tag/index/offset bits, hit ratio, AMAT, write policies, memory interfacing, TLB, byte-addressable layout</td>
+<td>4.0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Pipelining, hazards, CPU performance</td>
+<td>stage delays, speedup, structural/data/control hazards, forwarding, stalls, CPI, execution time</td>
+<td>2.0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Instructions &amp; addressing modes</td>
+<td>instruction formats, opcode/register field sizing, addressing modes, ISA</td>
+<td>1.8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>I/O</td>
+<td>interrupts, DMA (burst, cycle stealing), disk timing</td>
+<td>0.9</td>
+<td>5</td>
+</tr>
+<tr>
+<td>ALU / control unit</td>
+<td>ALU design, <strong>hardwired vs microprogrammed control</strong></td>
+<td>0.1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><h2>Lessons for this subject</h2><ul><li><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a></li><li><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a></li></ul>
 </article>
 <nav class="pager" aria-label="Subjects"><a rel="prev" href="digital-logic.html">← Digital Logic</a><a rel="next" href="pds.html">Programming and Data Structures →</a></nav>
 </main>
 <footer>
   <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
   Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
-  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
 </footer>
 <script src="../assets/site.js" defer></script>
 </body>

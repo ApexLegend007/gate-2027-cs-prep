@@ -1,3 +1,4 @@
+<!-- short: Parsing -->
 <!-- subject: Compiler Design -->
 <!-- subjectslug: compiler -->
 <!-- weight: about 2.2 marks per paper for parsing, in 7 of 8 past papers -->

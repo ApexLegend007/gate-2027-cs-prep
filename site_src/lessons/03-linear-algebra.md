@@ -1,3 +1,4 @@
+<!-- short: Linear algebra -->
 <!-- subject: Engineering Mathematics -->
 <!-- subjectslug: maths -->
 <!-- weight: about 2.9 marks per paper, in all 8 past papers -->

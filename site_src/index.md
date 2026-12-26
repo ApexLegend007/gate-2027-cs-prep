@@ -1,37 +1,91 @@
-# GATE 2027 Computer Science & IT: a free beginner-friendly prep site
+<section class="hero" markdown="1">
+<span class="eyebrow">GATE 2027 · CS/IT</span>
 
-<p id="countdown" class="note">Countdown needs JavaScript. First exam day: 6 February 2027.</p>
+# Prepare for GATE 2027, from zero to exam day
 
-A free, non-commercial study site for GATE 2027 CS/IT. It combines the **official 2027 syllabus**, **patterns from past papers**, a **step-by-step study plan**, and **lessons that start from zero**. Everything on it is checked against official documents where possible, and anything I could not confirm is labelled.
+<p class="lead">The official 2027 syllabus, what past papers actually ask, a six-week plan and lessons that start from scratch. Every fact is checked against the official brochure, and anything unconfirmed is labelled.</p>
 
-## Exam facts (from the official 2027 brochure)
+<div class="cta">
+<a class="btn primary" href="plan/six-weeks.html">Start the 6-week plan</a>
+<a class="btn" href="syllabus/index.html">See the 2027 syllabus</a>
+<a class="btn" href="exam/overview.html">Exam pattern and rules</a>
+</div>
 
-- **Exam dates:** 6, 7, 13, 14, 20 and 21 February 2027. Sessions: forenoon 9:30 AM to 12:30 PM and afternoon 2:30 PM to 5:30 PM. Each candidate is assigned **one** session, shown on the admit card.
-- **Exam cities notified:** 4 January 2027. **Admit card date:** to be announced. **Results:** 19 March 2027. The brochure marks all dates as liable to change.
-- **Paper (CS):** computer-based test, 3 hours, 65 questions, 100 marks. 10 General Aptitude + 55 subject questions. Question types are MCQ, MSQ and NAT. Questions carry 1 or 2 marks.
-- **Marks split (CS paper):** General Aptitude 15, Engineering Mathematics 13, core CS 72 (official pattern page).
-- **Negative marking:** MCQ only. 1/3 mark off for a wrong 1-mark MCQ and 2/3 off for a wrong 2-mark MCQ. No negative marking for MSQ or NAT, and no partial marks in MSQ.
-- **Normalisation:** if a paper runs in several sessions, raw marks are converted to normalised marks for the GATE score.
+<div class="countdown" id="countdown" aria-live="off">
+<div class="tile"><b id="cd-d">42</b><span>days</span></div>
+<div class="tile"><b id="cd-h">00</b><span>hours</span></div>
+<div class="tile"><b id="cd-m">00</b><span>minutes</span></div>
+</div>
+<p class="countdown-note" id="cd-note">Until the first exam day, 6 February 2027 (9:30 AM IST). Your own session is on your admit card.</p>
+</section>
 
-Registration for GATE 2027 has closed. This site is for people who are already registered.
+<section aria-labelledby="glance" markdown="1">
 
-## Where to start
+## At a glance {#glance}
 
-1. Read the [syllabus page](syllabus/index.html), especially the **2026 → 2027 changes** (Computer Networks and Computer Organization changed).
-2. Follow the [study plan](plan/six-weeks.html) and tick off items as you go (your ticks are saved only in your own browser).
-3. Learn from zero in the [lessons](learn/index.html).
-4. See which topics repeat in the [past-paper patterns](practice/patterns.html), then practise with the [official papers](practice/papers.html).
+<div class="grid tight">
+<div class="card fact"><b>3 hours</b><span>computer-based test, in English</span></div>
+<div class="card fact"><b>65 · 100</b><span>questions and marks (10 aptitude + 55 subject)</span></div>
+<div class="card fact"><b>MCQ · MSQ · NAT</b><span>1 or 2 marks each</span></div>
+<div class="card fact"><b>−1/3 · −2/3</b><span>MCQ only. No negative marks for MSQ or NAT</span></div>
+</div>
 
-<div class="note" markdown="1"><strong>Honest expectations.</strong> A true beginner cannot finish the full syllabus in about six weeks. The plan therefore puts high-frequency topics first, and the lessons teach the ideas behind the questions. If your date is too close, qualify first and aim higher next year.</div>
+<ol class="timeline">
+<li><b>4 January 2027</b>Exam cities notified</li>
+<li><b>6, 7, 13, 14, 20, 21 February 2027</b>Exams, 9:30–12:30 and 2:30–5:30</li>
+<li><b>19 March 2027</b>Results (all dates are liable to change)</li>
+</ol>
+<p class="muted">Source: the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf">official brochure</a>. Registration for GATE 2027 has closed, so this site is for people who are already registered.</p>
 
-## What is on the site
+</section>
 
-- **The exam:** pattern, exam-day rules, scoring and qualifying marks, what happens after GATE, FAQ (all from the official brochure).
-- **Syllabus:** one page per subject with the official text, a study checklist and how often topics were asked.
-- **Learn:** 13 lessons so far, in learning order, each with worked examples and practice questions with answers. The lessons cover high-frequency topics; many syllabus topics still have no lesson (see each subject page).
-- **Practice:** links to the official papers, how to use them, and the patterns in the 2022–2026 papers.
-- **Plan:** a six-week plan with checkboxes, and longer plans.
+<section aria-labelledby="changed" markdown="1">
+
+## What changed in the 2027 CS syllabus {#changed}
+
+<div class="grid">
+<a class="card" href="syllabus/networks.html"><span class="chip changed">Changed</span><h3>Computer Networks</h3><p class="muted">UDP, ARP, DHCP, ICMP, SMTP, FTP and the OSI/TCP-IP comparison were removed. IPv4, CIDR, NAT, TCP, DNS and HTTP stay.</p></a>
+<a class="card" href="syllabus/coa.html"><span class="chip changed">Changed</span><h3>Computer Organization</h3><p class="muted">Adds ALU design, hardwired vs microprogrammed control, memory interfacing and cache mapping.</p></a>
+<a class="card" href="syllabus/digital-logic.html"><span class="chip reword">Reworded</span><h3>Digital Logic</h3><p class="muted">K-map and the tabular method are now named. Nothing removed.</p></a>
+</div>
+<p class="muted">All other sections are word-for-word identical to 2026 (checked by comparing the two official PDFs).</p>
+
+</section>
+
+<section aria-labelledby="where" markdown="1">
+
+## Where the marks come from {#where}
+
+<div data-chart="data/subjects.json" aria-label="Average marks per subject over 2022 to 2026"></div>
+<p class="muted">Average marks per paper over the eight 2022–2026 papers, from my own tagging of the official papers. See the <a href="practice/patterns.html">patterns page</a> for the method and its limits.</p>
+
+</section>
+
+<section aria-labelledby="start" markdown="1">
+
+## Where to start {#start}
+
+<div class="grid">
+<a class="card" href="learn/index.html"><h3>Learn from scratch</h3><p class="muted">13 lessons in learning order with worked examples and practice questions.</p></a>
+<a class="card" href="practice/repeats.html"><h3>How questions repeat</h3><p class="muted">Templates and variations found by comparing about 1,240 questions from 20 papers.</p></a>
+<a class="card" href="practice/papers.html"><h3>Official papers</h3><p class="muted">Links to every official paper and answer key, plus a 3-hour mock timer.</p></a>
+<a class="card" href="exam/exam-day.html"><h3>Exam-day rules</h3><p class="muted">Timing, ID, what is banned, the virtual calculator, and a checklist.</p></a>
+</div>
+
+<div class="card" id="progress-card" hidden markdown="1">
+
+### Your plan progress
+
+<div class="progress" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress-bar"></i></div>
+<p id="progress-text" class="muted"></p>
+</div>
+
+</section>
+
+<div class="note" markdown="1">
+**Honest expectations.** A complete beginner cannot finish the whole syllabus in about six weeks. The plan puts high-frequency topics first. If your date is too close, aim to qualify first and build on it next year.
+</div>
 
 ## What is not done yet
 
-Pattern numbers cover the 2022–2026 papers only. Older papers (2007 to 2021) have been text-extracted but not analysed, and figure-based questions have not been reviewed one by one. The [sources page](more/sources.html) lists exactly what has and has not been verified.
+Pattern numbers come from the 2022–2026 papers. Older papers (2007 to 2021) are used only for the repeated-question study, and figure-based questions have not been reviewed one by one. Only 13 lessons exist so far; many topics still have none. The [sources page](more/sources.html) lists exactly what has and has not been verified.

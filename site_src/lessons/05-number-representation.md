@@ -1,3 +1,4 @@
+<!-- short: Numbers and K-maps -->
 <!-- subject: Digital Logic -->
 <!-- subjectslug: digital-logic -->
 <!-- weight: about 2.4 marks per paper, in all 8 past papers -->

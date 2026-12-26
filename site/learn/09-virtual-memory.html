@@ -5,19 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Virtual memory and page replacement · GATE 2027 CS/IT prep</title>
 <meta name="description" content="Virtual memory and page replacement">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Virtual memory and page replacement · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Virtual memory and page replacement">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body>
+<body data-base="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
 </header>
-<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html" aria-current="page">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">01 C pointers</a><a href="../learn/02-probability.html">02 Probability</a><a href="../learn/03-linear-algebra.html">03 Linear algebra</a><a href="../learn/04-graph-theory.html">04 Graph theory</a><a href="../learn/05-number-representation.html">05 Numbers and K-maps</a><a href="../learn/06-cache-memory.html">06 Cache</a><a href="../learn/07-pipelining.html">07 Pipelining</a><a href="../learn/08-algorithms.html">08 Algorithms</a><a href="../learn/09-virtual-memory.html" aria-current="page">09 Virtual memory</a><a href="../learn/10-sql-normal-forms.html">10 SQL and normal forms</a><a href="../learn/11-ipv4-cidr.html">11 IPv4 and CIDR</a><a href="../learn/12-dfa-regex.html">12 DFA and regex</a><a href="../learn/13-parsing-first-follow.html">13 Parsing</a></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Virtual memory and page replacement</span></nav>
 <article class="prose">
+<!-- short: Virtual memory -->
 <!-- subject: Operating System -->
 <!-- subjectslug: os -->
 <!-- weight: about 2.2 marks per paper, in 7 of 8 past papers -->
@@ -68,7 +83,8 @@ Always follow the timing assumptions the question gives; some overlap the TLB lo
 <footer>
   <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
   Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
-  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
 </footer>
 <script src="../assets/site.js" defer></script>
 </body>

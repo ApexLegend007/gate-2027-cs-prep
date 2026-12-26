@@ -1,3 +1,4 @@
+<!-- short: Cache -->
 <!-- subject: Computer Organization -->
 <!-- subjectslug: coa -->
 <!-- weight: about 4 marks per paper, appeared in 7 of 8 past papers -->

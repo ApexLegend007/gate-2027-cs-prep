@@ -1,3 +1,4 @@
+<!-- short: Algorithms -->
 <!-- subject: Algorithms -->
 <!-- subjectslug: algorithms -->
 <!-- weight: about 7 marks per paper, rising to 9–11 in the latest papers -->

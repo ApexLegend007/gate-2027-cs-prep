@@ -1,42 +1,147 @@
-/* Tiny enhancements. The site works without JavaScript; this only adds convenience. */
+/* Small enhancements. The site is fully readable without JavaScript.
+   Everything here runs in your browser; nothing is sent anywhere. */
 (function () {
-  // mobile menu
-  var btn = document.querySelector('.menu'), nav = document.getElementById('nav');
-  if (btn && nav) btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var base = doc.body.getAttribute('data-base') || '';
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = doc.querySelector('button.menu'), nav = doc.getElementById('nav');
+  if (menuBtn && nav) menuBtn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    doc.querySelector('header.top').classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  // countdown to first GATE 2027 exam day (official IB: 6 Feb 2027, forenoon 9:30 IST)
-  var cd = document.getElementById('countdown');
-  if (cd) {
-    var target = new Date('2027-02-06T09:30:00+05:30');
-    var days = Math.ceil((target - new Date()) / 86400000);
-    cd.textContent = days > 0 ? days + ' days until 6 Feb 2027 (first exam day; your own session is on your admit card)'
-                              : 'The exam window has started. Check your admit card for your date.';
+  /* ---------- theme ---------- */
+  var themeBtn = doc.getElementById('theme');
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('gate27-theme', next); } catch (e) {}
+  });
+
+  /* ---------- countdown to 6 Feb 2027 09:30 IST (first exam slot in the official brochure) ---------- */
+  var cdD = doc.getElementById('cd-d');
+  if (cdD) {
+    var target = new Date('2027-02-06T09:30:00+05:30').getTime();
+    var cdH = doc.getElementById('cd-h'), cdM = doc.getElementById('cd-m'), note = doc.getElementById('cd-note');
+    var tick = function () {
+      var ms = target - Date.now();
+      if (ms <= 0) {
+        cdD.textContent = '0'; cdH.textContent = '00'; cdM.textContent = '00';
+        if (note) note.textContent = 'The exam window has started. Check your admit card for your date and session.';
+        return;
+      }
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      cdD.textContent = d; cdH.textContent = String(h).padStart(2, '0'); cdM.textContent = String(m).padStart(2, '0');
+    };
+    tick(); setInterval(tick, 30000);
   }
 
-  // checklists: any "- [ ] item" in markdown becomes a saved checkbox
-  var key = 'gate27-progress:' + location.pathname;
-  var saved = {};
+  /* ---------- checklists: "- [ ] item" becomes a saved checkbox ---------- */
+  var path = location.pathname, key = 'gate27-progress:' + path, saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
-  document.querySelectorAll('.prose li').forEach(function (li, i) {
-    var m = li.firstChild && li.firstChild.nodeType === 3 && li.firstChild.textContent.match(/^\s*\[( |x)\]\s*/);
+  var boxes = [];
+  doc.querySelectorAll('.prose li').forEach(function (li, i) {
+    var first = li.firstChild;
+    var m = first && first.nodeType === 3 && first.textContent.match(/^\s*\[( |x)\]\s*/);
     if (!m) return;
-    li.firstChild.textContent = li.firstChild.textContent.replace(/^\s*\[( |x)\]\s*/, '');
-    var id = 't' + i, label = document.createElement('label'), cb = document.createElement('input'), span = document.createElement('span');
-    cb.type = 'checkbox'; cb.checked = !!saved[id];
+    first.textContent = first.textContent.replace(/^\s*\[( |x)\]\s*/, '');
+    var id = 't' + i, label = doc.createElement('label'), cb = doc.createElement('input'), span = doc.createElement('span');
+    cb.type = 'checkbox'; cb.checked = !!saved[id]; cb.setAttribute('data-id', id);
     while (li.firstChild) span.appendChild(li.firstChild);
     label.appendChild(cb); label.appendChild(span); li.appendChild(label); li.classList.add('task');
-    cb.addEventListener('change', function () { saved[id] = cb.checked; localStorage.setItem(key, JSON.stringify(saved)); });
+    boxes.push(cb);
+    cb.addEventListener('change', function () { saved[id] = cb.checked; save(); });
   });
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(saved));
+      if (/plan\/six-weeks\.html$/.test(path)) {
+        localStorage.setItem('gate27-plan', JSON.stringify({ done: boxes.filter(function (b) { return b.checked; }).length, total: boxes.length }));
+      }
+    } catch (e) {}
+  }
+  if (boxes.length) save();
 
-  // bar charts: <div data-chart="/data/subjects.json"></div>
-  document.querySelectorAll('[data-chart]').forEach(function (el) {
-    fetch(el.getAttribute('data-chart')).then(function (r) { return r.json(); }).then(function (rows) {
+  /* ---------- home: plan progress ---------- */
+  var card = doc.getElementById('progress-card');
+  if (card) {
+    try {
+      var p = JSON.parse(localStorage.getItem('gate27-plan') || 'null');
+      if (p && p.total) {
+        var pct = Math.round(100 * p.done / p.total);
+        card.hidden = false;
+        doc.getElementById('progress-bar').style.width = pct + '%';
+        card.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(pct));
+        doc.getElementById('progress-text').textContent = p.done + ' of ' + p.total + ' plan items done (' + pct + '%).';
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- bar charts: <div data-chart="data/subjects.json"> ---------- */
+  doc.querySelectorAll('[data-chart]').forEach(function (el) {
+    fetch(base + el.getAttribute('data-chart')).then(function (r) { return r.json(); }).then(function (rows) {
       var max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
       el.innerHTML = rows.map(function (r) {
         return '<div class="bar"><span>' + r.label + '</span><i style="width:' + (100 * r.value / max) + '%"></i><span>' + r.value + '</span></div>';
       }).join('');
-    }).catch(function () { el.textContent = 'Chart data could not be loaded; see the table below.'; });
+    }).catch(function () { el.textContent = 'Chart data could not be loaded.'; });
   });
+
+  /* ---------- search ---------- */
+  var q = doc.getElementById('q'), box = doc.getElementById('results'), index = null, ready = null, sel = -1;
+  function load() {
+    if (!ready) {
+      ready = fetch(base + 'data/search.json').then(function (r) { return r.json(); }).then(function (d) { index = d; })
+        .catch(function () { ready = null; box.hidden = false; box.innerHTML = '<div class="empty">Search is not available right now.</div>'; throw new Error('search index'); });
+    }
+    return ready;
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function run() {
+    var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    sel = -1;
+    if (!terms.length) { box.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    var hits = [];
+    index.forEach(function (p) {
+      var t = p.t.toLowerCase(), x = p.x.toLowerCase(), score = 0, ok = true;
+      terms.forEach(function (w) {
+        var inT = t.indexOf(w) >= 0, inX = x.indexOf(w) >= 0;
+        if (!inT && !inX) ok = false; else score += (inT ? 10 : 0) + (inX ? 1 : 0);
+      });
+      if (ok) hits.push({ p: p, score: score });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    box.hidden = false; q.setAttribute('aria-expanded', 'true');
+    if (!hits.length) { box.innerHTML = '<div class="empty">No pages match “' + esc(q.value) + '”.</div>'; return; }
+    box.innerHTML = hits.slice(0, 8).map(function (h, i) {
+      var x = h.p.x, at = x.toLowerCase().indexOf(terms[0]), snip = at >= 0 ? x.substr(Math.max(0, at - 50), 130) : x.substr(0, 130);
+      return '<a role="option" href="' + base + h.p.u + '" data-i="' + i + '"><strong>' + esc(h.p.t) + '</strong><small>' + esc(h.p.s) + ' · …' + esc(snip) + '…</small></a>';
+    }).join('');
+  }
+  if (q && box) {
+    q.addEventListener('focus', function () { load().catch(function () {}); });
+    q.addEventListener('input', function () { load().then(run).catch(function () {}); });
+    q.addEventListener('keydown', function (e) {
+      var items = box.querySelectorAll('a');
+      if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); sel = (sel + 1) % items.length; }
+      else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; }
+      else if (e.key === 'Enter') { var t = items[sel >= 0 ? sel : 0]; if (t) { e.preventDefault(); location.href = t.href; } return; }
+      else if (e.key === 'Escape') { box.hidden = true; q.blur(); return; }
+      else return;
+      items.forEach(function (a, i) { a.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+    });
+    doc.addEventListener('keydown', function (e) {
+      var tag = (doc.activeElement && doc.activeElement.tagName) || '';
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag)) { e.preventDefault(); q.focus(); }
+    });
+    doc.addEventListener('click', function (e) { if (!box.contains(e.target) && e.target !== q) box.hidden = true; });
+  }
 })();

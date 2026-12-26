@@ -1,3 +1,4 @@
+<!-- short: SQL and normal forms -->
 <!-- subject: Databases -->
 <!-- subjectslug: databases -->
 <!-- weight: about 2 marks each for SQL and normal forms, both in 7 of 8 past papers -->

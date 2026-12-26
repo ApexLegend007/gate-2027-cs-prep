@@ -1,3 +1,4 @@
+<!-- short: Probability -->
 <!-- subject: Engineering Mathematics -->
 <!-- subjectslug: maths -->
 <!-- weight: about 2.8 marks per paper, in 7 of 8 past papers -->

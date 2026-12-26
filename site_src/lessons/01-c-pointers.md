@@ -1,3 +1,4 @@
+<!-- short: C pointers -->
 <!-- subject: Programming & Data Structures -->
 <!-- subjectslug: pds -->
 <!-- weight: about 5 marks per paper (past papers 2022–2026) -->

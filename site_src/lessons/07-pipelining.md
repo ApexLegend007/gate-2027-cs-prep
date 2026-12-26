@@ -1,3 +1,4 @@
+<!-- short: Pipelining -->
 <!-- subject: Computer Organization and Architecture -->
 <!-- subjectslug: coa -->
 <!-- weight: about 2 marks per paper, in 7 of 8 past papers -->

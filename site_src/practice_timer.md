@@ -1,11 +1,11 @@
 # Mock-exam timer (3 hours)
 
-Use this when you do a full past paper. The real exam is 3 hours and cannot be paused, so try not to pause either.
+Use this when you do a full past paper. The real exam is 3 hours and cannot be paused, so try not to pause either. The timer runs in your browser only; nothing is stored or sent anywhere.
 
 <div class="card" markdown="1">
-<p><strong id="timer-out" style="font-size:2.4rem;font-variant-numeric:tabular-nums">03:00:00</strong></p>
+<p><strong id="timer-out" class="timer-face">03:00:00</strong></p>
 <p id="timer-status" aria-live="polite">Ready</p>
-<p><button id="t-start">Start</button> <button id="t-pause">Pause</button> <button id="t-reset">Reset</button></p>
+<div class="btn-row"><button id="t-start" type="button">Start</button> <button id="t-pause" type="button">Pause</button> <button id="t-reset" type="button">Reset</button></div>
 </div>
 
 Tips for the sitting:

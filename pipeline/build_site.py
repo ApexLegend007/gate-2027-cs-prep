@@ -14,6 +14,7 @@ Information architecture (see site_src/ for the content):
 """
 import glob
 import html
+import json
 import os
 import re
 import shutil
@@ -66,6 +67,24 @@ SUBJECTS = [
     ('networks', '## Section 10', 'Computer Networks'),
 ]
 
+SHORT = {'aptitude': 'Aptitude', 'maths': 'Maths', 'digital-logic': 'Digital Logic', 'coa': 'Computer Org.', 'pds': 'Prog. & DS', 'algorithms': 'Algorithms',
+         'toc': 'Theory of Comp.', 'compiler': 'Compilers', 'os': 'OS', 'databases': 'Databases', 'networks': 'Networks'}
+
+# slug -> (average marks per paper 2022-26, status chip class, status label)
+SUBJECT_META = {
+    'aptitude': ('15', 'same', 'Unchanged'),
+    'maths': ('≈15', 'same', 'Unchanged'),
+    'digital-logic': ('7.1', 'reword', 'Reworded'),
+    'coa': ('8.8', 'changed', 'Changed for 2027'),
+    'pds': ('10.5', 'same', 'Unchanged'),
+    'algorithms': ('7.1', 'same', 'Unchanged'),
+    'toc': ('7.4', 'same', 'Unchanged'),
+    'compiler': ('5.8', 'same', 'Unchanged'),
+    'os': ('7.9', 'same', 'Unchanged'),
+    'databases': ('7.1', 'same', 'Unchanged'),
+    'networks': ('8.1', 'changed', 'Changed for 2027'),
+}
+
 TEMPLATE = """<!doctype html>
 <html lang="en">
 <head>
@@ -73,19 +92,33 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · GATE 2027 CS/IT prep</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="{title} · GATE 2027 CS/IT prep">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="{base}assets/style.css">
+<script>try{{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
-<body>
+<body data-base="{base}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="{base}index.html">GATE 2027 · CS/IT</a>
+  <a class="brand" href="{base}index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">{nav}</nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
 </header>
 {subnav}
 <main id="main">
 {crumbs}
-<article class="prose">
+<article class="prose{cls}">
 {body}
 </article>
 {pager}
@@ -93,7 +126,8 @@ TEMPLATE = """<!doctype html>
 <footer>
   <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
   Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
-  Facts last checked {checked}. See <a href="{base}more/sources.html">sources and fact check</a>.</p>
+  Facts last checked {checked}. See <a href="{base}more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
 </footer>
 <script src="{base}assets/site.js" defer></script>
 </body>
@@ -103,9 +137,21 @@ TEMPLATE = """<!doctype html>
 md = markdown.Markdown(extensions=['tables', 'fenced_code', 'sane_lists', 'attr_list', 'md_in_html'])
 
 
+def fix_tables(text):
+    """Markdown needs a blank line before a table; insert one when a table directly follows a paragraph line."""
+    out, prev = [], ''
+    for line in text.split('\n'):
+        if line.lstrip().startswith('|') and prev.strip() and not prev.lstrip().startswith('|') and not prev.startswith('```'):
+            out.append('')
+        out.append(line)
+        prev = line
+    return '\n'.join(out)
+
+
 def render(text):
     md.reset()
-    return md.convert(text)
+    out = md.convert(fix_tables(text))
+    return re.sub(r'<table>(.*?)</table>', r'<div class="tablewrap"><table>\1</table></div>', out, flags=re.S)
 
 
 def base_of(rel):
@@ -156,14 +202,20 @@ def crumbs_html(rel, title, key, base):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + ' › '.join(parts) + '</nav>'
 
 
-def write_page(rel, title, body_md, extra, desc='', pager='', body_html_after=''):
+SEARCH = []
+
+
+def write_page(rel, title, body_md, extra, desc='', pager='', body_html_after='', wide=False):
     base = base_of(rel)
     key = section_of(rel, extra)
     body = render(body_md) + body_html_after
     doc = TEMPLATE.format(
         title=html.escape(title), desc=html.escape(desc or title), base=base,
         nav=nav_html(key, base), subnav=subnav_html(key, rel, base, extra),
-        crumbs=crumbs_html(rel, title, key, base), body=body, pager=pager, checked=CHECKED)
+        crumbs=crumbs_html(rel, title, key, base), body=body, pager=pager, checked=CHECKED, cls=' wide' if wide else '')
+    plain = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\1>', '', body))))
+    section = next((l for k, l, _, _ in SECTIONS if k == key), '')
+    SEARCH.append({'t': title, 'u': rel, 's': section, 'x': plain[:6000]})
     out = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
@@ -202,7 +254,7 @@ def split_syllabus(text):
         j = heads[n + 1][0] if n + 1 < len(heads) else (diff_i if diff_i > 0 else len(text))
         chunk = text[i:j].strip('\n').strip().rstrip('-').strip()
         pages[slug] = chunk
-    diff = text[diff_i:].strip() if diff_i > 0 else ''
+    diff = re.sub(r'^# ', '## ', text[diff_i:].strip(), count=1) if diff_i > 0 else ''
     return intro, pages, diff
 
 
@@ -221,21 +273,25 @@ def main():
         name = os.path.basename(p)[:-3]
         lessons.append({'name': name, 'rel': f'learn/{name}.html', 'text': text,
                         'title': title_of(text), 'meta': meta_of(text)})
-    lesson_pages = [(l['rel'], l['title']) for l in lessons]
+    lesson_pages = [(l['rel'], f"{n + 1:02d} {l['meta'].get('short', l['title'])}") for n, l in enumerate(lessons)]
 
     # ---------- syllabus ----------
     full = read(os.path.join(SRC, 'syllabus_full.md'))
     intro, subj_md, diff_md = split_syllabus(full)
-    subj_pages = [(f'syllabus/{slug}.html', label) for slug, _, label in SUBJECTS]
+    subj_pages = [(f'syllabus/{slug}.html', SHORT.get(slug, label)) for slug, _, label in SUBJECTS]
     extra = {'syllabus': [('syllabus/index.html', 'Overview')] + subj_pages,
              'learn': [('learn/index.html', 'Learning path')] + lesson_pages}
 
     # syllabus overview
     ov = read(os.path.join(SRC, 'syllabus_index.md'))
-    rows = ''.join(f'<li><a href="{slug}.html">{html.escape(label)}</a></li>' for slug, _, label in SUBJECTS)
+    n_les = {slug: sum(1 for l in lessons if l['meta'].get('subjectslug') == slug) for slug, _, _ in SUBJECTS}
+    rows = ''.join(
+        f'<a class="card" href="{slug}.html"><span class="chip {SUBJECT_META[slug][1]}">{SUBJECT_META[slug][2]}</span>'
+        f'<h3>{html.escape(label)}</h3><p class="marks">{SUBJECT_META[slug][0]} <span class="muted" style="font-size:.85rem;font-weight:500">marks per paper</span></p>'
+        f'<p class="muted">{n_les[slug]} lesson{"s" if n_les[slug] != 1 else ""} written</p></a>' for slug, _, label in SUBJECTS)
     write_page('syllabus/index.html', title_of(ov), ov, extra,
                desc='Official GATE 2027 CS/IT syllabus by subject with 2026 to 2027 changes',
-               body_html_after=f'<h2>Subjects</h2><ul class="grid-list">{rows}</ul>' + render(diff_md))
+               body_html_after=f'<h2>Subjects</h2><div class="grid">{rows}</div>' + render(diff_md))
 
     # subject pages
     for slug, prefix, label in SUBJECTS:
@@ -273,9 +329,9 @@ def main():
     # learn index
     learn = read(os.path.join(SRC, 'learn_index.md'))
     items = ''.join(
-        f'<li><a href="{l["name"]}.html">{html.escape(l["title"])}</a> <span class="muted">· {html.escape(l["meta"].get("subject", ""))}'
-        f'{" · " + html.escape(l["meta"]["weight"]) if "weight" in l["meta"] else ""}</span></li>' for l in lessons)
-    write_page('learn/index.html', title_of(learn), learn, extra, body_html_after=f'<h2>Lessons written so far</h2><ol class="lessons">{items}</ol>')
+        f'<a class="card" href="{l["name"]}.html"><span class="chip">{n + 1:02d}</span><span class="chip">{html.escape(l["meta"].get("subject", ""))}</span>'
+        f'<h3>{html.escape(l["title"])}</h3><p class="muted">{html.escape(l["meta"].get("weight", ""))}</p></a>' for n, l in enumerate(lessons))
+    write_page('learn/index.html', title_of(learn), learn, extra, body_html_after=f'<h2>Lessons, in learning order</h2><div class="grid">{items}</div>')
 
     # ---------- plain pages ----------
     plain = {
@@ -293,8 +349,11 @@ def main():
             print('missing', src)
             continue
         t = read(p)
-        write_page(rel, title_of(t), t, extra)
+        write_page(rel, title_of(t), t, extra, wide=(rel == 'index.html'))
 
+    os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
+    with open(os.path.join(OUT, 'data', 'search.json'), 'w', encoding='utf-8') as f:
+        json.dump(SEARCH, f, ensure_ascii=False, separators=(',', ':'))
     print(f'built {len(plain)} pages, {len(subj_pages)} subject pages, {len(lessons)} lessons')
 
 

@@ -1,3 +1,4 @@
+<!-- short: DFA and regex -->
 <!-- subject: Theory of Computation -->
 <!-- subjectslug: toc -->
 <!-- weight: about 2.8 marks per paper for regular languages, in all 8 past papers -->

@@ -1,3 +1,4 @@
+<!-- short: Graph theory -->
 <!-- subject: Engineering Mathematics (Discrete) -->
 <!-- subjectslug: maths -->
 <!-- weight: about 3.5 marks per paper, in 7 of 8 past papers -->
