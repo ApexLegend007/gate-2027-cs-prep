@@ -5,7 +5,7 @@ A free, non-commercial, open-source study site for GATE 2027 (Computer Science &
 - **Notes** for every syllabus topic and sub-topic: a beginner "Start here" block, Foundation and Advancing notes, 188 chapter notes that explain the sub-topics with worked examples, how often each topic was asked in 2022–2026, and the official questions listed by number and answer key (not copied).
 - **Learn**: 33 worked lessons from scratch.
 - **Works offline** once visited (a small service worker keeps pages and the question bank), and the question bank has keyword search.
-- **Practice**: a question bank of 2,700+ original MCQ, MSQ and NAT questions (220 with figures) at three difficulty levels, each with a worked solution, a shortcut and the common mistake; and a GATE-pattern mock test with the exam's on-screen calculator and virtual keypad.
+- **Practice**: a question bank of 2,900+ original MCQ, MSQ and NAT questions (396 with figures) at three difficulty levels, each with a worked solution, a shortcut and the common mistake; and a GATE-pattern mock test with the exam's on-screen calculator and virtual keypad.
 - **Plans**: a 14-day crash course, a six-week plan and longer plans.
 - The official 2027 syllabus with the 2026→2027 changes, exam rules and facts checked against the official brochure.
 

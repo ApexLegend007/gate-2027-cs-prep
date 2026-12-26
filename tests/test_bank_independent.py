@@ -541,6 +541,80 @@ def _(q):
 def _(q):
     N, f, k = map(int, re.search(r'holds (\d+) coins: (\d+) fake.*?tossed (\d+) times', q['text'], re.S).groups()); return round(f / (f + (N - f) * 0.5 ** k), 3)
 
+# ---------------- figure questions added later: verified from the stored figure data with different algorithms
+@ver('o_gantt_fig')
+def _(q):
+    d = q['data']; arr = d['arr']; n = len(arr); burst = [0] * n; end = [0] * n
+    for i, s, e in d['seg']:
+        burst[i] += e - s; end[i] = max(end[i], e)
+    wait = [end[i] - arr[i] - burst[i] for i in range(n)]; turn = [end[i] - arr[i] for i in range(n)]
+    return {'avg_wait': round(sum(wait) / n, 2), 'avg_turn': round(sum(turn) / n, 2), 'wait': wait[d['k']], 'turn': turn[d['k']]}[d['which']]
+@ver('d_circuit_fig')
+def _(q):
+    d = q['data']
+    def g(op, a, b):
+        a, b = bool(a), bool(b)
+        return int({'AND': a and b, 'OR': a or b, 'NAND': not (a and b), 'NOR': not (a or b), 'XOR': a != b}[op])
+    def F(a, b, c):
+        c = (1 - c) if d['inv'] else c; return g(d['ops'][2], g(d['ops'][0], a, b), g(d['ops'][1], b, c))
+    return sum(F(*v) for v in itertools.product((0, 1), repeat=3)) if d['ask'] == 'count' else F(*d['vals'])
+@ver('c_cache_fig')
+def _(q):
+    d = q['data']; sets, ways = d['sets'], d['ways']; stamp = 0; cache = {}
+    for s, blocks in d['init'].items():
+        for b in blocks: stamp += 1; cache[(int(s), b)] = stamp
+    hits = 0
+    for b in d['seq']:
+        stamp += 1; s = b % sets
+        if (s, b) in cache: hits += 1
+        else:
+            inset = [k for k in cache if k[0] == s]
+            if len(inset) == ways: del cache[min(inset, key=lambda k: cache[k])]
+        cache[(s, b)] = stamp
+    return hits
+@ver('o_pagetable_fig')
+def _(q):
+    d = q['data']; page, off = divmod(d['va'], d['ps']); assert d['valid'][page]; return d['frames'][page] * d['ps'] + off
+@ver('b_er_fig')
+def _(q): return 3 + [c.split(':') for c in q['data']['cards']].count(['M', 'N'])
+@ver('o_rag_fig')
+def _(q):
+    d = q['data']; holder = {int(r): p for r, p in d['held'].items()}; wait_for = {}
+    for p, r in d['req'].items():
+        h = holder.get(r)
+        if h is not None and h != int(p): wait_for[int(p)] = h
+    stuck = 0
+    for p in range(d['nP']):
+        seen = set(); x = p
+        while x in wait_for and x not in seen: seen.add(x); x = wait_for[x]
+        if x in seen: stuck += 1          # reaches a cycle: never completes
+    return stuck
+@ver('k_regs_fig')
+def _(q):
+    t = q['data']['tree']; nodes = []
+    def build(x):
+        if isinstance(x, str): nodes.append(()); return len(nodes) - 1
+        a = build(x[1]); b = build(x[2]); nodes.append((a, b)); return len(nodes) - 1
+    build(t); n = len(nodes); best = [99]; seen = {}
+    def go(done, live, peak):          # a leaf load takes a new register; an operation frees one (it overwrites an operand)
+        if peak >= best[0] or seen.get(done, 99) <= peak: return
+        seen[done] = peak
+        if len(done) == n: best[0] = peak; return
+        for i in range(n):
+            if i not in done and all(c in done for c in nodes[i]):
+                if nodes[i]: go(done | {i}, live - 1, peak)
+                else: go(done | {i}, live + 1, max(peak, live + 1))
+    go(frozenset(), 0, 0); return best[0]
+@ver('t_nfa_fig')
+def _(q):
+    d = q['data']; T = {(s, c): ts for s, c, ts in d['trans']}; seen = set()
+    for L in range(0, 9):
+        for w in itertools.product('ab', repeat=L):
+            S = {0}
+            for c in w: S = {x for s in S for x in T[(s, c)]}
+            seen.add(frozenset(S))
+    return len(seen)
+
 def main():
     res = []; fails = {}; counts = Counter()
     def check(ok, name): res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name)

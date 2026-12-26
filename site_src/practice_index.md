@@ -5,7 +5,7 @@ Practise the way the exam is set. Everything here is **original** (written by th
 ## Ways to practise
 
 <div class="grid">
-<a class="card" href="question-bank.html"><h3>Question bank</h3><p class="muted">Over 2,700 randomized MCQ, MSQ and NAT questions, 220 of them with figures. Filter by subject, topic, type and level. Every answer comes with a step-by-step solution, a shortcut and the common mistake.</p></a>
+<a class="card" href="question-bank.html"><h3>Question bank</h3><p class="muted">Over 2,900 randomized MCQ, MSQ and NAT questions, 396 of them with figures. Filter by subject, topic, type and level. Every answer comes with a step-by-step solution, a shortcut and the common mistake.</p></a>
 <a class="card" href="mock-test.html"><h3>Mock test (GATE pattern)</h3><p class="muted">A fresh 65-question, 100-mark paper in the real pattern, with the on-screen calculator, the virtual keypad for numerical answers, the question palette and a 3-hour timer.</p></a>
 <a class="card" href="review.html"><h3>My review</h3><p class="muted">Your wrong answers, weak topics and the question types due for review today, scheduled for review after 1, 3, 7 and 21 days.</p></a>
 <a class="card" href="papers.html"><h3>Official past papers</h3><p class="muted">Links to the 2022 to 2026 question papers and answer keys on the official site.</p></a>

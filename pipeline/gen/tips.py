@@ -164,3 +164,21 @@ LABELS = {
  'm_extrema': 'Local maximum and minimum of a cubic', 'm_expect': 'Expected value and variance', 'm_group': 'Self-inverse elements of a group', 'm_planar': 'Edges in a planar graph', 'q_interest': 'Compound versus simple interest',
  'q_mixture': 'Mixtures (alligation)', 'q_syll': 'Syllogisms', 'd_muxfunc': 'Function realised by a multiplexer', 'd_adder': 'Binary adder: sum and carry', 'd_decoder': 'Decoder outputs',
 }
+
+# ---- figure questions added later (Gantt, circuit, cache, page table, ER, resource graph, expression tree, NFA)
+TIPS.update({
+ 'o_gantt_fig': ('Add up each process\'s blocks to get its burst, read its completion from the last block, then waiting = completion − arrival − burst.', 'Using the first block\'s start instead of the arrival time, or forgetting that a process can appear in several blocks.'),
+ 'd_circuit_fig': ('Label the output of each gate on the figure, left to right, then fill the truth table column by column.', 'Forgetting the NOT bubble on one input, or confusing NAND with AND.'),
+ 'c_cache_fig': ('Write set = block mod sets next to each read. For LRU, move a hit block to the most-recent end of its set.', 'Not updating recency on a hit, or using the line count instead of the set count in the modulo.'),
+ 'o_pagetable_fig': ('Page number = address ÷ page size, offset = remainder. Replace the page number by the frame number and keep the offset.', 'Multiplying the page number (not the frame number) by the page size.'),
+ 'b_er_fig': ('Tables = entity sets + many-to-many relationships. One-to-one and one-to-many fold into an entity table by a foreign key.', 'Giving every relationship its own table.'),
+ 'o_rag_fig': ('Let any process whose request can be met finish and release its resources; repeat. Whatever is left is stuck.', 'Counting only the processes on the cycle and forgetting the ones waiting behind them.'),
+ 'k_regs_fig': ('Label bottom-up: leaf 1; equal children l,l give l + 1; unequal give the larger. Evaluate the bigger subtree first.', 'Counting the number of leaves or the tree height instead of using the labelling rule.'),
+ 't_nfa_fig': ('Write each new subset in a table row with its move on a and on b; stop when no new subset appears. The empty set counts if reached.', 'Forgetting the dead (empty-set) state, or building all 2ⁿ subsets instead of only the reachable ones.'),
+})
+LABELS.update({
+ 'o_gantt_fig': 'Reading a Gantt chart: waiting and turnaround time', 'd_circuit_fig': 'Reading a logic-gate circuit', 'c_cache_fig': 'Cache contents figure: counting hits',
+ 'o_pagetable_fig': 'Page-table figure: virtual to physical address', 'b_er_fig': 'ER diagram: how many tables?', 'o_rag_fig': 'Resource-allocation graph: stuck processes',
+ 'k_regs_fig': 'Expression tree: minimum registers', 't_nfa_fig': 'NFA figure: states of the subset-construction DFA',
+})
+TIER3.update({'o_gantt_fig', 'c_cache_fig', 'o_rag_fig', 'k_regs_fig'}) if isinstance(TIER3, set) else None
