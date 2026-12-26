@@ -297,9 +297,9 @@ def n_http(rng):
 
 FACTS_CN = [("Link-state routing runs Dijkstra's algorithm on a map of the whole network", True), ('Distance-vector routing uses only information from direct neighbours', True), ('Distance-vector routing can suffer from the count-to-infinity problem', True), ('Every link-state router learns the link costs of the whole network', True),
             ('Distance-vector routing is based on Dijkstra\'s algorithm', False), ('TCP provides unreliable delivery', False), ('The TCP three-way handshake uses SYN, SYN+ACK and ACK', True), ('The IPv4 header checksum covers only the header', True),
-            ('The fragment offset field counts 8-byte units', True), ('HTTP is a stateless protocol', True), ('DNS maps host names to IP addresses', True), ('Packet switching needs a path to be set up before any data is sent', False),
+            ('The fragment offset field counts 8-byte units', True), ('HTTP is a stateless protocol', True), ('DNS maps host names to IP addresses', True), ('Datagram packet switching needs a path to be set up before any data is sent', False),
             ('Circuit switching reserves capacity for the whole call', True), ('CSMA/CD detects collisions while a station is transmitting', True), ('Fragments of an IPv4 datagram are reassembled at the destination host', True)]
-_reg('n_facts', 'CN', 'Routing (DV/LS)', FACTS_CN, 'Which of the following statements are TRUE?', 'Link state = Dijkstra on a full map of the network; distance vector = Bellman–Ford using neighbours only. IPv4 datagrams are fragmented in routers and reassembled at the destination. HTTP is stateless; packet switching needs no setup, circuit switching reserves a path.')
+_reg('n_facts', 'CN', 'Routing (DV/LS)', FACTS_CN, 'Which of the following statements are TRUE?', 'Link state = Dijkstra on a full map of the network; distance vector = Bellman–Ford using neighbours only. IPv4 datagrams are fragmented in routers and reassembled at the destination. HTTP is stateless; datagram packet switching needs no setup, circuit switching reserves a path.')
 
 # ======================= GENERAL APTITUDE
 @template('Aptitude', 'Quantitative aptitude')

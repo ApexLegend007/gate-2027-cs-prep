@@ -244,7 +244,17 @@
     }
     intro();
   }
+  function initDaily(root) {
+    fetch(base + 'data/daily.json').then(function (r) { return r.json(); }).then(function (list) {
+      var day = Math.floor((Date.now() - new Date(2026, 11, 26).getTime()) / 864e5); var q = list[((day % list.length) + list.length) % list.length], name = 'dq';
+      root.innerHTML = '<h3>Question of the day</h3><p class="qmeta"><span class="pill">' + esc(q.subj === 'Aptitude' ? 'General Aptitude' : q.subj) + '</span> <span class="pill alt">' + esc(q.topic) + '</span> <span class="pill lvt' + q.tier + '">' + TIERN[q.tier] + '</span></p><div class="qtext">' + fmtText(q.text) + '</div>' + figure(q) +
+        '<div class="qin">' + inputs(q, name) + '</div><div class="btn-row"><button type="button" class="primary" id="d-check">Check</button> <button type="button" id="d-show">Show solution</button></div><div id="dres" role="status"></div><p class="muted"><a href="' + base + 'practice/question-bank.html">More questions in the question bank</a></p>';
+      root.querySelector('#d-check').onclick = function () { var r = judge(q, read(q, root, name)), el2 = root.querySelector('#dres'); if (r === null) { el2.innerHTML = '<p class="warn">Choose or type an answer first.</p>'; return; } el2.innerHTML = (r ? '<p class="good">Correct.</p>' : '<p class="bad">Not quite. Try again or read the solution.</p>') + (r ? solutionHTML(q) : ''); };
+      root.querySelector('#d-show').onclick = function () { root.querySelector('#dres').innerHTML = solutionHTML(q); };
+    }).catch(function () { root.innerHTML = '<h3>Question of the day</h3><p>Could not load today\'s question.</p>'; });
+  }
   function go() {
+    var dq = document.getElementById('daily'); if (dq) initDaily(dq);
     var qb = document.getElementById('qbank'), mk = document.getElementById('mock'); if (!qb && !mk) return;
     load(function () { if (qb) initBank(qb); if (mk) initMock(mk); });
   }

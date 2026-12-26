@@ -7,6 +7,7 @@ Marks come from the 2022–2026 analysis on the [patterns page](../practice/patt
 ## Every day (about 45 minutes)
 
 - [ ] 15 General Aptitude questions (15 marks, no CS knowledge needed; [lesson](../learn/01-general-aptitude.html))
+- [ ] 10 questions on today's topic from the [question bank](../practice/question-bank.html)
 - [ ] Review yesterday's mistakes
 - [ ] 5 minutes recalling yesterday's topic without notes
 

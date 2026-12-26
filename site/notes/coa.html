@@ -86,7 +86,7 @@
 <h3 class="lvl-f" id="alu-and-control-unit-foundation">Foundation</h3>
 <ul>
 <li id="alu-and-control-unit--alu"><strong>ALU:</strong> performs arithmetic and logic operations and sets status flags (zero, carry, sign, overflow).</li>
-<li id="alu-and-control-unit--datapath"><strong>Datapath:</strong> registers, ALU and buses; an instruction executes in steps: fetch, decode, execute, memory access, write back.</li>
+<li id="alu-and-control-unit--executing-an-instruction"><strong>Executing an instruction:</strong> fetch, decode, execute, memory access, write back; the control unit sequences these steps.</li>
 <li id="alu-and-control-unit--control-unit"><strong>Control unit</strong> generates the control signals for each step. <strong>Hardwired:</strong> logic gates, fast, hard to change. <strong>Microprogrammed:</strong> a control store holds microinstructions; flexible, slower.</li>
 </ul>
 <h3 class="lvl-a" id="alu-and-control-unit-advancing">Advancing</h3>
@@ -94,7 +94,7 @@
 <li id="alu-and-control-unit--microprogram-size"><strong>Microprogram size:</strong> control store = number of microinstructions × microinstruction width; horizontal microcode uses wide words with little decoding, vertical microcode encodes the fields and needs decoders.</li>
 <li id="alu-and-control-unit--adders"><strong>Adders:</strong> ripple-carry delay grows with n; carry-lookahead uses generate/propagate terms; carry-select and carry-skip are intermediate designs.</li>
 <li id="alu-and-control-unit--single-cycle-vs-multicycle"><strong>Single-cycle vs multicycle:</strong> the single-cycle clock must fit the slowest instruction; a multicycle design uses a shorter clock and different cycle counts per instruction.</li>
-<li id="alu-and-control-unit--datapath-questions"><strong>Datapath questions:</strong> trace which multiplexers and register-enable signals are active for each instruction type (register, load, store, branch).</li>
+<li id="alu-and-control-unit--control-unit-design-questions"><strong>Control-unit design questions:</strong> count the control signals or microinstructions needed for a given instruction set.</li>
 </ul>
 <h2 id="memory-hierarchy-and-cache">Memory hierarchy and cache</h2>
 <div class="stat">
@@ -114,7 +114,7 @@
 </ul>
 <h3 class="lvl-f" id="memory-hierarchy-and-cache-foundation">Foundation</h3>
 <ul>
-<li id="memory-hierarchy-and-cache--hierarchy"><strong>Hierarchy:</strong> registers, cache, main memory, secondary storage; faster is smaller and costlier. Locality of reference (temporal and spatial) makes caches work.</li>
+<li id="memory-hierarchy-and-cache--hierarchy"><strong>Hierarchy:</strong> registers, cache, main memory;</li>
 <li id="memory-hierarchy-and-cache--cache-address-split"><strong>Cache address split:</strong> tag | index | offset. Offset = log₂(block size); index = log₂(number of sets); tag = the remaining bits.</li>
 <li id="memory-hierarchy-and-cache--mapping"><strong>Mapping:</strong> direct-mapped (one line per block), k-way set-associative, fully associative (no index).</li>
 <li id="memory-hierarchy-and-cache--performance"><strong>Performance:</strong> hit ratio, miss penalty, average memory access time AMAT = hit time + miss rate × miss penalty.</li>

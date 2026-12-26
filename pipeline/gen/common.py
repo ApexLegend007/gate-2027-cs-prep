@@ -5,9 +5,39 @@ Every template computes its answer by code, never by hand."""
 import random, html, math, itertools
 REGISTRY = []
 
+import sys, functools
+ENRICH = {}
+
 def template(subj, topic, level='F'):
+    """Registers a template. While it runs, its local variables are captured so that enrich.py can write a worked solution from the question's own numbers."""
     def deco(fn):
-        REGISTRY.append((fn.__name__, subj, topic, level, fn)); return fn
+        code = fn.__code__
+        @functools.wraps(fn)
+        def wrapped(rng):
+            cap = {}
+            def tracer(frame, event, arg):
+                if frame.f_code is code:
+                    def local(fr, ev, ar):
+                        if ev == 'return' and not cap: cap.update(fr.f_locals)
+                        return local
+                    return local
+                return None
+            old = sys.gettrace(); sys.settrace(tracer)
+            try: q = fn(rng)
+            finally: sys.settrace(old)
+            if q.get('_done'): return q
+            en = ENRICH.get(fn.__name__)
+            if en:
+                try: q['explain'] = en(cap, q)
+                except Exception as e: raise RuntimeError(f'enrich {fn.__name__}: {e!r}')
+            if q['kind'] == 'MSQ':
+                L = lambda idx: ', '.join(chr(65 + i) for i in idx)
+                tr = [i for i in range(len(q['options'])) if i in q['answer']]; fl = [i for i in range(len(q['options'])) if i not in q['answer']]
+                q['explain'] = q['explain'] + ' TRUE: ' + '; '.join(f'{chr(65 + i)}) {q["options"][i]}' for i in tr) + '.  FALSE: ' + '; '.join(f'{chr(65 + i)}) {q["options"][i]}' for i in fl) + '.'
+            q['_done'] = True
+            return q
+        wrapped.__name__ = fn.__name__
+        REGISTRY.append((fn.__name__, subj, topic, level, wrapped)); return wrapped
     return deco
 
 def mcq(text, right, wrong, explain, svg=None, rng=None):

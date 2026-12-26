@@ -30,7 +30,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 
 ## My own analysis (not official)
 - Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions, of which 6 on topics removed in 2027 are excluded from all counts). Keyword rules plus about 150 manual corrections. On a random sample of 40 questions, 40 had the right subject tag and 38 the right topic tag (judged from text only). About 49 questions depend on a figure or table; I looked at those question pages myself, but the text extraction cannot see figures, so topic tags for them came from their wording.
-- Repeated-question study: text similarity over about 1,240 questions from 20 papers (2007–2014, 2016, 2018, 2019, 2021, 2022–2026), then I read both questions of every pair I describe. Papers from 2015, 2017 and 2020 could not be split into questions (poor scans), so they are not covered. OCR errors make the counts lower bounds. Method: `pipeline/find_repeats.py`; pair list: `analysis/similar_question_pairs.csv`.
+- Repeated-question study: text similarity over about 1,590 questions from 26 papers and sessions (2007 to 2026), then I read both questions of every pair I describe. The scans of 2015, 2017 and 2020 are only partly readable (2017: about 48 of 65 questions per session; 2020: 61 of 65). OCR errors make the counts lower bounds. Method: `pipeline/find_repeats.py`; pair list: `analysis/similar_question_pairs.csv`.
 - Question types (MCQ, MSQ, NAT) and mark shares: parsed from the official answer keys of the eight papers (each parses to 65 questions and 100 marks, which is a built-in consistency check).
 - Figure and table questions: found by looking at the question pages. The list is not guaranteed complete.
 - Numerical practice problems: written by me; every answer is recomputed by a program on every test run.
@@ -39,15 +39,21 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 - Study checklists on subject pages are my expansion of the official wording.
 - Lesson examples: arithmetic checked with scripts, C code compiled and run.
 
+## Original practice material (written for this site)
+- **Question bank and mock test:** 2,749 questions from 127 templates, all original. Each answer is computed by code when the question is generated (compiling and running the C shown, running the SQL in SQLite, brute force). `tests/test_bank.py` then recomputes about 626 of them from the question text alone, by separate code, and checks structure, difficulty tiers, notes links and topic coverage. The other answers rely on the generator's own computation and internal assertions, not on a second implementation. Solutions are my own writing and can contain slips: please report any.
+- **Scope:** nothing from topics removed in 2027 (OSI and TCP/IP stacks, framing, bridging, flooding, ARP, DHCP, ICMP, UDP, SMTP, FTP, email, data path) appears in the bank, and a test fails if it does. Data-link flow control (sliding window) is not named in the 2027 syllabus, so the bank has none. TCP flow control is included.
+- **Exam screen:** the on-screen virtual calculator, the NAT virtual keypad and the scribble pad are in the official brochure (checked by `tests/test_facts.py`). The palette states and button names in the mock follow the usual computer-based test layout; the real screen may differ in small ways, and the official mock tests are the final reference.
+- **Notes:** the beginner "Start here" blocks, Foundation and Advancing notes and the one-line summaries of past questions are my own writing. The summaries describe each question's idea in my words; a test fails if one shares 7 consecutive words with the paper.
+
 ## Reported but not verified
 - Difficulty ratings of past years (coaching-site opinions).
 - Claims that the CS paper gained new AI/ML content: **not** supported by the official CS syllabus.
 - How you are assigned to CS1, CS2 or CS3: not stated anywhere I could find. The admit card shows your session.
 
 ## Not yet done
-- Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done. 2015, 2017 and 2020 are not covered at all.
+- Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done.
 - 31 lessons are written and every section of the syllabus has at least one. Sub-topics with no lesson of their own: combinatorics with generating functions, LU decomposition in depth, the normal, exponential and Poisson distributions, tuple-calculus details, relational-schema decomposition proofs, and several syllabus phrases in Computer Networks such as Ethernet frame formats.
 - Figure and table questions were reviewed by eye, but the list may be missing a few.
 
 ## Reuse note
-GATE papers are published by the organising institutes. The GATE 2023 site's terms say not to republish its material, so this site links to the official files. The site is free and non-commercial (Vercel's free plan is for personal, non-commercial use).
+GATE papers are published by the organising institutes. The GATE 2023 site's terms say not to republish its material, so this site links to the official files and never copies the question text. All practice questions on this site are original. If the rights-holder ever gives written permission to reproduce papers, the site will say so here. The site is free and non-commercial (Vercel's free plan is for personal, non-commercial use).

@@ -532,7 +532,7 @@ def main():
         first = next((l for l in t.split('\n') if l.strip() and not l.startswith(('#', '<', '|', '-', '*', '`', '!'))), '')
         dsc = re.sub(r'[*_`]|\[([^\]]*)\]\([^)]*\)', lambda m: m.group(1) or '', first).strip()
         dsc = (dsc[:157].rsplit(' ', 1)[0] + '…') if len(dsc) > 160 else dsc
-        write_page(rel, title_of(t), t, extra, desc=dsc, wide=(rel == 'index.html'))
+        write_page(rel, title_of(t), t, extra, desc=dsc, wide=(rel in ('index.html', 'practice/index.html', 'practice/question-bank.html', 'practice/mock-test.html', 'plan/crash-course.html')))
 
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
     with open(os.path.join(OUT, 'data', 'search.json'), 'w', encoding='utf-8') as f:

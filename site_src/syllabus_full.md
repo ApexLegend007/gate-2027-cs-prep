@@ -161,7 +161,7 @@ Official: Verbal (grammar: tenses, articles, adjectives, prepositions, conjuncti
 |---|---|---|---|
 | IP (fragmentation, CIDR, NAT) | IPv4 addressing, subnetting, CIDR aggregation, forwarding-table lookup, fragmentation arithmetic, NAT header changes | 2.6 | 8 |
 | Transport (TCP) | handshake, sequence numbers, flow control, slow start/congestion avoidance, throughput, socket API | 1.8 | 7 |
-| Data link | CRC/checksum/parity, MAC (CSMA/CD), Ethernet, sliding window arithmetic | 1.8 | 6 |
+| Data link | CRC/checksum/parity, Hamming distance, MAC (CSMA/CD), Ethernet minimum frame size | 1.8 | 6 |
 | Application (DNS, HTTP) | DNS resolution, HTTP request/response, persistent connections | 0.5 | 3 |
 | Routing | distance vector and link state | 0.5 | 3 |
 | Layering / switching / metrics | delays (transmission, propagation), throughput, packet vs circuit switching | 0.4 | 2 |

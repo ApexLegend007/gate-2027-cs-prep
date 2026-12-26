@@ -239,8 +239,7 @@ def _fact_template(bank, subj, topic, qtext, expl):
             if any(t for _, t in ch) and not all(t for _, t in ch): return msq(qtext, ch, expl, rng=rng)
     return f
 def _reg(name, subj, topic, bank, qtext, expl, level='F'):
-    from common import REGISTRY
-    fn = _fact_template(bank, subj, topic, qtext, expl); fn.__name__ = name; REGISTRY.append((name, subj, topic, level, fn))
+    fn = _fact_template(bank, subj, topic, qtext, expl); fn.__name__ = name; template(subj, topic, level)(fn)
 _reg('t_facts', 'TOC', 'Pumping lemma & closure properties', FACTS_TOC, 'Which of the following statements are TRUE?', 'Closure and decidability facts to memorise: regular ⊂ context-free ⊂ decidable ⊂ recognisable. Regular is closed under everything standard; CFLs are closed under union, concatenation, star and reversal but not intersection or complement.')
 
 # ======================= COMPILER DESIGN

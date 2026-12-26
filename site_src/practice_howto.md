@@ -2,6 +2,11 @@
 
 Past papers are the best guide to the style of GATE questions, but the exact questions do not come back. What repeats are **templates** (for example "what does this C program print", "find the tag bits of this cache", "which fragments does this datagram become").
 
+## 0. Start with the practice tools on this site
+- The [question bank](question-bank.html) gives fresh questions on every topic with worked solutions. Use the practice ladder to go from beginner to advanced.
+- The [mock test](mock-test.html) builds a 65-question, 100-mark paper in the real pattern, with the on-screen calculator and the virtual keypad for numerical answers. Take one each week.
+- Then move to the official past papers below.
+
 ## 1. Before you start
 - Finish a subject first. Then solve only that subject's questions from the last 5 to 8 papers.
 - Skip questions on topics removed in 2027 (UDP, ARP, DHCP, ICMP, SMTP, FTP, OSI layers). The six affected questions from 2022–2026 are listed on the [official papers page](papers.html) and are not counted anywhere on this site.
@@ -13,7 +18,7 @@ Past papers are the best guide to the style of GATE questions, but the exact que
 
 ## 3. Full-paper pass
 - Do a full paper in one 3-hour sitting under exam rules (no phone, no breaks).
-- Practise the on-screen style: do not write on the question paper, use a rough sheet for working, and use the official virtual calculator from the mock-test page.
+- Practise the on-screen style: do not write on the question paper, use a rough sheet for working, and use the on-screen calculator (there is one in the [mock test](mock-test.html), and the official one is on the official mock-test page).
 - Order I suggest: General Aptitude and 1-mark questions first, then 2-mark questions.
 
 ## 4. MCQ, MSQ and NAT tactics

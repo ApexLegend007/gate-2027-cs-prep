@@ -231,7 +231,7 @@ def crc(data, gen):
     return ''.join(map(str, d[-(len(gen) - 1):]))
 import ipaddress
 nw = ipaddress.ip_network('192.168.10.77/26', strict=False)
-check(2 * 25.6e-6 * 10e6 / 8 == 64 and crc('1101', '1011') == '001' and min(r for r in range(1, 10) if 2 ** r >= 4 + r + 1) == 3 and (2 ** 3 - 1, 2 ** 2) == (7, 4) and abs(1 / 9 - 1 / (1 + 2 * 4)) < 1e-12
+check(2 * 25.6e-6 * 10e6 / 8 == 64 and crc('1101', '1011') == '001' and min(bin(a ^ b).count('1') for a, b in itertools.combinations([0b0000, 0b0111, 0b1011], 2)) - 1 == 1 and abs(32 * 1024 * 8 / 0.04 / 1e6 - 6.5536) < 1e-9 and abs(2 * 1000 / 2e8 * 100e6 / 8 - 125) < 1e-9
       and nw.num_addresses - 2 == 62 and str(nw.network_address) == '192.168.10.64' and str(nw.broadcast_address) == '192.168.10.127', 'networks error control and addressing answers')
 rt = [(ipaddress.ip_network(p), r) for p, r in [('10.0.0.0/8', 'A'), ('10.1.0.0/16', 'B'), ('10.1.2.0/24', 'C')]]
 lpm = lambda ip: max((n_ for n_ in rt if ipaddress.ip_address(ip) in n_[0]), key=lambda n_: n_[0].prefixlen)[1]

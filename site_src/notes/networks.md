@@ -1,6 +1,6 @@
 # Notes: Computer Networks
 
-The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were removed, only the idea of layering remains); LAN technologies (Ethernet); flow and error control techniques, switching; IPv4/IPv6, routers and routing algorithms (distance vector, link state); TCP, congestion control; application layer protocols (DNS, HTTP, etc.). UDP, ARP, DHCP, ICMP, SMTP and FTP are **not** listed and the notes leave them out.
+The official 2027 syllabus lists: principles of layering; basics of switching (circuit, packet and virtual circuit) and performance metrics; data link layer: error detection, medium access control, Ethernet; distance vector and link state routing; IPv4 (fragmentation, CIDR notation, network address translation); TCP (flow control and congestion control, socket API); DNS and HTTP. The OSI and TCP/IP stacks, framing, Ethernet bridging, flooding, ARP, DHCP, ICMP, UDP, SMTP, FTP and email were **removed in 2027**, and data-link flow control (stop-and-wait, sliding window) and IPv6 are not named, so these notes leave all of them out.
 
 ## Layering, switching and performance metrics
 {{stat CN|Layering/switching/metrics}}
@@ -18,25 +18,27 @@ The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were remove
 ## LAN technologies and Ethernet
 {{stat CN|Data link (errors, MAC, Ethernet)}} {{lesson data-link-tcp}}
 ### Foundation
-- **Ethernet:** frames carry source and destination MAC addresses (48 bits); a hub repeats bits to all ports, a **switch** learns which MAC address is on which port and forwards frames only there.
+- **Ethernet:** frames carry source and destination MAC addresses (48 bits). A frame is sent only after the station has listened to the shared medium.
 - **CSMA/CD** (classic Ethernet): listen before sending, detect collisions, back off for a random time. The minimum frame size must be at least 2 × propagation delay × bandwidth so a collision is detected before sending ends.
 ### Advancing
 - **Minimum frame size:** L ≥ 2 · (distance/speed) · bandwidth; doubling the bandwidth doubles the minimum size for the same distance.
 - **Binary exponential backoff:** after the k-th collision pick a slot at random from 0 to 2ᵏ − 1.
-- **Switch learning and flooding:** an unknown destination is flooded to all ports except the incoming one; learning is from source addresses.
-- **Collision and broadcast domains:** each switch port is its own collision domain; a router (or a VLAN) separates broadcast domains.
+- **Collision domain:** the set of stations whose transmissions can collide; CSMA/CD exists to share one such domain fairly.
+- **Ethernet limits:** because the minimum frame size is tied to the cable length and bandwidth, faster Ethernet needs shorter cables or bigger minimum frames.
 
-## Flow and error control
+## Error detection
 {{stat CN|Data link (errors, MAC, Ethernet)}} {{lesson data-link-tcp}}
 ### Foundation
-- **Error detection:** parity, checksum, **CRC** (divide the message with n appended zeros by the generator polynomial; the remainder is the check value). **Hamming distance** d detects d − 1 errors and corrects ⌊(d − 1)/2⌋.
-- **Flow control:** stop-and-wait, go-back-N and selective repeat. Utilisation = transmission time of a window / (transmission time + 2 × propagation delay).
+- **Why detect errors:** noise can flip bits, so the receiver needs a way to notice damaged frames.
+- **Parity:** one extra bit makes the number of 1s even (or odd). It detects any odd number of bit errors but misses an even number.
+- **Checksum:** add up the data in fixed-size words (one's-complement addition for the Internet checksum), send the sum, and the receiver repeats the addition.
+- **CRC:** append (generator length − 1) zeros to the data, divide by the generator using XOR (modulo-2) division, and send the remainder with the data. The receiver divides the whole frame; a zero remainder means no error was found.
+- **Hamming distance:** the number of bit positions in which two codewords differ. If the smallest distance between any two codewords is d, the code detects up to d − 1 bit errors.
 ### Advancing
-- **Window size limits:** sequence-number space of n bits allows a go-back-N window of 2ⁿ − 1 and a selective-repeat window of 2ⁿ⁻¹.
-- **Efficiency of sliding window:** efficiency = min(1, N · L/B / (L/B + 2 · tprop)); the best window is the bandwidth–delay product plus one.
-- **CRC checks:** compute the remainder by modulo-2 long division; a burst error shorter than the generator's degree is always detected.
-- **Hamming codes:** with r check bits, 2ʳ ≥ m + r + 1 for m data bits.
-- *Scope note:* the 2027 syllabus names flow and error control as a topic heading in the older text; treat these items as lower priority than TCP, IP and routing.
+- **CRC strength:** a generator of degree r detects every burst error of length at most r and any odd number of errors if the generator has x + 1 as a factor.
+- **Compute a CRC by hand:** line up the generator under the leading 1, XOR, drop to the next 1, and repeat; do not borrow and do not subtract.
+- **Parity limits:** two flipped bits cancel out, so simple parity is weak against burst errors.
+- **Error detection vs correction:** this syllabus names error *detection*; correcting codes (such as Hamming codes) are not named.
 
 ## IP addressing and forwarding
 {{stat CN|IP (fragmentation, CIDR, NAT)}} {{lesson ipv4-cidr}}
@@ -44,13 +46,12 @@ The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were remove
 - **IPv4:** 32-bit addresses; classes A, B, C by the first bits (old); **CIDR** a.b.c.d/n with n network bits; subnet mask; the network address (host bits 0) and broadcast address (host bits 1); a /n network has 2^(32−n) − 2 usable hosts.
 - **Forwarding:** a router matches the destination against the routing table and uses the **longest prefix match**; a default route catches the rest.
 - **IPv4 header:** total length, identification, flags, fragment offset (in units of 8 bytes), TTL, protocol, header checksum; **fragmentation** splits a datagram to fit the link MTU.
-- **IPv6:** 128-bit addresses, a fixed 40-byte header, no router fragmentation, no header checksum.
 ### Advancing
 - **Subnetting arithmetic:** given a block and the number of hosts needed per subnet, allocate the largest subnets first; check that the blocks are aligned and do not overlap.
 - **Route aggregation:** combine contiguous blocks into one shorter prefix if they are aligned.
 - **Fragmentation:** each fragment's data (except the last) is a multiple of 8 bytes; the header (20 bytes) is repeated; the offset field counts 8-byte units; count fragments = ⌈data / (MTU − 20)⌉ using the largest multiple of 8.
 - **Network address translation (NAT):** a private network shares one public address by rewriting ports.
-- **IPv6 vs IPv4 differences** and tunnelling are asked occasionally.
+- **Private addresses:** 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are not routed on the public Internet, which is why NAT is needed.
 
 ## Routing
 {{stat CN|Routing (DV/LS)}} {{lesson routing-dns-http}}
@@ -89,12 +90,12 @@ The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were remove
 - **Caching and proxies:** a conditional GET returns a short "not modified" reply when the cached copy is still current.
 
 ## Practice questions with answers
-**Layering, Ethernet and error control**
+**Layering, Ethernet and error detection**
 1. A 10 Mbps Ethernet has one-way propagation delay 25.6 µs. What is the minimum frame size in bytes for collision detection?
 2. Data 1101 with generator 1011 (x³ + x + 1): what is the CRC remainder?
-3. How many check bits are needed to protect 4 data bits with a single-error-correcting Hamming code?
-4. With 3-bit sequence numbers, what is the largest window for go-back-N and for selective repeat?
-5. Stop-and-wait: 1000-bit frames, 1 Mbps, one-way propagation 4 ms. What is the utilisation?
+3. A code has the codewords 0000, 0111 and 1011. How many bit errors is it guaranteed to detect?
+4. A TCP sender uses a constant window of 32 KB (1 KB = 1024 bytes) and the round-trip time is 40 ms. What is the maximum throughput in Mbps (ignore the link rate)?
+5. A CSMA/CD Ethernet runs at 100 Mbps over a 1 km segment, with signals at 2×10⁸ m/s. What is the minimum frame size in bytes?
 
 **IP**
 6. How many usable hosts are in a /26 network?
@@ -115,9 +116,9 @@ The 2027 syllabus lists: concepts of layering (OSI and TCP/IP stacks were remove
 
 1. 2 × 25.6 µs × 10 Mbps = 512 bits = **64 bytes**.
 2. 1101000 divided by 1011 leaves remainder **001**.
-3. 2ʳ ≥ 4 + r + 1 gives r = **3**.
-4. Go-back-N **7**, selective repeat **4**.
-5. Transmission 1 ms; U = 1/(1 + 2 × 4) = **1/9 ≈ 11.1%**.
+3. Distances: 0000–0111 is 3, 0000–1011 is 3, 0111–1011 is 2. The minimum is 2, so it detects up to 2 − 1 = **1** bit error.
+4. One window per round trip: 32 × 1024 × 8 bits / 0.04 s = 6,553,600 bits/s = **6.55 Mbps**.
+5. Round trip = 2 × 1000 / (2×10⁸) = 10 µs; 10 µs × 100 Mbps = 1000 bits = **125 bytes**.
 6. 2⁶ − 2 = **62**.
 7. 77 lies in the block 64–127: network **192.168.10.64**, broadcast **192.168.10.127**.
 8. Data 3980 bytes; fragments carry 1480, 1480 and 1020 bytes: **3** fragments with offsets **0, 185, 370**.

@@ -20,18 +20,18 @@ The 2027 syllabus: instruction set and addressing modes, design of ALU, design o
 {{stat COA|ALU / data path / control unit}} {{lesson instructions-io}}
 ### Foundation
 - **ALU:** performs arithmetic and logic operations and sets status flags (zero, carry, sign, overflow).
-- **Datapath:** registers, ALU and buses; an instruction executes in steps: fetch, decode, execute, memory access, write back.
+- **Executing an instruction:** fetch, decode, execute, memory access, write back; the control unit sequences these steps.
 - **Control unit** generates the control signals for each step. **Hardwired:** logic gates, fast, hard to change. **Microprogrammed:** a control store holds microinstructions; flexible, slower.
 ### Advancing
 - **Microprogram size:** control store = number of microinstructions × microinstruction width; horizontal microcode uses wide words with little decoding, vertical microcode encodes the fields and needs decoders.
 - **Adders:** ripple-carry delay grows with n; carry-lookahead uses generate/propagate terms; carry-select and carry-skip are intermediate designs.
 - **Single-cycle vs multicycle:** the single-cycle clock must fit the slowest instruction; a multicycle design uses a shorter clock and different cycle counts per instruction.
-- **Datapath questions:** trace which multiplexers and register-enable signals are active for each instruction type (register, load, store, branch).
+- **Control-unit design questions:** count the control signals or microinstructions needed for a given instruction set.
 
 ## Memory hierarchy and cache
 {{stat COA|Cache & memory hierarchy}} {{lesson cache-memory}}
 ### Foundation
-- **Hierarchy:** registers, cache, main memory, secondary storage; faster is smaller and costlier. Locality of reference (temporal and spatial) makes caches work.
+- **Hierarchy:** registers, cache, main memory;
 - **Cache address split:** tag | index | offset. Offset = log₂(block size); index = log₂(number of sets); tag = the remaining bits.
 - **Mapping:** direct-mapped (one line per block), k-way set-associative, fully associative (no index).
 - **Performance:** hit ratio, miss penalty, average memory access time AMAT = hit time + miss rate × miss penalty.

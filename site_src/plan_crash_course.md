@@ -66,7 +66,7 @@ For someone starting late or from zero. It covers the topics that carry the most
 
 ### Day 8: Networks
 
-- **Topics (start with the beginner block):** [IP addressing and forwarding](../notes/networks.html#ip-addressing-and-forwarding-start); [Transport layer: TCP](../notes/networks.html#transport-layer-tcp-start); [Flow and error control](../notes/networks.html#flow-and-error-control-start)
+- **Topics (start with the beginner block):** [IP addressing and forwarding](../notes/networks.html#ip-addressing-and-forwarding-start); [Transport layer: TCP](../notes/networks.html#transport-layer-tcp-start); [Error detection](../notes/networks.html#error-detection-start)
 - **Worked lessons:** [IPv4 and CIDR lesson](../learn/23-ipv4-cidr.html); [Data link and TCP lesson](../learn/25-data-link-tcp.html)
 - **Do this:** Subnetting, fragmentation, one TCP window trace, one CRC.
 - [ ] Day 8 done

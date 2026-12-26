@@ -165,6 +165,41 @@ for q in bank:
             nums = list(map(int, re.findall(r'\b(\d{3,4})\b', x))); verify(q, nums[0] + 1 if 'acknowledgement number in the server' in x else (nums[1] + 1 if 'final ACK' in x else nums[0] + nums[1]))
         elif t == 'q_interest':
             P, r, y = map(int, re.search(r'on (\d+) at (\d+)% per year for (\d+) years', x).groups()); verify(q, round(P * (1 + r / 100) ** y - P - P * r * y / 100, 2))
+        elif t == 'a_master':
+            a_, b_, c_ = map(int, re.search(r'T\(n\) = (\d+)·T\(n/(\d+)\) \+ (?:n\^)?(\d+|n)', x.replace('+ n for', '+ n^1 for')).groups()) if 'n^' in x or True else (0, 0, 0)
+            m_ = re.search(r'T\(n\) = (\d+)·T\(n/(\d+)\) \+ (.*?) for n > 1', x); a_, b_ = int(m_.group(1)), int(m_.group(2)); rhs = m_.group(3); c_ = 0 if rhs == '1' else 1 if rhs == 'n' else int(rhs.split('^')[1]); lg = math.log(a_, b_)
+            exp = f'Θ(log n)' if (a_ == 1 and c_ == 0) else (f'Θ(n^{c_} log n)' if abs(lg - c_) < 1e-9 else (f'Θ(n^{lg:.4g})' if lg > c_ else f'Θ(n^{c_})'))
+            exp = exp.replace('n^1 log n', 'n log n').replace('Θ(n^1)', 'Θ(n)').replace('n^2', 'n²').replace('n^3', 'n³').replace('^1.585', '^1.585')
+            counts[t] += 1
+            if q['options'][q['answer']].replace(' ', '') != exp.replace(' ', ''): fails.setdefault(t, []).append((q['id'], q['options'][q['answer']], exp))
+        elif t == 'o_pagerep':
+            n_, pol_ = re.search(r'has (\d+) frames \(initially empty\) and uses (\w+) replacement', x).groups(); ref_ = list(map(int, re.search(r'reference string is ([\d ]+)\.', x).group(1).split())); n_ = int(n_); fr_ = []; f_ = 0
+            for i_, r_ in enumerate(ref_):
+                if r_ in fr_:
+                    if pol_ == 'LRU': fr_.remove(r_); fr_.append(r_)
+                    continue
+                f_ += 1
+                if len(fr_) == n_:
+                    if pol_ == 'Optimal': fut = ref_[i_ + 1:]; fr_.remove(max(fr_, key=lambda z: fut.index(z) if z in fut else 10 ** 6))
+                    else: fr_.pop(0)
+                fr_.append(r_)
+            verify(q, f_)
+        elif t == 'c_amat':
+            t1, h1p, t2, h2p, tm = re.search(r'\((\d+) ns, hit rate (\d+)%\).*?\((\d+) ns, hit rate (\d+)%.*?\((\d+) ns\)\. Using', x, re.S).groups(); verify(q, round(int(t1) + (1 - int(h1p) / 100) * (int(t2) + (1 - int(h2p) / 100) * int(tm)), 2))
+        elif t == 'm_bayes':
+            N_, f_, k_ = map(int, re.search(r'holds (\d+) coins: (\d+) fake.*?tossed (\d+) times', x, re.S).groups()); verify(q, round(f_ / (f_ + (N_ - f_) * 0.5 ** k_), 3))
+        elif t == 'o_disk':
+            hd = int(re.search(r'head is at cylinder (\d+)', x).group(1)); rq = list(map(int, re.search(r'requests: ([\d, ]+)\.', x).group(1).replace(' ', '').split(',')))
+            if 'FCFS' in x: verify(q, sum(abs(a - b) for a, b in zip([hd] + rq, rq)))
+            elif 'SSTF' in x:
+                r_ = list(rq); h_ = hd; tot_ = 0
+                while r_: mm = min(r_, key=lambda z: abs(z - h_)); tot_ += abs(mm - h_); h_ = mm; r_.remove(mm)
+                verify(q, tot_)
+            else:
+                dn_ = [z for z in rq if z < hd]; verify(q, (199 - hd) + ((199 - min(dn_)) if dn_ else 0))
+        elif t == 'q_dice':
+            s_ = int(re.search(r'sum is (\d+)\?', x).group(1)); fav_ = sum(1 for a_ in range(1, 7) for b_ in range(1, 7) if a_ + b_ == s_); g_ = math.gcd(fav_, 36); counts[t] += 1
+            if q['options'][q['answer']] != f'{fav_ // g_}/{36 // g_}': fails.setdefault(t, []).append(q['id'])
     except Exception as e:
         fails.setdefault(t, []).append((q['id'], repr(e)[:80]))
 for t, c in sorted(counts.items()): check(t not in fails, f'{c:3d} variants of {t} recomputed independently', fails.get(t, '')[:2] if t in fails else '')

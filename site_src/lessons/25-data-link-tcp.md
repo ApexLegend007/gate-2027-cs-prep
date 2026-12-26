@@ -6,7 +6,7 @@
 
 **Why it matters:** data-link topics (error detection, MAC, Ethernet, sliding windows) appeared in 6 of the 8 papers and TCP in 7. The 2027 syllabus lists "error detection, Medium Access Control, Ethernet" and "TCP: flow control and congestion control". (UDP, framing and bridging were removed.)
 
-## 1. Stop-and-Wait and sliding window
+## 1. Optional: Stop-and-Wait and sliding window (not named in the 2027 syllabus)
 > **Scope note.** The 2027 syllabus names flow control only for **TCP**; Stop-and-Wait, Go-Back-N and Selective Repeat at the data-link layer are not named. The window arithmetic below is the same one TCP flow control uses, so learn it, but give TCP windows priority.
 
 Let Tt be the time to transmit one frame and Tp the one-way propagation delay. Define a = Tp / Tt.
