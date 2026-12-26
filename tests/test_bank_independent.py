@@ -719,6 +719,46 @@ def _(q):
     if 'activation records' in t: return int(re.search(r'fact\((\d+)\)', t).group(1))
     a, b, c = map(int, re.findall(r'int x = (\d+);', t)); return a if 'STATIC' in t else b
 
+@ver('m_logic')
+def _(q):
+    def parse(src):                       # precedence: ¬ > ∧ > ∨ > → > ↔ ; → is right-associative
+        toks = re.findall(r'[pqr]|¬|∧|∨|→|↔|\(|\)', src); pos = [0]
+        def peek(): return toks[pos[0]] if pos[0] < len(toks) else None
+        def eat(): pos[0] += 1; return toks[pos[0] - 1]
+        def iff():
+            l = imp()
+            while peek() == '↔': eat(); r = imp(); l = ('iff', l, r)
+            return l
+        def imp():
+            l = orr()
+            if peek() == '→': eat(); return ('imp', l, imp())
+            return l
+        def orr():
+            l = andd()
+            while peek() == '∨': eat(); l = ('or', l, andd())
+            return l
+        def andd():
+            l = neg()
+            while peek() == '∧': eat(); l = ('and', l, neg())
+            return l
+        def neg():
+            t = eat()
+            if t == '¬': return ('not', neg())
+            if t == '(': e = iff(); eat(); return e
+            return ('var', t)
+        return iff()
+    def ev(n, env):
+        k = n[0]
+        if k == 'var': return env[n[1]]
+        if k == 'not': return not ev(n[1], env)
+        a, b = ev(n[1], env), ev(n[2], env)
+        return {'and': a and b, 'or': a or b, 'imp': (not a) or b, 'iff': a == b}[k]
+    out = set()
+    for o in q['options']:
+        x, y = [t.strip() for t in o.split('is equivalent to')]; X, Y = parse(x), parse(y)
+        if all(ev(X, dict(zip('pqr', v))) == ev(Y, dict(zip('pqr', v))) for v in itertools.product((False, True), repeat=3)): out.add(o)
+    return out
+
 def main():
     res = []; fails = {}; counts = Counter()
     def check(ok, name): res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name)
