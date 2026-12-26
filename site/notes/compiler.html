@@ -66,6 +66,11 @@
 <li id="lexical-analysis--lookahead-and-buffering"><strong>Lookahead and buffering;</strong> the symbol table stores names with their attributes and is shared by later phases.</li>
 <li id="lexical-analysis--errors-found-here"><strong>Errors found here:</strong> illegal characters and malformed numbers; a missing semicolon is a syntax error, not a lexical one.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Counting tokens <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many tokens does a lexical analyser produce for this statement?<br></p><pre><code>y = count - (x * 76);</code></pre></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Split the statement into tokens: y | = | count | - | ( | x | * | 76 | ) | ;.</li><li>That is 10 tokens.</li></ol><p class="tip"><b>Shortcut.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Counting tokens.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens. <span class="trap"><b>Trap:</b> Counting spaces or forgetting the semicolon.</span></li></ul>
+
 <h2 id="parsing-top-down">Parsing (top-down)</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a>.</p>
@@ -97,6 +102,16 @@
 <li id="parsing-top-down--recursive-descent"><strong>Recursive descent</strong> implements each variable as a procedure; a left-recursive rule makes it loop forever.</li>
 <li id="parsing-top-down--computing-first-and-follow"><strong>Computing FIRST and FOLLOW:</strong> iterate until nothing changes; the common mistake is to forget propagating FOLLOW through a nullable suffix.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: FIRST and FOLLOW sets <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Consider the grammar (start symbol S; lower-case words and symbols are terminals):<br></p><pre><code>S → A a | b
+A → b A2 | c
+A2 → d | ε</code></pre><p><br>How many terminals (counting $ if it appears, not counting ε) are in FOLLOW(A2)?</p></div><p class="ans"><b>Answer:</b> <b>1</b></p><h4>Worked solution</h4><ol class="steps"><li>Rules: S → A a | b; A → b A2 | c; A2 → d | ε.</li><li>FIRST sets: FIRST(S) = [&#x27;b&#x27;, &#x27;c&#x27;]; FIRST(A) = [&#x27;b&#x27;, &#x27;c&#x27;]; FIRST(A2) = [&#x27;d&#x27;].</li><li>FOLLOW sets: FOLLOW(S) = [&#x27;$&#x27;]; FOLLOW(A) = [&#x27;a&#x27;]; FOLLOW(A2) = [&#x27;a&#x27;].</li><li>FOLLOW(A2) = [&#x27;a&#x27;], which has 1 terminal(s) (not counting ε).</li></ol><p class="tip"><b>Shortcut.</b> FIRST(X): what can appear first when X is expanded. FOLLOW(X): what can appear right after X. Put $ in FOLLOW of the start symbol, and look at what follows X on the right of every rule.</p></details>
+<details class="worked"><summary>Example 2: Counting LR(0) items <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many LR(0) items does the augmented grammar have? (First add S&#x27; → S where S is the start symbol, then count every production with the dot in each possible position.)<br></p><pre><code>S → A a
+S → b A c
+A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked solution</h4><ol class="steps"><li>A rule with k right-hand symbols has k + 1 items.</li><li>Counts: S → A a: 3, S → b A c: 4, A → d: 2, plus S&#x27; → S: 2.</li><li>Total = 11.</li></ol><p class="tip"><b>Shortcut.</b> A rule with k right-hand symbols gives k + 1 items; an ε-rule gives 1. Do not forget the augmented rule S&#x27; → S.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Counting LR(0) items.</b> A rule with k right-hand symbols gives k + 1 items; an ε-rule gives 1. Do not forget the augmented rule S&#x27; → S. <span class="trap"><b>Trap:</b> Forgetting the augmented production.</span></li><li><b>FIRST and FOLLOW sets.</b> FIRST(X): what can appear first when X is expanded. FOLLOW(X): what can appear right after X. Put $ in FOLLOW of the start symbol, and look at what follows X on the right of every rule. <span class="trap"><b>Trap:</b> Putting ε into FOLLOW sets.</span></li><li><b>Parsing and data-flow facts.</b> Power order: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1). Liveness goes backward; reaching definitions and available expressions go forward. <span class="trap"><b>Trap:</b> Mixing up union (reaching definitions) and intersection (available expressions).</span></li></ul>
+
 <h2 id="parsing-bottom-up">Parsing (bottom-up)</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.2 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a>.</p>
@@ -154,6 +169,11 @@
 <li id="syntax-directed-translation--typical-questions"><strong>Typical questions:</strong> the value computed for an expression, the number of times a particular action runs, or whether a definition is S- or L-attributed.</li>
 <li id="syntax-directed-translation--postfix-and-tree-output"><strong>Postfix and tree output</strong> for expressions as examples of translation.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Syntax-directed definition: computing a value <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A syntax-directed definition computes the value of a binary number with a fraction. Integer-part bits are processed left to right with val = 2·val + bit (a synthesised attribute), and fractional bits contribute bit × 2^(−position). What is the value S.val for the input 11101.111? (Give the decimal value.)</p></div><p class="ans"><b>Answer:</b> <b>29.875</b></p><h4>Worked solution</h4><ol class="steps"><li>Integer part: process the bits left to right with val = 2·val + bit.</li><li>Fractional part: add each bit × 2^(−position).</li><li>Total value = 29.875.</li></ol><p class="tip"><b>Shortcut.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, …</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Syntax-directed definition: computing a value.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, … <span class="trap"><b>Trap:</b> Treating the fractional bits like an integer.</span></li></ul>
+
 <h2 id="runtime-environments-and-intermediate-code">Runtime environments and intermediate code</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 0.1 marks per paper, asked in 1 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/29-lexical-runtime.html">Lexical analysis and runtime environments</a>.</p>
@@ -184,6 +204,15 @@
 <li id="runtime-environments-and-intermediate-code--control-flow-graph"><strong>Control-flow graph:</strong> nodes are basic blocks and edges are possible jumps; loops appear as back edges.</li>
 <li id="runtime-environments-and-intermediate-code--register-allocation"><strong>Register allocation</strong> by graph colouring: variables that are live at the same time interfere and need different registers.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Static versus dynamic scope <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Consider this program (print writes its argument). What is printed, in order, under static scoping?<br></p><pre><code>int x = 8;
+void f() { print(x); }
+void g() { int x = 1; f(); }
+void h() { int x = 3; g(); f(); }
+main() { h(); }</code></pre><ol type="A"><li>3, 8</li><li>8, 1</li><li>8, 8</li><li>1, 8</li></ol></div><p class="ans"><b>Answer:</b> <b>C.</b> 8, 8</p><h4>Worked solution</h4><ol class="steps"><li>Calls: main → h (x = 3) → g (x = 1) → f, then h calls f again.</li><li>Static scoping: f always uses the global x = 8, so it prints 8, 8.</li><li>Dynamic scoping: the first f uses the latest x on the call stack (1 from g), the second f uses h’s x (3): 1, 3.</li><li>Under static scoping the output is 8, 8.</li></ol><p class="tip"><b>Shortcut.</b> Static scope = look where the function was written; dynamic scope = look at who called it.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Static versus dynamic scope.</b> Static scope = look where the function was written; dynamic scope = look at who called it. <span class="trap"><b>Trap:</b> Using the caller chain under static scoping.</span></li></ul>
+
 <h2 id="local-optimisation-and-data-flow-analysis">Local optimisation and data-flow analysis</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.9 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/31-compiler-dataflow-sdt.html">Basic blocks, liveness and syntax-directed translation</a>.</p>
@@ -213,6 +242,21 @@
 <li id="local-optimisation-and-data-flow-analysis--iterate-to-a-fixed-point"><strong>Iterate to a fixed point;</strong> the order of visiting blocks changes the speed, not the result.</li>
 <li id="local-optimisation-and-data-flow-analysis--typical-questions"><strong>Typical questions:</strong> the live variables at a point, the number of registers needed, the value of a variable after constant propagation, the expressions available at a block entry.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Basic blocks in three-address code <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many basic blocks does this three-address code split into?<br></p><pre><code>1: t1 = x1 + 9
+2: t2 = x2 + 4
+3: t3 = x0 + 9
+4: t4 = x1 + 7
+5: t5 = x2 + 4
+6: t6 = x0 + 3
+7: t7 = x1 + 8
+8: t8 = x2 + 1
+9: t9 = x0 + 2
+10: if x1 &lt; 9 goto 6
+11: t11 = x2 + 7</code></pre></div><p class="ans"><b>Answer:</b> <b>3</b></p><h4>Worked solution</h4><ol class="steps"><li>Leaders (first instructions of blocks): instruction 1, every jump target and every instruction after a jump.</li><li>Leaders here: [1, 6, 11].</li><li>Each leader starts a new block, so there are 3 basic blocks.</li></ol><p class="tip"><b>Shortcut.</b> Find the leaders first (first instruction, jump targets, the instruction after each jump). Each block runs from one leader to just before the next.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Basic blocks in three-address code.</b> Find the leaders first (first instruction, jump targets, the instruction after each jump). Each block runs from one leader to just before the next. <span class="trap"><b>Trap:</b> Starting a new block after every instruction.</span></li></ul>
+
 <h2 id="practice-questions-with-answers">Practice questions with answers</h2>
 <p><strong>Lexical analysis and parsing</strong></p>
 <ol>

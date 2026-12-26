@@ -192,6 +192,10 @@ def test_interactions(b, base):
     check('subj=COA' in pg.url and 'tpl=c_cachebits' in pg.url and pg.input_value('#f-s') == 'COA' and pg.input_value('#f-p') == 'c_cachebits', 'a question-type link opens the bank filtered to that subject and type', pg.url)
     check('tag' in pg.inner_text('.qtext').lower() or 'cache' in pg.inner_text('.qtext').lower(), 'the question shown belongs to the chosen type')
     check(pg.locator('#f-t').input_value() == 'Cache & memory hierarchy', 'the topic filter is preselected from the link')
+    pg.goto(base + 'notes/os.html', wait_until='networkidle')
+    nw = pg.locator('details.worked').count(); check(nw >= 8, f'OS notes show worked examples ({nw})')
+    d0 = pg.locator('details.worked').first; d0.locator('summary').click()
+    check(d0.evaluate('d=>d.open') and 'worked solution' in d0.inner_text().lower() and d0.locator('ol.steps li').count() >= 2, 'a worked example opens and shows numbered steps')
     # practice: question bank, calculator, mock test with keypad and palette
     pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
     pg.wait_for_selector('.qcard')

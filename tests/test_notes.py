@@ -30,6 +30,10 @@ htmls = {s_: open(J('site', 'notes', s_ + '.html')).read() for s_ in subjects}
 tag_subj = {'maths': 'Maths', 'digital-logic': 'Digital Logic', 'coa': 'COA', 'pds': 'PDS', 'algorithms': 'Algorithms', 'toc': 'TOC', 'compiler': 'Compiler', 'os': 'OS', 'databases': 'DBMS', 'networks': 'CN', 'aptitude': 'Aptitude'}
 unreach = [f'{v["subj"]}|{v["topic"]}|{k}' for k, v in TYPES.items() if f'tpl={k}"' not in htmls[next(s_ for s_, sj in tag_subj.items() if sj == v['subj'])]]
 check(not unreach, f'every question type is linked from the notes of its subject {unreach[:5]}')
+import re as _re2
+bad_w = [s_ for s_ in subjects if s_ != 'aptitude' and htmls[s_].count('class="worked"') < len(_re2.findall(r'<h2 id="', htmls[s_])) - 1]
+check(not bad_w, f'every subject page has worked examples under its topics {bad_w}')
+check(all(('Shortcuts and traps' in htmls[s_]) for s_ in subjects), 'every subject page lists shortcuts and traps')
 IDEAS = json.load(open(J('analysis', 'question_ideas.json')))
 need = {f'{p}|{q}' for s in TQ.values() for v in s.values() for p, q, *_ in v}
 check(set(IDEAS) == need and all(len(v.split()) >= 5 for v in IDEAS.values()), 'every indexed question has an original summary and nothing else does')

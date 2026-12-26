@@ -327,6 +327,60 @@ def pyq_block(subj, tag):
 
 
 TYPES = json.load(open(os.path.join(ROOT, 'site', 'data', 'types.json')))
+BANK = json.load(open(os.path.join(ROOT, 'site', 'data', 'bank.json')))
+_WSEEN = set()
+
+
+def _qhtml(text):
+    parts = text.split('```'); out = ''
+    for i, ptxt in enumerate(parts):
+        if i % 2:
+            out += '<pre><code>' + html.escape(re.sub(r'^[a-z]*\n', '', ptxt).rstrip('\n')) + '</code></pre>'
+        else:
+            out += ''.join(f'<p>{html.escape(x).replace(chr(10), "<br>")}</p>' for x in ptxt.split('\n\n') if x.strip())
+    return out
+
+
+def _example(q, label):
+    body = _qhtml(q['text'])
+    if q.get('svg'):
+        body += '<figure class="qfig">' + q['svg'].replace('role="img"', 'role="img" aria-label="Figure for this example"') + '</figure>'
+    if q['kind'] == 'NAT':
+        ans = f'<b>{q["answer"]}</b>'
+    elif q['kind'] == 'MCQ':
+        body += '<ol type="A">' + ''.join(f'<li>{html.escape(o)}</li>' for o in q['options']) + '</ol>'; ans = f'<b>{chr(65 + q["answer"])}.</b> {html.escape(q["options"][q["answer"]])}'
+    else:
+        body += '<ol type="A">' + ''.join(f'<li>{html.escape(o)}</li>' for o in q['options']) + '</ol>'; ans = ', '.join(f'<b>{chr(65 + i)}</b>' for i in q['answer'])
+    st = re.split(r'(?=Step \d+: )', q['explain']); st = [s for s in st if s.strip()]
+    work = '<ol class="steps">' + ''.join(f'<li>{html.escape(re.sub("^Step \\d+: ", "", s).strip())}</li>' for s in st) + '</ol>' if len(st) > 1 else f'<p>{html.escape(q["explain"])}</p>'
+    return (f'<details class="worked"><summary>{label}: {html.escape(TYPES.get(q["tpl"], {}).get("label", ""))} <span class="pill lvt{q["tier"]}">{["", "Beginner", "Intermediate", "Advanced"][q["tier"]]}</span></summary>'
+            f'<div class="qtext">{body}</div><p class="ans"><b>Answer:</b> {ans}</p><h4>Worked solution</h4>{work}'
+            + (f'<p class="tip"><b>Shortcut.</b> {html.escape(q["tip"])}</p>' if q.get('tip') else '') + '</details>')
+
+
+def worked_block(subj, tag):
+    if (subj, tag) in _WSEEN:
+        return ''
+    qs = [q for q in BANK if q['subj'] == subj and q['topic'] == tag]
+    if not qs:
+        return ''
+    _WSEEN.add((subj, tag)); good = lambda q: re.match(r'Step 1: ', q['explain'])
+    srt = sorted((q for q in qs if good(q)), key=lambda q: (q['tpl'], int(q['id'].rsplit('-', 1)[1])))
+    ex = []
+    first = next((q for q in srt if q['tier'] == 1), None) or (srt[0] if srt else None)
+    if first: ex.append(first)
+    second = next((q for q in srt if q['tier'] == 3 and q['tpl'] != (first or {}).get('tpl')), None) or next((q for q in srt if q['tier'] >= 2 and q['tpl'] != (first or {}).get('tpl')), None) or next((q for q in srt if q['tpl'] != (first or {}).get('tpl')), None)
+    if second: ex.append(second)
+    tips = {}
+    for q in qs:
+        tips.setdefault(q['tpl'], (TYPES.get(q['tpl'], {}).get('label', q['tpl']), q.get('tip', ''), q.get('mistake', '')))
+    items = ''.join(f'<li><b>{html.escape(l)}.</b> {html.escape(t)}' + (f' <span class="trap"><b>Trap:</b> {html.escape(m)}</span>' if m else '') + '</li>' for l, t, m in sorted(tips.values()) if t)
+    h = '<h3 class="lvl-w">Worked examples</h3>' + ''.join(_example(q, f'Example {i + 1}') for i, q in enumerate(ex))
+    if items:
+        h += f'<h3 class="lvl-w">Shortcuts and traps</h3><ul class="traps">{items}</ul>'
+    return h
+
+
 _PSEEN = set()
 
 
@@ -362,6 +416,7 @@ def expand_directives(text):
         slug = m.group(1).strip()
         hit = next((n for n in LESSON_TITLES if slug in n[3:]), None)
         return f'Worked lesson: [{LESSON_TITLES[hit]}](../learn/{hit}.html).' if hit else ''
+    text = re.sub(r'\{\{worked ([^|}]+)\|([^}]+)\}\}', lambda m: worked_block(m.group(1).strip(), m.group(2).strip()), text)
     text = re.sub(r'\{\{practice ([^|}]+)\|([^}]+)\}\}', lambda m: practice_box(m.group(1).strip(), m.group(2).strip()), text)
     text = re.sub(r'\{\{lesson ([^}]+)\}\}', lesson, text)
     return re.sub(r'\{\{stat ([^|}]+)\|([^}]+)\}\}([^\n]*)', stat, text)
@@ -471,10 +526,22 @@ def main():
         np_ = os.path.join(SRC, 'notes', slug + '.md')
         if not os.path.exists(np_):
             continue
-        txt = expand_directives(read(np_))
-        cur_id = ''; cur_h = ''; lines = []
+        raw_md = read(np_); raw_tags = {}; _h = None
+        for _ln in raw_md.split('\n'):
+            _m = re.match(r'^## (.+)$', _ln)
+            if _m: _h = _m.group(1)
+            _t = re.search(r'\{\{(?:stat|practice) ([^|}]+)\|([^}]+)\}\}', _ln)
+            if _t and _h and _h not in raw_tags: raw_tags[_h] = (_t.group(1).strip(), _t.group(2).strip())
+        txt = expand_directives(raw_md)
+        cur_id = ''; cur_h = ''; lines = []; sec_tag = None
+        def flush_worked():
+            nonlocal sec_tag
+            if sec_tag: lines.extend(['', '{{worked ' + sec_tag[0] + '|' + sec_tag[1] + '}}', ''])
+            sec_tag = None
         for ln in txt.split('\n'):
             m2 = re.match(r'^## (.+)$', ln)
+            if m2: flush_worked()
+            if m2: sec_tag = raw_tags.get(m2.group(1))
             if m2: cur_id = _slugid(m2.group(1))
             if m2: cur_h = m2.group(1)
             if ln == '### Foundation':
@@ -487,7 +554,9 @@ def main():
             elif False: pass
             elif ln == '### Advancing': ln = f'### Advancing {{.lvl-a #{cur_id}-advancing}}'
             lines.append(ln)
+        flush_worked()
         txt = '\n'.join(lines)
+        txt = re.sub(r'\{\{worked ([^|}]+)\|([^}]+)\}\}', lambda m: worked_block(m.group(1).strip(), m.group(2).strip()), txt)
         heads = re.findall(r'^## (.+)$', txt, flags=re.M)
         ids = {h: _slugid(h) for h in heads}
         txt = re.sub(r'^## (.+)$', lambda m: f'## {m.group(1)} {{#{ids[m.group(1)]}}}', txt, flags=re.M)

@@ -69,6 +69,16 @@
 <li id="instruction-set-and-addressing-modes--risc-vs-cisc-trade-offs"><strong>RISC vs CISC trade-offs:</strong> fixed-length instructions simplify decoding and pipelining; variable-length instructions save code space.</li>
 <li id="instruction-set-and-addressing-modes--procedure-calls"><strong>Procedure calls</strong> push the return address (and often registers) on the stack.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Instruction format: bits for each field <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An instruction is 24 bits long. It has an opcode field for 100 distinct opcodes, 1 register field(s) addressing 16 registers, an addressing-mode field for 8 modes, and the remaining bits form an immediate operand. What is the maximum number of immediate bits?</p></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Opcode: ⌈log₂ 100⌉ = 7 bits.</li><li>Registers: 1 × log₂ 16 = 1 × 4 = 4 bits.</li><li>Addressing mode: ⌈log₂ 8⌉ = 3 bits.</li><li>Immediate bits = 24 − 7 − 4 − 3 = 10.</li></ol><p class="tip"><b>Shortcut.</b> Fields in bits: opcode ⌈log₂ ops⌉, each register field log₂ regs, mode field ⌈log₂ modes⌉. Whatever remains is the immediate.</p></details>
+<details class="worked"><summary>Example 2: Effective address in each addressing mode <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>An instruction uses indirect addressing with address field 508. Memory contents are shown below. What is the EFFECTIVE ADDRESS of the operand?<br></p><pre><code>Address | Memory content
+--------+---------------
+500     | 2523          
+508     | 1193          
+1193    | 60            </code></pre></div><p class="ans"><b>Answer:</b> <b>1193</b></p><h4>Worked solution</h4><ol class="steps"><li>Indirect: read memory at 508; that content is the address: 1193.</li><li>The effective address is 1193.</li></ol><p class="tip"><b>Shortcut.</b> Effective address = where the operand lives. Direct: the field itself. Indirect: read memory once at the field to get the address. Base/index: add. PC-relative: PC + offset.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Effective address in each addressing mode.</b> Effective address = where the operand lives. Direct: the field itself. Indirect: read memory once at the field to get the address. Base/index: add. PC-relative: PC + offset. <span class="trap"><b>Trap:</b> Returning the operand value when the question asks for the address.</span></li><li><b>Instruction format: bits for each field.</b> Fields in bits: opcode ⌈log₂ ops⌉, each register field log₂ regs, mode field ⌈log₂ modes⌉. Whatever remains is the immediate. <span class="trap"><b>Trap:</b> Using the exact log without rounding up for the opcode field.</span></li></ul>
+
 <h2 id="alu-and-control-unit">ALU and control unit</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 0.1 marks per paper, asked in 1 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/11-instructions-io.html">Instruction formats, addressing modes, memory interfacing, DMA and control units</a>.</p>
@@ -100,6 +110,12 @@
 <li id="alu-and-control-unit--single-cycle-vs-multicycle"><strong>Single-cycle vs multicycle:</strong> the single-cycle clock must fit the slowest instruction; a multicycle design uses a shorter clock and different cycle counts per instruction.</li>
 <li id="alu-and-control-unit--control-unit-design-questions"><strong>Control-unit design questions:</strong> count the control signals or microinstructions needed for a given instruction set.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Microprogram control-store size <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A microprogrammed control unit has a control store of 256 microinstructions. Each microinstruction has 24 control-signal bits, a 2-bit condition-select field and a next-address field wide enough to address every microinstruction. What is the total size of the control store in bits?</p></div><p class="ans"><b>Answer:</b> <b>8704</b></p><h4>Worked solution</h4><ol class="steps"><li>Next-address field: log₂ 256 = 8 bits.</li><li>Width = 24 + 2 + 8 = 34 bits.</li><li>Size = 256 × 34 = 8704 bits.</li></ol><p class="tip"><b>Shortcut.</b> Microinstruction width = control bits + condition bits + next-address bits. Store size = number of microinstructions × width.</p></details>
+<details class="worked"><summary>Example 2: Ripple-carry adder delay <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An 32-bit ripple-carry adder is built from full adders. Each full adder takes 3 ns to produce its carry-out and 2 ns to produce its sum bit, after its carry-in is available (the first carry-in is available at time 0). What is the worst-case time, in ns, until the last sum bit is ready?</p></div><p class="ans"><b>Answer:</b> <b>95</b></p><h4>Worked solution</h4><ol class="steps"><li>The carry must pass through 31 stages before the last stage has its carry-in: 31 × 3 = 93 ns.</li><li>Then the last stage needs 2 ns for its sum: 93 + 2 = 95 ns.</li></ol><p class="tip"><b>Shortcut.</b> Ripple: n − 1 carry delays plus one sum delay. Carry-lookahead would cut this to about log n.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Microprogram control-store size.</b> Microinstruction width = control bits + condition bits + next-address bits. Store size = number of microinstructions × width. <span class="trap"><b>Trap:</b> Forgetting the next-address field.</span></li><li><b>Ripple-carry adder delay.</b> Ripple: n − 1 carry delays plus one sum delay. Carry-lookahead would cut this to about log n. <span class="trap"><b>Trap:</b> Using n carry delays.</span></li></ul>
+
 <h2 id="memory-hierarchy-and-cache">Memory hierarchy and cache</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 4.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/12-cache-memory.html">Cache memory — address split, mapping and AMAT</a>.</p>
@@ -135,6 +151,11 @@
 <li id="memory-hierarchy-and-cache--virtual-memory-interplay"><strong>Virtual memory interplay:</strong> TLB reach = entries × page size; a physically indexed cache can overlap TLB lookup with indexing when the index bits fit inside the page offset.</li>
 <li id="memory-hierarchy-and-cache--memory-interfacing"><strong>Memory interfacing:</strong> chips = capacity/chip capacity; the high address bits drive a decoder that selects the chip, the low bits go to all chips.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Counting hits in a direct-mapped cache <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A direct-mapped cache has 8 lines (initially empty). The processor accesses these block numbers in order:<br>17, 16, 17, 21, 11, 0, 20, 12, 5, 19, 18<br>How many accesses are hits?</p></div><p class="ans"><b>Answer:</b> <b>1</b></p><h4>Worked solution</h4><ol class="steps"><li>Block b maps to line b mod 8.</li><li>Trace: 17→line 1: miss; 16→line 0: miss; 17→line 1: hit; 21→line 5: miss; 11→line 3: miss; 0→line 0: miss; 20→line 4: miss; 12→line 4: miss; 5→line 5: miss; 19→line 3: miss; 18→line 2: miss.</li><li>Hits = 1.</li></ol><p class="tip"><b>Shortcut.</b> Block b can live only in line b mod L. Track the line contents: a hit needs the same block already there.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Average memory access time (two-level cache).</b> Work from the inside out: the L2 miss path costs t2 plus its own miss part, which is then multiplied by the L1 miss rate. <span class="trap"><b>Trap:</b> Adding the hit times of every level even when the access hit earlier.</span></li><li><b>Cache address split: tag, index bits.</b> address = tag | index | offset. offset = log₂(block size), index = log₂(number of sets), tag = the rest. Number of sets = cache size ÷ (block size × ways). <span class="trap"><b>Trap:</b> Using the number of lines instead of the number of sets for the index.</span></li><li><b>Counting hits in a direct-mapped cache.</b> Block b can live only in line b mod L. Track the line contents: a hit needs the same block already there. <span class="trap"><b>Trap:</b> Treating a different block mapped to the same line as a hit.</span></li><li><b>Memory interfacing: how many chips?.</b> Rows = total words ÷ chip words; columns = total width ÷ chip width; chips = rows × columns. The row decoder needs log₂(rows) address bits. <span class="trap"><b>Trap:</b> Dividing only the capacity and ignoring the width.</span></li></ul>
+
 <h2 id="pipelining-and-hazards">Pipelining and hazards</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/13-pipelining.html">Pipelining, hazards and CPU performance</a>.</p>
@@ -168,6 +189,14 @@
 <li id="pipelining-and-hazards--throughput-vs-latency"><strong>Throughput vs latency:</strong> pipelining improves throughput; the latency of one instruction does not drop (it can rise due to register overhead).</li>
 <li id="pipelining-and-hazards--performance-comparison"><strong>Performance comparison:</strong> compare time per instruction = CPI/clock rate, not clock rate alone; MIPS = clock rate/(CPI × 10⁶).</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<details class="worked"><summary>Example 1: Pipeline data hazards: total cycles <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A 5-stage pipeline (IF, ID, EX, MEM, WB) has NO forwarding. A register is written in the first half of the WB cycle and read in the second half of the ID cycle, so a dependent instruction can read in the same cycle as the producer&#x27;s WB. An instruction waits in ID until its operands are ready. How many clock cycles does this sequence take, from the first IF to the last WB?<br></p><pre><code>I1: ADD R3, R5, R1
+I2: ADD R2, R1, R1
+I3: ADD R2, R3, R1
+I4: ADD R5, R4, R1</code></pre></div><p class="ans"><b>Answer:</b> <b>9</b></p><h4>Worked solution</h4><ol class="steps"><li>Each instruction needs IF, ID, EX, MEM, WB (WB is 3 cycles after ID).</li><li>A consumer cannot leave ID before the producer’s WB cycle.</li><li>Timeline: I1 (R3 ← R5, R1): IF 1, ID 2, WB 5; I2 (R2 ← R1, R1): IF 2, ID 3, WB 6; I3 (R2 ← R3, R1): IF 3, ID 5, WB 8; I4 (R5 ← R4, R1): IF 5, ID 6, WB 9.</li><li>The last WB is in cycle 9.</li></ol><p class="tip"><b>Shortcut.</b> Without forwarding a consumer must wait until the producer&#x27;s WB. Write the pipeline diagram cycle by cycle.</p></details>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>Pipeline data hazards: total cycles.</b> Without forwarding a consumer must wait until the producer&#x27;s WB. Write the pipeline diagram cycle by cycle. <span class="trap"><b>Trap:</b> Counting only the stall of the adjacent instruction and missing later dependencies.</span></li><li><b>Pipeline speedup with unequal stages.</b> Clock period = slowest stage + register delay. Pipelined time = (k + n − 1) × clock. Non-pipelined time = n × (sum of stage delays). <span class="trap"><b>Trap:</b> Using the average stage delay for the clock.</span></li></ul>
+
 <h2 id="i-o-interrupts-and-dma">I/O: interrupts and DMA</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 0.6 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/11-instructions-io.html">Instruction formats, addressing modes, memory interfacing, DMA and control units</a>.</p>
@@ -198,6 +227,10 @@
 <li id="i-o-interrupts-and-dma--bus-arbitration"><strong>Bus arbitration</strong> decides which device is bus master when several request the bus.</li>
 <li id="i-o-interrupts-and-dma--efficiency"><strong>Efficiency:</strong> polling wastes CPU time for slow devices; interrupts have overhead per event, so for very fast devices DMA is better.</li>
 </ul>
+<h3 class="lvl-w">Worked examples</h3>
+<h3 class="lvl-w">Shortcuts and traps</h3>
+<ul class="traps"><li><b>DMA cycle-stealing transfer rate.</b> Rate = (cycles per second) × (fraction stolen) × (bytes per cycle) × 8 bits. <span class="trap"><b>Trap:</b> Leaving the answer in bytes when the question asks for bits.</span></li><li><b>Polling overhead.</b> CPU fraction = poll cost ÷ polling interval, with both in the same unit. <span class="trap"><b>Trap:</b> Mixing µs and ms.</span></li></ul>
+
 <h2 id="practice-questions-with-answers">Practice questions with answers</h2>
 <p><strong>Instructions and addressing</strong></p>
 <ol>
