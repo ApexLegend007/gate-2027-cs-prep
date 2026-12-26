@@ -70,6 +70,9 @@ def main():
     ib = norm(fetch('ib'))
     # (description, page, phrase that must appear on the page, regex evidence that must appear in the brochure)
     facts = [
+        ('NAT answers use a virtual keypad', 'exam/exam-day.html', 'on-screen keypad', 'numerical answer must be keyed in using a virtual keypad'),
+        ('only the on-screen virtual calculator', 'exam/exam-day.html', 'virtual scientific calculator', 'must use only the on-screen virtual calculator'),
+        ('scribble pad is provided', 'exam/exam-day.html', 'scribble pad', 'scribble pads will be provided to the candidates for rough work'),
         ('exam dates', 'exam/overview.html', '6, 7, 13, 14, 20 and 21 february 2027', 'february 6, 7, 13, 14, 20 & 21, 2027'),
         ('forenoon session', 'exam/overview.html', '9:30 am to 12:30 pm', 'forenoon: 9:30 am to 12:30 pm'),
         ('afternoon session', 'exam/overview.html', '2:30 pm to 5:30 pm', 'afternoon: 2:30 pm to 5:30 pm'),

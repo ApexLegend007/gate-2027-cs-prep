@@ -183,6 +183,36 @@ def test_interactions(b, base):
     with pg.expect_navigation():
         pg.locator('.mega-cols a', has_text='DMA modes').first.click()
     check('#' in pg.url and pg.evaluate("!!document.querySelector(':target')"), 'sub-topic link jumps to its anchor', pg.url)
+    # practice: question bank, calculator, mock test with keypad and palette
+    pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
+    pg.wait_for_selector('.qcard')
+    check(pg.locator('#f-s option').count() == 12 and pg.locator('.qcard').count() == 1, 'question bank shows a question with 11 subject filters')
+    pg.locator('#q-reveal').click()
+    sol = pg.inner_text('#qres')
+    sl = sol.lower(); check('worked solution' in sl and 'method and shortcut' in sl and 'revise' in sl, 'solution shows idea, method, worked solution and a revise link')
+    check(pg.locator('#qres a[href*="notes/"]').count() == 1, 'solution links to the matching notes section')
+    pg.locator('.calc-open').click()
+    pg.locator('#calcbox button[data-k="7"]').click(); pg.locator('#calcbox button[data-k="*"]').click(); pg.locator('#calcbox button[data-k="6"]').click(); pg.locator('#calcbox button[data-k="="]').click()
+    check(pg.input_value('.calc-d') == '42', 'on-screen calculator computes 7 × 6', pg.input_value('.calc-d'))
+    for k in ['c', 'sqrt(', '1', '6', ')', '+', '2', '^', '3', '=']: pg.locator(f'#calcbox button[data-k="{k}"]').click()
+    check(pg.input_value('.calc-d') == '12', 'calculator handles √16 + 2³ = 12', pg.input_value('.calc-d'))
+    pg.locator('#calcbox .calc-x').click()
+    pg.locator('#f-lad').check(); check('Beginner' in pg.inner_text('#qcount'), 'practice ladder starts at the Beginner level')
+    pg.goto(base + 'practice/mock-test.html', wait_until='networkidle'); pg.locator('#m-start').click(); pg.wait_for_selector('.mocklayout')
+    check(pg.locator('.sectabs button').count() == 2 and pg.locator('.pal[data-i]').count() == 10, 'mock opens on General Aptitude with 10 palette buttons and two section tabs')
+    check(pg.locator('.palgrid .pal.st-na').count() == 1 and pg.locator('.palgrid .pal.st-nv').count() == 9, 'palette shows the current question as not answered and the rest not visited')
+    for _ in range(10):
+        if pg.locator('.keypad').count():
+            for kk in ['1', '2', '.', '5']: pg.locator(f'.keypad button[data-k="{kk}"]').click()
+            check(pg.input_value('.natin') == '12.5', 'virtual keypad types 12.5 into a NAT answer')
+        elif pg.locator('input[type=radio]').count(): pg.locator('input[type=radio]').first.click()
+        elif pg.locator('input[type=checkbox]').count(): pg.locator('input[type=checkbox]').first.click()
+        pg.locator('#m-sn').click()
+    pg.locator('.sectabs button[data-s="CS"]').click()
+    check(pg.locator('.pal[data-i]').count() == 55, 'Computer Science section has 55 questions')
+    pg.locator('#m-submit').click if False else None
+    pg.once('dialog', lambda d: d.accept()); pg.locator('#m-submit').click(); pg.wait_for_selector('text=Your score')
+    check(pg.locator('.rev').count() == 65 and '/ 100' in pg.inner_text('.card h2'), 'submitting scores out of 100 and lists all 65 questions for review')
     # lesson details + pager
     pg.goto(base + 'learn/04-probability.html', wait_until='networkidle')
     det = pg.locator('article details').first

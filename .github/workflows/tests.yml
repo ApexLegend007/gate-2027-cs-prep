@@ -26,6 +26,10 @@ jobs:
         run: python3 tests/test_references.py
       - name: Notes and practice answers
         run: python3 tests/test_notes.py
+      - name: Generate the question bank and recompute its answers
+        run: |
+          python3 pipeline/gen/build_bank.py
+          python3 tests/test_bank.py
       - name: Black-box browser tests
         run: python3 tests/test_site.py
       - name: Fact check against official documents

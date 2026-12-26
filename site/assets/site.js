@@ -184,3 +184,6 @@ if(filt)filt.focus()});
 if(filt)filt.addEventListener('input',function(){if(data)render(filt.value)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
 document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;if(e.target.closest&&e.target.closest('.mega-cols a'))m.open=false})})();
+
+/* load the question-bank script only on pages that need it */
+(function(){if(!document.getElementById('qbank')&&!document.getElementById('mock'))return;var b=document.body.getAttribute('data-base')||'',s=document.createElement('script');s.src=b+'assets/bank.js';document.body.appendChild(s)})();
