@@ -17,7 +17,7 @@ The 2027 syllabus names Boolean algebra and minimisation (algebraic technique, K
 - **Counting:** a function of n variables has 2^(2ⁿ) forms; the number of minterms with F = 1 is the number of 1s in the truth table.
 
 ## Combinational circuits
-{{stat Digital Logic|Combinational circuits}}
+{{stat Digital Logic|Combinational circuits}} {{lesson combinational-circuits}}
 ### Foundation
 - **Outputs depend only on current inputs** (no memory).
 - **Building blocks:** half adder (sum = a ⊕ b, carry = ab), full adder (sum = a ⊕ b ⊕ c, carry = ab + c(a ⊕ b)), multiplexer (2ⁿ data inputs, n selects), decoder (n inputs, 2ⁿ outputs), encoder, comparator.

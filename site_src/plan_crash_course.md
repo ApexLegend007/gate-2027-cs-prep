@@ -53,7 +53,7 @@ For someone starting late or from zero. It covers the topics that carry the most
 ### Day 6: Digital logic
 
 - **Topics (start with the beginner block):** [Number representation and arithmetic](../notes/digital-logic.html#number-representation-and-arithmetic-start); [Boolean algebra and minimisation](../notes/digital-logic.html#boolean-algebra-and-minimisation-start); [Sequential circuits](../notes/digital-logic.html#sequential-circuits-start)
-- **Worked lessons:** [Number representation lesson](../learn/09-number-representation.html); [Sequential circuits lesson](../learn/10-sequential-circuits.html)
+- **Worked lessons:** [Number representation lesson](../learn/09-number-representation.html); [Sequential circuits lesson](../learn/10-sequential-circuits.html); [Combinational circuits lesson](../learn/32-combinational-circuits.html)
 - **Do this:** Decode three IEEE-754 numbers and minimise two K-maps.
 - [ ] Day 6 done
 
@@ -67,7 +67,7 @@ For someone starting late or from zero. It covers the topics that carry the most
 ### Day 8: Networks
 
 - **Topics (start with the beginner block):** [IP addressing and forwarding](../notes/networks.html#ip-addressing-and-forwarding-start); [Transport layer: TCP](../notes/networks.html#transport-layer-tcp-start); [Error detection](../notes/networks.html#error-detection-start)
-- **Worked lessons:** [IPv4 and CIDR lesson](../learn/23-ipv4-cidr.html); [Data link and TCP lesson](../learn/25-data-link-tcp.html)
+- **Worked lessons:** [IPv4 and CIDR lesson](../learn/23-ipv4-cidr.html); [Data link and TCP lesson](../learn/25-data-link-tcp.html); [Switching and delay lesson](../learn/33-switching-delay.html)
 - **Do this:** Subnetting, fragmentation, one TCP window trace, one CRC.
 - [ ] Day 8 done
 

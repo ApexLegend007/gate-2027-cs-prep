@@ -18,7 +18,14 @@
     var s = q.svg.replace('role="img"', 'role="img" aria-labelledby="fig-t"').replace(/(<svg[^>]*>)/, '$1<title id="fig-t">Figure for this question</title>');
     return '<figure class="qfig">' + s + '</figure>';
   }
-  var TYPES = {};
+  var TYPES = {}, PK = 'gate27-prog', DAYS = [1, 3, 7, 21];
+  function progLoad() { try { return JSON.parse(localStorage.getItem(PK) || '{"t":{},"m":[]}'); } catch (e) { return { t: {}, m: [] }; } }
+  function progSave(p) { try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) { } }
+  function record(q, ok) {  /* Leitner boxes per question type: right moves up (next review after 1, 3, 7, 21 days), wrong goes back to box 0 and is due at once */
+    var p = progLoad(), t = p.t[q.tpl] = p.t[q.tpl] || { a: 0, c: 0, box: 0, due: 0 }, now = Date.now();
+    t.a++; if (ok) { t.c++; t.box = Math.min(DAYS.length - 1, t.box + 1); } else { t.box = 0; p.m.unshift({ id: q.id, t: now }); p.m = p.m.slice(0, 40); }
+    t.due = ok ? now + DAYS[t.box] * 864e5 : now; t.last = now; progSave(p);
+  }
   function loadTypes(cb) { fetch(base + 'data/types.json').then(function (r) { return r.json(); }).then(function (t) { TYPES = t; cb(); }).catch(cb); }
   function load(cb) {
     if (bank) return cb();
@@ -111,7 +118,7 @@
         var r = judge(q, read(q, area, name)), res = area.querySelector('#qres');
         if (r === null) { res.innerHTML = '<p class="warn">Choose or type an answer first, or press “Show solution”.</p>'; return; }
         if (ladder.checked && !answered) { tier = r ? Math.min(3, tier + 1) : Math.max(1, tier - 1); }
-        if (!answered) { var st = store(); st[q.subj] = st[q.subj] || { a: 0, c: 0 }; st[q.subj].a++; if (r) st[q.subj].c++; save(st); stats(); answered = true; }
+        if (!answered) { var st = store(); st[q.subj] = st[q.subj] || { a: 0, c: 0 }; st[q.subj].a++; if (r) st[q.subj].c++; save(st); record(q, r); stats(); answered = true; }
         res.innerHTML = (r ? '<p class="good">Correct.</p>' : '<p class="bad">Not quite. Try again, or read the solution.</p>') + (r ? solutionHTML(q) : '');
       };
       area.querySelector('#q-reveal').onclick = function () { area.querySelector('#qres').innerHTML = solutionHTML(q); };
@@ -245,7 +252,7 @@
       clearInterval(tick); var score = 0, att = 0, rows = {}, byK = { MCQ: [0, 0], MSQ: [0, 0], NAT: [0, 0] }, sol = '';
       paper.forEach(function (q, i) {
         var r = judge(q, resp[i]), s = q.subj === 'Aptitude' ? 'General Aptitude' : q.subj; rows[s] = rows[s] || { t: 0, g: 0 }; rows[s].t += q.marks; var got = 0;
-        if (r !== null) { att++; if (r) got = q.marks; else if (q.kind === 'MCQ') got = -q.marks / 3; }
+        if (r !== null) { att++; record(q, r); if (r) got = q.marks; else if (q.kind === 'MCQ') got = -q.marks / 3; }
         score += got; rows[s].g += got; byK[q.kind][0] += got; byK[q.kind][1] += q.marks;
         sol += '<details class="card rev ' + (r === null ? 'skip' : r ? 'ok' : 'no') + '"><summary>Q' + (i + 1) + ' · ' + q.marks + ' mark' + (q.marks > 1 ? 's' : '') + ' · ' + (r === null ? 'not attempted' : r ? 'correct' : 'wrong') + ' · ' + esc(q.topic) + '</summary><div class="qtext">' + fmtText(q.text) + '</div>' + figure(q) + (r === null ? '' : '<p><b>Your answer:</b> ' + esc(Array.isArray(resp[i]) ? resp[i].map(function (x) { return String.fromCharCode(65 + x); }).join(', ') : q.kind === 'MCQ' ? String.fromCharCode(65 + resp[i]) : resp[i]) + '</p>') + solutionHTML(q) + '</details>';
       });
@@ -253,12 +260,28 @@
       try { var h = JSON.parse(localStorage.getItem('gate27-mocks') || '[]'); h.push({ d: new Date().toLocaleString(), s: score, t: total(), a: att, m: used }); localStorage.setItem('gate27-mocks', JSON.stringify(h.slice(-30))); } catch (e) { }
       var cb = document.getElementById('calcbox'); if (cb) cb.hidden = true;
       root.innerHTML = '<div class="card"><h2>Your score: ' + score + ' / ' + total() + '</h2><p>Attempted ' + att + ' of ' + paper.length + ' questions in ' + used + ' minutes.</p>' +
-        '<div class="tablewrap"><table><thead><tr><th>Section</th><th>Marks scored</th><th>Out of</th></tr></thead><tbody>' + Object.keys(rows).map(function (s) { return '<tr><td>' + esc(s) + '</td><td>' + Math.round(rows[s].g * 100) / 100 + '</td><td>' + rows[s].t + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<p>Your wrong answers are saved in <a href="' + base + 'practice/review.html">My review</a>, with the question types to practise again and the notes to revise.</p><div class="tablewrap"><table><thead><tr><th>Section</th><th>Marks scored</th><th>Out of</th></tr></thead><tbody>' + Object.keys(rows).map(function (s) { return '<tr><td>' + esc(s) + '</td><td>' + Math.round(rows[s].g * 100) / 100 + '</td><td>' + rows[s].t + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<div class="tablewrap"><table><thead><tr><th>Type</th><th>Marks scored</th><th>Out of</th></tr></thead><tbody>' + ['MCQ', 'MSQ', 'NAT'].map(function (k) { return '<tr><td>' + k + '</td><td>' + Math.round(byK[k][0] * 100) / 100 + '</td><td>' + byK[k][1] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<div class="btn-row"><button type="button" class="primary" id="m-again">Build another paper</button></div></div><h2>Review every question</h2>' + sol;
       root.querySelector('#m-again').onclick = intro; paper = null;
     }
     intro();
+  }
+  function initReview(root) {
+    var p = progLoad(), now = Date.now(), ks = Object.keys(p.t), at = 0, ac = 0; ks.forEach(function (k) { at += p.t[k].a; ac += p.t[k].c; });
+    if (!at) { root.innerHTML = '<div class="card"><h2>Nothing to review yet</h2><p>Answer questions in the <a href="question-bank.html">question bank</a> or take a <a href="mock-test.html">mock test</a>. Every wrong answer is saved here, and each question type you get right comes back for review after 1, 3, 7 and 21 days. Everything stays in this browser.</p></div>'; return; }
+    var due = ks.filter(function (k) { return p.t[k].due <= now && TYPES[k]; }).sort(function (a, b) { return p.t[a].due - p.t[b].due; });
+    var topics = {}; ks.forEach(function (k) { if (!TYPES[k]) return; var tp = TYPES[k].subj + '|' + TYPES[k].topic; topics[tp] = topics[tp] || { a: 0, c: 0, k: k }; topics[tp].a += p.t[k].a; topics[tp].c += p.t[k].c; });
+    var weak = Object.keys(topics).filter(function (t) { return topics[t].a >= 3 && topics[t].c / topics[t].a < 0.6; }).sort(function (a, b) { return topics[a].c / topics[a].a - topics[b].c / topics[b].a; });
+    var h = '<div class="card"><h2>Your progress</h2><p>Answered <b>' + at + '</b> questions, <b>' + ac + '</b> correct (' + Math.round(100 * ac / at) + '%). <b>' + due.length + '</b> question type' + (due.length === 1 ? ' is' : 's are') + ' due for review today.</p></div>';
+    h += '<h2>Due for review</h2>' + (due.length ? '<ul class="reviewlist">' + due.map(function (k) { var t = TYPES[k]; return '<li><a class="btn small" href="question-bank.html?subj=' + encodeURIComponent(t.subj) + '&topic=' + encodeURIComponent(t.topic) + '&tpl=' + k + '">Practise</a> <b>' + esc(t.label) + '</b> <span class="muted">' + esc(t.topic) + ' · ' + p.t[k].c + '/' + p.t[k].a + ' correct</span></li>'; }).join('') + '</ul>' : '<p>Nothing is due. Come back tomorrow, or keep practising.</p>');
+    h += '<h2>Weak topics</h2>' + (weak.length ? '<ul class="reviewlist">' + weak.map(function (t) { var s = topics[t], ty = TYPES[s.k]; return '<li><b>' + esc(ty.topic) + '</b> <span class="muted">' + s.c + '/' + s.a + ' correct (' + Math.round(100 * s.c / s.a) + '%)</span> · <a href="' + base + ty.note + '">Revise in the notes</a> · <a href="question-bank.html?subj=' + encodeURIComponent(ty.subj) + '&topic=' + encodeURIComponent(ty.topic) + '">Practise</a></li>'; }).join('') + '</ul>' : '<p>No topic is below 60% yet (a topic appears here after at least 3 answers).</p>');
+    h += '<h2>Questions you got wrong</h2>';
+    var byId = {}; (bank || []).forEach(function (q) { byId[q.id] = q; });
+    var list = p.m.map(function (m) { return byId[m.id]; }).filter(Boolean).slice(0, 15);
+    h += list.length ? list.map(function (q, i) { return '<details class="card rev no"><summary>' + esc(q.topic) + ' · ' + esc((TYPES[q.tpl] || {}).label || '') + '</summary><div class="qtext">' + fmtText(q.text) + '</div>' + figure(q) + solutionHTML(q) + '</details>'; }).join('') : '<p>No saved mistakes.</p>';
+    h += '<p><button type="button" id="r-clear">Clear my progress</button></p>'; root.innerHTML = h;
+    root.querySelector('#r-clear').onclick = function () { if (confirm('Clear all saved progress and mistakes in this browser?')) { progSave({ t: {}, m: [] }); initReview(root); } };
   }
   function initDaily(root) {
     fetch(base + 'data/daily.json').then(function (r) { return r.json(); }).then(function (list) {
@@ -271,6 +294,7 @@
   }
   function go() {
     var dq = document.getElementById('daily'); if (dq) initDaily(dq);
+    var rv = document.getElementById('review'); if (rv) { load(function () { loadTypes(function () { initReview(rv); }); }); return; }
     var qb = document.getElementById('qbank'), mk = document.getElementById('mock'); if (!qb && !mk) return;
     load(function () { if (qb) loadTypes(function () { initBank(qb); }); if (mk) initMock(mk); });
   }

@@ -56,7 +56,7 @@ The official pattern gives Engineering Mathematics 13 nominal marks; counting di
 - **Colouring bounds:** χ ≤ Δ + 1; χ ≥ clique number; the Four Colour Theorem (planar graphs need at most 4 colours).
 
 ## Combinatorics: counting, recurrences, generating functions
-{{stat Maths|Combinatorics & recurrences}}
+{{stat Maths|Combinatorics & recurrences}} {{lesson discrete-math}}
 ### Foundation
 - **Rules:** sum rule (either/or), product rule (and). Permutations n!/(n−r)!, combinations C(n, r) = n!/(r!(n−r)!). Arrangements with repeats: n!/(p! q! ...).
 - **Binomial theorem:** (x + y)ⁿ = Σ C(n, k) xᵏ yⁿ⁻ᵏ; C(n, 0) + ... + C(n, n) = 2ⁿ.

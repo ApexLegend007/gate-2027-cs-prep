@@ -3,7 +3,7 @@
 The official 2027 syllabus lists: principles of layering; basics of switching (circuit, packet and virtual circuit) and performance metrics; data link layer: error detection, medium access control, Ethernet; distance vector and link state routing; IPv4 (fragmentation, CIDR notation, network address translation); TCP (flow control and congestion control, socket API); DNS and HTTP. The OSI and TCP/IP stacks, framing, Ethernet bridging, flooding, ARP, DHCP, ICMP, UDP, SMTP, FTP and email were **removed in 2027**, and data-link flow control (stop-and-wait, sliding window) and IPv6 are not named, so these notes leave all of them out.
 
 ## Layering, switching and performance metrics
-{{stat CN|Layering/switching/metrics}}
+{{stat CN|Layering/switching/metrics}} {{lesson switching-delay}}
 ### Foundation
 - **Layering:** each layer provides a service to the one above and uses the one below; a header is added to each layer's data on the way down (encapsulation). The 2027 syllabus asks only for the principles, not the OSI or TCP/IP layer lists.
 - **Switching:** **circuit switching** reserves a path for the whole call (no queueing, wasted capacity when idle); **packet switching** sends independent packets that share links (efficient, with queueing delay).

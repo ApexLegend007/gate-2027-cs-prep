@@ -611,6 +611,31 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(len(toks_) == 12 and toks_[3] == '>=' and depth(5) == 5 and fibdepth(4) == 4 and len(re.findall(r'>>=|[A-Za-z_]\w*|[=;]', 'a = b >>= c ;')) == 6
           and says(t, 'has **12** tokens', '**5** frames', '**6** tokens', '**4** frames', 'prints **10** under static scoping and **20** under dynamic'), 'lexical analysis token counts and runtime depths')
 
+
+    # ---------------- fourth batch: combinational circuits and switching/delay
+    t = lesson('combinational-circuits')
+    a_, b_ = 0b0110, 0b0111; g_ = [(a_ >> i & 1) & (b_ >> i & 1) for i in range(4)]; p_ = [(a_ >> i & 1) ^ (b_ >> i & 1) for i in range(4)]; c_ = [0]
+    for i in range(4): c_.append(g_[i] | (p_[i] & c_[i]))
+    sm_ = sum((p_[i] ^ c_[i]) << i for i in range(4))
+    muxes = lambda total, k: sum(total // k ** i for i in range(1, int(math.log(total, k)) + 1))
+    chk_ = {(a, b): ((a >> 1) & 1, (b >> 1) & 1) for a in (0, 1) for b in (0, 1)}
+    f_ = lambda ms: {(ab): [ (ab[0] * 4 + ab[1] * 2 + c) in ms for c in (0, 1)] for ab in itertools.product((0, 1), repeat=2)}
+    check(g_ == [0, 1, 1, 0] and p_ == [1, 0, 0, 0] and c_ == [0, 0, 1, 1, 0] and sm_ == 13 and (c_[3] ^ c_[4]) == 1 and (7 * 2 + 3) == 17 and muxes(16, 2) == 15 and muxes(16, 4) == 5 and muxes(64, 4) == 21
+          and f_({1, 2, 6, 7})[(0, 0)] == [False, True] and f_({1, 2, 6, 7})[(0, 1)] == [True, False] and f_({1, 2, 6, 7})[(1, 0)] == [False, False] and f_({1, 2, 6, 7})[(1, 1)] == [True, True]
+          and f_({0, 3, 5, 6})[(0, 0)] == [True, False] and f_({0, 3, 5, 6})[(0, 1)] == [False, True] and f_({0, 3, 5, 6})[(1, 0)] == [False, True] and f_({0, 3, 5, 6})[(1, 1)] == [True, False] and 5 * 1.5 + 2 == 9.5
+          and says(t, '**17 ns**', '= **13**', '**15**', '**5**', '**21**', '**9.5 ns**', '**2**'), 'combinational circuits lesson numbers')
+    t = lesson('switching-delay')
+    def last_bit(Np, k, tt, tp):
+        free = [0] * k; done = 0
+        for i in range(Np):
+            tm = 0
+            for l_ in range(k): st_ = max(tm, free[l_]); free[l_] = st_ + tt; tm = st_ + tt + tp
+            done = tm
+        return done
+    tail_ = sum(math.comb(35, x) * 0.1 ** x * 0.9 ** (35 - x) for x in range(11, 36))
+    check(1000 / 1e6 * 1000 == 1 and 2000e3 / 2e8 * 1000 == 10 and 3 * 8000 / 1e6 * 1000 == 24 and last_bit(8, 3, 1, 0) == 10 and last_bit(8, 3, 1, 2) == 16 and last_bit(1, 3, 8, 2) == 30
+          and 32e6 / 0.5e6 == 64 and 10e6 * 0.04 == 400000 and 400000 / 8 == 50000 and abs(tail_ - 0.00042) < 5e-6 and 4 * 12000 / 2e6 * 1000 == 24 and last_bit(12, 4, 0.5, 0) == 7.5 and 100e6 * 0.025 / 8 == 312500
+          and says(t, '**24 ms**', '**10 ms**', '**16 ms**', '**64 s**', '**50,000 bytes**', '**0.00042**', '**7.5 ms**', '**312,500 bytes**'), 'switching and delay lesson numbers')
     print(f'\n{sum(results)} passed, {len(results) - sum(results)} failed, {len(results)} checks')
     sys.exit(0 if all(results) else 1)
 

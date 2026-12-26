@@ -67,7 +67,7 @@ def main():
     if miss: problems.append(('missing label', miss))
     types = {}
     for q in bank:
-        t = types.setdefault(q['tpl'], {'label': LABELS.get(q['tpl'], q['tpl']), 'subj': q['subj'], 'topic': q['topic'], 'n': 0, 'tiers': set()}); t['n'] += 1; t['tiers'].add(q['tier'])
+        t = types.setdefault(q['tpl'], {'label': LABELS.get(q['tpl'], q['tpl']), 'subj': q['subj'], 'topic': q['topic'], 'n': 0, 'tiers': set(), 'note': q.get('note', ''), 'ntitle': q.get('ntitle', '')}); t['n'] += 1; t['tiers'].add(q['tier'])
     for t in types.values(): t['tiers'] = sorted(t['tiers'])
     json.dump(types, open(os.path.join(ROOT, 'site', 'data', 'types.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     kinds = {}; subs = {}

@@ -32,7 +32,7 @@ The syllabus: regular expressions and finite automata; context-free grammars and
 - **Deterministic CFLs** are closed under complement but not under union or intersection. Equivalence of two CFGs is undecidable; emptiness, finiteness and membership are decidable.
 
 ## The Chomsky hierarchy and language classes
-{{stat TOC|Pumping lemma & closure properties}}
+{{stat TOC|Pumping lemma & closure properties}} {{lesson grammars-pda}}
 ### Foundation
 - **Hierarchy:** regular ⊂ context-free ⊂ context-sensitive ⊂ recursive ⊂ recursively enumerable.
 - **Machines:** finite automaton, pushdown automaton, linearly bounded automaton, Turing machine (decider), Turing machine.

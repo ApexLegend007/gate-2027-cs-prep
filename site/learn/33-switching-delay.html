@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching, delays and performance metrics · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Switching, delays and performance metrics">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Switching, delays and performance metrics · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Switching, delays and performance metrics">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><details class="mega"><summary>Topics</summary><div class="mega-panel" role="region" aria-label="All subjects, topics and sub-topics"><div class="mega-top"><p class="mega-help">Pick a subject, open a topic, jump to a sub-topic. <b>F</b> = Foundation notes, <b>A</b> = Advancing notes.</p><input type="search" class="mega-filter" placeholder="Filter topics…" aria-label="Filter topics"></div><div class="mega-cols" data-src="../data/topics.json" data-base="../">Loading topics… <noscript>Open the <a href="../notes/index.html">notes index</a> instead.</noscript></div></div></details><a href="../notes/index.html">Notes</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/index.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav subnav-compact" aria-label="In this section"><a href="../learn/index.html">Learning path</a><details class="lessonmenu"><summary>All lessons (33)</summary><ol><li><a href="../learn/01-general-aptitude.html">01 General Aptitude</a></li><li><a href="../learn/02-c-pointers.html">02 C pointers</a></li><li><a href="../learn/03-data-structures.html">03 Data structures</a></li><li><a href="../learn/04-probability.html">04 Probability</a></li><li><a href="../learn/05-linear-algebra.html">05 Linear algebra</a></li><li><a href="../learn/06-discrete-math.html">06 Discrete maths</a></li><li><a href="../learn/07-graph-theory.html">07 Graph theory</a></li><li><a href="../learn/08-calculus.html">08 Calculus</a></li><li><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a></li><li><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a></li><li><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a></li><li><a href="../learn/12-cache-memory.html">12 Cache</a></li><li><a href="../learn/13-pipelining.html">13 Pipelining</a></li><li><a href="../learn/14-algorithms.html">14 Algorithms</a></li><li><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a></li><li><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a></li><li><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a></li><li><a href="../learn/18-virtual-memory.html">18 Virtual memory</a></li><li><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a></li><li><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a></li><li><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a></li><li><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a></li><li><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a></li><li><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a></li><li><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a></li><li><a href="../learn/26-dfa-regex.html">26 DFA and regex</a></li><li><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a></li><li><a href="../learn/28-turing-machines.html">28 Turing machines</a></li><li><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a></li><li><a href="../learn/30-parsing-first-follow.html">30 Parsing</a></li><li><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></li><li><a href="../learn/32-combinational-circuits.html">32 Combinational circuits</a></li><li><a href="../learn/33-switching-delay.html" aria-current="page">33 Switching and delay</a></li></ol></details><a href="../learn/32-combinational-circuits.html" rel="prev">← Previous</a><span class="here">33 Switching and delay</span></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Switching, delays and performance metrics</span></nav>
+<article class="prose">
+<!-- short: Switching and delay -->
+<!-- subject: Computer Networks -->
+<!-- subjectslug: networks -->
+<!-- weight: switching and performance metrics about 0.4 marks per paper, in 2 of 8 past papers -->
+<h1>Switching, delays and performance metrics</h1>
+<p><strong>Why it matters:</strong> the 2027 syllabus now says "principles of layering; basics of switching (circuit, packet and virtual circuit) and performance metrics". These are short calculation questions: add up the delays on a path.</p>
+<h2>1. Three ways to switch</h2>
+<ul>
+<li><strong>Circuit switching:</strong> a path with reserved capacity is set up for the whole call (like a phone call). No queueing once set up, but capacity is wasted when the line is idle, and setup takes time.</li>
+<li><strong>Packet switching (datagram):</strong> data is cut into packets, and each packet is routed on its own. No setup; links are shared, so packets may wait in queues.</li>
+<li><strong>Virtual circuit:</strong> packet switching with a path chosen first. A setup phase fixes the route and gives a circuit number on each link; every packet then carries the number instead of the full destination, and routers keep state for each circuit.</li>
+</ul>
+<h2>2. The four delays at one hop</h2>
+<ul>
+<li><strong>Transmission delay</strong> = L / R (packet size ÷ link rate). 1000 bits at 1 Mbps: <strong>1 ms</strong>.</li>
+<li><strong>Propagation delay</strong> = d / s (distance ÷ signal speed). 2000 km at 2 × 10⁸ m/s: <strong>10 ms</strong>.</li>
+<li><strong>Queueing delay:</strong> waiting for earlier packets (depends on traffic).</li>
+<li><strong>Processing delay:</strong> reading the header and choosing a port (usually tiny).</li>
+</ul>
+<h2>3. Store-and-forward</h2>
+<p>A router must receive a <strong>whole</strong> packet before it forwards it.</p>
+<ul>
+<li>One packet of L bits over k links of rate R takes <strong>k × L/R</strong>. L = 8000 bits, R = 1 Mbps, k = 3: 3 × 8 = <strong>24 ms</strong>.</li>
+<li>Split the message into N packets of 1000 bits. The links work in a pipeline, so the last packet arrives after <strong>(N + k − 1) × (L/R)</strong>: (8 + 3 − 1) × 1 ms = <strong>10 ms</strong>, much less than 24 ms.</li>
+<li>Add propagation: if each link also has 2 ms of propagation delay, the last bit arrives at 10 + 3 × 2 = <strong>16 ms</strong>. (For the single big packet it is 24 + 3 × 2 = 30 ms.) Both values were checked by simulating the packets.</li>
+</ul>
+<h2>4. Throughput and bandwidth–delay product</h2>
+<ul>
+<li>The <strong>throughput</strong> of a path is limited by its slowest link (the bottleneck). Links of 2 Mbps, 500 kbps and 1 Mbps give 0.5 Mbps. A 4,000,000-byte file is 32,000,000 bits and takes 32,000,000 / 500,000 = <strong>64 s</strong>.</li>
+<li>The <strong>bandwidth–delay product</strong> is the number of bits "in flight" on the link: 10 Mbps × 40 ms = 400,000 bits = <strong>50,000 bytes</strong>. A sender must have at least that much outstanding to keep the link busy (this is why TCP windows matter).</li>
+</ul>
+<h2>5. Why packet switching supports more users</h2>
+<p>A 1 Mbps link and users who each send 100 kbps but are active only 10% of the time. Circuit switching reserves 100 kbps each, so it supports <strong>10</strong> users. Packet switching can admit 35 users, because the chance that more than 10 are active at once is only P(X &gt; 10) with X ~ Binomial(35, 0.1) = <strong>0.00042</strong>. Packet switching wins on bursty traffic; circuit switching wins on steady traffic that needs guaranteed delay.</p>
+<h2>6. Common traps</h2>
+<ul>
+<li>Multiplying packets × links instead of (N + k − 1) for the pipelined case.</li>
+<li>Mixing KB and kbit: 1 byte = 8 bits.</li>
+<li>Using round-trip delay where the question gives one-way delay.</li>
+<li>Forgetting that propagation delay does not depend on packet size.</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>A 12,000-bit packet crosses 4 store-and-forward links of 2 Mbps each. Ignoring propagation, how long does it take?</li>
+<li>The same 12,000 bits are sent as 12 packets of 1,000 bits over the same 4 links. How long now?</li>
+<li>A link is 100 Mbps with 25 ms round-trip time. What is the bandwidth–delay product in bytes?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>4 × 12,000 / 2,000,000 = 4 × 6 ms = <strong>24 ms</strong>.</li>
+<li>Packet time = 1,000 / 2,000,000 = 0.5 ms. (12 + 4 − 1) × 0.5 = <strong>7.5 ms</strong>.</li>
+<li>100 × 10⁶ × 0.025 = 2,500,000 bits = <strong>312,500 bytes</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/networks.html">Computer Networks</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="32-combinational-circuits.html">← Combinational circuits: adders, multiplexers and decoders</a><span></span></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

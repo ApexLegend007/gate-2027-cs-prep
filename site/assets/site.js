@@ -186,7 +186,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.o
 document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;if(e.target.closest&&e.target.closest('.mega-cols a'))m.open=false})})();
 
 /* load the question-bank script only on pages that need it */
-(function(){if(!document.getElementById('qbank')&&!document.getElementById('mock')&&!document.getElementById('daily'))return;var b=document.body.getAttribute('data-base')||'',s=document.createElement('script');s.src=b+'assets/bank.js';document.body.appendChild(s)})();
+(function(){if(!document.getElementById('qbank')&&!document.getElementById('mock')&&!document.getElementById('daily')&&!document.getElementById('review'))return;var b=document.body.getAttribute('data-base')||'',s=document.createElement('script');s.src=b+'assets/bank.js';document.body.appendChild(s)})();
 
 /* continue where you left off: remember the last notes or lesson page */
 (function(){try{var p=location.pathname,m=/\/(notes|learn)\/([^/]+)\.html$/.exec(p);if(m&&m[2]!=='index'){var t=(document.querySelector('h1')||{}).textContent||document.title;localStorage.setItem('gate27-last',JSON.stringify({u:p+location.hash,t:t.replace(/^Notes: /,''),k:m[1]}))}
@@ -194,3 +194,6 @@ var card=document.getElementById('continue-card');if(card){var l=JSON.parse(loca
 
 /* lesson menu: close on outside click or Escape */
 (function(){var m=document.querySelector('details.lessonmenu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();
+
+/* home: how many question types are due for review */
+(function(){var c=document.getElementById('review-card');if(!c)return;try{var p=JSON.parse(localStorage.getItem('gate27-prog')||'null');if(!p)return;var n=0,now=Date.now(),a=0;Object.keys(p.t).forEach(function(k){a+=p.t[k].a;if(p.t[k].due<=now)n++});if(!a)return;c.hidden=false;document.getElementById('review-n').textContent=n===0?'Nothing is due today.':n+' question type'+(n===1?' is':'s are')+' due for review today.'}catch(e){}})();

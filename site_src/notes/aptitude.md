@@ -4,6 +4,7 @@ General Aptitude is 15 marks in every paper: 5 questions of 1 mark and 5 of 2 ma
 
 ## Verbal aptitude
 {{practice Aptitude|Verbal aptitude}}
+{{lesson general-aptitude}}
 ### Foundation
 - **Grammar basics:** tenses (simple, continuous, perfect), subject–verb agreement (a singular subject takes a singular verb, and "each", "every", "neither" are singular), articles (a before a consonant sound, an before a vowel sound, the for something specific), and common prepositions.
 - **Vocabulary:** synonyms and antonyms, idioms and phrases in context. Learn words in groups and from sentences, not from lists alone.
@@ -18,6 +19,7 @@ General Aptitude is 15 marks in every paper: 5 questions of 1 mark and 5 of 2 ma
 
 ## Quantitative aptitude
 {{practice Aptitude|Quantitative aptitude}}
+{{lesson general-aptitude}}
 ### Foundation
 - **Arithmetic:** percentages, ratio and proportion, averages, profit and loss, simple and compound interest, speed–distance–time, work and time, mixtures.
 - **Numbers:** HCF and LCM, divisibility tests, powers, exponents and logarithms (log ab = log a + log b).
@@ -33,6 +35,7 @@ General Aptitude is 15 marks in every paper: 5 questions of 1 mark and 5 of 2 ma
 
 ## Analytical aptitude
 {{practice Aptitude|Analytical aptitude}}
+{{lesson general-aptitude}}
 ### Foundation
 - **Deduction and induction:** deduction goes from rules to a certain conclusion; induction goes from examples to a probable rule.
 - **Analogy:** find the relationship in the first pair (part–whole, cause–effect, tool–use) and apply it to the second.
@@ -47,6 +50,7 @@ General Aptitude is 15 marks in every paper: 5 questions of 1 mark and 5 of 2 ma
 
 ## Spatial aptitude
 {{practice Aptitude|Spatial aptitude}}
+{{lesson general-aptitude}}
 ### Foundation
 - **Transformations:** translation (slide), rotation (turn about a point), scaling (resize) and mirroring (reflection). Track one distinctive feature of the shape.
 - **Paper folding and cutting:** each fold doubles the layers; a cut or hole appears once per layer; unfold in reverse order.

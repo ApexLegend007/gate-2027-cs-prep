@@ -46,6 +46,7 @@ SECTIONS = [
         ('practice/index.html', 'Practice home'),
         ('practice/question-bank.html', 'Question bank'),
         ('practice/mock-test.html', 'Mock test (GATE pattern)'),
+        ('practice/review.html', 'My review'),
         ('practice/papers.html', 'Official papers'),
         ('practice/how-to.html', 'How to use past papers'),
         ('practice/repeats.html', 'Repeated questions'),
@@ -612,7 +613,7 @@ def main():
         'index.md': 'index.html',
         'exam_overview.md': 'exam/overview.html', 'exam_day.md': 'exam/exam-day.html',
         'exam_scoring.md': 'exam/scoring.html', 'exam_after.md': 'exam/after-gate.html', 'exam_faq.md': 'exam/faq.html',
-        'practice_index.md': 'practice/index.html', 'practice_bank.md': 'practice/question-bank.html', 'practice_mock.md': 'practice/mock-test.html', 'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html', 'practice_repeats.md': 'practice/repeats.html', 'practice_types.md': 'practice/types.html', 'practice_figures.md': 'practice/figures.html',
+        'practice_index.md': 'practice/index.html', 'practice_bank.md': 'practice/question-bank.html', 'practice_mock.md': 'practice/mock-test.html', 'practice_review.md': 'practice/review.html', 'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html', 'practice_repeats.md': 'practice/repeats.html', 'practice_types.md': 'practice/types.html', 'practice_figures.md': 'practice/figures.html',
         'practice_patterns.md': 'practice/patterns.html',
         'plan_six_weeks.md': 'plan/six-weeks.html', 'plan_longer.md': 'plan/longer.html', 'plan_crash_course.md': 'plan/crash-course.html',
         'more_resources.md': 'more/resources.html', 'more_sources.md': 'more/sources.html', 'more_about.md': 'more/about.html',
@@ -626,7 +627,7 @@ def main():
         first = next((l for l in t.split('\n') if l.strip() and not l.startswith(('#', '<', '|', '-', '*', '`', '!'))), '')
         dsc = re.sub(r'[*_`]|\[([^\]]*)\]\([^)]*\)', lambda m: m.group(1) or '', first).strip()
         dsc = (dsc[:157].rsplit(' ', 1)[0] + '…') if len(dsc) > 160 else dsc
-        write_page(rel, title_of(t), t, extra, desc=dsc, wide=(rel in ('index.html', 'practice/index.html', 'practice/question-bank.html', 'practice/mock-test.html', 'plan/crash-course.html')))
+        write_page(rel, title_of(t), t, extra, desc=dsc, wide=(rel in ('index.html', 'practice/index.html', 'practice/question-bank.html', 'practice/mock-test.html', 'practice/review.html', 'plan/crash-course.html')))
 
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
     with open(os.path.join(OUT, 'data', 'search.json'), 'w', encoding='utf-8') as f:

@@ -52,7 +52,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 
 ## Not yet done
 - Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done.
-- 31 lessons are written and every section of the syllabus has at least one. Sub-topics with no lesson of their own: combinatorics with generating functions, LU decomposition in depth, the normal, exponential and Poisson distributions, tuple-calculus details, relational-schema decomposition proofs, and several syllabus phrases in Computer Networks such as Ethernet frame formats.
+- 33 lessons are written and every section of the syllabus has at least one. Sub-topics with no lesson of their own: combinatorics with generating functions, LU decomposition in depth, the normal, exponential and Poisson distributions, tuple-calculus details, relational-schema decomposition proofs, and several syllabus phrases in Computer Networks such as Ethernet frame formats.
 - Figure and table questions were reviewed by eye, but the list may be missing a few.
 
 ## Reuse note

@@ -381,3 +381,5 @@ details.worked .qtext pre{overflow:auto}details.worked .qfig svg{max-width:100%;
 .pill.lvt1{background:#dcfce7;color:#14532d}.pill.lvt2{background:#fef3c7;color:#78350f}.pill.lvt3{background:#fee2e2;color:#7f1d1d}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .traps .trap,:root:not([data-theme=light]) .mis{color:#fca5a5}:root:not([data-theme=light]) .tip{color:#86efac}}
+
+.reviewlist{list-style:none;padding:0}.reviewlist li{padding:.5rem 0;border-bottom:1px solid var(--line)}

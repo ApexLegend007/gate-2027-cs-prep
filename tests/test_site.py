@@ -196,6 +196,16 @@ def test_interactions(b, base):
     nw = pg.locator('details.worked').count(); check(nw >= 8, f'OS notes show worked examples ({nw})')
     d0 = pg.locator('details.worked').first; d0.locator('summary').click()
     check(d0.evaluate('d=>d.open') and 'worked solution' in d0.inner_text().lower() and d0.locator('ol.steps li').count() >= 2, 'a worked example opens and shows numbered steps')
+    # review loop: a wrong answer is saved, the type becomes due, and a right answer pushes it out
+    pg.goto(base + 'practice/review.html', wait_until='networkidle')
+    check('Nothing to review yet' in pg.inner_text('#review'), 'review page starts empty')
+    pg.goto(base + 'practice/question-bank.html?subj=COA&topic=Cache%20%26%20memory%20hierarchy&tpl=c_amat', wait_until='networkidle'); pg.wait_for_selector('.qcard')
+    pg.fill('.natin', '-98765.4321'); pg.locator('#q-check').click()
+    check('Not quite' in pg.inner_text('#qres'), 'a wrong numerical answer is marked wrong')
+    pg.goto(base + 'practice/review.html', wait_until='networkidle'); txt = pg.inner_text('#review')
+    check('Average memory access time' in txt and '0/1 correct' in txt and pg.locator('details.rev').count() == 1, 'review page lists the type as due and keeps the mistake', txt[:200])
+    check(pg.locator('#review a.btn', has_text='Practise').count() >= 1, 'review page links straight to practice for the due type')
+    pg.goto(base, wait_until='networkidle'); check(not pg.evaluate("document.getElementById('review-card').hidden"), 'home shows the review card once there is progress')
     # practice: question bank, calculator, mock test with keypad and palette
     pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
     pg.wait_for_selector('.qcard')

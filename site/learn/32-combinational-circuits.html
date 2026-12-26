@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinational circuits: adders, multiplexers and decoders · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Combinational circuits: adders, multiplexers and decoders">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Combinational circuits: adders, multiplexers and decoders · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Combinational circuits: adders, multiplexers and decoders">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><details class="mega"><summary>Topics</summary><div class="mega-panel" role="region" aria-label="All subjects, topics and sub-topics"><div class="mega-top"><p class="mega-help">Pick a subject, open a topic, jump to a sub-topic. <b>F</b> = Foundation notes, <b>A</b> = Advancing notes.</p><input type="search" class="mega-filter" placeholder="Filter topics…" aria-label="Filter topics"></div><div class="mega-cols" data-src="../data/topics.json" data-base="../">Loading topics… <noscript>Open the <a href="../notes/index.html">notes index</a> instead.</noscript></div></div></details><a href="../notes/index.html">Notes</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/index.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav subnav-compact" aria-label="In this section"><a href="../learn/index.html">Learning path</a><details class="lessonmenu"><summary>All lessons (33)</summary><ol><li><a href="../learn/01-general-aptitude.html">01 General Aptitude</a></li><li><a href="../learn/02-c-pointers.html">02 C pointers</a></li><li><a href="../learn/03-data-structures.html">03 Data structures</a></li><li><a href="../learn/04-probability.html">04 Probability</a></li><li><a href="../learn/05-linear-algebra.html">05 Linear algebra</a></li><li><a href="../learn/06-discrete-math.html">06 Discrete maths</a></li><li><a href="../learn/07-graph-theory.html">07 Graph theory</a></li><li><a href="../learn/08-calculus.html">08 Calculus</a></li><li><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a></li><li><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a></li><li><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a></li><li><a href="../learn/12-cache-memory.html">12 Cache</a></li><li><a href="../learn/13-pipelining.html">13 Pipelining</a></li><li><a href="../learn/14-algorithms.html">14 Algorithms</a></li><li><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a></li><li><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a></li><li><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a></li><li><a href="../learn/18-virtual-memory.html">18 Virtual memory</a></li><li><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a></li><li><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a></li><li><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a></li><li><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a></li><li><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a></li><li><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a></li><li><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a></li><li><a href="../learn/26-dfa-regex.html">26 DFA and regex</a></li><li><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a></li><li><a href="../learn/28-turing-machines.html">28 Turing machines</a></li><li><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a></li><li><a href="../learn/30-parsing-first-follow.html">30 Parsing</a></li><li><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></li><li><a href="../learn/32-combinational-circuits.html" aria-current="page">32 Combinational circuits</a></li><li><a href="../learn/33-switching-delay.html">33 Switching and delay</a></li></ol></details><a href="../learn/31-compiler-dataflow-sdt.html" rel="prev">← Previous</a><a href="../learn/33-switching-delay.html" rel="next">Next →</a><span class="here">32 Combinational circuits</span></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Combinational circuits: adders, multiplexers and decoders</span></nav>
+<article class="prose">
+<!-- short: Combinational circuits -->
+<!-- subject: Digital Logic -->
+<!-- subjectslug: digital-logic -->
+<!-- weight: combinational circuits about 0.8 marks per paper, in 3 of 8 past papers -->
+<h1>Combinational circuits: adders, multiplexers and decoders</h1>
+<p><strong>Why it matters:</strong> the 2027 syllabus says "design of combinational and sequential circuits". Combinational means the output depends <strong>only on the inputs right now</strong> (no memory). The standard building blocks are adders, multiplexers and decoders, and past papers ask you to trace one or to count how many you need.</p>
+<h2>1. Adders</h2>
+<ul>
+<li><strong>Half adder</strong> adds two bits: sum = a ⊕ b, carry = a·b.</li>
+<li><strong>Full adder</strong> adds two bits and a carry-in: sum = a ⊕ b ⊕ cin, carry-out = a·b + cin·(a ⊕ b). Example: 1 + 1 + 1 gives sum 1, carry 1 (binary 11).</li>
+<li><strong>Ripple-carry adder</strong> chains n full adders. The carry has to travel through every stage, so the delay is about <strong>(n − 1) × (carry delay) + (sum delay)</strong>. For n = 8, carry 2 ns and sum 3 ns: 7 × 2 + 3 = <strong>17 ns</strong>.</li>
+<li><strong>Carry-lookahead adder</strong> computes every carry at once from two signals per bit: <strong>generate</strong> g = a·b and <strong>propagate</strong> p = a ⊕ b. Then c₍ᵢ₊₁₎ = gᵢ + pᵢ·cᵢ, and each sum bit is pᵢ ⊕ cᵢ.</li>
+</ul>
+<p><strong>Example (checked by script).</strong> Add A = 0110 (6) and B = 0111 (7) with carry-in 0. Per bit from the right: g = 0, 1, 1, 0 and p = 1, 0, 0, 0. Carries: c₁ = 0, c₂ = 1, c₃ = 1, c₄ = 0. Sum bits = p ⊕ c = 1, 0, 1, 1, so the sum is 1101 = <strong>13</strong>, carry-out 0.
+<strong>Overflow</strong> of signed numbers happens when the carry into the top bit differs from the carry out of it: here c₃ = 1 and c₄ = 0, so 6 + 7 overflows a 4-bit two's-complement number (the largest is 7).</p>
+<h2>2. Multiplexers</h2>
+<ul>
+<li>A <strong>2ⁿ-to-1 multiplexer</strong> has n select lines and picks one of 2ⁿ data inputs.</li>
+<li><strong>Counting:</strong> a 16-to-1 multiplexer built from 2-to-1 multiplexers needs 8 + 4 + 2 + 1 = <strong>15</strong>; from 4-to-1 multiplexers it needs 4 + 1 = <strong>5</strong>; a 64-to-1 from 4-to-1 needs 16 + 4 + 1 = <strong>21</strong>.</li>
+<li><strong>Implementing a function.</strong> A 4-to-1 multiplexer with selects A and B can realise <strong>any</strong> function of A, B and C: for each value of AB, look at what F does as C varies and wire that to the data input (0, 1, C or C′).</li>
+</ul>
+<p><strong>Example.</strong> F(A, B, C) = Σm(1, 2, 6, 7). For AB = 00 the true minterm is 001, so F = C: I₀ = C. For AB = 01 the true minterm is 010, so F = C′: I₁ = C′. For AB = 10 there is none: I₂ = 0. For AB = 11 both 110 and 111 are true: I₃ = 1.</p>
+<h2>3. Decoders and encoders</h2>
+<ul>
+<li>An <strong>n-to-2ⁿ decoder</strong> turns an n-bit input into a one-hot output: exactly one of the 2ⁿ outputs is 1. Output Dₖ is the minterm k.</li>
+<li>So <strong>any function is an OR of decoder outputs</strong>: F = Σm(1, 2, 6, 7) is D₁ + D₂ + D₆ + D₇.</li>
+<li>A decoder with an <strong>enable</strong> input can be used as a demultiplexer, and two 3-to-8 decoders with the fourth input bit as the enable make a <strong>4-to-16 decoder</strong>.</li>
+<li>An <strong>encoder</strong> does the reverse (2ⁿ inputs to n bits); a priority encoder picks the highest-numbered active input.</li>
+</ul>
+<h2>4. Hazards</h2>
+<p>A <strong>static-1 hazard</strong> is a short glitch to 0 when the output should stay 1. In F = A·B + A′·C with B = C = 1, changing A turns one product off a moment before the other turns on. Adding the <strong>consensus term B·C</strong> removes it.</p>
+<h2>5. Common traps</h2>
+<ul>
+<li>Using n carry delays instead of n − 1 for a ripple adder.</li>
+<li>Forgetting that a mux data input may be a variable (C or C′), not only 0 or 1.</li>
+<li>Counting the multiplexers of the first level only.</li>
+<li>Mixing up the decoder (n inputs, 2ⁿ outputs) and the encoder.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>A 6-bit ripple-carry adder has 1.5 ns carry delay and 2 ns sum delay per stage. Worst-case time for the last sum bit?</li>
+<li>How many 4-to-1 multiplexers build a 64-to-1 multiplexer?</li>
+<li>Realise F = Σm(0, 3, 5, 6) with a 4-to-1 multiplexer whose selects are A (MSB) and B. What are I₀ to I₃?</li>
+<li>How many 3-to-8 decoders (with enable) make a 4-to-16 decoder?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>5 × 1.5 + 2 = <strong>9.5 ns</strong>.</li>
+<li>16 + 4 + 1 = <strong>21</strong>.</li>
+<li>AB = 00: only 000 is true, so F = C′ (I₀ = <strong>C′</strong>). AB = 01: only 011, so F = C (I₁ = <strong>C</strong>). AB = 10: only 101, so F = C (I₂ = <strong>C</strong>). AB = 11: only 110, so F = C′ (I₃ = <strong>C′</strong>).</li>
+<li><strong>2</strong>: the top input bit drives the enables.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/digital-logic.html">Digital Logic</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="31-compiler-dataflow-sdt.html">← Basic blocks, liveness and syntax-directed translation</a><a rel="next" href="33-switching-delay.html">Switching, delays and performance metrics →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
