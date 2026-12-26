@@ -1,0 +1,56 @@
+2022|15|Which statement is true about the time and space needed to reverse a singly linked list.
+2022|21|Tracing pointer assignments and array updates in a short C program to find the printed value.
+2022|28|Using the array representation of a complete binary search tree to locate an element's index.
+2022|43|Indexing into a three-dimensional array initialised flat, and printing an element.
+2022|44|Bitwise AND, OR and XOR on character values and the resulting printed characters.
+2022|62|Simulating a stack-like behaviour using two queues and counting the operations required.
+2023|12|Checking which array of values satisfies the max-heap property.
+2023|13|Comparing the time to delete a node given only a pointer in a singly versus doubly linked list.
+2023|35|A static variable inside a function called twice, and the resulting printed sum.
+2023|36|Counting how many times some functions are called in a program with recursion.
+2023|46|Best and worst-case behaviour of Extract-Max and related priority-queue operations on a max-heap.
+2023|47|Tracing a recursive function over a binary tree to compute a value.
+2023|57|Counting page faults when a two-dimensional array is traversed in different orders under demand paging.
+2023|59|Result of mixed stack and queue operations on a sequence of elements.
+2024-CS1|18|Working out what a loop with integer division prints, or whether it terminates.
+2024-CS1|19|Output of a recursive function that reads characters and prints them after the recursive call (reversal).
+2024-CS1|33|Evaluating an arithmetic expression under unusual precedence and associativity rules.
+2024-CS1|41|First elements of an array after building a heap with the standard procedure.
+2024-CS1|43|Possible positions of the maximum element in an array-stored min-heap (it must be a leaf).
+2024-CS1|48|Properties of a small C function that repeatedly doubles and adds a value.
+2024-CS2|13|Output order when function arguments are evaluated in a given order and have print side effects.
+2024-CS2|33|What a pointer-walking string-length function returns for various inputs.
+2024-CS2|35|Minimum number of replacements needed to make an array sorted (related to longest non-decreasing subsequence).
+2024-CS2|36|Pointer subtraction and difference of array elements in C, and the printed result.
+2024-CS2|39|Facts about a binary search tree built by inserting a set of distinct values (such as its shape or traversals).
+2024-CS2|42|Analysing a code snippet that finds a subarray quantity and what it returns.
+2024-CS2|48|Which output sequences can be produced with two stacks of limited capacity and given allowed moves.
+2025-CS1|26|True statements about path lengths, traversals and structure of any binary search tree.
+2025-CS1|33|Counting swaps or the number of passes of bubble sort on a given array.
+2025-CS1|34|Passing a pointer to a function and the effect on the caller's variable.
+2025-CS1|35|Height of a min-heap with 32 keys.
+2025-CS1|61|Output of a recursive function over an array that counts changes between adjacent values.
+2025-CS1|62|Tracing pointer manipulation to concatenate or modify two linked lists.
+2025-CS1|63|Digit manipulation with a while loop and alternating turns; determining the printed number.
+2025-CS2|13|Number of nodes with two children in a binary tree where every node has zero or two children.
+2025-CS2|19|String copy with overlapping source and destination in C and the resulting string.
+2025-CS2|33|Subtraction-based gcd loop and its printed result.
+2025-CS2|45|Augmenting a stack so a query such as the maximum element can be answered in constant time.
+2025-CS2|62|Pointer increments and dereferences on a small array, and the printed sum.
+2025-CS2|63|Evaluating nested function calls in a loop and summing the results.
+2026-CS1|23|Which array indices of a min-heap with an odd number of elements do not hold leaves.
+2026-CS1|24|Inserting keys into an open-addressing hash table with linear probing and finding a slot or probe count.
+2026-CS1|33|Largest possible number of levels in a tree where every node has zero or two children, for a stated node count.
+2026-CS1|34|Variable scoping and shadowing in nested blocks in C, and the printed value.
+2026-CS1|39|Correctness of a linked-list node-counting snippet.
+2026-CS1|40|Which element can be the root or sit at a given place when a complete BST is built from 1 to 15.
+2026-CS1|61|Combining the values returned by two recursive functions that halve their argument.
+2026-CS1|62|Position of an element in the postorder traversal given a BST's preorder traversal.
+2026-CS2|12|Matching tree traversal names to the order in which nodes are visited.
+2026-CS2|17|Which kind of data lives on the heap in the C runtime layout.
+2026-CS2|19|Which of three small C programs compile and what scope rules allow.
+2026-CS2|30|Longest chain length after inserting keys into a hash table that resolves collisions by chaining.
+2026-CS2|49|Properties of a BST in terms of its leaf nodes and the key ranges they imply.
+2026-CS2|50|Possible outputs when elements are passed through a stack and a queue under a given rule.
+2026-CS2|60|Pointer reassignments and dereferences leading to a printed value.
+2026-CS2|61|Tracing a recursive function that shrinks a range depending on its length modulo 3.

@@ -1,0 +1,38 @@
+2022|22|Counting the subnets in an enterprise network drawn with Ethernet segments, a firewall and routers.
+2022|35|Counting DNS messages or servers contacted when resolving a name with iterative queries and an empty cache.
+2022|55|Choosing the next hop by longest-prefix match in a routing table with overlapping subnets.
+2022|57|Distance-vector routing with unit link costs: table values after a link failure or update exchange.
+2022|59|Total time to send a packet over a satellite link: transmission plus propagation delay.
+2022|60|Minimum sequence-number bits for TCP given link speed and maximum segment lifetime.
+2023|17|Choosing link parameters for which stop-and-wait achieves a given utilisation.
+2023|25|Which statements about OSPF (algorithm used, area structure, message types) are incorrect.
+2023|50|Window size and sequence-number bits for a new TCP-like protocol over a given bandwidth and round-trip time.
+2023|52|Number of DNS and TCP round trips before a web page is displayed with nothing cached.
+2023|65|Selecting the output interface for a packet using longest-prefix match in a forwarding table.
+2024-CS1|16|Total download time for a page fetched over a single TCP connection with several objects.
+2024-CS1|29|Relationship between the sequence and acknowledgement numbers in a TCP handshake.
+2024-CS1|31|Which IP header fields a NAT device modifies on outgoing packets.
+2024-CS1|36|Time to send a file in chunks across a path with a router (store-and-forward pipelining).
+2024-CS1|58|Which forwarding-table entry is used for given destination addresses under longest-prefix matching.
+2024-CS1|65|Number and sizes of fragments when an IP datagram crosses links with different MTUs.
+2024-CS2|28|Which statements about IPv4 fragmentation (where it occurs, reassembly) are true.
+2024-CS2|32|Which IP header fields every router modifies before forwarding.
+2024-CS2|38|Finding the CIDR prefix that exactly covers a contiguous address range.
+2024-CS2|54|Congestion-window size after a timeout and some rounds of slow start and congestion avoidance.
+2024-CS2|55|Minimum frame size or collision-detection condition for an Ethernet segment with given speed and length.
+2025-CS1|22|Sequence and acknowledgement values in the three packets of the TCP three-way handshake.
+2025-CS1|40|Choosing the interface for a destination address from a routing table.
+2025-CS1|57|Total fragments or bytes when a 15000-byte message crosses routers with different MTUs.
+2025-CS2|17|Matching distance-vector and link-state routing to their underlying algorithms.
+2025-CS2|23|Number of Ethernet frames needed for a message given payload and IP-header sizes.
+2025-CS2|36|Efficiency or utilisation of stop-and-wait for given frame size, rate and delay.
+2026-CS1|18|True statement about how a TCP connection is established and used.
+2026-CS1|19|Which statements about HTTP/1.1 (persistent connections, pipelining) are true.
+2026-CS1|44|Congestion-window growth over several rounds given the slow-start threshold and a loss event.
+2026-CS1|45|Throughput or window needed on a lossless sliding-window link with given frame size and delay.
+2026-CS1|56|Finding the prefix and address range of a sub-block carved from a larger CIDR block.
+2026-CS2|21|Time to transfer a file over three links of different bandwidth (bottleneck and pipelining).
+2026-CS2|33|Number of usable interface addresses implied by a given subnet mask.
+2026-CS2|43|CRC remainder or transmitted codeword for given data bits and generator pattern.
+2026-CS2|58|Congestion window evolution for a new TCP connection with fixed receiver window, MSS and threshold.
+2026-CS2|65|Choosing window size or utilisation for a link-layer protocol on a long lossless link.

@@ -1,0 +1,39 @@
+2022|19|Possible printed orders when three threads are synchronised with binary semaphores.
+2022|26|Which statements about the necessary conditions for deadlock and resource allocation are true.
+2022|42|Computing completion or waiting time for four processes under round robin with a given quantum.
+2022|63|Comparing disk-block operations needed to modify a file under contiguous versus linked allocation.
+2022|64|Counting page faults for a reference string under LRU replacement with four frames.
+2023|22|Which items must be saved on a context switch between two threads of the same process.
+2023|23|Which events guarantee a switch from user mode to kernel mode.
+2023|27|Which CPU scheduling algorithms can cause starvation.
+2023|38|Final possible values of a shared counter updated by several threads protected by a semaphore.
+2023|58|Page-table levels or sizes for a very large virtual address space with multi-level page tables.
+2024-CS1|24|Which statements about threads (kernel space, per-thread resources, sharing) are true.
+2024-CS1|25|Which process state transitions are not possible.
+2024-CS1|40|Possible final values of shared variables updated by two interleaved threads.
+2024-CS1|57|Counting processes or printed lines produced by a fork and wait code snippet.
+2024-CS1|62|Translating a virtual address to a physical address using a small page table with 2 KB pages.
+2024-CS2|24|Which tasks the memory management unit is responsible for in a paged system.
+2024-CS2|25|Which events always cause a context switch that moves the running process to a non-running state.
+2024-CS2|37|Scheduling four processes (arrival and burst times given) and computing a waiting or turnaround metric.
+2024-CS2|46|Possible interleavings of two threads using two semaphores and a shared buffer.
+2024-CS2|53|Computing the time to read a file spread over sectors given rotation speed, seek time and track layout.
+2024-CS2|64|Sizing a two-level page table: bits per level and table size for a 32-bit system.
+2025-CS1|14|Computing the number of frames or page-table entries in a demand-paging system from address and page sizes.
+2025-CS1|29|Counting processes in the I/O queue or the CPU-time overlap in a multiprogramming program segment.
+2025-CS1|38|Assigning processes to two processors and computing the completion time of the schedule.
+2025-CS1|51|Maximum file size or number of data blocks in a linked-allocation file with pointer overhead per block.
+2025-CS1|54|Page-replacement variant of the optimal algorithm and counting its faults.
+2025-CS2|26|Waiting time or schedule for four processes under a scheduling policy such as SRTF or round robin.
+2025-CS2|47|Number of page faults for a given reference string with three frames under a stated policy.
+2025-CS2|48|Deciding whether a resource-allocation graph with single-instance resources has a deadlock.
+2025-CS2|58|Splitting a logical address into two page-table indices and offset, and the table sizes.
+2026-CS1|29|Which statements about deadlock prevention, avoidance and detection are false.
+2026-CS1|35|Smallest number of resource instances that guarantees no deadlock for five processes with a maximum need of two.
+2026-CS1|59|Disk access time with a given rotation speed, adjacent-track seek time and sector transfer.
+2026-CS1|63|Counting printed lines or processes created by a nested fork program.
+2026-CS1|64|Scheduling two kinds of processes (short actuators, longer controllers) and computing a timing metric.
+2026-CS2|23|Which scheduling algorithm cannot be preemptive.
+2026-CS2|51|Possible outputs of three processes synchronised with two binary semaphores.
+2026-CS2|53|Comparing the space needed to track free blocks with a bitmap versus a linked list.
+2026-CS2|55|Placing requests into memory holes with first fit, best fit or worst fit.

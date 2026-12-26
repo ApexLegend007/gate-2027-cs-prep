@@ -1,0 +1,81 @@
+2022|20|Whether the trace of a matrix product is unchanged by swapping the order of non-square and square factors.
+2022|27|Which group-theory claims force commutativity (squares, exponent 2, order 2) and which fail.
+2022|30|Maximum edges in a disconnected simple graph on 10 vertices.
+2022|32|Counting ways to put identical objects into identical bins (integer partitions).
+2022|34|Evaluating a limit by factoring or series expansion.
+2022|36|Picking the closed-form generating function for an alternating-sign sequence.
+2022|37|Reading the number of triangles from a power of the adjacency matrix.
+2022|45|Using an LU decomposition to solve a small linear system and read off a factor entry.
+2022|50|Properties of the Petersen graph: colouring, Hamiltonian paths, isomorphism, independent sets.
+2022|52|Which statements about powers of an adjacency matrix (degrees, connectivity, walk counts) are true.
+2022|53|Checking which given vectors are eigenvectors of a 4×4 matrix by multiplying.
+2022|58|Counting directed spanning trees of a graph whose adjacency matrix is lower triangular.
+2023|15|Closed form of the Lucas sequence from its recurrence and starting values.
+2023|18|Relating the determinants of two matrices that differ by a row permutation.
+2023|26|Which quantified formulas imply a statement of the form "for every x with P there is a y with Q".
+2023|28|Local maxima and minima of a cubic from its derivative.
+2023|30|Sum of the eigenvalues of an adjacency matrix equals its trace.
+2023|31|Evaluating a triple definite integral over a box, using symmetry.
+2023|48|Counting permutations that keep two disjoint equal-size sets separated, using inclusion-exclusion.
+2023|49|Showing a map defined on equivalence classes of a surjection is a well-defined bijection.
+2023|51|Whether the power set with symmetric difference is a group (identity, inverses, commutativity).
+2023|53|Independence of events from two fair coin tosses.
+2023|55|Bounding the number of colours used by greedy vertex colouring in terms of maximum degree.
+2023|56|Counting linear orderings of the subset lattice's vertices that respect a chain condition.
+2024-CS1|11|Points where the maximum of x and x cubed fails to be differentiable.
+2024-CS1|12|Product of eigenvalues of a singular 3×3 matrix equals its determinant.
+2024-CS1|14|Independence of two ordering events in a random permutation.
+2024-CS1|27|Checking independence, union, and complement probabilities from given probabilities of two events.
+2024-CS1|28|Static and dynamic hazards in a small logic circuit with gate delays.
+2024-CS1|32|Cardinalities of finite sets from bijections involving a product set and a union.
+2024-CS1|34|Number of labelled spanning trees of K4 (Cayley's formula).
+2024-CS1|49|Dimension of the null space of a wide matrix (rank-nullity).
+2024-CS1|51|Which properties of a graph with chromatic number k always hold (cliques, independent sets).
+2024-CS1|52|Associativity and distributivity of two arithmetic operators on positive integers.
+2024-CS1|63|Conditional probability of drawing two red balls without replacement.
+2024-CS2|12|Translating an English implication about grades into propositional logic.
+2024-CS2|16|Definite integral of a function satisfying a reflection identity around 1.
+2024-CS2|17|Which graphs have an adjacency matrix equal to its own inverse (perfect matchings).
+2024-CS2|18|Probability that six dice show six distinct faces.
+2024-CS2|34|Counting total orders that extend a given partial order (linear extensions).
+2024-CS2|44|Relating the expectation of a product of dependent variables to the product of expectations.
+2024-CS2|47|Effect of swapping two rows on determinant, invertibility and symmetry.
+2024-CS2|60|Chromatic number of a given drawn graph.
+2024-CS2|63|Counting self-inverse elements in a direct product of cyclic groups.
+2025-CS1|17|Deducing surjectivity of the inner function from surjectivity of the outer function and the composition.
+2025-CS1|23|For which parameter values a two-variable linear system has no, one or many solutions.
+2025-CS1|31|Choosing constants so a piecewise function is differentiable at the joint.
+2025-CS1|32|Bayes' rule with one fake coin among five after two heads.
+2025-CS1|41|Eigenvalues of a high power of a 2×2 matrix (eigenvalues raised to the power).
+2025-CS1|43|What a BFS tree must satisfy when the graph's diameter is given.
+2025-CS1|48|Predicate-logic formulas for "everyone has exactly one mother".
+2025-CS1|49|Algebraic structure of integer functions under pointwise addition.
+2025-CS1|56|Probability that a 5-bit message arrives with no flipped bit.
+2025-CS1|58|Finding the normalising constant of a density and a probability over an interval.
+2025-CS2|11|Computing a high power of a 2×2 matrix whose square is a scalar matrix.
+2025-CS2|12|Solving an integral equation involving t ln t for the upper limit.
+2025-CS2|14|Determinant of a difference of powers of a matrix with a given relation to its inverse.
+2025-CS2|15|Which induction-style implication over natural numbers is valid.
+2025-CS2|31|Simplifying the output of a small combinational circuit given as a diagram.
+2025-CS2|42|Order properties (symmetry, partial order, lattice) of pointwise comparison on bit functions.
+2025-CS2|44|Solving a system using an LU factorisation: forward then backward substitution, and determinant.
+2025-CS2|64|Probability that a randomly chosen "square invariant" quadratic has equal roots.
+2025-CS2|65|Expected length of the piece containing a fixed point when a unit interval is split at a random point.
+2026-CS1|11|Pólya-urn style probability of equal colours after two draws.
+2026-CS1|12|Counting binary matrices whose rows and columns all have even parity.
+2026-CS1|13|Maximum multiplicity an eigenvalue can have in an n×n real matrix.
+2026-CS1|20|Consequences for determinant and rank of a vector lying in a matrix's null space.
+2026-CS1|32|Finding constants that make a piecewise function with an exponential and a log term continuous.
+2026-CS1|46|Local extrema and smoothness of a function built from absolute values.
+2026-CS1|47|Which constraints force a given vertex into every minimum vertex cover.
+2026-CS1|57|Counting matchings in a path graph (Fibonacci-type count).
+2026-CS1|58|Expected value of a discrete random variable with given probabilities.
+2026-CS2|11|Choosing the predicate-logic formula for "someone knows nobody but is known by everyone".
+2026-CS2|14|Recognising a normal density from its formula.
+2026-CS2|26|Reflexive, symmetric, transitive and antisymmetric properties of the "product is a perfect square" relation.
+2026-CS2|27|Whether a definite integral over a symmetric interval depends on the linear coefficient.
+2026-CS2|31|Parameter values giving infinitely many solutions in a 2×2 system.
+2026-CS2|36|Jaccard similarity between spanning trees of a complete graph (shared and total edge counts).
+2026-CS2|62|Scaling a determinant: det(2A) for a 4×4 matrix.
+2026-CS2|63|Probability of one coin-toss event given another among six independent tosses.
+2026-CS2|64|Counting points of discontinuity of a function defined by a decimal digit of its input.

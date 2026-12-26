@@ -1,0 +1,36 @@
+2022|18|Detecting arithmetic overflow when adding pairs of 4-bit two's-complement numbers.
+2022|40|Sizing the select and address bits of a small display system that loads a register from a memory segment or a register file.
+2022|41|Comparing three IEEE-754 single-precision values given in hexadecimal and reasoning about their relationships.
+2022|61|Computing average CPI and execution time of a 5-stage pipeline with branch (control) hazards.
+2023|21|Identifying which storage element a multiplexer with its output fed back to an input behaves like.
+2023|32|Converting a number between radix 4 and radix 5.
+2023|43|Tracing the state sequence of a clocked circuit built from T and D flip-flops.
+2023|44|Finding the Boolean function realised by a tree of 4-to-1 and 2-to-1 multiplexers with data inputs tied to constants.
+2023|45|Multiplying two IEEE-754 single-precision numbers given in hexadecimal and encoding the product.
+2024-CS1|13|Which operations on given 5-bit two's-complement numbers overflow or give the same result.
+2024-CS1|47|Equivalent forms of a three-variable function given by minterms (maxterm form, majority form, dependence on a variable).
+2024-CS1|64|Finding the function (or counting input combinations) of a circuit made from three 2-to-1 multiplexers.
+2024-CS2|14|Choosing the largest value among several IEEE-754 single-precision bit patterns.
+2024-CS2|30|Spotting false basic Boolean-algebra identities.
+2024-CS2|49|Checking which numbers in other radices equal a given base-5 number.
+2024-CS2|50|Which four-variable minterm functions satisfy conditions of a circuit combining them.
+2025-CS1|24|Properties of the "at least two of three" (majority) function when its inputs are nested.
+2025-CS1|25|Which wider bit patterns correctly sign-extend a 4-bit negative number.
+2025-CS1|42|Minimal implementation facts for a four-variable function given by minterms.
+2025-CS1|59|Minimising the number of states of a finite state machine from its transition table.
+2025-CS1|60|Counting the distinct states a D-flip-flop circuit visits before it repeats.
+2025-CS2|32|Counting additions and subtractions Booth's algorithm performs for two 16-bit operands.
+2025-CS2|34|Deriving the clock frequency from the output period of the last stage of a 4-bit ripple counter.
+2025-CS2|43|Choosing the equivalent expressions for a function given by a Karnaugh map.
+2025-CS2|49|Comparing three IEEE-754 single-precision numbers given in hexadecimal.
+2025-CS2|50|Verifying which Boolean algebraic equalities hold.
+2026-CS1|21|Which XOR/XNOR forms are equivalent to a two-variable expression.
+2026-CS1|22|Which sign-magnitude operations on two 8-bit numbers overflow.
+2026-CS1|36|Adding two IEEE-754 single-precision numbers with different exponents and giving the result.
+2026-CS1|37|How a two-bit counter that stops at its ends behaves when driven by a given state table and an up/down input.
+2026-CS1|48|Minimal sum-of-products forms of a four-variable function given by minterms.
+2026-CS2|16|Identifying the false statement among Boolean-algebra laws.
+2026-CS2|28|Which additions of 4-bit two's-complement numbers overflow.
+2026-CS2|34|Decoding an IEEE-754 single-precision hexadecimal value to decimal.
+2026-CS2|40|Minimal sum of products for a function whose true minterms form two adjacent groups.
+2026-CS2|59|Counting input combinations that give a given output in a circuit of a decoder feeding a multiplexer.

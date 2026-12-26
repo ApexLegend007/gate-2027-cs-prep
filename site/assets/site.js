@@ -164,3 +164,23 @@ var links=[].slice.call(t.querySelectorAll('a')),hs=links.map(function(a){return
 function mark(){var cur=-1;hs.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<window.innerHeight*0.3)cur=i});
 links.forEach(function(a,i){var on=i===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){mark();tick=false})}},{passive:true});mark()})();
+
+/* topics menu: three levels (subject > topic > sub-topic) loaded on first open; filter box; Escape / outside click close */
+(function(){var m=document.querySelector('details.mega');if(!m)return;
+var cols=m.querySelector('.mega-cols'),filt=m.querySelector('.mega-filter'),loaded=false,data=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(q){q=(q||'').toLowerCase();var b=cols.getAttribute('data-base'),h='';
+data.forEach(function(s){var tops='';
+s.topics.forEach(function(t){var subs=t.subs.filter(function(x){return !q||x.t.toLowerCase().indexOf(q)>-1});
+var hit=!q||t.t.toLowerCase().indexOf(q)>-1||s.label.toLowerCase().indexOf(q)>-1;if(!hit&&!subs.length)return;
+var u=b+'notes/'+s.slug+'.html#';
+var list=(hit&&q&&!subs.length?t.subs:subs).map(function(x){return '<li><a href="'+u+x.id+'">'+esc(x.t)+'</a></li>'}).join('');
+tops+='<details class="mt"'+(q?' open':'')+'><summary>'+esc(t.t)+'</summary><div class="lvl"><a class="open" href="'+u+t.id+'">Open topic</a><a href="'+u+t.id+'-foundation">Foundation</a><a href="'+u+t.id+'-advancing">Advancing</a></div><ul>'+list+'</ul></details>'});
+if(tops)h+='<section><h3><a href="'+b+'notes/'+s.slug+'.html">'+esc(s.label)+'</a></h3>'+tops+'</section>'});
+cols.innerHTML=h||'<p>No topic matches that filter.</p>'}
+m.addEventListener('toggle',function(){if(!m.open||loaded)return;loaded=true;
+fetch(cols.getAttribute('data-src')).then(function(r){return r.json()}).then(function(d){data=d;render('')}).catch(function(){cols.innerHTML='Could not load the topic list. <a href="'+cols.getAttribute('data-base')+'notes/index.html">Open the notes index</a>.'});
+if(filt)filt.focus()});
+if(filt)filt.addEventListener('input',function(){if(data)render(filt.value)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false;if(e.target.closest&&e.target.closest('.mega-cols a'))m.open=false})})();

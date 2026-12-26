@@ -186,11 +186,25 @@ def section_of(rel, extra):
     return 'start'
 
 
+def _slugid(h):
+    return re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
+
+
+def topics_menu(base):
+    """Header menu; the three-level tree (subject > topic > sub-topic) is loaded from data/topics.json when it is opened."""
+    return ('<details class="mega"><summary>Topics</summary><div class="mega-panel" role="region" aria-label="All subjects, topics and sub-topics">'
+            '<div class="mega-top"><p class="mega-help">Pick a subject, open a topic, jump to a sub-topic. <b>F</b> = Foundation notes, <b>A</b> = Advancing notes.</p>'
+            '<input type="search" class="mega-filter" placeholder="Filter topics…" aria-label="Filter topics"></div>'
+            f'<div class="mega-cols" data-src="{base}data/topics.json" data-base="{base}">Loading topics… <noscript>Open the <a href="{base}notes/index.html">notes index</a> instead.</noscript></div></div></details>')
+
+
 def nav_html(active_key, base):
     out = []
     for key, label, landing, _ in SECTIONS:
         cur = ' aria-current="page"' if key == active_key else ''
         out.append(f'<a href="{base}{landing}"{cur}>{label}</a>')
+        if key == 'syllabus':
+            out.append(topics_menu(base))
     return ''.join(out)
 
 
@@ -282,17 +296,18 @@ LESSON_TITLES = {}
 
 
 TOPIC_Q = json.load(open(os.path.join(ROOT, 'analysis', 'topic_questions.json')))
+IDEAS = json.load(open(os.path.join(ROOT, 'analysis', 'question_ideas.json')))
 
 
 def pyq_block(subj, tag):
     rows = sorted(TOPIC_Q.get(subj, {}).get(tag, []), key=lambda r: (r[0], r[1]), reverse=True)
     if not rows:
         return ''
-    body = ''.join(f'<tr><td>{r[0]}</td><td>Q{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{html.escape(str(r[4]))}</td></tr>' for r in rows)
+    body = ''.join(f'<tr><td>{r[0]}</td><td>Q{r[1]}</td><td>{html.escape(IDEAS[f"{r[0]}|{r[1]}"])}</td><td>{r[2]}</td><td>{r[3]}</td><td>{html.escape(str(r[4]))}</td></tr>' for r in rows)
     return (f'<details class="pyq"><summary>Official past questions on this topic ({len(rows)}, with the official answer key)</summary>'
-            f'<p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. '
+            f'<p>The summaries are my own short descriptions of each question\'s idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. '
             f'Papers are linked, not copied. For NAT questions the key shows the accepted range.</p>'
-            f'<div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody>{body}</tbody></table></div></details>')
+            f'<div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody>{body}</tbody></table></div></details>')
 
 
 _SEEN = set()
@@ -425,9 +440,16 @@ def main():
         if not os.path.exists(np_):
             continue
         txt = expand_directives(read(np_))
-        txt = txt.replace('\n### Foundation\n', '\n### Foundation {.lvl-f}\n').replace('\n### Advancing\n', '\n### Advancing {.lvl-a}\n')
+        cur_id = ''; lines = []
+        for ln in txt.split('\n'):
+            m2 = re.match(r'^## (.+)$', ln)
+            if m2: cur_id = _slugid(m2.group(1))
+            if ln == '### Foundation': ln = f'### Foundation {{.lvl-f #{cur_id}-foundation}}'
+            elif ln == '### Advancing': ln = f'### Advancing {{.lvl-a #{cur_id}-advancing}}'
+            lines.append(ln)
+        txt = '\n'.join(lines)
         heads = re.findall(r'^## (.+)$', txt, flags=re.M)
-        ids = {h: re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-') for h in heads}
+        ids = {h: _slugid(h) for h in heads}
         txt = re.sub(r'^## (.+)$', lambda m: f'## {m.group(1)} {{#{ids[m.group(1)]}}}', txt, flags=re.M)
         toc = '<details class="toc" open><summary>Jump to a topic (' + str(len(heads)) + ')</summary><ol>' + ''.join(f'<li><a href="#{ids[h]}">{html.escape(h)}</a></li>' for h in heads) + '</ol></details>\n\n'
         first = txt.index('\n## ')
@@ -436,6 +458,38 @@ def main():
         pv = f'<a rel="prev" href="{SUBJECTS[i-1][0]}.html">← {SUBJECTS[i-1][2]}</a>' if i > 0 else '<span></span>'
         nx = f'<a rel="next" href="{SUBJECTS[i+1][0]}.html">{SUBJECTS[i+1][2]} →</a>' if i + 1 < len(SUBJECTS) else '<span></span>'
         write_page(f'notes/{slug}.html', title_of(txt), txt, extra, pager=f'<nav class="pager" aria-label="Subjects">{pv}{nx}</nav>')
+
+    # sub-topic anchors + topics.json for the header menu
+    tree = []
+    for slug, _, label in SUBJECTS:
+        fp = os.path.join(OUT, 'notes', slug + '.html')
+        if not os.path.exists(fp):
+            continue
+        page = open(fp, encoding='utf-8').read(); topics = []; cur = None; used = {}
+        def add_id(m):
+            nonlocal cur
+            lead = re.sub(r'<[^>]+>', '', m.group(1)).strip().rstrip(':').strip()
+            sid = f'{cur["id"]}--{_slugid(lead)[:40]}' if cur else _slugid(lead)
+            used[sid] = used.get(sid, 0) + 1
+            if used[sid] > 1:
+                sid += f'-{used[sid]}'
+            if cur and 1 < len(lead) < 60:
+                cur['subs'].append({'t': lead, 'id': sid})
+            return f'<li id="{sid}"><strong>{m.group(1)}</strong>'
+        out = []
+        for chunk in re.split(r'(?=<h2 )', page):
+            m2 = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', chunk)
+            if m2:
+                cur = {'t': re.sub(r'<[^>]+>', '', m2.group(2)), 'id': m2.group(1), 'subs': []}
+                if not cur['t'].startswith('Practice questions'):
+                    topics.append(cur)
+                else:
+                    cur = None
+            chunk = re.sub(r'<li><strong>(.*?)</strong>', add_id, chunk) if cur else chunk
+            out.append(chunk)
+        open(fp, 'w', encoding='utf-8').write(''.join(out))
+        tree.append({'slug': slug, 'label': SHORT.get(slug, label), 'full': label, 'topics': topics})
+    json.dump(tree, open(os.path.join(OUT, 'data', 'topics.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
     # learn index
     learn = read(os.path.join(SRC, 'learn_index.md'))

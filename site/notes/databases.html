@@ -18,7 +18,7 @@
 <header class="top">
   <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><details class="mega"><summary>Topics</summary><div class="mega-panel" role="region" aria-label="All subjects, topics and sub-topics"><div class="mega-top"><p class="mega-help">Pick a subject, open a topic, jump to a sub-topic. <b>F</b> = Foundation notes, <b>A</b> = Advancing notes.</p><input type="search" class="mega-filter" placeholder="Filter topics…" aria-label="Filter topics"></div><div class="mega-cols" data-src="../data/topics.json" data-base="../">Loading topics… <noscript>Open the <a href="../notes/index.html">notes index</a> instead.</noscript></div></div></details><a href="../notes/index.html" aria-current="page">Notes</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
   <div class="tools">
     <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
   </div>
@@ -40,123 +40,123 @@
 <div class="stat">
 <p><em>Past papers 2022–2026: average 0.6 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/20-er-relational-algebra.html">ER model, relational algebra and tuple calculus</a>.</p>
 </div>
-<details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q15</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q20</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q16</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q14</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
+<details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q15</td><td>Matching the three schema levels to what each describes.</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q20</td><td>Which claim is correct about a dependent entity type and the entity type that owns it, in an ER design.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q20</td><td>Choosing the ER diagram that matches a verbal specification about instructors, students, courses and rooms.</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q16</td><td>Which description matches the degree (arity) of a relation.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q14</td><td>Which statement about normal forms of relations (two attributes, all-key relations) is true.</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="er-model-and-the-relational-model-foundation">Foundation</h3>
 <ul>
-<li><strong>ER concepts:</strong> entity, attribute (simple, composite, multivalued, derived), relationship, cardinality ratios (1:1, 1:N, M:N), participation (total or partial), weak entities.</li>
-<li><strong>Mapping to tables:</strong> strong entity to table; M:N relationship to its own table; 1:N as a foreign key on the N side; multivalued attribute to its own table.</li>
-<li><strong>Keys:</strong> superkey, candidate key, primary key, foreign key. <strong>Integrity:</strong> entity integrity (primary key not null), referential integrity (a foreign key matches an existing key or is null).</li>
+<li id="er-model-and-the-relational-model--er-concepts"><strong>ER concepts:</strong> entity, attribute (simple, composite, multivalued, derived), relationship, cardinality ratios (1:1, 1:N, M:N), participation (total or partial), weak entities.</li>
+<li id="er-model-and-the-relational-model--mapping-to-tables"><strong>Mapping to tables:</strong> strong entity to table; M:N relationship to its own table; 1:N as a foreign key on the N side; multivalued attribute to its own table.</li>
+<li id="er-model-and-the-relational-model--keys"><strong>Keys:</strong> superkey, candidate key, primary key, foreign key. <strong>Integrity:</strong> entity integrity (primary key not null), referential integrity (a foreign key matches an existing key or is null).</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="er-model-and-the-relational-model-advancing">Advancing</h3>
 <ul>
-<li><strong>Number of superkeys:</strong> with candidate key sets, count the attribute sets that contain at least one candidate key. For a relation with n attributes and a single candidate key of size k, there are 2^(n − k) superkeys.</li>
-<li><strong>Referential actions:</strong> ON DELETE CASCADE, SET NULL or restrict; check what an insertion, deletion or update on either table does.</li>
-<li><strong>Minimum number of tables</strong> for a given ER diagram (merge the relationship into the N side whenever possible).</li>
-<li><strong>Generalisation and specialisation:</strong> ways to map a hierarchy to tables.</li>
+<li id="er-model-and-the-relational-model--number-of-superkeys"><strong>Number of superkeys:</strong> with candidate key sets, count the attribute sets that contain at least one candidate key. For a relation with n attributes and a single candidate key of size k, there are 2^(n − k) superkeys.</li>
+<li id="er-model-and-the-relational-model--referential-actions"><strong>Referential actions:</strong> ON DELETE CASCADE, SET NULL or restrict; check what an insertion, deletion or update on either table does.</li>
+<li id="er-model-and-the-relational-model--minimum-number-of-tables"><strong>Minimum number of tables</strong> for a given ER diagram (merge the relationship into the N side whenever possible).</li>
+<li id="er-model-and-the-relational-model--generalisation-and-specialisation"><strong>Generalisation and specialisation:</strong> ways to map a hierarchy to tables.</li>
 </ul>
 <h2 id="relational-algebra-and-tuple-calculus">Relational algebra and tuple calculus</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/20-er-relational-algebra.html">ER model, relational algebra and tuple calculus</a>.</p>
 </div>
-<details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q43</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q54</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2025-CS1</td><td>Q55</td><td>2</td><td>NAT</td><td>26 to 26</td></tr><tr><td>2025-CS1</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q45</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q35</td><td>1</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2023</td><td>Q61</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q56</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q25</td><td>1</td><td>MSQ</td><td>A,B</td></tr></tbody></table></div></div></details>
+<details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q43</td><td>Which relational-algebra expression is equivalent to a given tuple-calculus query.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q54</td><td>Which SQL or algebra query returns the required students and courses.</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2025-CS1</td><td>Q55</td><td>Evaluating SQL queries over player, coach, team and member tables.</td><td>2</td><td>NAT</td><td>26 to 26</td></tr><tr><td>2025-CS1</td><td>Q39</td><td>Equivalent SQL or algebra expressions over teams and players tables.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q45</td><td>Which relational-algebra expression expresses a query about people in the same city.</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q35</td><td>Counting tuples produced by a join or related operation on two small relations.</td><td>1</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2023</td><td>Q61</td><td>Evaluating a SQL query with grouping or a condition over a student table.</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q56</td><td>Which relational-algebra or query expression answers a question over student, department, course and registration tables.</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q25</td><td>Choosing the relational-algebra expression that returns employees who own certain brands.</td><td>1</td><td>MSQ</td><td>A,B</td></tr></tbody></table></div></div></details>
 
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="relational-algebra-and-tuple-calculus-foundation">Foundation</h3>
 <ul>
-<li><strong>Operators:</strong> select σ, project π, union, intersection, difference, Cartesian product, join ⋈, rename ρ, division ÷.</li>
-<li><strong>Sizes of results:</strong> product |R||S|; selection at most |R|; natural join at most |R||S|; for a join on a key of S the result has at most |R| rows.</li>
-<li><strong>Tuple calculus:</strong> { t | P(t) }, with existential and universal quantifiers.</li>
+<li id="relational-algebra-and-tuple-calculus--operators"><strong>Operators:</strong> select σ, project π, union, intersection, difference, Cartesian product, join ⋈, rename ρ, division ÷.</li>
+<li id="relational-algebra-and-tuple-calculus--sizes-of-results"><strong>Sizes of results:</strong> product |R||S|; selection at most |R|; natural join at most |R||S|; for a join on a key of S the result has at most |R| rows.</li>
+<li id="relational-algebra-and-tuple-calculus--tuple-calculus"><strong>Tuple calculus:</strong> { t | P(t) }, with existential and universal quantifiers.</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="relational-algebra-and-tuple-calculus-advancing">Advancing</h3>
 <ul>
-<li><strong>Division:</strong> the values of R associated with <strong>all</strong> values of S; expressible with projection, product and difference.</li>
-<li><strong>Outer joins</strong> keep unmatched rows, filling the missing side with nulls.</li>
-<li><strong>Equivalences used in optimisation:</strong> push selections down, combine cascading selections, join order affects intermediate sizes but not the result.</li>
-<li><strong>Expressive power:</strong> relational algebra and safe tuple calculus are equivalent.</li>
-<li><strong>Typical questions:</strong> the number of rows returned, which expression finds a given set, whether two expressions are equivalent.</li>
+<li id="relational-algebra-and-tuple-calculus--division"><strong>Division:</strong> the values of R associated with <strong>all</strong> values of S; expressible with projection, product and difference.</li>
+<li id="relational-algebra-and-tuple-calculus--outer-joins"><strong>Outer joins</strong> keep unmatched rows, filling the missing side with nulls.</li>
+<li id="relational-algebra-and-tuple-calculus--equivalences-used-in-optimisation"><strong>Equivalences used in optimisation:</strong> push selections down, combine cascading selections, join order affects intermediate sizes but not the result.</li>
+<li id="relational-algebra-and-tuple-calculus--expressive-power"><strong>Expressive power:</strong> relational algebra and safe tuple calculus are equivalent.</li>
+<li id="relational-algebra-and-tuple-calculus--typical-questions"><strong>Typical questions:</strong> the number of rows returned, which expression finds a given set, whether two expressions are equivalent.</li>
 </ul>
 <h2 id="sql">SQL</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/21-sql-normal-forms.html">SQL, functional dependencies and normal forms</a>.</p>
 </div>
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="sql-foundation">Foundation</h3>
 <ul>
-<li><strong>Query form:</strong> SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY …; WHERE filters rows before grouping and HAVING filters groups.</li>
-<li><strong>Joins and subqueries:</strong> inner and outer joins; IN, EXISTS, ANY/ALL; correlated subqueries.</li>
-<li><strong>Aggregates:</strong> COUNT, SUM, AVG, MIN, MAX; they ignore NULLs (except COUNT(*)).</li>
-<li><strong>Updates and constraints:</strong> INSERT, UPDATE, DELETE; PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, NOT NULL; views.</li>
+<li id="sql--query-form"><strong>Query form:</strong> SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY …; WHERE filters rows before grouping and HAVING filters groups.</li>
+<li id="sql--joins-and-subqueries"><strong>Joins and subqueries:</strong> inner and outer joins; IN, EXISTS, ANY/ALL; correlated subqueries.</li>
+<li id="sql--aggregates"><strong>Aggregates:</strong> COUNT, SUM, AVG, MIN, MAX; they ignore NULLs (except COUNT(*)).</li>
+<li id="sql--updates-and-constraints"><strong>Updates and constraints:</strong> INSERT, UPDATE, DELETE; PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, NOT NULL; views.</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="sql-advancing">Advancing</h3>
 <ul>
-<li><strong>NULL and three-valued logic:</strong> any comparison with NULL is unknown; <code>x = NULL</code> never matches, use <code>IS NULL</code>; NOT IN with a NULL in the list returns no rows.</li>
-<li><strong>DISTINCT and set operators:</strong> UNION removes duplicates, UNION ALL keeps them; COUNT(DISTINCT x) counts unique non-null values.</li>
-<li><strong>Division in SQL:</strong> group by the candidate and compare COUNT(DISTINCT …) with the size of the divisor.</li>
-<li><strong>Evaluation order</strong> (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) explains many surprising results; try small tables by hand.</li>
-<li><strong>Triggers, stored procedures and cursors</strong> are less common.</li>
+<li id="sql--null-and-three-valued-logic"><strong>NULL and three-valued logic:</strong> any comparison with NULL is unknown; <code>x = NULL</code> never matches, use <code>IS NULL</code>; NOT IN with a NULL in the list returns no rows.</li>
+<li id="sql--distinct-and-set-operators"><strong>DISTINCT and set operators:</strong> UNION removes duplicates, UNION ALL keeps them; COUNT(DISTINCT x) counts unique non-null values.</li>
+<li id="sql--division-in-sql"><strong>Division in SQL:</strong> group by the candidate and compare COUNT(DISTINCT …) with the size of the divisor.</li>
+<li id="sql--evaluation-order"><strong>Evaluation order</strong> (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) explains many surprising results; try small tables by hand.</li>
+<li id="sql--triggers-stored-procedures-and-cursors"><strong>Triggers, stored procedures and cursors</strong> are less common.</li>
 </ul>
 <h2 id="functional-dependencies-and-normal-forms">Functional dependencies and normal forms</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/21-sql-normal-forms.html">SQL, functional dependencies and normal forms</a>.</p>
 </div>
-<details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q42</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q65</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2026-CS1</td><td>Q31</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2026-CS1</td><td>Q30</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS2</td><td>Q46</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS1</td><td>Q47</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS2</td><td>Q56</td><td>2</td><td>NAT</td><td>50 to 50</td></tr><tr><td>2024-CS1</td><td>Q44</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q22</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2022</td><td>Q31</td><td>1</td><td>NAT</td><td>8 to 8</td></tr></tbody></table></div></div></details>
+<details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q42</td><td>The name for the set of all dependencies implied by a given set (the closure).</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q65</td><td>Counting superkeys of a four-attribute relation with two given candidate keys.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2026-CS1</td><td>Q31</td><td>Which statements about normalisation are true (3NF is dependency preserving, BCNF may not be).</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2026-CS1</td><td>Q30</td><td>Which statements about implied functional dependencies and keys are correct.</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS2</td><td>Q46</td><td>Finding the highest normal form of two relations from their functional dependencies.</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS1</td><td>Q47</td><td>Whether a decomposition of a relation is lossless and dependency preserving.</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS2</td><td>Q56</td><td>Counting functional dependencies that satisfy a stated &quot;useful&quot; definition.</td><td>2</td><td>NAT</td><td>50 to 50</td></tr><tr><td>2024-CS1</td><td>Q44</td><td>Which statements about functional dependencies (decomposition, augmentation) are true.</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q22</td><td>Which statements about a relation in first normal form are true.</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2022</td><td>Q31</td><td>Counting superkeys of a five-attribute relation from given functional dependencies.</td><td>1</td><td>NAT</td><td>8 to 8</td></tr></tbody></table></div></div></details>
 
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="functional-dependencies-and-normal-forms-foundation">Foundation</h3>
 <ul>
-<li><strong>Functional dependency</strong> X → Y: equal X values imply equal Y values. <strong>Closure</strong> X⁺: all attributes determined by X; use it to test keys and implied dependencies.</li>
-<li><strong>Armstrong's axioms:</strong> reflexivity, augmentation, transitivity.</li>
-<li><strong>Candidate key:</strong> a minimal set whose closure is all attributes.</li>
-<li><strong>Normal forms:</strong> 1NF (atomic values), 2NF (no partial dependency of a non-prime attribute on part of a key), 3NF (for every X → A, X is a superkey or A is prime), BCNF (for every non-trivial X → A, X is a superkey).</li>
+<li id="functional-dependencies-and-normal-forms--functional-dependency"><strong>Functional dependency</strong> X → Y: equal X values imply equal Y values. <strong>Closure</strong> X⁺: all attributes determined by X; use it to test keys and implied dependencies.</li>
+<li id="functional-dependencies-and-normal-forms--armstrong-s-axioms"><strong>Armstrong's axioms:</strong> reflexivity, augmentation, transitivity.</li>
+<li id="functional-dependencies-and-normal-forms--candidate-key"><strong>Candidate key:</strong> a minimal set whose closure is all attributes.</li>
+<li id="functional-dependencies-and-normal-forms--normal-forms"><strong>Normal forms:</strong> 1NF (atomic values), 2NF (no partial dependency of a non-prime attribute on part of a key), 3NF (for every X → A, X is a superkey or A is prime), BCNF (for every non-trivial X → A, X is a superkey).</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="functional-dependencies-and-normal-forms-advancing">Advancing</h3>
 <ul>
-<li><strong>Finding all candidate keys:</strong> attributes that never appear on a right side must be in every key; attributes that appear only on right sides are in none; test combinations of the others.</li>
-<li><strong>Minimal cover:</strong> split right sides, remove extraneous left-hand attributes, remove redundant dependencies.</li>
-<li><strong>Decomposition:</strong> a decomposition should be <strong>lossless</strong> (the join returns the original; for two relations R₁ ∩ R₂ must be a key of one of them) and ideally <strong>dependency preserving</strong>. BCNF decomposition is always lossless but may lose dependencies; 3NF synthesis gives both.</li>
-<li><strong>Highest normal form</strong> of a given relation: check BCNF, then 3NF, then 2NF. Every two-attribute relation is in BCNF.</li>
-<li><strong>4NF and multivalued dependencies</strong> appear in a small number of questions.</li>
+<li id="functional-dependencies-and-normal-forms--finding-all-candidate-keys"><strong>Finding all candidate keys:</strong> attributes that never appear on a right side must be in every key; attributes that appear only on right sides are in none; test combinations of the others.</li>
+<li id="functional-dependencies-and-normal-forms--minimal-cover"><strong>Minimal cover:</strong> split right sides, remove extraneous left-hand attributes, remove redundant dependencies.</li>
+<li id="functional-dependencies-and-normal-forms--decomposition"><strong>Decomposition:</strong> a decomposition should be <strong>lossless</strong> (the join returns the original; for two relations R₁ ∩ R₂ must be a key of one of them) and ideally <strong>dependency preserving</strong>. BCNF decomposition is always lossless but may lose dependencies; 3NF synthesis gives both.</li>
+<li id="functional-dependencies-and-normal-forms--highest-normal-form"><strong>Highest normal form</strong> of a given relation: check BCNF, then 3NF, then 2NF. Every two-attribute relation is in BCNF.</li>
+<li id="functional-dependencies-and-normal-forms--4nf-and-multivalued-dependencies"><strong>4NF and multivalued dependencies</strong> appear in a small number of questions.</li>
 </ul>
 <h2 id="indexing-and-file-organisation">Indexing and file organisation</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.1 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/22-transactions-b-plus-trees.html">Transactions, serializability and B+ trees</a>.</p>
 </div>
-<details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q46</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q57</td><td>2</td><td>NAT</td><td>33 to 33</td></tr><tr><td>2025-CS1</td><td>Q21</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q26</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q21</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q62</td><td>2</td><td>NAT</td><td>6 to 6</td></tr></tbody></table></div></div></details>
+<details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q46</td><td>Comparing dense and sparse indexes by size and selected properties.</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q57</td><td>The B+-tree node contents after an insertion or deletion along a given path.</td><td>2</td><td>NAT</td><td>33 to 33</td></tr><tr><td>2025-CS1</td><td>Q21</td><td>Resulting B+ tree (node splits and keys) after inserting a value.</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q26</td><td>Which file organisations are I/O efficient for a full scan.</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q21</td><td>For which B+-tree nodes the half-full occupancy requirement is relaxed.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q62</td><td>Block accesses for binary search or lookup in an ordered file of fixed-length records.</td><td>2</td><td>NAT</td><td>6 to 6</td></tr></tbody></table></div></div></details>
 
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="indexing-and-file-organisation-foundation">Foundation</h3>
 <ul>
-<li><strong>Records per block</strong> = ⌊block size / record size⌋; blocks for a file = ⌈records / records per block⌉.</li>
-<li><strong>Index types:</strong> primary (on the ordered key), clustering, secondary; dense (an entry per record) vs sparse (an entry per block).</li>
-<li><strong>B+ tree:</strong> balanced, all data pointers in the leaves, leaves linked for range scans; internal nodes only guide the search.</li>
+<li id="indexing-and-file-organisation--records-per-block"><strong>Records per block</strong> = ⌊block size / record size⌋; blocks for a file = ⌈records / records per block⌉.</li>
+<li id="indexing-and-file-organisation--index-types"><strong>Index types:</strong> primary (on the ordered key), clustering, secondary; dense (an entry per record) vs sparse (an entry per block).</li>
+<li id="indexing-and-file-organisation--b-tree"><strong>B+ tree:</strong> balanced, all data pointers in the leaves, leaves linked for range scans; internal nodes only guide the search.</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="indexing-and-file-organisation-advancing">Advancing</h3>
 <ul>
-<li><strong>Order of a B+ tree</strong> depends on the textbook: with p pointers per internal node and key size k, block size B, pointer size P: (p − 1)k + pP ≤ B. Always compute from the stated block size, not from a memorised formula.</li>
-<li><strong>Node limits:</strong> an internal node (non-root) has at least ⌈p/2⌉ children; a leaf holds at least ⌈(p − 1)/2⌉ keys (with the standard convention).</li>
-<li><strong>Height and the number of keys</strong> reachable: the maximum keys for a tree of height h follow from the fan-out; a search costs h + 1 block accesses.</li>
-<li><strong>Insertion and deletion:</strong> split a full node and push the middle key up; on deletion borrow or merge if a node underflows. Draw the tree after each operation.</li>
-<li><strong>Index sizes:</strong> number of index blocks = ⌈entries / entries per block⌉, repeated for each level of a multilevel index.</li>
-<li><strong>Hashing as a file organisation</strong> (static and extendible hashing) is less common.</li>
+<li id="indexing-and-file-organisation--order-of-a-b-tree"><strong>Order of a B+ tree</strong> depends on the textbook: with p pointers per internal node and key size k, block size B, pointer size P: (p − 1)k + pP ≤ B. Always compute from the stated block size, not from a memorised formula.</li>
+<li id="indexing-and-file-organisation--node-limits"><strong>Node limits:</strong> an internal node (non-root) has at least ⌈p/2⌉ children; a leaf holds at least ⌈(p − 1)/2⌉ keys (with the standard convention).</li>
+<li id="indexing-and-file-organisation--height-and-the-number-of-keys"><strong>Height and the number of keys</strong> reachable: the maximum keys for a tree of height h follow from the fan-out; a search costs h + 1 block accesses.</li>
+<li id="indexing-and-file-organisation--insertion-and-deletion"><strong>Insertion and deletion:</strong> split a full node and push the middle key up; on deletion borrow or merge if a node underflows. Draw the tree after each operation.</li>
+<li id="indexing-and-file-organisation--index-sizes"><strong>Index sizes:</strong> number of index blocks = ⌈entries / entries per block⌉, repeated for each level of a multilevel index.</li>
+<li id="indexing-and-file-organisation--hashing-as-a-file-organisation"><strong>Hashing as a file organisation</strong> (static and extendible hashing) is less common.</li>
 </ul>
 <h2 id="transactions-and-concurrency-control">Transactions and concurrency control</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.4 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/22-transactions-b-plus-trees.html">Transactions, serializability and B+ trees</a>.</p>
 </div>
-<details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q53</td><td>2</td><td>MSQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q27</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS1</td><td>Q15</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q27</td><td>1</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2024-CS2</td><td>Q19</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q46</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2022</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
+<details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>The summaries are my own short descriptions of each question's idea, not its wording. Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>What it tests (my summary)</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q20</td><td>What condition makes two transactions not conflict on a shared object.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q53</td><td>Which listed schedules of two transactions are conflict serializable.</td><td>2</td><td>MSQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q27</td><td>Which concurrency problem (lost update, dirty read) is shown by the described banking transfers.</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS1</td><td>Q15</td><td>Which statements hold for a schedule of three transactions (serializability, recoverability).</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q27</td><td>Which statements about two-phase locking are true.</td><td>1</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2024-CS2</td><td>Q19</td><td>Which ACID property is described by &quot;effects persist after a crash&quot;.</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q46</td><td>Deciding serializability of a read-write schedule over three transactions.</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2022</td><td>Q39</td><td>Deciding conflict serializability and the serial order of a schedule with four transactions.</td><td>2</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
 
-<h3 class="lvl-f">Foundation</h3>
+<h3 class="lvl-f" id="transactions-and-concurrency-control-foundation">Foundation</h3>
 <ul>
-<li><strong>ACID:</strong> atomicity, consistency, isolation, durability.</li>
-<li><strong>Schedules:</strong> serial, serializable. A schedule is <strong>conflict serializable</strong> iff its precedence graph (an edge Tᵢ → Tⱼ for each conflicting operation pair where Tᵢ comes first) has no cycle. Conflicts: read–write, write–read, write–write on the same item.</li>
-<li><strong>Locking:</strong> shared and exclusive locks; <strong>two-phase locking (2PL)</strong> has a growing phase and a shrinking phase and guarantees conflict serializability.</li>
+<li id="transactions-and-concurrency-control--acid"><strong>ACID:</strong> atomicity, consistency, isolation, durability.</li>
+<li id="transactions-and-concurrency-control--schedules"><strong>Schedules:</strong> serial, serializable. A schedule is <strong>conflict serializable</strong> iff its precedence graph (an edge Tᵢ → Tⱼ for each conflicting operation pair where Tᵢ comes first) has no cycle. Conflicts: read–write, write–read, write–write on the same item.</li>
+<li id="transactions-and-concurrency-control--locking"><strong>Locking:</strong> shared and exclusive locks; <strong>two-phase locking (2PL)</strong> has a growing phase and a shrinking phase and guarantees conflict serializability.</li>
 </ul>
-<h3 class="lvl-a">Advancing</h3>
+<h3 class="lvl-a" id="transactions-and-concurrency-control-advancing">Advancing</h3>
 <ul>
-<li><strong>Strict 2PL and rigorous 2PL</strong> hold exclusive (or all) locks until commit and avoid cascading aborts.</li>
-<li><strong>View serializability</strong> is more general than conflict serializability; checking it is NP-complete.</li>
-<li><strong>Recoverability:</strong> a schedule is recoverable if a transaction commits only after every transaction it read from has committed; cascadeless schedules read only committed data; strict schedules also forbid overwriting uncommitted data.</li>
-<li><strong>Deadlocks in 2PL</strong> are detected with a wait-for graph.</li>
-<li><strong>Timestamp ordering:</strong> a transaction's read or write is rejected if it conflicts with a younger operation (use the read and write timestamps of the item).</li>
-<li><strong>Number of serial orders or serializable schedules:</strong> n! serial schedules for n transactions; counting the conflict-equivalent ones needs the precedence graph's topological orders.</li>
-<li><strong>Logging and recovery:</strong> write-ahead logging, undo and redo, checkpoints.</li>
+<li id="transactions-and-concurrency-control--strict-2pl-and-rigorous-2pl"><strong>Strict 2PL and rigorous 2PL</strong> hold exclusive (or all) locks until commit and avoid cascading aborts.</li>
+<li id="transactions-and-concurrency-control--view-serializability"><strong>View serializability</strong> is more general than conflict serializability; checking it is NP-complete.</li>
+<li id="transactions-and-concurrency-control--recoverability"><strong>Recoverability:</strong> a schedule is recoverable if a transaction commits only after every transaction it read from has committed; cascadeless schedules read only committed data; strict schedules also forbid overwriting uncommitted data.</li>
+<li id="transactions-and-concurrency-control--deadlocks-in-2pl"><strong>Deadlocks in 2PL</strong> are detected with a wait-for graph.</li>
+<li id="transactions-and-concurrency-control--timestamp-ordering"><strong>Timestamp ordering:</strong> a transaction's read or write is rejected if it conflicts with a younger operation (use the read and write timestamps of the item).</li>
+<li id="transactions-and-concurrency-control--number-of-serial-orders-or-serializable-"><strong>Number of serial orders or serializable schedules:</strong> n! serial schedules for n transactions; counting the conflict-equivalent ones needs the precedence graph's topological orders.</li>
+<li id="transactions-and-concurrency-control--logging-and-recovery"><strong>Logging and recovery:</strong> write-ahead logging, undo and redo, checkpoints.</li>
 </ul>
 <h2 id="practice-questions-with-answers">Practice questions with answers</h2>
 <p><strong>ER and relational model, algebra, SQL</strong></p>

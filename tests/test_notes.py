@@ -21,6 +21,19 @@ n = sum(len(v) for s in TQ.values() for v in s.values())
 check(n == 434, f'topic question index has 434 in-scope subject questions ({n})')
 check(all(K[p][str(q)]['key'] == key and K[p][str(q)]['marks'] == m for s in TQ.values() for v in s.values() for p, q, m, ty, key in v), 'index matches the answer keys')
 check(not any(any(r[0] == o['paper'] and r[1] == o['q'] for s in TQ.values() for v in s.values() for r in v) for o in OUT), 'removed-topic questions are absent from the index')
+IDEAS = json.load(open(J('analysis', 'question_ideas.json')))
+need = {f'{p}|{q}' for s in TQ.values() for v in s.values() for p, q, *_ in v}
+check(set(IDEAS) == need and all(len(v.split()) >= 5 for v in IDEAS.values()), 'every indexed question has an original summary and nothing else does')
+if os.path.exists(J('text', 'questions.json')):
+    import re as _re
+    QQ = json.load(open(J('text', 'questions.json'))); norm = lambda s: _re.findall(r'[a-z0-9]+', s.lower())
+    def grams(w, n=7): return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+    bad = []
+    for p, o in QQ.items():
+        for x in o:
+            k = f"{p}|{x['q']}"
+            if k in IDEAS and grams(norm(IDEAS[k])) & grams(norm(x['text'])): bad.append(k)
+    check(not bad, f'no summary shares 7 consecutive words with the official text (offenders: {bad[:5]})')
 topics = json.load(open(J('topic_stats.json')))
 used = set(re.findall(r'\{\{stat ([^|}]+)\|([^}]+)\}\}', ''.join(note(s) for s in subjects)))
 allt = {(s, t) for s, v in topics.items() for t in v if t != 'Other'}

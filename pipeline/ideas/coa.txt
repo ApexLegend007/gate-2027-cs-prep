@@ -1,0 +1,42 @@
+2022|17|Which I/O method moves bulk data from disk to memory with the highest throughput.
+2022|24|False statements about write-back versus write-through set-associative caches with LRU.
+2022|33|Average memory access time after an optimisation that lowers the miss rate but raises the cache latency.
+2022|38|The false statement about TLB lookup and virtual-address translation.
+2022|54|Counting cache hits and misses for a short access sequence in a small direct-mapped cache.
+2023|33|Execution time of a program on a 3-stage pipeline with unequal stage delays, and the speedup over non-pipelined.
+2023|34|CPU time spent polling a slow keyboard per second.
+2023|41|Filling in unknown operands in assembly generated from a short C loop.
+2023|42|Address decoding with chip-select lines for a memory built from four smaller blocks.
+2023|64|Counting the tag bits for a cache with eight lines per set, given its capacity and the width of an address.
+2024-CS1|15|The false statement about DMA cycle-stealing and burst modes.
+2024-CS1|30|Which statements about data forwarding in a 5-stage pipeline are correct.
+2024-CS1|53|Comparing write-back and write-through caches on counts of memory writes for an access sequence.
+2024-CS1|55|Speedup under Amdahl's law with a per-core overhead.
+2024-CS1|56|Overall CPI from base CPI plus instruction-cache and data-cache miss stalls.
+2024-CS2|11|Data transfer rate of a cycle-stealing DMA controller on a given processor clock.
+2024-CS2|31|Finding the dependences and stalls for a short instruction sequence in a pipeline.
+2024-CS2|57|Maximum number of immediate bits or distinct opcodes in a 32-bit format with registers and an addressing-mode field.
+2024-CS2|58|Speedup from redesigning a multi-cycle unit as a 5-stage pipeline at the same clock.
+2024-CS2|61|Counting instructions or bits in a 32-bit format with two instruction types.
+2025-CS1|11|Total time or overhead when an interrupt service routine runs in a non-pipelined processor.
+2025-CS1|27|Which arithmetic operations a given partial data path can implement.
+2025-CS1|36|Tag, index and offset bits for a direct-mapped cache given memory, cache and block sizes.
+2025-CS1|37|Maximum number of immediate-operand bits given the number of registers and instruction types.
+2025-CS1|53|Average access time of a two-level cache plus main memory from hit rates and latencies.
+2025-CS2|28|Which items belong to the instruction set architecture rather than the implementation.
+2025-CS2|39|Computing what the memory address and cache organisation imply from tag and index widths.
+2025-CS2|55|Average access time or miss-rate impact in a two-level cache.
+2025-CS2|56|Clock period and throughput of a pipeline with unequal stage delays plus latch overhead.
+2025-CS2|61|Finding the clock period from the instruction mix, per-type cycles and total run time.
+2026-CS1|14|Matching addressing modes to the high-level data they are used for.
+2026-CS1|15|Which load-store instruction sequence correctly performs a given operation.
+2026-CS1|16|Which register dependence types can cause a data hazard.
+2026-CS1|38|Comparing direct-mapped and k-way set-associative cache organisations by tag and index sizes.
+2026-CS1|54|Statements about interaction between a TLB, an MMU and a physically addressed cache.
+2026-CS1|60|Deriving the minimum clock time or speedup when the EX stage handles both memory reads and ALU work.
+2026-CS2|18|Comparing vectored and non-vectored interrupt handling.
+2026-CS2|44|Counting instructions that fit in a 2-byte format with variable-length opcodes.
+2026-CS2|52|Cache hit and miss counts for repeated access to four words in a direct-mapped cache.
+2026-CS2|54|Number of TLB entries or related quantity from the TLB reach and page size.
+2026-CS2|56|Locating cache block, tag or offset for a given physical address in a direct-mapped cache.
+2026-CS2|57|Speedup or throughput of pipelining a 5-cycle non-pipelined unit at a given clock.

@@ -170,9 +170,22 @@ def test_interactions(b, base):
     check(not pg.evaluate("document.getElementById('progress-card').hidden"), 'home shows plan progress after ticking items')
     txt = pg.inner_text('#progress-text')
     check(txt.startswith('2 of %d' % n), 'home progress text is correct', txt)
+    # topics menu: three levels, loads data, filter works, sub-topic link lands on its anchor
+    pg.goto(base, wait_until='networkidle')
+    pg.locator('details.mega > summary').click()
+    pg.wait_for_selector('.mega-cols section')
+    check(pg.locator('.mega-cols section').count() == 11 and pg.locator('.mega-cols details.mt').count() >= 60, 'topics menu lists 11 subjects and 60+ topics')
+    pg.locator('.mega-filter').fill('dma')
+    check(pg.locator('.mega-cols details.mt[open]').count() >= 1 and pg.locator('.mega-cols a', has_text='DMA modes').count() >= 1, 'topics menu filter finds sub-topics')
+    pg.keyboard.press('Escape')
+    check(pg.evaluate("!document.querySelector('details.mega').open"), 'Escape closes the topics menu')
+    pg.locator('details.mega > summary').click(); pg.locator('.mega-filter').fill('dma modes')
+    with pg.expect_navigation():
+        pg.locator('.mega-cols a', has_text='DMA modes').first.click()
+    check('#' in pg.url and pg.evaluate("!!document.querySelector(':target')"), 'sub-topic link jumps to its anchor', pg.url)
     # lesson details + pager
     pg.goto(base + 'learn/04-probability.html', wait_until='networkidle')
-    det = pg.locator('details').first
+    det = pg.locator('article details').first
     check(det.evaluate('d=>!d.open'), 'answers start collapsed')
     det.locator('summary').click()
     check(det.evaluate('d=>d.open'), 'answers open on click')

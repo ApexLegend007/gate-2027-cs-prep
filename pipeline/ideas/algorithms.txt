@@ -1,0 +1,36 @@
+2022|11|Which asymptotic-notation claim holds for all positive functions.
+2022|16|Expected number of keys per slot or collisions when two hash functions handle odd and even keys.
+2022|49|Facts about minimum spanning trees when all edge weights are distinct.
+2022|51|Closed form and properties of a recurrence defined separately on odd and even arguments.
+2023|20|Worst-case collisions in a hash table when an adversary chooses the keys.
+2023|29|Big-O, Omega, little-o and Theta relations between n and n squared.
+2023|54|Comparing the running times of two small pseudocode loops.
+2024-CS1|17|Worst-case comparisons needed to check that an array is sorted in one pass.
+2024-CS1|42|Solving a recurrence with a square-root argument.
+2024-CS1|45|Properties of a graph in which a DFS tree is also a BFS tree.
+2024-CS1|60|Number of connected components from the edge count of a DFS forest.
+2024-CS2|15|Asymptotic form of a second-order linear recurrence with given initial values.
+2024-CS2|51|What follows about the graph if every spanning tree has even weight.
+2024-CS2|59|Counting the minimum-weight spanning trees of a given weighted graph.
+2025-CS1|18|Relating shortest-path distances in a graph to distances inside its minimum spanning tree.
+2025-CS1|20|Solving a recurrence of the form T(n) = 2T(n-1) + n·2^n.
+2025-CS1|64|The weight limit at which an edge is guaranteed to be in every minimum spanning tree.
+2025-CS1|65|Slot sequence and placement of keys in a double-hashing table.
+2025-CS2|20|Minimum comparisons to find any element that is not the maximum.
+2025-CS2|29|Which statements about BFS and DFS trees and shortest paths are true.
+2025-CS2|35|Depth or path length in a BST built by inserting a given sequence.
+2025-CS2|37|Effect on the minimum spanning tree and on shortest paths of adding a constant to every edge weight.
+2025-CS2|38|Cost of the meld (merge) operation for several data structures.
+2025-CS2|41|Efficient search or maximum finding in a bitonic array.
+2025-CS2|59|What a double-BFS style algorithm computes on a graph (for example its diameter or a tree property).
+2026-CS1|17|Solving a pair of mutually dependent divide-and-conquer recurrences.
+2026-CS1|41|Properties of shortest paths when path weight and path length (edge count) are considered together.
+2026-CS1|49|Statements about minimum spanning trees when all edge weights are unique (cycle and cut properties).
+2026-CS1|50|Reading discovery and finishing times and edge classification from a DFS pseudocode.
+2026-CS1|55|Which statements about two-colouring (bipartiteness) of a graph hold.
+2026-CS2|24|Ordering functions such as cube root, log, log of factorial and an exponential by growth rate.
+2026-CS2|25|Which recurrences correspond to an algorithm with linear time complexity.
+2026-CS2|32|Counting comparisons made while merge sort runs on a given array.
+2026-CS2|37|Best worst-case time to find single-source shortest paths in a weighted DAG.
+2026-CS2|38|Designing an efficient check for a pairwise condition on an array.
+2026-CS2|39|Reading the dynamic-programming recurrence and table dependencies of a given table of subproblem costs.

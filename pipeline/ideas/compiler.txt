@@ -1,0 +1,30 @@
+2022|13|Comparing LALR(1) and LR(1) parsers on conflicts and related claims.
+2022|29|Computing the LR(0) item sets (closure and goto) for an augmented expression grammar.
+2022|65|Evaluating a syntax-directed definition on a given input to obtain an attribute value.
+2023|11|Which compiler phases belong to the front end and back end.
+2023|37|Computing a data-flow set (for example definitions or expressions reaching a point) over a control-flow graph.
+2023|60|Computing the value of a binary-string translation scheme with synthesised and inherited attributes.
+2024-CS1|26|Which listed parsers are bottom-up.
+2024-CS1|37|Evaluating a syntax-directed definition that sums counts of repeated letters.
+2024-CS1|38|Completing grammar productions so that given FIRST and FOLLOW conditions hold.
+2024-CS1|39|Counting basic blocks or analysing three-address code that scans a 2D array for a maximum.
+2024-CS2|21|Matching compiler phases to the structures they produce.
+2024-CS2|29|Which statements about attribute grammars and attribute types are false.
+2024-CS2|40|Filling entries of an LL(1) parsing table for a given grammar.
+2024-CS2|43|Writing the triple representation of an expression with array indexing and unary minus.
+2024-CS2|65|Counting items or states in an SLR automaton for an augmented grammar.
+2025-CS1|12|The false statement about the compiler's symbol table.
+2025-CS1|13|Which optimisation technique relies on live-variable analysis.
+2025-CS1|46|Which statements about computing FIRST and FOLLOW sets are true.
+2025-CS1|52|Counting basic blocks in a given three-address code sequence.
+2025-CS2|21|Which statements about backpatching in intermediate code generation are true.
+2025-CS2|22|Determining whether given syntax-directed rules are S-attributed or L-attributed.
+2025-CS2|40|Classifying a grammar as SLR(1), LALR(1) or CLR(1).
+2025-CS2|51|Which of two if-then-else grammars is ambiguous.
+2026-CS1|27|Which C string-literal and pointer declarations are valid.
+2026-CS1|28|Which statements about LL(1) parsing and its grammar requirements are true.
+2026-CS1|42|Finding redundant (common) subexpressions in given basic blocks of a control-flow graph.
+2026-CS1|53|Comparing two syntax-directed definitions for type declarations.
+2026-CS2|35|Tokenising a given character string with a lexical analyser under longest-match rules.
+2026-CS2|41|Counting states or finding conflicts in the canonical LR(0) automaton of a grammar.
+2026-CS2|45|Computing live variables at the exit of each basic block in a control-flow graph.
