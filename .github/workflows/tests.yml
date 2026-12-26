@@ -32,5 +32,7 @@ jobs:
           python3 tests/test_bank.py
       - name: Black-box browser tests
         run: python3 tests/test_site.py
+      - name: Responsive layout audit (phone, tablet, laptop, desktop)
+        run: python3 tests/test_layout.py
       - name: Fact check against official documents
         run: python3 tests/test_facts.py

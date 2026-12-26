@@ -39,11 +39,18 @@
     return q.answer.map(function (i) { return '<b>' + String.fromCharCode(65 + i) + '</b>'; }).join(', ');
   }
   var TIERN = { 1: 'Beginner', 2: 'Intermediate', 3: 'Advanced' };
+  function workHTML(t) {  /* numbered working -> one line per step; true/false lists -> separate lines */
+    var m = t.split(/(?=Step \d+: )/).filter(function (s) { return s.trim(); });
+    if (m.length > 1 && /^Step 1: /.test(m[0])) return '<ol class="steps">' + m.map(function (s) { return '<li>' + esc(s.replace(/^Step \d+: /, '').trim()) + '</li>'; }).join('') + '</ol>';
+    var tf = t.split(/ TRUE: | {1,2}FALSE: /);
+    if (tf.length === 3) return '<p>' + esc(tf[0].trim()) + '</p><p class="tf"><b class="good">True:</b> ' + esc(tf[1].trim()) + '</p><p class="tf"><b class="bad">False:</b> ' + esc(tf[2].trim()) + '</p>';
+    return '<p>' + esc(t) + '</p>';
+  }
   function solutionHTML(q) {
     var steps = '<div class="sol"><p class="ans"><b>Correct answer:</b> ' + answerHTML(q) + '</p>';
     if (q.what) steps += '<h4>1. The idea</h4><p>' + esc(q.what) + '</p>';
     if (q.tip) steps += '<h4>' + (q.what ? '2' : '1') + '. Method and shortcut</h4><p class="tip">' + esc(q.tip) + '</p>';
-    steps += '<h4>Worked solution</h4><p>' + esc(q.explain) + '</p>';
+    steps += '<h4>Worked solution</h4>' + workHTML(q.explain);
     if (q.mistake) steps += '<h4>Watch out</h4><p class="mis">' + esc(q.mistake) + '</p>';
     if (q.note) steps += '<p class="rev-link">Not clear yet? <a href="' + base + q.note + '">Revise “' + esc(q.ntitle) + '” in the notes</a>' + (q.first ? ' (learn first: ' + esc(q.first.split(';').slice(0, 3).join(' · ')) + ')' : '') + '.</p>';
     return steps + '</div>';

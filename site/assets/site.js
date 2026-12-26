@@ -191,3 +191,6 @@ document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m
 /* continue where you left off: remember the last notes or lesson page */
 (function(){try{var p=location.pathname,m=/\/(notes|learn)\/([^/]+)\.html$/.exec(p);if(m&&m[2]!=='index'){var t=(document.querySelector('h1')||{}).textContent||document.title;localStorage.setItem('gate27-last',JSON.stringify({u:p+location.hash,t:t.replace(/^Notes: /,''),k:m[1]}))}
 var card=document.getElementById('continue-card');if(card){var l=JSON.parse(localStorage.getItem('gate27-last')||'null');if(l){card.hidden=false;var a=document.getElementById('continue-link');a.href=(document.body.getAttribute('data-base')||'')+l.u.replace(/^\//,'');a.textContent=l.t;document.getElementById('continue-note').textContent=l.k==='notes'?'Your last notes page':'Your last lesson'}}}catch(e){}})();
+
+/* lesson menu: close on outside click or Escape */
+(function(){var m=document.querySelector('details.lessonmenu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();

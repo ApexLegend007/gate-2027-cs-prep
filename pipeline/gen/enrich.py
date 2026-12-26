@@ -81,7 +81,7 @@ def _(L, q):
     primes, best, ones, which, ess = L['primes'], L['best'], L['ones'], L['which'], L['ess']
     pi = '; '.join(f'{lit(p)} (covers {sorted(k)})' for k, p in primes)
     if which == 'prime': return steps(f'The 1-cells (minterms) are {ones}.', f'Maximal rectangles of 1s (prime implicants): {pi}.', f'There are {ans(q)} of them.')
-    return steps(f'The 1-cells (minterms) are {ones}.', f'Prime implicants: {pi}.', f'Essential ones (the only cover of some 1-cell): {[lit(p) for _, p in ess] or "none"}.', 'A smallest cover: ' + ' + '.join(lit(p) for _, p in best) + f', which uses {ans(q)} product terms.')
+    return steps(f'The 1-cells (minterms) are {ones}.', f'Prime implicants: {pi}.', 'Essential ones (the only cover of some 1-cell): ' + (', '.join(lit(p) for _, p in ess) or 'none') + '.', 'A smallest cover: ' + ' + '.join(lit(p) for _, p in best) + f', which uses {ans(q)} product terms.')
 @reg('d_muxfunc')
 def _(L, q):
     data = L['data']; rows = []

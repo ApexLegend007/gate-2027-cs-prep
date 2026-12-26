@@ -16,7 +16,7 @@ A free, non-commercial, open-source study site for GATE 2027 (Computer Science &
 - `pipeline/beginner.txt`, `pipeline/ideas/` – my beginner blocks and my one-line summaries of past questions
 - `pipeline/make_stats.py` – recomputes the past-paper statistics and topic question index
 - `analysis/` – answer keys, figure list, similar-question pairs, the list of questions excluded because their topic was removed in 2027, and the question summaries
-- `tests/` – seven test suites, described in `tests/README.md` (browser tests with accessibility checks, facts against the official PDFs, lesson and numerical recomputation, citations, notes, and the question bank). CI runs them on every push.
+- `tests/` – eight test suites, described in `tests/README.md` (browser tests with accessibility checks, a responsive layout audit at five screen sizes, facts against the official PDFs, lesson and numerical recomputation, citations, notes, and the question bank). CI runs them on every push.
 
 ## Rules this project follows
 - **Official question papers are not included or copied.** Download them from the [official GATE 2027 site](https://gate2027.iitm.ac.in/download); the site links to them.

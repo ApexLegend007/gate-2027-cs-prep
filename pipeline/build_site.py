@@ -223,6 +223,15 @@ def subnav_html(key, rel, base, extra):
     for p, label in pages:
         cur = ' aria-current="page"' if p == rel else ''
         items.append(f'<a href="{base}{p}"{cur}>{html.escape(label)}</a>')
+    if len(pages) > 14:   # many pages (the 31 lessons): keep the bar short and put the full list in a menu
+        cur_label = next((l for p, l in pages if p == rel), None)
+        first = f'<a href="{base}{pages[0][0]}"' + (' aria-current="page"' if pages[0][0] == rel else '') + f'>{html.escape(pages[0][1])}</a>'
+        idx = next((i for i, (p, _) in enumerate(pages) if p == rel), -1)
+        prev_l = f'<a href="{base}{pages[idx - 1][0]}" rel="prev">← Previous</a>' if idx > 1 else ''
+        next_l = f'<a href="{base}{pages[idx + 1][0]}" rel="next">Next →</a>' if 0 <= idx < len(pages) - 1 else ''
+        menu = ''.join(f'<li>{items[i]}</li>' for i in range(1, len(items)))
+        return (f'<nav class="subnav subnav-compact" aria-label="In this section">{first}<details class="lessonmenu"><summary>{html.escape("All lessons (" + str(len(pages) - 1) + ")")}'
+                f'</summary><ol>{menu}</ol></details>{prev_l}{next_l}' + (f'<span class="here">{html.escape(cur_label)}</span>' if cur_label and idx > 0 else '') + '</nav>')
     return f'<nav class="subnav" aria-label="In this section">{"".join(items)}</nav>'
 
 

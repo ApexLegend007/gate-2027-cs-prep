@@ -338,3 +338,29 @@ body{font-size:1rem;line-height:1.65}
   .statstrip{gap:.4rem 1rem;font-size:.85rem}.statstrip b{font-size:1rem}
   .btn-row button{padding:.5rem .8rem}
 }
+
+/* tab rows: one scrolling line on small screens, with comfortable tap sizes */
+.subnav a,.subnav summary{display:inline-flex;align-items:center;min-height:2.2rem}
+@media (max-width:900px){
+  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .subnav a,.subnav summary{white-space:nowrap;min-height:2.6rem;padding:.3rem .75rem}
+  .subnav-compact{flex-wrap:wrap;overflow:visible}
+  .subnav-compact .here{display:none}
+}
+.subnav-compact{align-items:center;gap:.3rem .5rem}
+.lessonmenu{position:relative}.lessonmenu>summary{list-style:none;cursor:pointer;padding:.3rem .8rem;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:650}
+.lessonmenu>summary::-webkit-details-marker{display:none}.lessonmenu>summary::after{content:" ▾"}
+.lessonmenu ol{position:absolute;z-index:40;left:0;top:calc(100% + .3rem);width:min(24rem,92vw);max-height:70vh;overflow:auto;margin:0;padding:.5rem;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.25)}
+.lessonmenu li a{display:flex;padding:.4rem .6rem;min-height:2.4rem;border-radius:8px;text-decoration:none;color:var(--ink)}.lessonmenu li a:hover,.lessonmenu li a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.subnav-compact .here{margin-left:auto;color:var(--muted);font-size:.88rem;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.lessonmenu{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important}
+
+.steps{margin:.3rem 0 .6rem;padding-left:1.4rem}.steps li{margin:.45rem 0}
+.sol .tf{margin:.3rem 0}
+@media (max-width:640px){
+  .calc{left:.5rem;right:.5rem;top:auto;bottom:.5rem;width:auto;max-height:78vh;overflow:auto}
+  .calc-g{gap:.3rem}.ck{padding:.6rem 0;font-size:.95rem}
+  .mockbar{top:3.4rem;font-size:.9rem;padding:.4rem .6rem}
+  .keypad{grid-template-columns:repeat(4,1fr);max-width:20rem}
+  .exambtns button{flex:1 1 45%}
+}
