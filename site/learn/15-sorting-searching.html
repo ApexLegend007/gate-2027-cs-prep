@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting and searching: comparison counts and bounds · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Sorting and searching: comparison counts and bounds">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Sorting and searching: comparison counts and bounds · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Sorting and searching: comparison counts and bounds">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html" aria-current="page">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Sorting and searching: comparison counts and bounds</span></nav>
+<article class="prose">
+<!-- short: Sorting and searching -->
+<!-- subject: Algorithms -->
+<!-- subjectslug: algorithms -->
+<!-- weight: sorting, searching and data-structure operations about 1.2 marks per paper, in 3 of 8 past papers -->
+<h1>Sorting and searching: comparison counts and bounds</h1>
+<p><strong>Why it matters:</strong> the syllabus starts with "searching, sorting, hashing", and the numerical questions on it are about counting comparisons or swaps.</p>
+<h2>1. Searching</h2>
+<ul>
+<li><strong>Linear search:</strong> n comparisons in the worst case.</li>
+<li><strong>Binary search</strong> on a sorted array of n elements: at most ⌊log₂ n⌋ + 1 comparisons in the worst case. For n = 1000 that is <strong>10</strong>.</li>
+</ul>
+<h2>2. Sorting algorithms at a glance</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Stable?</th>
+<th>In place?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insertion sort</td>
+<td>n − 1 comparisons</td>
+<td>n²</td>
+<td>n²</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Selection sort</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>yes</td>
+<td>no (O(n) extra)</td>
+</tr>
+<tr>
+<td>Quicksort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n²</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Heap sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Counting sort</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Insertion sort</strong> on an already sorted array makes n − 1 comparisons; on a reverse-sorted array it makes n(n − 1)/2.</li>
+<li><strong>Merge sort</strong>, worst case on n = 2ᵏ elements: n·k − n + 1 comparisons; for n = 8 that is <strong>17</strong>.</li>
+<li>The number of swaps in <strong>bubble sort</strong> equals the number of <strong>inversions</strong> (pairs out of order).</li>
+</ul>
+<h2>3. Quicksort partition, step by step</h2>
+<p>Lomuto partition with the <strong>last element</strong> as pivot, on [4, 2, 7, 1, 9, 3] (pivot 3): scan from the left and swap each element ≤ pivot into the growing "small" region, then put the pivot after it. The result is <strong>[2, 1, 3, 4, 9, 7]</strong>, the pivot ends at index 2 (0-based) and 3 swaps are made (computed). Both halves are then sorted recursively. If the pivot is always the smallest or largest element (for example sorted input with a last-element pivot) the recursion is unbalanced and quicksort takes O(n²).</p>
+<h2>4. Lower bounds and selection</h2>
+<ul>
+<li>Any comparison sort needs at least ⌈log₂ n!⌉ comparisons. For n = 5: log₂ 120 ≈ 6.9, so <strong>7</strong>.</li>
+<li>Finding the <strong>maximum and minimum</strong> together takes ⌈3n/2⌉ − 2 comparisons; for n = 8 that is <strong>10</strong>.</li>
+<li>Finding the <strong>second smallest</strong> takes n + ⌈log₂ n⌉ − 2 comparisons with a tournament; for n = 8 that is <strong>9</strong>.</li>
+<li>Finding the k-th smallest is O(n) on average with quickselect (and worst-case O(n) with median of medians).</li>
+</ul>
+<h2>5. Traps</h2>
+<ul>
+<li>Using n log n for insertion sort's best case.</li>
+<li>Counting comparisons for merge sort with n not a power of 2 using the formula for powers of 2.</li>
+<li>Forgetting that quicksort is not stable.</li>
+<li>Mixing up swaps and comparisons.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>Worst-case comparisons of binary search on 1,000,000 elements?</li>
+<li>Minimum comparisons needed to sort 4 elements in the worst case?</li>
+<li>How many comparisons does insertion sort make on an already sorted array of 50 elements?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>⌊log₂ 1,000,000⌋ + 1 = 19 + 1 = <strong>20</strong>.</li>
+<li>⌈log₂ 24⌉ = ⌈4.58⌉ = <strong>5</strong>.</li>
+<li>n − 1 = <strong>49</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/algorithms.html">Algorithms</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="14-algorithms.html">← Algorithms: recurrences, shortest paths and spanning trees</a><a rel="next" href="16-hashing-dynamic-programming.html">Hashing, dynamic programming and greedy examples →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

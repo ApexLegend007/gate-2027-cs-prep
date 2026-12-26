@@ -153,7 +153,7 @@ def test_interactions(b, base):
     with pg.expect_navigation():
         pg.keyboard.press('Enter')
     pg.wait_for_load_state('networkidle')
-    check('/learn/08-pipelining.html' in pg.url, 'search Enter opens the top result', pg.url)
+    check('/learn/13-pipelining.html' in pg.url, 'search Enter opens the top result', pg.url)
     pg.goto(base, wait_until='networkidle'); pg.keyboard.press('/')
     check(pg.evaluate("document.activeElement.id") == 'q', 'pressing "/" focuses search')
     pg.fill('#q', 'zzzzqqq'); pg.wait_for_selector('#results .empty', timeout=5000)
@@ -171,7 +171,7 @@ def test_interactions(b, base):
     txt = pg.inner_text('#progress-text')
     check(txt.startswith('2 of %d' % n), 'home progress text is correct', txt)
     # lesson details + pager
-    pg.goto(base + 'learn/02-probability.html', wait_until='networkidle')
+    pg.goto(base + 'learn/04-probability.html', wait_until='networkidle')
     det = pg.locator('details').first
     check(det.evaluate('d=>!d.open'), 'answers start collapsed')
     det.locator('summary').click()

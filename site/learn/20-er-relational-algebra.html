@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER model, relational algebra and tuple calculus · GATE 2027 CS/IT prep</title>
+<meta name="description" content="ER model, relational algebra and tuple calculus">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="ER model, relational algebra and tuple calculus · GATE 2027 CS/IT prep">
+<meta property="og:description" content="ER model, relational algebra and tuple calculus">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html" aria-current="page">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>ER model, relational algebra and tuple calculus</span></nav>
+<article class="prose">
+<!-- short: ER and relational algebra -->
+<!-- subject: Databases -->
+<!-- subjectslug: databases -->
+<!-- weight: relational algebra, calculus and SQL about 2.0 marks per paper; ER and the relational model about 0.6 -->
+<h1>ER model, relational algebra and tuple calculus</h1>
+<p><strong>Why it matters:</strong> relational algebra and SQL appeared in 7 of the 8 papers (2022–2026) and the ER/relational model in 5. The syllabus begins with "ER-model; relational model: relational algebra, tuple calculus, SQL; integrity constraints".</p>
+<h2>1. The ER model and mapping to tables</h2>
+<ul>
+<li><strong>Entity</strong> (a thing with attributes, identified by a key), <strong>relationship</strong> (an association), and <strong>cardinality</strong> (1:1, 1:N, M:N). A <strong>weak entity</strong> has no key of its own and depends on an owner entity (it uses the owner's key plus a partial key).</li>
+<li><strong>Mapping rules:</strong></li>
+<li>each strong entity becomes a table;</li>
+<li>an <strong>M:N</strong> relationship becomes its own table whose key combines both entity keys;</li>
+<li>a <strong>1:N</strong> relationship is stored as a foreign key on the N side (no new table);</li>
+<li>a <strong>1:1</strong> relationship is stored as a foreign key on either side;</li>
+<li>a weak entity's table includes the owner's key.</li>
+<li>Integrity constraints: <strong>primary key</strong> (unique, not null), <strong>foreign key</strong> (refers to a key of another table), <strong>entity</strong> and <strong>referential integrity</strong>.</li>
+</ul>
+<h2>2. Relational algebra operators</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>σ (selection)</td>
+<td>keep rows that satisfy a condition</td>
+</tr>
+<tr>
+<td>π (projection)</td>
+<td>keep some columns (and remove duplicate rows)</td>
+</tr>
+<tr>
+<td>∪, ∩, −</td>
+<td>set operations (need the same columns)</td>
+</tr>
+<tr>
+<td>×</td>
+<td>cross product: every row with every row</td>
+</tr>
+<tr>
+<td>⋈</td>
+<td>join: a cross product followed by a selection</td>
+</tr>
+<tr>
+<td>ρ</td>
+<td>rename</td>
+</tr>
+<tr>
+<td>÷</td>
+<td>division: the values that go with <strong>all</strong> rows of the divisor</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Counting result sizes (checked in SQLite)</h2>
+<p>Let R(a, b) have rows (1,1), (2,1), (3,2), (4,3) and S(b, c) have rows (1,10), (2,20), (2,30), (5,50).</p>
+<ul>
+<li>Cross product R × S has 4 × 4 = <strong>16</strong> rows.</li>
+<li>The natural join on b has <strong>4</strong> rows: b = 1 matches 1 row of S for each of the two R rows (2 rows), b = 2 matches 2 rows of S (2 rows), and b = 3 matches nothing.</li>
+<li>The <strong>left outer join</strong> adds the R rows with no match, here the row with b = 3, giving <strong>5</strong> rows.</li>
+<li>For a join on a foreign key, the result has at most as many rows as the table holding the foreign key.</li>
+<li><strong>Selection</strong> never increases the row count; <strong>projection</strong> never increases it either (duplicates are removed in algebra, not in SQL unless DISTINCT).</li>
+</ul>
+<h2>4. Division</h2>
+<p>Table T(student, course) lists (1,a), (1,b), (2,a), (3,a), (3,b), (3,c). Courses C = {a, b}. T ÷ C returns the students who took <strong>every</strong> course in C: students <strong>1 and 3</strong>. (In SQL this is a GROUP BY with HAVING COUNT(DISTINCT course) equal to the size of C; I ran it.)
+Division can be written with the other operators: T ÷ C = π_student(T) − π_student((π_student(T) × C) − T).</p>
+<h2>5. Tuple relational calculus</h2>
+<p>A query is written { t | P(t) }, with a predicate P over tuple variables. "Names of employees earning more than 50" is { t.name | Employee(t) ∧ t.salary &gt; 50 }. Use ∃ for "there is a matching tuple" and ∀ for "for all tuples". A query is <strong>safe</strong> if it returns only values that appear in the database; relational algebra and safe tuple calculus have the same expressive power.</p>
+<h2>6. Traps</h2>
+<ul>
+<li>Forgetting that natural join joins on <strong>all</strong> columns with the same name.</li>
+<li>Treating outer join rows as unmatched rows being dropped.</li>
+<li>Writing a division as a plain join.</li>
+<li>Forgetting that projection removes duplicates in algebra.</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>|R| = 50 and |S| = 20. What is the largest possible number of rows in R × S, and in the natural join of R and S?</li>
+<li>An M:N relationship between STUDENT and COURSE: how many tables does the ER diagram map to?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>R × S always has <strong>1000</strong> rows. The natural join has at most 1000 rows too (if every pair matches); it is usually much smaller.</li>
+<li><strong>3</strong> tables: STUDENT, COURSE and one table for the relationship (key = student key + course key).</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/databases.html">Databases</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="19-cpu-scheduling-deadlock.html">← CPU scheduling, disk scheduling, synchronization and deadlock</a><a rel="next" href="21-sql-normal-forms.html">SQL, functional dependencies and normal forms →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -66,7 +66,7 @@
 ## Where to start {#start}
 
 <div class="grid">
-<a class="card" href="learn/index.html"><h3>Learn from scratch</h3><p class="muted">20 lessons in learning order with worked examples and practice questions.</p></a>
+<a class="card" href="learn/index.html"><h3>Learn from scratch</h3><p class="muted">31 lessons in learning order with worked examples and practice questions.</p></a>
 <a class="card" href="practice/repeats.html"><h3>How questions repeat</h3><p class="muted">Templates and variations found by comparing about 1,240 questions from 20 papers.</p></a>
 <a class="card" href="practice/types.html"><h3>MCQ, MSQ and NAT</h3><p class="muted">63% of subject marks come from questions with no negative marking. See where, and practise numericals.</p></a>
 <a class="card" href="practice/papers.html"><h3>Official papers</h3><p class="muted">Links to every official paper and answer key, plus a 3-hour mock timer.</p></a>
@@ -89,4 +89,4 @@
 
 ## What is not done yet
 
-Pattern numbers come from the 2022–2026 papers. Older papers (2007 to 2021) are used only for the repeated-question study, and figure questions were reviewed by eye but the list may be incomplete. 20 lessons exist so far; some topics (for example General Aptitude, sets and relations, calculus, instruction formats, routing protocols, DNS and HTTP) still have none. The [sources page](more/sources.html) lists exactly what has and has not been verified.
+Pattern numbers come from the 2022–2026 papers. Older papers (2007 to 2021) are used only for the repeated-question study, and figure questions were reviewed by eye but the list may be incomplete. 31 lessons exist, and every section of the syllabus has at least one; some sub-topics (for example generating functions, LU decomposition, normal and Poisson distributions) still have no lesson of their own. The [sources page](more/sources.html) lists exactly what has and has not been verified.

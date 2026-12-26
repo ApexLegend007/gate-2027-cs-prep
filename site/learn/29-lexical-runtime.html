@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexical analysis and runtime environments · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Lexical analysis and runtime environments">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Lexical analysis and runtime environments · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Lexical analysis and runtime environments">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html" aria-current="page">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Lexical analysis and runtime environments</span></nav>
+<article class="prose">
+<!-- short: Lexical analysis and runtime -->
+<!-- subject: Compiler Design -->
+<!-- subjectslug: compiler -->
+<!-- weight: lexical analysis about 0.4 marks per paper (3 of 8 papers); runtime environments about 0.1 (1 of 8) -->
+<h1>Lexical analysis and runtime environments</h1>
+<p><strong>Why it matters:</strong> the syllabus starts with "lexical analysis, parsing, syntax-directed translation. Runtime environments." Lexical questions usually ask you to count tokens; runtime questions are about activation records and scoping.</p>
+<h2>1. Lexical analysis</h2>
+<p>The scanner turns characters into <strong>tokens</strong> (identifiers, keywords, numbers, operators, punctuation). Rules:</p>
+<ul>
+<li><strong>Maximal munch:</strong> at each position, take the <strong>longest</strong> prefix that matches some token pattern. So <code>&gt;=</code> is one token, not <code>&gt;</code> followed by <code>=</code>.</li>
+<li>When two patterns match the same length, the one listed <strong>first</strong> wins (this is why keywords are listed before identifiers).</li>
+<li>White space and comments separate tokens but are not tokens.</li>
+</ul>
+<p><strong>Example (counted by a tokenizer).</strong> <code>if (x &gt;= 10) y = y + 1;</code> has <strong>12</strong> tokens: <code>if</code>, <code>(</code>, <code>x</code>, <code>&gt;=</code>, <code>10</code>, <code>)</code>, <code>y</code>, <code>=</code>, <code>y</code>, <code>+</code>, <code>1</code>, <code>;</code>.
+Token patterns are written as regular expressions, for example identifier = letter (letter | digit)*, number = digit⁺. The scanner is built as a DFA from these (see the DFA lesson); the longest match is the last accepting state reached before the machine gets stuck.
+The <strong>symbol table</strong> (names and their attributes) is filled in during analysis and used by later phases. The lexical analyser may report errors such as an illegal character or an unterminated string.</p>
+<h2>2. Runtime environments</h2>
+<ul>
+<li><strong>Activation record</strong> (stack frame) for one call: parameters, return address, saved registers, local variables, a <strong>control link</strong> to the caller's frame and, for nested-scope languages, an <strong>access link</strong> to the frame of the enclosing scope.</li>
+<li>Frames are pushed and popped on the <strong>stack</strong>; dynamically allocated data lives on the <strong>heap</strong>; global and static data live in a fixed <strong>static</strong> area.</li>
+<li><strong>Recursion depth.</strong> A recursive function <code>fact(n)</code> with the base case n ≤ 1, called as <code>fact(5)</code>, has at most <strong>5</strong> frames active at the same time (fact(5) to fact(1)). Stack space is proportional to the depth.</li>
+<li><strong>Parameter passing:</strong> call by <strong>value</strong> copies the argument (changes inside the function are not visible to the caller); by <strong>reference</strong> passes an address (changes are visible); by <strong>copy-restore</strong> copies in and copies back at the end; by <strong>name</strong> substitutes the expression and re-evaluates it at each use.</li>
+<li><strong>Scoping:</strong> with <strong>static (lexical)</strong> scope a name refers to the declaration that encloses the code in the source text; with <strong>dynamic</strong> scope it refers to the most recent binding on the call stack. If a global x = 10, a function f prints x, and another function g declares a local x = 20 and calls f, then f prints <strong>10</strong> under static scoping and <strong>20</strong> under dynamic scoping.</li>
+</ul>
+<h2>3. Traps</h2>
+<ul>
+<li>Splitting a multi-character operator into pieces when counting tokens.</li>
+<li>Counting comments or white space as tokens.</li>
+<li>Mixing up the control link (caller) and the access link (enclosing scope).</li>
+<li>Reading dynamic scope as the default (C, Java and Python use static scope).</li>
+</ul>
+<h2>4. Practice</h2>
+<ol>
+<li>How many tokens are in <code>a = b &gt;&gt;= c ;</code>? (Treat <code>&gt;&gt;=</code> as one operator, as maximal munch requires.)</li>
+<li>What is the maximum stack depth (number of frames) for the call fib(4) with fib(n) = fib(n−1) + fib(n−2) and base cases n ≤ 1?</li>
+<li>A function gets an integer argument by value and doubles it. Does the caller's variable change?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>a, =, b, &gt;&gt;=, c, ; = <strong>6</strong> tokens.</li>
+<li>The deepest chain is fib(4) → fib(3) → fib(2) → fib(1): <strong>4</strong> frames.</li>
+<li><strong>No</strong>; only the copy changes.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/compiler.html">Compiler Design</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="28-turing-machines.html">← Turing machines, simulation and undecidability</a><a rel="next" href="30-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1) →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processes, threads, memory allocation and file systems · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Processes, threads, memory allocation and file systems">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Processes, threads, memory allocation and file systems · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Processes, threads, memory allocation and file systems">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html" aria-current="page">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Processes, threads, memory allocation and file systems</span></nav>
+<article class="prose">
+<!-- short: Processes and file systems -->
+<!-- subject: Operating System -->
+<!-- subjectslug: os -->
+<!-- weight: processes, threads and IPC about 1.2 marks per paper (5 of 8 papers); file systems 0.8 (3 of 8) -->
+<h1>Processes, threads, memory allocation and file systems</h1>
+<p><strong>Why it matters:</strong> the syllabus lists "system calls, processes, threads, inter-process communication ... memory management ... file systems". Processes and threads appeared in 5 of the 8 papers and file systems in 3.</p>
+<h2>1. Processes and threads</h2>
+<ul>
+<li><strong>Process states:</strong> new → ready → running → (waiting ↔ ready) → terminated. A running process goes back to ready when its time slice ends or it is preempted; to waiting when it asks for I/O.</li>
+<li><strong>Thread vs process:</strong> threads of one process <strong>share</strong> code, data, heap and open files but each has its own stack, registers and program counter. Switching threads is cheaper than switching processes. A context switch saves the registers, program counter and stack pointer (and, between processes, the memory-management state).</li>
+<li><strong><code>fork()</code></strong> creates a copy of the calling process; it returns 0 in the child and the child's id in the parent. After n independent <code>fork()</code> calls in a row there are 2ⁿ processes, so 2ⁿ − 1 children. A <strong>zombie</strong> is a terminated process whose parent has not yet called <code>wait()</code>.</li>
+<li><strong>System calls</strong> switch from user mode to kernel mode (a trap), do the work, and return.</li>
+<li><strong>IPC:</strong> pipes, message queues, shared memory (fastest, needs synchronization) and sockets.</li>
+</ul>
+<h2>2. Contiguous memory allocation</h2>
+<p>Free holes (KB) in memory order: 100, 500, 200, 300, 600. Place processes of 212, 417, 112 and 426 KB in this order (computed):</p>
+<ul>
+<li><strong>First fit</strong> (first hole that is big enough): 212 goes into 500 (288 left), 417 into 600 (183 left), 112 into 288 (176 left), and 426 <strong>cannot be placed</strong>.</li>
+<li><strong>Best fit</strong> (smallest hole that is big enough): 212 into 300, 417 into 500, 112 into 200, 426 into 600. <strong>All four fit.</strong></li>
+<li><strong>Worst fit</strong> (largest hole): 212 into 600, 417 into 500, 112 into 388, and 426 cannot be placed.</li>
+<li><strong>External fragmentation:</strong> free memory is split into pieces too small to use. <strong>Internal fragmentation:</strong> space wasted inside an allocated block (for example the unused end of the last page).</li>
+</ul>
+<h2>3. File allocation and inodes</h2>
+<ul>
+<li><strong>Contiguous:</strong> fast direct access, but external fragmentation and hard to grow.</li>
+<li><strong>Linked:</strong> each block holds a pointer to the next. With 1024-byte blocks and 4-byte pointers, 1020 bytes of data fit per block, so a 10,000-byte file needs ⌈10000 / 1020⌉ = <strong>10</strong> blocks. Direct access is slow.</li>
+<li><strong>Indexed:</strong> an index block lists the data blocks. With 1 KB blocks and 4-byte pointers one index block holds 256 pointers, so a single-level index limits a file to 256 KB.</li>
+<li><strong>Unix inode:</strong> 10 direct pointers, one single indirect, one double indirect and one triple indirect pointer. With 4 KB blocks and 4-byte pointers (1024 pointers per block), the maximum file size using direct, single and double indirect blocks is (10 + 1024 + 1024²) × 4096 = <strong>4,299,202,560</strong> bytes (about 4 GB).</li>
+<li><strong>Free-space management:</strong> a bitmap (1 bit per block) or a linked list of free blocks.</li>
+</ul>
+<h2>4. Traps</h2>
+<ul>
+<li>Forgetting that the child process also runs the code after <code>fork()</code>.</li>
+<li>Counting the space taken by the pointers inside a linked-allocation block.</li>
+<li>Using the wrong pointer count per block (block size ÷ pointer size).</li>
+<li>Comparing hole-placement strategies with the holes in a different order.</li>
+</ul>
+<h2>5. Practice</h2>
+<ol>
+<li>A process runs <code>fork(); fork();</code> once. How many processes exist afterwards?</li>
+<li>With 2 KB blocks and 4-byte pointers, how many pointers fit in one index block?</li>
+<li>Holes of 90, 40 and 70 KB (in this order) and a request for 60 KB: which hole does best fit choose?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>2² = <strong>4</strong> processes (including the original).</li>
+<li>2048 / 4 = <strong>512</strong>.</li>
+<li>The holes that fit are 90 and 70; best fit picks the smaller, <strong>70 KB</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/os.html">Operating System</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="16-hashing-dynamic-programming.html">← Hashing, dynamic programming and greedy examples</a><a rel="next" href="18-virtual-memory.html">Virtual memory and page replacement →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -176,7 +176,7 @@ def main():
 
     # ---- questions on topics removed in 2027 must not appear in the question lists or statistics
     out = json.load(open(os.path.join(ROOT, 'analysis', 'out_of_scope_2027.json')))
-    for rel in ('practice/repeats.html', 'practice/figures.html', 'practice/types.html', 'practice/patterns.html', 'learn/16-data-link-tcp.html'):
+    for rel in ('practice/repeats.html', 'practice/figures.html', 'practice/types.html', 'practice/patterns.html', 'learn/25-data-link-tcp.html'):
         txt = page_text(rel)
         hits = [f"{r['paper'].replace('-', ' ')} Q{r['q']}" for r in out if re.search(r"\b" + re.escape(r['paper'].replace('-', ' ')) + r" Q" + str(r['q']) + r"\b", txt)]
         check(not hits, f'{rel} does not cite questions on topics removed in 2027', str(hits))

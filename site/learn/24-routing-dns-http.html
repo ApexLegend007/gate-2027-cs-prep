@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance-vector and link-state routing, DNS and HTTP · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Distance-vector and link-state routing, DNS and HTTP">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Distance-vector and link-state routing, DNS and HTTP · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Distance-vector and link-state routing, DNS and HTTP">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html" aria-current="page">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Distance-vector and link-state routing, DNS and HTTP</span></nav>
+<article class="prose">
+<!-- short: Routing, DNS and HTTP -->
+<!-- subject: Computer Networks -->
+<!-- subjectslug: networks -->
+<!-- weight: routing about 0.5, DNS and HTTP about 0.5 marks per paper (3 of 8 papers each) -->
+<h1>Distance-vector and link-state routing, DNS and HTTP</h1>
+<p><strong>Why it matters:</strong> the 2027 syllabus names "distance vector and link state routing" and "DNS and HTTP". They appear less often than IP or TCP, but they are cheap marks once you know the arithmetic.</p>
+<h2>1. Distance-vector routing (Bellman–Ford)</h2>
+<p>Each router keeps a table of the best known distance to every destination and periodically sends it to its neighbours. A router updates its entry for destination d with min over neighbours n of [cost(to n) + n's distance to d]. Tables converge after at most (number of routers − 1) rounds.</p>
+<p><strong>Example (computed).</strong> Four routers A, B, C, D with link costs A–B 1, B–C 2, C–D 1, A–D 7. A's best route to D is A–B–C–D with cost 1 + 2 + 1 = <strong>4</strong>, better than the direct link of cost 7; A's cost to C is <strong>3</strong>. Initially A knows only D (7) and B (1); after the neighbours' tables arrive, it learns the cheaper route.</p>
+<ul>
+<li><strong>Count to infinity:</strong> after a link failure, routers can keep raising their estimates in steps. Remedies: set a small maximum (RIP uses 16 as infinity), <strong>split horizon</strong>, poisoned reverse.</li>
+</ul>
+<h2>2. Link-state routing (Dijkstra)</h2>
+<p>Each router floods information about its <strong>own</strong> links to all routers, so everyone has the whole map, and each runs Dijkstra's algorithm locally. It converges faster than distance vector and is not prone to count-to-infinity, but it needs more memory and message traffic. OSPF is a link-state protocol; RIP is distance vector.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Distance vector</th>
+<th>Link state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Information shared</td>
+<td>my whole table</td>
+<td>my own link costs</td>
+</tr>
+<tr>
+<td>Shared with</td>
+<td>neighbours only</td>
+<td>everybody (flooding)</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>Bellman–Ford</td>
+<td>Dijkstra</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>slow convergence, count to infinity</td>
+<td>more state and traffic</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. DNS</h2>
+<p>DNS maps names to addresses. A resolver finds an address by asking the <strong>root</strong> servers, then the <strong>top-level domain</strong> (TLD) servers, then the domain's <strong>authoritative</strong> server. In <strong>iterative</strong> resolution the resolver contacts each server itself; in <strong>recursive</strong> resolution the server asked does the work for it.
+<strong>Time example.</strong> A local resolver is 5 ms from the client and must ask the root (30 ms away), then the TLD server (20 ms), then the authoritative server (10 ms). The time for one uncached lookup is about 5 + 30 + 20 + 10 = <strong>65 ms</strong> (ignoring processing). Cached answers skip steps.</p>
+<h2>4. HTTP and page-load time</h2>
+<p>HTTP runs over TCP. Opening a TCP connection costs <strong>1 round-trip time (RTT)</strong>; each request and response costs another RTT (ignoring transmission time). For a page with 1 base file and 5 embedded objects (6 objects in all):</p>
+<ul>
+<li><strong>Non-persistent connections</strong> (a new connection for each object, one after another): each object costs 2 RTT, so <strong>12 RTT</strong>.</li>
+<li><strong>Persistent, no pipelining</strong> (one connection, one request at a time): 1 RTT to connect plus 1 RTT per object: 1 + 6 = <strong>7 RTT</strong>.</li>
+<li><strong>Persistent with pipelining</strong> (requests sent without waiting): 1 RTT to connect, 1 RTT for the base file, and 1 RTT for all 5 objects together: <strong>3 RTT</strong>.
+HTTP/1.1 uses persistent connections by default. HTTP is stateless; <strong>cookies</strong> add state. A GET request asks for data; POST sends data.</li>
+</ul>
+<h2>5. Traps</h2>
+<ul>
+<li>Adding the TCP handshake to every object even when the connection is persistent.</li>
+<li>Forgetting the base file must arrive before the embedded objects can be requested.</li>
+<li>Mixing up which protocol is distance vector (RIP) and which is link state (OSPF).</li>
+<li>Treating DNS caching as always on: a question says "no records cached" when it wants the full chain.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>A page has 1 base file and 9 objects. With non-persistent HTTP, one object at a time, how many RTTs (ignoring transmission time)?</li>
+<li>How many rounds can a distance-vector network of 8 routers take, at most, to converge?</li>
+<li>Which algorithm does each router in OSPF run?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>10 objects × 2 RTT = <strong>20 RTT</strong>.</li>
+<li>At most 8 − 1 = <strong>7</strong> rounds.</li>
+<li><strong>Dijkstra's</strong> shortest-path algorithm.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/networks.html">Computer Networks</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="23-ipv4-cidr.html">← IPv4 addresses, CIDR, forwarding and fragmentation</a><a rel="next" href="25-data-link-tcp.html">Data link and TCP: windows, errors and congestion →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

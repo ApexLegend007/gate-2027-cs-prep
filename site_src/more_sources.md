@@ -46,7 +46,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 
 ## Not yet done
 - Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done. 2015, 2017 and 2020 are not covered at all.
-- 20 lessons are written. Topics with no lesson yet include General Aptitude, sets/relations/lattices/groups and logic, calculus, instruction formats and addressing modes, interrupts and DMA, distance-vector and link-state routing, DNS and HTTP, ER modelling and relational algebra, lexical analysis and runtime environments, and Turing-machine constructions.
+- 31 lessons are written and every section of the syllabus has at least one. Sub-topics with no lesson of their own: combinatorics with generating functions, LU decomposition in depth, the normal, exponential and Poisson distributions, tuple-calculus details, relational-schema decomposition proofs, and several syllabus phrases in Computer Networks such as Ethernet frame formats.
 - Figure and table questions were reviewed by eye, but the list may be missing a few.
 
 ## Reuse note

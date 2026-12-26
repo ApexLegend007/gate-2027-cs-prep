@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruction formats, addressing modes, memory interfacing, DMA and control units · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Instruction formats, addressing modes, memory interfacing, DMA and control units">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Instruction formats, addressing modes, memory interfacing, DMA and control units · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Instruction formats, addressing modes, memory interfacing, DMA and control units">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html" aria-current="page">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Instruction formats, addressing modes, memory interfacing, DMA and control units</span></nav>
+<article class="prose">
+<!-- short: Instructions and I/O -->
+<!-- subject: Computer Organization and Architecture -->
+<!-- subjectslug: coa -->
+<!-- weight: instructions and addressing about 1.8, I/O 0.6, ALU and control 0.1 marks per paper -->
+<h1>Instruction formats, addressing modes, memory interfacing, DMA and control units</h1>
+<p><strong>Why it matters:</strong> instruction-format and addressing-mode questions appeared in 6 of the 8 papers (2022–2026) and I/O in 5. The 2027 syllabus now names "instruction set and addressing modes, design of ALU, design of control unit (hardwired and microprogrammed), memory interfacing, I/O interface (interrupt and DMA)".</p>
+<h2>1. Sizing an instruction</h2>
+<p>Work out each field from the number of choices: bits = ⌈log₂ (choices)⌉.
+<strong>Example.</strong> 100 distinct instructions need ⌈log₂ 100⌉ = <strong>7</strong> opcode bits. With 16 registers each register field takes <strong>4</strong> bits. A three-register instruction therefore needs 7 + 3 × 4 = <strong>19</strong> bits. In a 32-bit instruction that holds an opcode, two registers and an immediate value, the immediate has 32 − 7 − 4 − 4 = <strong>17</strong> bits.
+If the opcode field is <strong>expanded</strong> (variable-length opcodes), count how many codes the shorter instructions leave unused for the longer ones.</p>
+<h2>2. Addressing modes and effective addresses</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Operand is found…</th>
+<th>Effective address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediate</td>
+<td>inside the instruction</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Direct</td>
+<td>at the address in the instruction</td>
+<td>the address field</td>
+</tr>
+<tr>
+<td>Indirect</td>
+<td>at the address stored at that address</td>
+<td>memory[address field]</td>
+</tr>
+<tr>
+<td>Register / register indirect</td>
+<td>in a register / at the address in a register</td>
+<td>register value</td>
+</tr>
+<tr>
+<td>Base + offset (displacement)</td>
+<td>at base register + offset</td>
+<td>base + offset</td>
+</tr>
+<tr>
+<td>Indexed</td>
+<td>at address field + index register</td>
+<td>address + index</td>
+</tr>
+<tr>
+<td>PC-relative</td>
+<td>at PC + offset</td>
+<td>PC + offset</td>
+</tr>
+</tbody>
+</table></div>
+<p>Examples: base register 1000 and offset 24 give an effective address of <strong>1024</strong>; PC-relative with PC = 2000 (already pointing past the instruction) and offset −16 gives <strong>1984</strong>. PC-relative addressing makes code position independent; indirect addressing needs an extra memory access.</p>
+<h2>3. Memory interfacing</h2>
+<ul>
+<li>A 64K × 8 memory built from 16K × 8 chips needs 64K / 16K = <strong>4</strong> chips; the top two address bits (A15, A14) go to a 2-to-4 decoder that selects the chip, and A13–A0 go to every chip.</li>
+<li>A 4K × 8 memory built from 1K × 4 chips needs (4K/1K) × (8/4) = <strong>8</strong> chips: 4 rows to cover the addresses and 2 chips side by side to make 8 data bits.</li>
+<li><strong>Rule:</strong> chips = (total capacity) / (chip capacity); bits for the chip select = log₂ (number of rows).</li>
+</ul>
+<h2>4. Interrupts and DMA</h2>
+<ul>
+<li><strong>Programmed I/O</strong> polls a device in a loop (busy waiting). <strong>Interrupt-driven I/O</strong> lets the device signal the CPU. <strong>Vectored</strong> interrupts carry the address of the service routine; <strong>daisy chaining</strong> gives priority by position.</li>
+<li><strong>DMA</strong> lets a controller move blocks between a device and memory without the CPU for each word. In <strong>burst mode</strong> it holds the bus for the whole block; in <strong>cycle stealing</strong> it takes the bus for one cycle at a time between CPU cycles.</li>
+<li><strong>Cycle-stealing rate (computed).</strong> A 5 MHz CPU, a DMA controller that moves 2 bytes per stolen cycle and uses 1% of the cycles: 5×10⁶ × 0.01 = 50,000 stolen cycles per second, which move 100,000 bytes/s = <strong>800,000 bits/s</strong>.</li>
+</ul>
+<h2>5. Control unit and ALU</h2>
+<ul>
+<li><strong>Hardwired control:</strong> logic gates generate the control signals. It is fast but hard to change.</li>
+<li><strong>Microprogrammed control:</strong> each machine instruction runs a sequence of microinstructions kept in a <strong>control store</strong>. It is flexible but slower. A store of 64 microinstructions of 40 bits needs 64 × 40 = <strong>2560</strong> bits.</li>
+<li>A <strong>ripple-carry adder</strong> adds n bits in time proportional to n (the carry ripples); a <strong>carry-lookahead</strong> adder computes carries in parallel with a delay that grows only with log n.</li>
+</ul>
+<h2>6. Traps</h2>
+<ul>
+<li>Treating PC-relative offsets as relative to the instruction's own address when the question says the PC is already incremented.</li>
+<li>Counting chips by addresses only and forgetting the data width.</li>
+<li>Using bytes where the question asks for bits per second.</li>
+<li>Confusing cycle stealing (one cycle at a time) with burst mode.</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>A processor has 32 registers and 200 instructions, all with three register operands. How many bits per instruction?</li>
+<li>How many 2K × 8 chips make a 16K × 16 memory?</li>
+<li>A microprogrammed unit has 128 microinstructions of 32 bits. What is the control-store size in bits?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Opcode ⌈log₂ 200⌉ = 8, registers 3 × 5 = 15, total <strong>23</strong> bits.</li>
+<li>(16K/2K) × (16/8) = 8 × 2 = <strong>16</strong> chips.</li>
+<li>128 × 32 = <strong>4096</strong> bits.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/coa.html">Computer Organization and Architecture</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="10-sequential-circuits.html">← Sequential circuits: flip-flops, counters and state machines</a><a rel="next" href="12-cache-memory.html">Cache memory — address split, mapping and AMAT →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

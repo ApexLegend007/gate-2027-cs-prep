@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacks, queues, linked lists, trees and heaps · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Stacks, queues, linked lists, trees and heaps">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Stacks, queues, linked lists, trees and heaps · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Stacks, queues, linked lists, trees and heaps">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-general-aptitude.html">01 General Aptitude</a><a href="../learn/02-c-pointers.html">02 C pointers</a><a href="../learn/03-data-structures.html" aria-current="page">03 Data structures</a><a href="../learn/04-probability.html">04 Probability</a><a href="../learn/05-linear-algebra.html">05 Linear algebra</a><a href="../learn/06-discrete-math.html">06 Discrete maths</a><a href="../learn/07-graph-theory.html">07 Graph theory</a><a href="../learn/08-calculus.html">08 Calculus</a><a href="../learn/09-number-representation.html">09 Numbers and K-maps</a><a href="../learn/10-sequential-circuits.html">10 Sequential circuits</a><a href="../learn/11-instructions-io.html">11 Instructions and I/O</a><a href="../learn/12-cache-memory.html">12 Cache</a><a href="../learn/13-pipelining.html">13 Pipelining</a><a href="../learn/14-algorithms.html">14 Algorithms</a><a href="../learn/15-sorting-searching.html">15 Sorting and searching</a><a href="../learn/16-hashing-dynamic-programming.html">16 Hashing and DP</a><a href="../learn/17-processes-file-systems.html">17 Processes and file systems</a><a href="../learn/18-virtual-memory.html">18 Virtual memory</a><a href="../learn/19-cpu-scheduling-deadlock.html">19 Scheduling and deadlock</a><a href="../learn/20-er-relational-algebra.html">20 ER and relational algebra</a><a href="../learn/21-sql-normal-forms.html">21 SQL and normal forms</a><a href="../learn/22-transactions-b-plus-trees.html">22 Transactions and B+ trees</a><a href="../learn/23-ipv4-cidr.html">23 IPv4 and CIDR</a><a href="../learn/24-routing-dns-http.html">24 Routing, DNS and HTTP</a><a href="../learn/25-data-link-tcp.html">25 Data link and TCP</a><a href="../learn/26-dfa-regex.html">26 DFA and regex</a><a href="../learn/27-grammars-pda.html">27 Grammars and PDAs</a><a href="../learn/28-turing-machines.html">28 Turing machines</a><a href="../learn/29-lexical-runtime.html">29 Lexical analysis and runtime</a><a href="../learn/30-parsing-first-follow.html">30 Parsing</a><a href="../learn/31-compiler-dataflow-sdt.html">31 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Stacks, queues, linked lists, trees and heaps</span></nav>
+<article class="prose">
+<!-- short: Data structures -->
+<!-- subject: Programming and Data Structures -->
+<!-- subjectslug: pds -->
+<!-- weight: trees and heaps about 3.2, stacks and queues 1.0, linked lists 0.5 marks per paper -->
+<h1>Stacks, queues, linked lists, trees and heaps</h1>
+<p><strong>Why it matters:</strong> trees, BSTs and heaps appeared in all 8 papers from 2022 to 2026, and stacks and queues in 4. The syllabus lists "arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs".</p>
+<h2>1. Stacks and queues</h2>
+<ul>
+<li><strong>Stack:</strong> last in, first out (push and pop at the top). <strong>Queue:</strong> first in, first out (enqueue at the rear, dequeue at the front).</li>
+<li><strong>Possible pop orders.</strong> Push 1, 2, 3 in this order, with pops allowed at any time. The possible output sequences are 123, 132, 213, 231 and 321: <strong>5</strong> of the 6 permutations (312 is impossible). In general the count is the Catalan number: 1, 2, 5, 14, … (I enumerated these by program).</li>
+<li><strong>Postfix evaluation:</strong> scan left to right, push numbers, and on an operator pop two operands (the first popped is the right operand). <code>5 3 + 2 *</code> gives <strong>16</strong>; <code>2 3 4 * + 5 -</code> gives <strong>9</strong>.</li>
+<li><strong>Infix to postfix:</strong> operators with higher precedence leave the stack first. a + b * c − d becomes <code>a b c * + d -</code>.</li>
+<li>A queue can be built from two stacks (amortised O(1) per operation), and a stack from two queues.</li>
+</ul>
+<h2>2. Linked lists</h2>
+<ul>
+<li>Deleting a node given only a pointer to it takes O(1) in a doubly linked list and O(n) in a singly linked list (you must find the previous node), unless you copy the next node's data.</li>
+<li>Reversing a singly linked list uses three pointers (previous, current, next) and takes O(n) time with O(1) extra space.</li>
+<li>A cycle can be detected with a slow and a fast pointer.</li>
+<li>Inserting at the head is O(1); at the tail it is O(1) only if you keep a tail pointer.</li>
+</ul>
+<h2>3. Binary trees and BSTs</h2>
+<p>Insert 50, 30, 70, 20, 40, 60, 80 into an empty BST. The traversals are (computed):</p>
+<ul>
+<li><strong>Preorder</strong> (root, left, right): 50 30 20 40 70 60 80</li>
+<li><strong>Inorder</strong> (left, root, right): 20 30 40 50 60 70 80 (always sorted for a BST)</li>
+<li><strong>Postorder</strong> (left, right, root): 20 40 30 60 80 70 50</li>
+<li><strong>Level order:</strong> 50 30 70 20 40 60 80</li>
+</ul>
+<p>Facts to remember:</p>
+<ul>
+<li>A binary tree of height h (edges) has at most 2^(h+1) − 1 nodes; for h = 3 that is <strong>15</strong>.</li>
+<li>In a <strong>full</strong> binary tree (every node has 0 or 2 children), leaves = internal nodes + 1. With 7 internal nodes there are <strong>8</strong> leaves.</li>
+<li>The number of different BSTs on n distinct keys is the Catalan number: <strong>14</strong> for n = 4.</li>
+<li>A preorder sequence alone identifies a BST uniquely (insert the keys in that order); preorder plus inorder identifies any binary tree.</li>
+<li>BST search, insert and delete take O(height): O(log n) when balanced, O(n) in the worst case.</li>
+</ul>
+<h2>4. Binary heaps</h2>
+<p>A heap is a complete binary tree stored in an array. With 1-based indexing, the parent of i is ⌊i/2⌋ and its children are 2i and 2i + 1. Insertion sifts up in O(log n); <code>extract-min</code> sifts down in O(log n); <strong>building</strong> a heap from n items takes O(n). The maximum of a min-heap is always at a leaf, so it is among the leaves (positions ⌊n/2⌋ + 1 to n).</p>
+<h2>5. Traps</h2>
+<ul>
+<li>Mixing up preorder, inorder and postorder when the tree is drawn.</li>
+<li>Counting height in nodes when the question counts edges (or the reverse).</li>
+<li>Forgetting that heap operations keep the tree <strong>complete</strong>, not sorted.</li>
+<li>Using the wrong operand order for − and / in postfix evaluation.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>How many leaves does a full binary tree with 12 internal nodes have?</li>
+<li>How many different output sequences can be produced by pushing 1, 2, 3, 4 in order through a stack?</li>
+<li>Evaluate the postfix expression <code>6 2 / 3 + 4 *</code>.</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>12 + 1 = <strong>13</strong>.</li>
+<li>The Catalan number C₄ = <strong>14</strong>.</li>
+<li>6 / 2 = 3, 3 + 3 = 6, 6 × 4 = <strong>24</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/pds.html">Programming and Data Structures</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="02-c-pointers.html">← C pointers and &quot;what is the output?&quot; questions</a><a rel="next" href="04-probability.html">Probability: conditional probability, Bayes and expectation →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -23,11 +23,12 @@ LESSONS = os.path.join(ROOT, 'site_src', 'lessons')
 results = []
 
 
-def lesson(prefix):
+def lesson(key):
+    """Find a lesson by a word in its file name (the number prefix changes when lessons are added)."""
     for f in sorted(os.listdir(LESSONS)):
-        if f.startswith(prefix):
+        if key in f[3:]:
             return open(os.path.join(LESSONS, f), encoding='utf-8').read()
-    raise SystemExit('missing lesson ' + prefix)
+    raise SystemExit('missing lesson ' + key)
 
 
 def check(ok, name, detail=''):
@@ -49,7 +50,7 @@ def run_c(src):
 
 def main():
     # 01 C pointers
-    t = lesson('01')
+    t = lesson('c-pointers')
     out = run_c('''#include <stdio.h>
 int f(int n){ if(n<=1) return 1; return n*f(n-1)+f(n-2); }
 int main(){ int a[5]={10,20,30,40,50}; int *p=a;
@@ -68,7 +69,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(sum(range(6)) == 15 and says(t, '**15**') and 1000 + 3 * 4 == 1012 and says(t, '**1012**'), '01 practice 3 and 4')
 
     # 02 probability
-    t = lesson('02')
+    t = lesson('probability')
     outs = [(a, b) for a in range(1, 7) for b in range(1, 7)]
     ev = [o for o in outs if o[0] % 2 == 0]
     check(F(len([o for o in ev if sum(o) == 8]), len(ev)) == F(1, 6) and says(t, '**1/6**'), '02 conditional probability 1/6')
@@ -79,7 +80,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(F(3, 5) * F(2, 4) == F(3, 10) and says(t, '**3/10**'), '02 two red balls 3/10')
 
     # 03 linear algebra
-    t = lesson('03')
+    t = lesson('linear-algebra')
     A = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     check(np.linalg.matrix_rank(A) == 2 and abs(np.linalg.det(A)) < 1e-9 and says(t, 'rank = **2**'), '03 rank of 1..9 matrix is 2 and det 0')
     check(sorted(np.round(np.linalg.eigvals(np.array([[2, 1], [1, 2]])).real, 6)) == [1, 3] and sorted(np.round(np.linalg.eigvals(np.linalg.matrix_power(np.array([[2, 1], [1, 2]]), 3)).real, 6)) == [1, 27] and says(t, '27 and 1'), '03 eigenvalues 3,1 and cube 27,1')
@@ -88,7 +89,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(np.linalg.matrix_rank(np.array([[1, 2, 3], [2, 4, 6], [1, 0, 1]])) == 2 and says(t, 'rank **2**'), '03 practice 3: rank 2')
 
     # 04 graph theory
-    t = lesson('04')
+    t = lesson('graph-theory')
     def matchings(n):
         edges = [(i, i + 1) for i in range(n - 1)]; c = 0
         for r in range(len(edges) + 1):
@@ -101,7 +102,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(10 > 3 * 5 - 6 and 9 > 2 * 6 - 4 and says(t, '10 > 3×5−6 = 9', '9 > 2×6−4 = 8'), '04 planarity bounds for K5 and K3,3')
 
     # 05 number representation
-    t = lesson('05')
+    t = lesson('number-representation')
     check(format((-5) & 0xFF, '08b') == '11111011' and says(t, '11111011'), '05 -5 in 8-bit two complement')
     check(((150 + 128) % 256) - 128 == -106 and says(t, '**−106**'), '05 8-bit overflow 100+50 -> -106')
     check(hex(struct.unpack('>I', struct.pack('>f', -6.5))[0]) == '0xc0d00000' and says(t, '0xC0D00000'), '05 IEEE 754 encoding of -6.5')
@@ -112,7 +113,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(2 ** 6 - 1 < 100 <= 2 ** 7 - 1 and says(t, '**8 bits**'), '05 practice: 8 bits needed for -100..100')
 
     # 06 cache
-    t = lesson('07')
+    t = lesson('cache')
     def cache(addr, size, block, ways):
         lines = size // block; sets = lines // ways
         return lines, sets, int(math.log2(block)), int(math.log2(sets)), addr - int(math.log2(block)) - int(math.log2(sets))
@@ -131,14 +132,14 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(sum(1 for i, b in enumerate([0, 8, 0, 16, 8]) if b % 8 == 0 and i >= 0) == 5 and says(t, '**0 hits**'), '06 practice 2: all blocks map to line 0')
 
     # 07 pipelining
-    t = lesson('08')
+    t = lesson('pipelining')
     check(5 + 100 - 1 == 104 and round(500 / 104, 2) == 4.81 and says(t, '104', '**4.81**'), '07 pipeline speedup 4.81')
     check(max(200, 300, 250, 150) + 20 == 320 and round(900 / 320, 2) == 2.81 and says(t, '**320 ps**', '**2.81**'), '07 clock 320 ps, speedup 2.81')
     check(abs(1 + 0.2 * 2 - 1.4) < 1e-9 and abs(0.5 + 0.6 + 0.8 - 1.9) < 1e-9 and round(2000 / 1.9) == 1053 and says(t, '**1.4**', '**1.9**', '1053'), '07 CPI examples')
     check(4 + 50 - 1 == 53 and round(200 / 53, 2) == 3.77 and abs(1.4 * 0.5 - 0.7) < 1e-9 and says(t, '**53**', '**3.77**', '**0.7 ns**'), '07 practice answers')
 
     # 08 algorithms
-    t = lesson('09')
+    t = lesson('algorithms')
     seq = []
     v = 0
     for _ in range(6):
@@ -164,7 +165,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(says(t, '**Θ(n³)**') and 3 > 2 and says(t, '**11** (n − 1)'), '08 practice answers (master theorem case 1 and n-1 edges)')
 
     # 09 virtual memory
-    t = lesson('11')
+    t = lesson('virtual-memory')
     def fifo(ref, fr):
         mem, f = [], 0
         for x in ref:
@@ -201,7 +202,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(0.9 * 110 + 0.1 * 210 == 120 and 2 ** 20 * 4 == 4 * 2 ** 20 and says(t, '**120 ns**', '**4 MB**') and 2 ** 19 == 524288 and says(t, '524,288'), '09 EAT 120 ns, page table 4 MB, 2^19 entries')
 
     # 10 SQL and normal forms
-    t = lesson('13')
+    t = lesson('sql')
     def closure(attrs, fds):
         c = set(attrs); ch = True
         while ch:
@@ -220,7 +221,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(cu.execute('select name from Student s where not exists (select * from Enroll e where e.sid=s.sid)').fetchall() == [('Dia',)] and says(t, '→ Dia'), '10 SQL not exists result')
 
     # 11 IPv4
-    t = lesson('15')
+    t = lesson('ipv4')
     n = ipaddress.ip_network('192.168.10.77/26', strict=False)
     check((str(n.network_address), str(n.broadcast_address), n.num_addresses - 2) == ('192.168.10.64', '192.168.10.127', 62) and says(t, '192.168.10.64', '192.168.10.127', 'which is 62'), '11 /26 example')
     check(ipaddress.ip_network('0.0.0.0/20').num_addresses == 4096 and says(t, '4094'), '11 mask 255.255.240.0 is /20 with 4094 hosts')
@@ -236,7 +237,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check((str(n2.network_address), str(n2.broadcast_address), n2.num_addresses - 2) == ('172.16.32.0', '172.16.39.255', 2046) and says(t, '172.16.32.0', '172.16.39.255', '**2046**') and 2 ** (26 - 22) == 16, '11 practice 1 and 2')
 
     # 12 DFA
-    t = lesson('17')
+    t = lesson('dfa')
     def div3(s):
         r_ = 0
         for ch in s: r_ = (2 * r_ + int(ch)) % 3
@@ -250,7 +251,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(all(abb(''.join(w)) == ''.join(w).endswith('abb') for k in range(10) for w in itertools.product('ab', repeat=k)) and says(t, 'up to length 9'), '12 4-state DFA accepts exactly strings ending in abb (length <= 9)')
 
     # 13 parsing
-    t = lesson('19')
+    t = lesson('parsing')
     G = {'E': [['T', "E'"]], "E'": [['+', 'T', "E'"], []], 'T': [['F', "T'"]], "T'": [['*', 'F', "T'"], []], 'F': [['(', 'E', ')'], ['id']]}
     NT = set(G); first = {x: set() for x in NT}
     def fs(seq):
@@ -284,7 +285,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
 
 
     # ---------------- second batch of lessons (06, 10, 12, 14, 16, 18, 20)
-    t = lesson('06')
+    t = lesson('sequential')
     state = (0, 0, 0, 0); seen = []
     while state not in seen:
         seen.append(state); state = (1 - state[-1],) + state[:-1]
@@ -292,7 +293,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(sum(1 for i in range(8) if '1101011101'[i:i + 3] == '101') == 3 and says(t, '**3** times'), '06 overlapping 101 detections = 3')
     check(1000 / 16 == 62.5 and 800 / 8 == 100 and math.ceil(math.log2(6)) == 3 and says(t, '62.5 kHz', '**100 Hz**', '**3** flip-flops'), '06 counter frequency and flip-flop numbers')
 
-    t = lesson('10')
+    t = lesson('hashing')
     def probe(keys, m, kind):
         tab = [None] * m; seq = []
         for k in keys:
@@ -340,7 +341,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
           and says(t, 'length **4**', 'is **9**', '**4500**', 'is **3**', '**224**'), '10 LCS 4, knapsack 9, matrix chain 4500, edit distance 3, Huffman 224')
     check(lcs('ABCBDAB', 'BDCABA') == 4 and 1 / (1 - 0.75) == 4 and says(t, '**4** (for example BCBA)', '= **4**'), '10 practice answers')
 
-    t = lesson('12')
+    t = lesson('cpu-scheduling')
     procs = [('P1', 0, 8), ('P2', 1, 4), ('P3', 2, 9), ('P4', 3, 5)]
     def avg(w): return sum(w.values()) / len(w)
     def fcfs(ps):
@@ -399,7 +400,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(4 * 2 + 1 == 9 and 5 * 1 + 1 == 6 and says(t, '**9**', '**6**'), '12 deadlock-free resource counts 9 and 6')
     check(((0 + 6 + 14) / 3, (0 + 3 + 9) / 3) == (20 / 3, 4.0) and says(t, '**6.67**', '**4**'), '12 practice scheduling answers')
 
-    t = lesson('14')
+    t = lesson('transactions')
     def conflict_serializable(sched):
         edges = set()
         for i, (t1, o1, x1) in enumerate(sched):
@@ -416,7 +417,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(kk == 204 and (kk + 1) ** 2 == 42025 and leaves == 100000 and (l1, l2) == (488, 3) and says(t, '**k = 204**', '**42,025**', '488', '**4 levels**'), '14 B+ tree capacity 204 keys, 42,025 leaves, 4 levels')
     check(max(k for k in range(1, 300) if 4 * (k + 1) + 8 * k <= 1024) == 85 and says(t, '**85** keys'), '14 practice 2: 85 keys')
 
-    t = lesson('16')
+    t = lesson('data-link')
     check((1 / 41, 7 / 41) == (1 / 41, 7 / 41) and round(100 / 41, 2) == 2.44 and round(100 * 7 / 41, 1) == 17.1 and 2 ** 3 - 1 == 7 and 2 ** 2 == 4 and says(t, '2.44%', '17.1%', '**7**', '**4**'), '16 stop-and-wait and window numbers')
     check(round(65536 * 8 / 0.1 / 1e6, 2) == 5.24 and 10e6 * 51.2e-6 / 8 == 64 and (5 - 1, (5 - 1) // 2) == (4, 2) and says(t, '**5.24 Mbps**', '**64 bytes**', 'detects **4**, corrects **2**'), '16 throughput 5.24 Mbps, CSMA/CD 64 bytes, Hamming 4 and 2')
     def crc_rem(data, gen):
@@ -434,7 +435,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(seq == [1, 2, 4, 8, 16, 17, 18, 19] and seq2 == [1, 2, 4, 8, 9, 10, 11] and 18 // 2 == 9 and says(t, '1, 2, 4, 8, 16, 17, 18, 19', '1, 2, 4, 8, 9, 10, 11'), '16 TCP slow start and timeout sequences')
     check(1 + 2 * 15 == 31 and 10 ** 8 * 5.12e-6 / 8 == 64 and 8 * 2 * 2 == 32 and says(t, '**31** frames', '**64 bytes**', '**32** MSS'), '16 practice answers')
 
-    t = lesson('18')
+    t = lesson('grammars')
     def parse_trees(n):   # number of parse trees of id (+ id)^(n-1) under E -> E + E | id  (Catalan)
         return 1 if n == 1 else sum(parse_trees(k) * parse_trees(n - k) for k in range(1, n))
     def balanced(n):
@@ -449,7 +450,7 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     check(parse_trees(3) == 2 and len(balanced(6)) == 5 and len(balanced(8)) == 14 and len(balanced(4)) == 2 and 3 + 4 == 2 * 4 - 1 and 2 * 10 - 1 == 19
           and says(t, 'has **2** parse trees', '**5** strings of length 6', '**14** of length 8', '**7** steps', '**19**', '**2**.'), '18 parse trees, Catalan counts, CNF derivation steps')
 
-    t = lesson('20')
+    t = lesson('compiler-dataflow')
     code = [('i = 0', None), ('s = 0', None), ('if i >= 10', 8), ('t = i * 4', None), ('s = s + t', None), ('i = i + 1', None), ('goto', 3), ('print s', None)]
     leaders = {1}
     for idx, (_, tgt) in enumerate(code, 1):
@@ -470,6 +471,145 @@ int main(){ int a[5]={10,20,30,40,50}; int *p=a;
     ld = {1}
     for jmp, tgt in ((4, 9), (10, 2)): ld |= {tgt, jmp + 1}
     check(3 + 4 * 2 == 11 and sorted(ld) == [1, 2, 5, 9, 11] and says(t, '= **11**', '**5** leaders {1, 2, 5, 9, 11}'), '20 SDT value 11 and practice leaders')
+
+
+    # ---------------- third batch of lessons (aptitude, data structures, discrete maths, calculus, instructions/I-O, sorting,
+    #                  processes/file systems, ER/relational algebra, routing/DNS/HTTP, Turing machines, lexical/runtime)
+    t = lesson('general-aptitude')
+    check(abs(1.2 * 0.8 - 0.96) < 1e-9 and F(1) / (F(1, 12) + F(1, 18)) == F(36, 5) and 2 * 40 * 60 / (40 + 60) == 48 and len(set(itertools.permutations('LEVEL'))) == 30 and 26 + 11 == 37 == 6 ** 2 + 1
+          and says(t, '**0.96**', '**7.2 days**', '**48 km/h**', '**30**', '**37**'), 'aptitude percent, work, speed, arrangements, series')
+    cubes = lambda n, k: sum(1 for x in range(n) for y in range(n) for z in range(n) if sum(c in (0, n - 1) for c in (x, y, z)) == k)
+    check(cubes(4, 1) == 24 and (cubes(3, 1), cubes(3, 2), cubes(3, 3), cubes(3, 0)) == (6, 12, 8, 1) and says(t, '**24**', '6 with one face painted, 12 with two, 8 with three and 1 with none'), 'aptitude painted-cube counts')
+    check(0.9 * 0.9 == 0.81 and F(1, 6) - F(1, 12) == F(1, 12) and len(set(itertools.permutations('BANANA'))) == 60 and says(t, '**19%**', '**12 hours**', '**60**'), 'aptitude practice answers')
+
+    t = lesson('data-structures')
+    def bst(keys):
+        root = None
+        def ins(n_, k):
+            if n_ is None: return [k, None, None]
+            if k < n_[0]: n_[1] = ins(n_[1], k)
+            else: n_[2] = ins(n_[2], k)
+            return n_
+        for k in keys: root = ins(root, k)
+        return root
+    rt = bst([50, 30, 70, 20, 40, 60, 80])
+    pre = lambda n_: [] if not n_ else [n_[0]] + pre(n_[1]) + pre(n_[2])
+    ino = lambda n_: [] if not n_ else ino(n_[1]) + [n_[0]] + ino(n_[2])
+    post = lambda n_: [] if not n_ else post(n_[1]) + post(n_[2]) + [n_[0]]
+    def levelo(n_):
+        q_ = [n_]; o_ = []
+        while q_:
+            x_ = q_.pop(0); o_.append(x_[0]); q_ += [c_ for c_ in x_[1:3] if c_]
+        return o_
+    check(pre(rt) == [50, 30, 20, 40, 70, 60, 80] and ino(rt) == [20, 30, 40, 50, 60, 70, 80] and post(rt) == [20, 40, 30, 60, 80, 70, 50] and levelo(rt) == [50, 30, 70, 20, 40, 60, 80]
+          and says(t, 'Preorder** (root, left, right): 50 30 20 40 70 60 80', 'Postorder** (left, right, root): 20 40 30 60 80 70 50', 'Level order:** 50 30 70 20 40 60 80'), 'data structures BST traversals')
+    def stack_outputs(n_):
+        res = set()
+        def go(i, stack, out):
+            if len(out) == n_: res.add(tuple(out)); return
+            if i <= n_: go(i + 1, stack + [i], out)
+            if stack: go(i, stack[:-1], out + [stack[-1]])
+        go(1, [], []); return res
+    def catalan(n_):
+        c_ = [1, 1]
+        for i in range(2, n_ + 1): c_.append(sum(c_[j] * c_[i - 1 - j] for j in range(i)))
+        return c_[n_]
+    def postfix(e):
+        st = []
+        for tk in e.split():
+            if tk in '+-*/': b_ = st.pop(); a_ = st.pop(); st.append({'+': a_ + b_, '-': a_ - b_, '*': a_ * b_, '/': a_ / b_}[tk])
+            else: st.append(float(tk))
+        return st[0]
+    check(len(stack_outputs(3)) == 5 and (1, 2, 3) in stack_outputs(3) and (3, 1, 2) not in stack_outputs(3) and len(stack_outputs(4)) == 14 == catalan(4) and catalan(4) == 14
+          and postfix('5 3 + 2 *') == 16 and postfix('2 3 4 * + 5 -') == 9 and postfix('6 2 / 3 + 4 *') == 24 and 2 ** 4 - 1 == 15 and 7 + 1 == 8 and 12 + 1 == 13
+          and says(t, '**5** of the 6 permutations', '**16**', '**9**', '**15**', '**8**', '**14**', '**13**', '**24**'), 'data structures stack outputs, postfix, tree counts')
+
+    t = lesson('discrete-math')
+    def equiv_count(n_):
+        cnt = 0
+        for rel in itertools.product([0, 1], repeat=n_ * n_):
+            R = [[rel[i * n_ + j] for j in range(n_)] for i in range(n_)]
+            if all(R[i][i] for i in range(n_)) and all(R[i][j] == R[j][i] for i in range(n_) for j in range(n_)) and all(not (R[i][j] and R[j][k]) or R[i][k] for i in range(n_) for j in range(n_) for k in range(n_)): cnt += 1
+        return cnt
+    onto = lambda a_, b_: sum(1 for f_ in itertools.product(range(b_), repeat=a_) if len(set(f_)) == b_)
+    check(equiv_count(3) == 5 and 2 ** 9 == 512 and 2 ** 6 == 64 and 2 ** (3 * 4 // 2) == 64 and 2 ** (2 ** 3) == 256 and math.perm(4, 3) == 24 and onto(4, 3) == 36 and 3 ** 4 == 81
+          and sum(1 for k in range(1, 13) if math.gcd(k, 12) == 1) == 4 and [d for d in range(1, 13) if 12 % d == 0] == [1, 2, 3, 4, 6, 12]
+          and says(t, '**512**', '**64**', '**5** for n = 3', '**256**', '**24**', '**36**', '**4**'), 'discrete maths counting results')
+    check(2 ** (16 - 4) == 4096 and onto(3, 2) == 6 and sum(1 for k in range(1, 11) if math.gcd(k, 10) == 1) == 4 and says(t, '**4096**', '**6**', '**4** (1, 3, 7, 9)'), 'discrete maths practice answers')
+
+    t = lesson('calculus')
+    simpson = lambda g, a_, b_, n_=1000: (b_ - a_) / n_ / 3 * (g(a_) + g(b_) + sum((4 if i % 2 else 2) * g(a_ + i * (b_ - a_) / n_) for i in range(1, n_)))
+    g1 = lambda x: (x ** 3 - 8) / (x ** 2 - 4)
+    check(abs(g1(2.001) - 3.00075) < 1e-4 and abs(g1(1.999) - 2.99925) < 1e-4 and abs(simpson(lambda x: x * math.exp(x), 0, 1) - 1) < 1e-8 and abs(simpson(math.sin, 0, math.pi) - 2) < 1e-8
+          and (9 - 1) / 2 == 4 and 2 * 2 == 4 and (-1) ** 3 - 3 * (-1) == 2 and 1 - 3 == -2 and says(t, '**3**', '3.00075', '2.99925', '**1**', '**2**', '**c = 2**', '**2**)'), 'calculus limit, integrals, MVT, extrema')
+    check(abs(math.sin(3e-6) / 1e-6 - 3) < 1e-6 and 2 ** 2 - 4 * 2 + 7 == 3 and abs(simpson(lambda x: x, 0, 2) - 2) < 1e-9 and says(t, '**3**', '**3**.', '**2**'), 'calculus practice answers')
+
+    t = lesson('instructions-io')
+    check(math.ceil(math.log2(100)) == 7 and 7 + 3 * 4 == 19 and 32 - 7 - 4 - 4 == 17 and 1000 + 24 == 1024 and 2000 - 16 == 1984 and 5e6 * 0.01 * 2 * 8 == 800000
+          and 64 * 40 == 2560 and (64 * 1024) // (16 * 1024) == 4 and (4096 // 1024) * (8 // 4) == 8 and says(t, '**7** opcode bits', '**19** bits', '**17** bits', '**1024**', '**1984**', '**800,000 bits/s**', '**2560**', '**4** chips', '**8** chips'), 'instructions/I-O sizes and rates')
+    check(math.ceil(math.log2(200)) + 3 * math.ceil(math.log2(32)) == 23 and (16 // 2) * (16 // 8) == 16 and 128 * 32 == 4096 and says(t, '**23** bits', '**16** chips', '**4096** bits'), 'instructions/I-O practice answers')
+
+    t = lesson('sorting-searching')
+    def lomuto(a_):
+        a_ = list(a_); p_ = a_[-1]; i_ = -1; sw = 0
+        for j in range(len(a_) - 1):
+            if a_[j] <= p_: i_ += 1; a_[i_], a_[j] = a_[j], a_[i_]; sw += 1
+        a_[i_ + 1], a_[-1] = a_[-1], a_[i_ + 1]; sw += 1
+        return a_, i_ + 1, sw
+    check(math.floor(math.log2(1000)) + 1 == 10 and lomuto([4, 2, 7, 1, 9, 3]) == ([2, 1, 3, 4, 9, 7], 2, 3) and math.ceil(math.log2(math.factorial(5))) == 7 and 3 * 8 // 2 - 2 == 10 and 8 + 3 - 2 == 9 and 8 * 3 - 8 + 1 == 17
+          and says(t, '**10**', '**[2, 1, 3, 4, 9, 7]**', '3 swaps', '**7**', '**17**'), 'sorting/searching counts')
+    check(math.floor(math.log2(10 ** 6)) + 1 == 20 and math.ceil(math.log2(24)) == 5 and says(t, '**20**', '**5**', '**49**'), 'sorting/searching practice answers')
+
+    t = lesson('processes-file-systems')
+    def fit(holes, procs, mode):
+        holes = list(holes); res = []
+        for p_ in procs:
+            cand = [(h_, i) for i, h_ in enumerate(holes) if h_ >= p_]
+            if not cand: res.append(None); continue
+            h_, i = cand[0] if mode == 'first' else min(cand) if mode == 'best' else max(cand); holes[i] -= p_; res.append(h_)
+        return res
+    check(fit([100, 500, 200, 300, 600], [212, 417, 112, 426], 'first') == [500, 600, 288, None] and fit([100, 500, 200, 300, 600], [212, 417, 112, 426], 'best') == [300, 500, 200, 600]
+          and fit([100, 500, 200, 300, 600], [212, 417, 112, 426], 'worst') == [600, 500, 388, None] and says(t, '212 goes into 500 (288 left)', '**All four fit.**', '112 into 388'), 'processes: first, best and worst fit')
+    check(math.ceil(10000 / 1020) == 10 and 1024 // 4 == 256 and (10 + 1024 + 1024 ** 2) * 4096 == 4299202560 and 2 ** 2 == 4 and 2048 // 4 == 512 and min(h_ for h_ in (90, 70) if h_ >= 60) == 70
+          and says(t, '**10** blocks', '256 KB', '**4,299,202,560**', '**4** processes', '**512**', '**70 KB**'), 'file systems numbers and practice answers')
+
+    t = lesson('er-relational')
+    con = sqlite3.connect(':memory:'); cu = con.cursor()
+    cu.executescript("""create table R(a int,b int);create table S(b int,c int);insert into R values (1,1),(2,1),(3,2),(4,3);insert into S values (1,10),(2,20),(2,30),(5,50);
+    create table T(s int,c text);insert into T values (1,'a'),(1,'b'),(2,'a'),(3,'a'),(3,'b'),(3,'c');create table C(c text);insert into C values ('a'),('b');""")
+    q_ = lambda sql: cu.execute(sql).fetchall()
+    check(q_('select count(*) from R,S')[0][0] == 16 and q_('select count(*) from R join S on R.b=S.b')[0][0] == 4 and q_('select count(*) from R left join S on R.b=S.b')[0][0] == 5
+          and q_('select s from T where c in (select c from C) group by s having count(distinct c)=(select count(*) from C)') == [(1,), (3,)] and 50 * 20 == 1000
+          and says(t, '**16** rows', '**4** rows', '**5** rows', 'students **1 and 3**', '**1000** rows', '**3** tables'), 'ER/relational algebra counts, division, practice')
+
+    t = lesson('routing-dns-http')
+    INF = 10 ** 9; nodes = 'ABCD'; dist = {n_: {m_: (0 if n_ == m_ else INF) for m_ in nodes} for n_ in nodes}
+    for (u_, v_), w_ in {('A', 'B'): 1, ('B', 'C'): 2, ('A', 'D'): 7, ('C', 'D'): 1}.items(): dist[u_][v_] = w_; dist[v_][u_] = w_
+    for k_ in nodes:
+        for u_ in nodes:
+            for v_ in nodes: dist[u_][v_] = min(dist[u_][v_], dist[u_][k_] + dist[k_][v_])
+    check(dist['A']['D'] == 4 and dist['A']['C'] == 3 and 6 * 2 == 12 and 1 + 6 == 7 and 1 + 1 + 1 == 3 and 5 + 30 + 20 + 10 == 65 and 10 * 2 == 20 and 8 - 1 == 7
+          and says(t, 'cost 1 + 2 + 1 = **4**', 'cost to C is **3**', '**12 RTT**', '**7 RTT**', '**3 RTT**', '**65 ms**', '**20 RTT**', '**7** rounds', "**Dijkstra's**"), 'routing, DNS and HTTP numbers')
+
+    t = lesson('turing-machines')
+    def tm(s_):
+        tape = list(s_) + ['_']; st = 'q0'; pos = 0; steps = 0
+        R_ = {('q0', '0'): ('X', 'R', 'q1'), ('q0', 'Y'): ('Y', 'R', 'q3'), ('q1', '0'): ('0', 'R', 'q1'), ('q1', 'Y'): ('Y', 'R', 'q1'), ('q1', '1'): ('Y', 'L', 'q2'),
+              ('q2', '0'): ('0', 'L', 'q2'), ('q2', 'Y'): ('Y', 'L', 'q2'), ('q2', 'X'): ('X', 'R', 'q0'), ('q3', 'Y'): ('Y', 'R', 'q3'), ('q3', '_'): ('_', 'R', 'acc')}
+        while st != 'acc':
+            k = (st, tape[pos])
+            if k not in R_: return 'reject', steps
+            w_, d_, st = R_[k]; tape[pos] = w_; pos += 1 if d_ == 'R' else -1; steps += 1
+            if pos >= len(tape): tape.append('_')
+        return 'accept', steps
+    check([tm('01'), tm('0011'), tm('000111'), tm('001')] == [('accept', 5), ('accept', 13), ('accept', 25), ('reject', 7)] and says(t, '**01** is accepted in **5** steps', '**0011** in **13** steps', '**000111** in **25** steps', 'rejected after **7** steps', '**7** steps (the simulation above)'), 'Turing machine simulation step counts')
+
+    t = lesson('lexical-runtime')
+    toks_ = re.findall(r'>=|>>=|[A-Za-z_]\w*|\d+|[=+;()]', 'if (x >= 10) y = y + 1;')
+    def depth(n_): return 1 if n_ <= 1 else 1 + depth(n_ - 1)
+    def fibdepth(n_): return 1 if n_ <= 1 else 1 + max(fibdepth(n_ - 1), fibdepth(n_ - 2))
+    check(len(toks_) == 12 and toks_[3] == '>=' and depth(5) == 5 and fibdepth(4) == 4 and len(re.findall(r'>>=|[A-Za-z_]\w*|[=;]', 'a = b >>= c ;')) == 6
+          and says(t, 'has **12** tokens', '**5** frames', '**6** tokens', '**4** frames', 'prints **10** under static scoping and **20** under dynamic'), 'lexical analysis token counts and runtime depths')
 
     print(f'\n{sum(results)} passed, {len(results) - sum(results)} failed, {len(results)} checks')
     sys.exit(0 if all(results) else 1)
