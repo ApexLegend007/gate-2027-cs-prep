@@ -597,6 +597,11 @@ def main():
         pv = f'<a rel="prev" href="{SUBJECTS[i-1][0]}.html">← {SUBJECTS[i-1][2]}</a>' if i > 0 else '<span></span>'
         nx = f'<a rel="next" href="{SUBJECTS[i+1][0]}.html">{SUBJECTS[i+1][2]} →</a>' if i + 1 < len(SUBJECTS) else '<span></span>'
         write_page(f'notes/{slug}.html', title_of(txt), txt, extra, pager=f'<nav class="pager" aria-label="Subjects">{pv}{nx}</nav>')
+        # one search entry per chapter, so searching finds a sub-topic and jumps straight to it
+        _html = render(txt)
+        for _m in re.finditer(r'(?s)<details class="chap" id="([^"]+)"[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>', _html):
+            _body = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', _m.group(3)))).strip()
+            SEARCH.append({'t': html.unescape(re.sub(r'<[^>]+>', '', _m.group(2))), 'u': f'notes/{slug}.html#{_m.group(1)}', 's': 'Notes · ' + label, 'x': _body[:1800]})
 
     # sub-topic anchors + topics.json for the header menu
     tree = []

@@ -87,6 +87,7 @@
     var names = { Aptitude: 'General Aptitude', Maths: 'Engineering Maths', 'Digital Logic': 'Digital Logic', COA: 'Computer Organization', PDS: 'Programming & Data Structures', Algorithms: 'Algorithms', TOC: 'Theory of Computation', Compiler: 'Compiler Design', OS: 'Operating System', DBMS: 'Databases', CN: 'Computer Networks' };
     var order = Object.keys(names).filter(function (s) { return subs[s]; });
     root.innerHTML = '<div class="qfilters"><label>Subject <select id="f-s"><option value="">All subjects</option>' + order.map(function (s) { return '<option value="' + s + '">' + names[s] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Search <input type="search" id="f-q" placeholder="e.g. cache, B+ tree, Dijkstra" autocomplete="off"></label>' +
       '<label>Topic <select id="f-t"><option value="">All topics</option></select></label>' +
       '<label>Question type <select id="f-p"><option value="">Any type</option></select></label>' +
       '<label>Type <select id="f-k"><option value="">MCQ, MSQ and NAT</option><option>MCQ</option><option>MSQ</option><option>NAT</option></select></label>' +
@@ -96,8 +97,9 @@
       '<p id="qcount" class="muted"></p><div id="qarea"></div><div class="btn-row"><button type="button" id="q-new">New question</button></div>' +
       '<details class="card"><summary>My progress in this browser</summary><div id="qstats"></div></details>';
     root.querySelector('.qfilters').appendChild(calcButton());
-    var fp = root.querySelector('#f-p'), ladder = root.querySelector('#f-lad'), tier = 1, fs = root.querySelector('#f-s'), ft = root.querySelector('#f-t'), fk = root.querySelector('#f-k'), fl = root.querySelector('#f-l'), ff = root.querySelector('#f-f'), area = root.querySelector('#qarea'), cur = null, answered = false;
-    function pool() { return bank.filter(function (q) { return (!fs.value || q.subj === fs.value) && (!ft.value || q.topic === ft.value) && (!fp.value || q.tpl === fp.value) && (!fk.value || q.kind === fk.value) && (ladder.checked ? q.tier === tier : (!fl.value || String(q.tier) === fl.value)) && (!ff.checked || q.svg); }); }
+    var fp = root.querySelector('#f-p'), ladder = root.querySelector('#f-lad'), tier = 1, fs = root.querySelector('#f-s'), ft = root.querySelector('#f-t'), fk = root.querySelector('#f-k'), fl = root.querySelector('#f-l'), fq = root.querySelector('#f-q'), ff = root.querySelector('#f-f'), area = root.querySelector('#qarea'), cur = null, answered = false;
+    function pool() { return bank.filter(function (q) { return (!fs.value || q.subj === fs.value) && (!ft.value || q.topic === ft.value) && (!fp.value || q.tpl === fp.value) && (!fk.value || q.kind === fk.value) && (ladder.checked ? q.tier === tier : (!fl.value || String(q.tier) === fl.value)) && (!ff.checked || q.svg) && matchQ(q); }); }
+    function matchQ(q) { var w = fq.value.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) return true; var hay = (q.text + ' ' + q.topic + ' ' + q.subj + ' ' + ((TYPES[q.tpl] || {}).label || '')).toLowerCase(); return w.every(function (x) { return hay.indexOf(x) >= 0; }); }
     function topics() { var t = {}; bank.forEach(function (q) { if (!fs.value || q.subj === fs.value) t[q.topic] = 1; }); ft.innerHTML = '<option value="">All topics</option>' + Object.keys(t).sort().map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(''); }
     function types() {
       var o = Object.keys(TYPES).filter(function (k) { var t = TYPES[k]; return (!fs.value || t.subj === fs.value) && (!ft.value || t.topic === ft.value); }).sort(function (a, c) { return TYPES[a].label < TYPES[c].label ? -1 : 1; });
@@ -124,7 +126,7 @@
       area.querySelector('#q-reveal').onclick = function () { area.querySelector('#qres').innerHTML = solutionHTML(q); };
     }
     function pick() { var p = pool(); root.querySelector('#qcount').textContent = ladder.checked ? 'Practice ladder: now at the ' + TIERN[tier] + ' level. Answer right to move up, wrong to step back down. (' + p.length + ' questions at this level.)' : p.length + ' questions match these filters (new variants are drawn at random).'; if (!p.length) { area.innerHTML = '<p>No question matches these filters.</p>'; return; } show(p[Math.floor(Math.random() * p.length)]); }
-    fs.onchange = function () { topics(); types(); pick(); }; [fk, fl, ff, ladder].forEach(function (c) { c.onchange = function () { if (c === ladder) tier = 1; pick(); }; }); ft.onchange = function () { types(); pick(); }; fp.onchange = pick; root.querySelector('#q-new').onclick = pick;
+    fs.onchange = function () { topics(); types(); pick(); }; [fk, fl, ff, ladder].forEach(function (c) { c.onchange = function () { if (c === ladder) tier = 1; pick(); }; }); ft.onchange = function () { types(); pick(); }; fp.onchange = pick; root.querySelector('#q-new').onclick = pick; var qt; fq.oninput = function () { clearTimeout(qt); qt = setTimeout(pick, 250); };
     topics(); types(); stats();
     var qs = new URLSearchParams(location.search), ps = qs.get('subj'), pt = qs.get('topic'), pp = qs.get('tpl');
     if (ps && order.indexOf(ps) > -1) { fs.value = ps; topics(); types(); if (pt && [].some.call(ft.options, function (o) { return o.value === pt; })) { ft.value = pt; types(); } if (pp && TYPES[pp]) fp.value = pp; }

@@ -196,6 +196,20 @@ def test_interactions(b, base):
     nw = pg.locator('details.worked').count(); check(nw >= 8, f'OS notes show worked examples ({nw})')
     d0 = pg.locator('details.worked').first; d0.locator('summary').click()
     check(d0.evaluate('d=>d.open') and 'worked solution' in d0.inner_text().lower() and d0.locator('ol.steps li').count() >= 2, 'a worked example opens and shows numbered steps')
+    # chapter notes, keyword search in the bank, chapter search and deep links, offline worker
+    nc = pg.locator('details.chap').count(); check(nc >= 15, f'OS notes carry chapter sections ({nc})')
+    pg.goto(base + 'notes/os.html#deadlock--ch3', wait_until='networkidle')
+    check(pg.evaluate("document.getElementById('deadlock--ch3').open") and 'banker' in pg.inner_text('#deadlock--ch3').lower(), 'a link to a chapter opens it')
+    pg.goto(base + 'practice/question-bank.html', wait_until='networkidle')
+    pg.fill('#f-q', 'cache'); pg.wait_for_timeout(500)
+    n1 = int(pg.inner_text('#qcount').split()[0]); check(0 < n1 < 2749, f'bank keyword search narrows the questions ({n1})')
+    pg.fill('#f-q', 'zzzzqq'); pg.wait_for_timeout(500)
+    check(pg.inner_text('#qcount').startswith('0 questions') and 'No question' in pg.inner_text('#qarea'), 'bank search with no match says so')
+    pg.goto(base, wait_until='networkidle'); pg.fill('#q', "Banker's algorithm"); pg.wait_for_timeout(700)
+    hrefs = [a.get_attribute('href') for a in pg.query_selector_all('#results a')]
+    check(any('#deadlock--ch' in (h or '') for h in hrefs), 'site search finds a chapter and links straight to it', str(hrefs))
+    pg.wait_for_timeout(1500)
+    check(pg.evaluate("'serviceWorker' in navigator && navigator.serviceWorker.getRegistration().then(r => !!r)"), 'the offline service worker registers')
     # review loop: a wrong answer is saved, the type becomes due, and a right answer pushes it out
     pg.goto(base + 'practice/review.html', wait_until='networkidle')
     check('Nothing to review yet' in pg.inner_text('#review'), 'review page starts empty')

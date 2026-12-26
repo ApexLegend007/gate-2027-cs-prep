@@ -106,6 +106,25 @@
   }
   markScrollable(); window.addEventListener('resize', markScrollable);
 
+  /* ---------- open a chapter when a link points at it (or inside it) ---------- */
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var el = doc.getElementById(id); if (!el) return;
+    for (var n = el; n && n !== doc.body; n = n.parentElement) { if (n.tagName === 'DETAILS' && !n.open) n.open = true; }
+    if (el.tagName === 'DETAILS') setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 0);
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+
+  /* ---------- printing: open every chapter so the printout has the full text ---------- */
+  var wasClosed = [];
+  window.addEventListener('beforeprint', function () { wasClosed = [].slice.call(doc.querySelectorAll('details:not([open])')); wasClosed.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { wasClosed.forEach(function (d) { d.open = false; }); wasClosed = []; });
+
+  /* ---------- offline: a small service worker keeps visited pages and the question bank ---------- */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register(base + 'sw.js').catch(function () { }); });
+  }
+
   /* ---------- search ---------- */
   var q = doc.getElementById('q'), box = doc.getElementById('results'), index = null, ready = null, sel = -1;
   function load() {
