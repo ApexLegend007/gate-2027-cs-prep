@@ -24,6 +24,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 
 ## My own analysis (not official)
 - Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions). Keyword rules plus about 150 manual corrections. On a random sample of 40 questions, 40 had the right subject tag and 38 the right topic tag (judged from text only). Between 7 and 19 questions per paper depend on figures that text extraction cannot see, so those were tagged from words only. One question (2023 Q65, 2 marks) could not be read.
+- Repeated-question study: text similarity over about 1,240 questions from 20 papers (2007–2014, 2016, 2018, 2019, 2021, 2022–2026), then I read both questions of every pair I describe. Papers from 2015, 2017 and 2020 could not be split into questions (poor scans), so they are not covered. OCR errors make the counts lower bounds. Method: `pipeline/find_repeats.py`; pair list: `analysis/similar_question_pairs.csv`.
 - Study checklists on subject pages are my expansion of the official wording.
 - Lesson examples: arithmetic checked with scripts, C code compiled and run.
 
@@ -34,7 +35,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 - Which of CS1, CS2 and CS3 you will get, and how many CS sessions there will be: not stated in the brochure.
 
 ## Not yet done
-- Papers before 2022 are not analysed yet (text extraction is done for many, but tagging and answer-key checking are not).
+- Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done. 2015, 2017 and 2020 are not covered at all.
 - 13 lessons are written; many syllabus topics (for example OS scheduling and synchronization, TCP, transactions, compiler optimisation, syntax-directed translation) still have none.
 - Figure-based questions have not been reviewed one by one.
 
