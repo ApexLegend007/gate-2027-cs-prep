@@ -69,6 +69,87 @@
 <li id="programming-in-c--scope-and-shadowing"><strong>Scope and shadowing:</strong> an inner declaration hides an outer one; a block-local <code>int i</code> does not change the outer <code>i</code>.</li>
 <li id="programming-in-c--common-pitfalls"><strong>Common pitfalls:</strong> pointer to a local variable returned from a function (dangling), integer overflow, uninitialised variables, off-by-one in loops, <code>sizeof(int *)</code> vs <code>sizeof(int)</code>.</li>
 </ul>
+<h3 class="lvl-c" id="programming-in-c-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>6 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="programming-in-c--ch1">
+<summary>Types, sizes and operators</summary>
+<p>Typical sizes on a 32/64-bit GATE machine: <code>char</code> 1 byte, <code>short</code> 2, <code>int</code> 4, <code>float</code> 4, <code>double</code> 8, pointers 4 or 8 bytes (use what the question says).</p>
+<ul>
+<li id="programming-in-c--integer-division-truncates-toward-zero"><strong>Integer division truncates toward zero:</strong> <code>7/2 = 3</code>, <code>-7/2 = -3</code>. <code>%</code> takes the sign of the left operand: <code>-7 % 3 = -1</code>.</li>
+<li id="programming-in-c--integer-promotion"><strong>Integer promotion:</strong> <code>char</code> and <code>short</code> become <code>int</code> in expressions.</li>
+<li id="programming-in-c--mixed-types"><strong>Mixed types:</strong> if one side is <code>float</code>/<code>double</code>, the other converts. <code>5/2*1.0 = 2.0</code> but <code>5/2.0 = 2.5</code>.</li>
+<li id="programming-in-c--signed-overflow"><strong>Signed overflow</strong> is undefined; unsigned wraps modulo 2ⁿ.</li>
+<li id="programming-in-c--bitwise"><strong>Bitwise:</strong> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>. <code>x &lt;&lt; k</code> multiplies by 2ᵏ. <code>x &amp; (x-1)</code> clears the lowest set bit, so a loop of it counts set bits.</li>
+<li id="programming-in-c--logical-operators-short-circuit"><strong>Logical operators short-circuit:</strong> in <code>a &amp;&amp; b</code>, <code>b</code> is skipped if <code>a</code> is 0.</li>
+</ul>
+<p><strong>Worked example.</strong> <code>int x = 5; printf("%d", x++ + ++x);</code> is undefined behaviour (two modifications of <code>x</code> with no sequence point). GATE avoids it, but if it appears, the intended answer is usually flagged "compiler dependent".</p>
+</details>
+<details class="chap" id="programming-in-c--ch2">
+<summary>Pointers</summary>
+<p>A pointer holds an address. <code>*p</code> is the value at that address, <code>&amp;x</code> the address of <code>x</code>.</p>
+<ul>
+<li id="programming-in-c--pointer-arithmetic-is-scaled"><strong>Pointer arithmetic is scaled:</strong> <code>p + 1</code> moves by <code>sizeof(*p)</code> bytes. For <code>int *p</code> at address 1000, <code>p + 3</code> is 1012.</li>
+<li id="programming-in-c--array-and-pointer"><strong>Array and pointer:</strong> <code>a[i]</code> means <code>*(a + i)</code>. <code>a</code> as an expression is the address of <code>a[0]</code>, but <code>sizeof(a)</code> is the whole array.</li>
+<li id="programming-in-c--pointer-difference"><strong>Pointer difference</strong> is in elements, not bytes: <code>&amp;a[5] - &amp;a[2] = 3</code>.</li>
+<li id="programming-in-c--pointer-to-pointer"><strong>Pointer to pointer:</strong> <code>int **pp = &amp;p;</code> then <code>**pp</code> is the <code>int</code>.</li>
+<li id="programming-in-c--precedence"><strong>Precedence:</strong> <code>*p++</code> means <code>*(p++)</code> (use the value, then advance). <code>(*p)++</code> increments the value. <code>++*p</code> increments the value first.</li>
+</ul>
+<p><strong>Worked example.</strong></p>
+<pre><code class="language-c">int a[] = {10, 20, 30, 40};
+int *p = a;
+printf(&quot;%d &quot;, *p++);   /* prints 10, then p points to 20 */
+printf(&quot;%d &quot;, *p);     /* prints 20 */
+printf(&quot;%d &quot;, ++*p);   /* the 20 becomes 21, prints 21 */
+</code></pre>
+<p>Output: <code>10 20 21</code>. Putting all three in one <code>printf</code> would leave the order unspecified, so avoid that when you trace.</p>
+</details>
+<details class="chap" id="programming-in-c--ch3">
+<summary>Storage classes, scope and lifetime</summary>
+<ul>
+<li id="programming-in-c--auto-local"><strong>auto (local):</strong> created at function entry, destroyed at exit; uninitialised values are garbage.</li>
+<li id="programming-in-c--static-local"><strong>static local:</strong> one copy for the whole run, initialised once, keeps its value between calls.</li>
+<li id="programming-in-c--global"><strong>global:</strong> visible to the whole file, lifetime is the whole run, defaults to 0.</li>
+<li id="programming-in-c--register"><strong>register:</strong> a hint; you cannot take its address.</li>
+<li id="programming-in-c--inner-declarations-shadow-outer-ones"><strong>Inner declarations shadow outer ones:</strong> the inner <code>x</code> hides the outer <code>x</code> only inside its block.</li>
+</ul>
+<p><strong>Worked example.</strong></p>
+<pre><code class="language-c">int f(void){ static int c = 0; c++; return c; }
+</code></pre>
+<p>Three calls return 1, 2, 3. If <code>c</code> were not <code>static</code>, each call would return 1.</p>
+</details>
+<details class="chap" id="programming-in-c--ch4">
+<summary>Functions, parameter passing and evaluation order</summary>
+<p>C passes <strong>by value</strong>. To change the caller's variable, pass its address. A swap that takes <code>int a, int b</code> swaps copies only. Arrays decay to pointers when passed, so a function can modify the caller's array.</p>
+<ul>
+<li id="programming-in-c--evaluation-order-of-function-arguments"><strong>Evaluation order of function arguments</strong> is unspecified.</li>
+<li id="programming-in-c--macro-pitfalls"><strong>Macro pitfalls:</strong> <code>#define SQ(x) x*x</code> gives <code>SQ(a+1) = a+1*a+1</code>. Parenthesise everything.</li>
+<li id="programming-in-c--recursion"><strong>Recursion</strong> uses a stack frame per call. The frame holds parameters, the return address and locals.</li>
+</ul>
+</details>
+<details class="chap" id="programming-in-c--ch5">
+<summary>Arrays and strings</summary>
+<ul>
+<li><code>int a[5]</code> has indexes 0 to 4, and C does not check bounds.</li>
+<li id="programming-in-c--2-d-array"><strong>2-D array</strong> <code>int a[R][C]</code> is stored row by row (row-major). Address of <code>a[i][j]</code> = base + (i × C + j) × size.</li>
+<li id="programming-in-c--strings-2"><strong>Strings</strong> are <code>char</code> arrays ending in <code>'\0'</code>. <code>"abc"</code> needs 4 bytes. <code>strlen</code> does not count the terminator; <code>sizeof</code> of an array does.</li>
+<li><code>char s[] = "hi"</code> is a modifiable copy; <code>char *s = "hi"</code> points to a read-only literal.</li>
+<li id="programming-in-c--copy-loops"><strong>Copy loops:</strong> <code>while (*d++ = *s++);</code> copies including the terminator.</li>
+</ul>
+<p><strong>Worked example.</strong> <code>int a[3][4]</code>, base 2000, <code>int</code> 4 bytes. <code>&amp;a[2][1]</code> = 2000 + (2 × 4 + 1) × 4 = 2036.</p>
+</details>
+<details class="chap" id="programming-in-c--ch6">
+<summary>Common pitfalls checklist</summary>
+<ol>
+<li>Off-by-one in loops (<code>&lt;=</code> vs <code>&lt;</code>).</li>
+<li><code>=</code> vs <code>==</code> in conditions.</li>
+<li>Missing <code>break</code> in <code>switch</code> causes fall-through.</li>
+<li>A semicolon after <code>for(...)</code> or <code>if(...)</code> makes the body empty.</li>
+<li>Integer division and mixed types.</li>
+<li>Dangling pointers: returning the address of a local variable.</li>
+<li>Uninitialised locals.</li>
+<li><code>sizeof</code> on a pointer parameter gives the pointer size, not the array size.</li>
+</ol>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: C program: call by value and pointers <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>What does this C program print?<br></p><pre><code>#include &lt;stdio.h&gt;
 void f(int x, int *y) {
@@ -122,6 +203,24 @@ int main() {
 <li id="recursion--tail-recursion"><strong>Tail recursion</strong> can be converted to a loop.</li>
 <li id="recursion--mutual-recursion-and-side-effects"><strong>Mutual recursion and side effects</strong> (printing before or after the recursive call changes the output order).</li>
 </ul>
+<h3 class="lvl-c" id="recursion-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="recursion--ch1">
+<summary>Tracing a recursive function</summary>
+<p>Draw the <strong>call tree</strong>. Each node is a call with its arguments; the value flows back up. Write the base case first.</p>
+<p><strong>Worked example.</strong> <code>f(n) = (n &lt;= 1) ? 1 : f(n-1) + f(n-2)</code>. <code>f(4)</code>: f(3) + f(2). f(3) = f(2) + f(1) = (f(1) + f(0)) + 1 = 3. f(2) = 2. So f(4) = 5. The number of calls grows like Fibonacci, exponentially.</p>
+</details>
+<details class="chap" id="recursion--ch2">
+<summary>Cost of a recursive function</summary>
+<p>Write a recurrence for the work, then solve it. <code>T(n) = T(n-1) + c</code> gives O(n). <code>T(n) = 2T(n-1) + c</code> gives O(2ⁿ). <code>T(n) = T(n/2) + c</code> gives O(log n). <code>T(n) = 2T(n/2) + n</code> gives O(n log n).</p>
+<p><strong>Stack depth</strong> is the deepest chain of pending calls, not the total number of calls. For <code>f(n) = f(n-1)+...</code> the depth is n; for the Fibonacci tree above it is also n, even though there are ~φⁿ calls.</p>
+</details>
+<details class="chap" id="recursion--ch3">
+<summary>Tail recursion and side effects</summary>
+<p>A call is a <strong>tail call</strong> if nothing remains to do after it returns. A compiler can reuse the frame, so it runs in O(1) stack. <code>return f(n-1)</code> is a tail call; <code>return n * f(n-1)</code> is not.</p>
+<p>With global or static variables or pointer arguments, output order matters: print before the recursive call and you get pre-order; print after and you get post-order.</p>
+<p><strong>Worked example.</strong> <code>void p(int n){ if(n&gt;0){ printf("%d ", n); p(n-1); printf("%d ", n);} }</code> with <code>p(3)</code> prints <code>3 2 1 1 2 3</code>.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting recursive calls <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many times is f called (including the first call) by this program?<br></p><pre><code>#include &lt;stdio.h&gt;
 int calls = 0;
@@ -171,6 +270,30 @@ int main() {
 <li id="arrays-stacks-and-queues--capacity-puzzles"><strong>Capacity puzzles:</strong> with limited capacity, track the full and empty conditions precisely (overflow on a full stack, underflow on an empty one).</li>
 <li id="arrays-stacks-and-queues--circular-queue-full-test"><strong>Circular queue full test:</strong> with the rear/front convention that leaves one slot empty, full means (rear + 1) mod n = front.</li>
 </ul>
+<h3 class="lvl-c" id="arrays-stacks-and-queues-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="arrays-stacks-and-queues--ch1">
+<summary>Stack and queue operations</summary>
+<ul>
+<li id="arrays-stacks-and-queues--stack-lifo-2"><strong>Stack (LIFO):</strong> push, pop, top. All O(1) with an array or a linked list.</li>
+<li id="arrays-stacks-and-queues--queue-fifo-2"><strong>Queue (FIFO):</strong> enqueue at the rear, dequeue at the front.</li>
+<li id="arrays-stacks-and-queues--circular-queue"><strong>Circular queue</strong> of size n: next = (i + 1) mod n. To tell full from empty, either keep a count or leave one slot unused: <strong>full</strong> when (rear + 1) mod n == front, <strong>empty</strong> when front == rear.</li>
+</ul>
+</details>
+<details class="chap" id="arrays-stacks-and-queues--ch2">
+<summary>Postfix, infix and expression evaluation</summary>
+<p>Evaluate postfix with a stack: push numbers; on an operator, pop two (the first popped is the right operand), apply, push the result.</p>
+<p><strong>Worked example.</strong> <code>5 1 2 + 4 * + 3 -</code>: push 5, 1, 2. <code>+</code> pops 2 and 1 and pushes 3. Push 4. <code>*</code> gives 12. <code>+</code> gives 5 + 12 = 17. Push 3. <code>-</code> gives 17 − 3 = 14.</p>
+<p><strong>Infix to postfix:</strong> an operator stack plus precedence; pop operators of higher or equal precedence (for left-associative operators) before pushing the new one.</p>
+</details>
+<details class="chap" id="arrays-stacks-and-queues--ch3">
+<summary>Counting stack outputs and two-stack queues</summary>
+<ul>
+<li>With input 1, 2, …, n pushed in order, the number of distinct pop orders is the Catalan number C(2n, n)/(n+1). For n = 3 it is 5; for n = 4 it is 14. For n = 3, 3 1 2 is <strong>not</strong> possible.</li>
+<li id="arrays-stacks-and-queues--queue-from-two-stacks"><strong>Queue from two stacks:</strong> push to stack A; to dequeue, if stack B is empty move everything from A to B, then pop B. Each element moves at most twice, so the amortised cost per operation is O(1).</li>
+<li id="arrays-stacks-and-queues--stack-from-two-queues"><strong>Stack from two queues:</strong> push is O(1), pop O(n) (or the reverse).</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Possible stack pop orders <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>The numbers 1, 2, 3, 4 are pushed onto a stack in this order, and pops may be done at any time. Which of these sequences can be the order in which they are popped?</p><ol type="A"><li>2314</li><li>4312</li><li>2431</li><li>1342</li></ol></div><p class="ans"><b>Answer:</b> <b>A</b>, <b>C</b>, <b>D</b></p><h4>Worked solution</h4><ol class="steps"><li>2314: push 1, push 2, pop 2, push 3, pop 3, pop 1, push 4, pop 4. Possible.</li><li>1342: push 1, pop 1, push 2, push 3, pop 3, push 4, pop 4, pop 2. Possible.</li><li>2431: push 1, push 2, pop 2, push 3, push 4, pop 4, pop 3, pop 1. Possible.</li><li>4312: push 1, push 2, push 3, push 4, pop 4, pop 3, cannot pop 1: top is 2. Impossible. TRUE: A) 2314; C) 2431; D) 1342.  FALSE: B) 4312.</li></ol><p class="tip"><b>Shortcut.</b> For n items the number of valid pop orders is the Catalan number (5 for n = 3, 14 for n = 4). A pop order is invalid if a smaller number would have to come out after a larger one that was pushed above it.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -207,6 +330,33 @@ int main() {
 <li id="linked-lists--deleting-a-node-given-only-a-pointer-to-"><strong>Deleting a node given only a pointer to it</strong> (singly linked): copy the next node's data into it and unlink the next node (fails for the last node).</li>
 <li id="linked-lists--pointer-code-tracing"><strong>Pointer code tracing:</strong> draw the list and update boxes after each statement; watch the order of pointer assignments.</li>
 </ul>
+<h3 class="lvl-c" id="linked-lists-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="linked-lists--ch1">
+<summary>Operations and costs</summary>
+<ul>
+<li id="linked-lists--singly-linked"><strong>Singly linked:</strong> insert at head O(1); insert after a given node O(1); delete a given node needs its predecessor, so O(n) to find it; search O(n).</li>
+<li id="linked-lists--doubly-linked"><strong>Doubly linked:</strong> each node has <code>prev</code> and <code>next</code>, so deleting a known node is O(1).</li>
+<li id="linked-lists--circular"><strong>Circular:</strong> the last node points to the first. A circular list with a tail pointer gives O(1) insertion at both ends.</li>
+</ul>
+</details>
+<details class="chap" id="linked-lists--ch2">
+<summary>Reversal and cycle detection</summary>
+<p><strong>Reverse</strong> with three pointers:</p>
+<pre><code class="language-c">Node *prev = NULL, *cur = head;
+while (cur) { Node *nxt = cur-&gt;next; cur-&gt;next = prev; prev = cur; cur = nxt; }
+head = prev;
+</code></pre>
+<p><strong>Cycle detection (Floyd):</strong> a slow pointer moves 1 step and a fast pointer 2 steps. If they meet, there is a cycle. O(n) time, O(1) space.</p>
+</details>
+<details class="chap" id="linked-lists--ch3">
+<summary>Deleting a node given only a pointer to it</summary>
+<p>Copy the next node's data into this node, then unlink the next node. This works for every node except the tail.</p>
+</details>
+<details class="chap" id="linked-lists--ch4">
+<summary>Pointer-code tracing</summary>
+<p>Draw boxes and arrows and execute statement by statement. Watch the order of <code>p-&gt;next = ...</code> assignments: overwriting <code>next</code> before saving it loses the rest of the list.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: C program: linked list <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>What does this C program print?<br></p><pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
@@ -265,6 +415,39 @@ int main() {
 <li id="trees-binary-search-trees-and-heaps--balanced-trees"><strong>Balanced trees:</strong> AVL trees keep height O(log n) using rotations (balance factor within −1, 0, 1); an AVL tree of height h has at least F(h + 3) − 1 nodes.</li>
 <li id="trees-binary-search-trees-and-heaps--forms-of-questions"><strong>Forms of questions:</strong> which insertion order gives a complete tree, the height after a sequence of insertions, the array after heapify, the traversal printed by a given function.</li>
 </ul>
+<h3 class="lvl-c" id="trees-binary-search-trees-and-heaps-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch1">
+<summary>Terms, traversals and counting</summary>
+<p>Height of a single node is 0 (or 1, if the question says so; read it). A binary tree with n nodes has at least ⌈log₂(n+1)⌉ − 1 height and at most n − 1.</p>
+<ul>
+<li id="trees-binary-search-trees-and-heaps--inorder"><strong>Inorder:</strong> left, root, right. <strong>Preorder:</strong> root, left, right. <strong>Postorder:</strong> left, right, root.</li>
+<li>Inorder of a BST is the sorted order.</li>
+<li id="trees-binary-search-trees-and-heaps--reconstruction-2"><strong>Reconstruction:</strong> inorder plus preorder (or postorder) fixes the tree. Preorder plus postorder alone does not, in general.</li>
+<li id="trees-binary-search-trees-and-heaps--counting-2"><strong>Counting:</strong> the number of binary trees with n nodes is the Catalan number C(2n, n)/(n+1). For n = 3 it is 5.</li>
+<li>A full binary tree with L leaves has L − 1 internal nodes. A binary tree with n₀ leaves and n₂ nodes of degree 2 satisfies n₀ = n₂ + 1.</li>
+</ul>
+<p><strong>Worked example.</strong> Preorder A B D E C, inorder D B E A C. Root is A. Left subtree has D B E (inorder), right has C. Preorder of left is B D E, so B is its root, D to its left, E to its right. Postorder: D E B C A.</p>
+</details>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch2">
+<summary>BST insertion, search and deletion</summary>
+<p>Search, insert and delete cost O(h). Insert goes to a leaf position following the comparisons. <strong>Delete:</strong> a leaf is removed; a node with one child is replaced by that child; a node with two children is replaced by its inorder successor (smallest in the right subtree) or predecessor, which is then removed. Inserting sorted keys gives a chain of height n − 1.</p>
+</details>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch3">
+<summary>Heaps</summary>
+<p>A binary heap is a complete binary tree stored in an array. Node i has children 2i and 2i + 1, parent ⌊i/2⌋ (1-indexed).</p>
+<ul>
+<li id="trees-binary-search-trees-and-heaps--insert"><strong>Insert:</strong> add at the end, bubble up. O(log n).</li>
+<li id="trees-binary-search-trees-and-heaps--delete-min-or-max"><strong>Delete-min (or max):</strong> move the last to the root, sift down. O(log n).</li>
+<li id="trees-binary-search-trees-and-heaps--build-heap"><strong>Build-heap</strong> by sifting down from n/2 to 1 costs O(n), not O(n log n).</li>
+<li>Heap of n nodes has height ⌊log₂ n⌋. There are at most ⌈n/2^(h+1)⌉ nodes of height h.</li>
+<li>Minimum in a max-heap is at a leaf, so finding it takes O(n).</li>
+</ul>
+</details>
+<details class="chap" id="trees-binary-search-trees-and-heaps--ch4">
+<summary>Balanced trees</summary>
+<p><strong>AVL:</strong> the balance factor (height of left − height of right) of every node is −1, 0 or 1. Height is O(log n). Rotations (LL, RR, LR, RL) restore balance after an insert or delete. The minimum number of nodes N(h) of an AVL tree of height h satisfies N(h) = N(h−1) + N(h−2) + 1.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Binary search tree: traversals, height, leaves <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>The keys 18, 40, 46, 28, 21, 56, 33 are inserted, in this order, into an empty binary search tree (smaller keys go left). The figure shows the result. Which sequence is the preorder traversal?</p><figure class="qfig"><svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="30" y1="25" x2="190" y2="75" stroke="#555" stroke-width="1.5"/><line x1="190" y1="75" x2="110" y2="125" stroke="#555" stroke-width="1.5"/><line x1="110" y1="125" x2="70" y2="175" stroke="#555" stroke-width="1.5"/><line x1="110" y1="125" x2="150" y2="175" stroke="#555" stroke-width="1.5"/><line x1="190" y1="75" x2="230" y2="125" stroke="#555" stroke-width="1.5"/><line x1="230" y1="125" x2="270" y2="175" stroke="#555" stroke-width="1.5"/><circle cx="30" cy="25" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="30" y="29" text-anchor="middle" fill="#111">18</text><circle cx="190" cy="75" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="190" y="79" text-anchor="middle" fill="#111">40</text><circle cx="110" cy="125" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="110" y="129" text-anchor="middle" fill="#111">28</text><circle cx="70" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="70" y="179" text-anchor="middle" fill="#111">21</text><circle cx="150" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="150" y="179" text-anchor="middle" fill="#111">33</text><circle cx="230" cy="125" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="230" y="129" text-anchor="middle" fill="#111">46</text><circle cx="270" cy="175" r="15" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="270" y="179" text-anchor="middle" fill="#111">56</text></svg></figure><ol type="A"><li>18, 40, 28, 21, 33, 46, 56</li><li>21, 33, 28, 56, 46, 40, 18</li><li>18, 21, 28, 33, 40, 46, 56</li><li>18, 40, 46, 56, 28, 33, 21</li></ol></div><p class="ans"><b>Answer:</b> <b>A.</b> 18, 40, 28, 21, 33, 46, 56</p><h4>Worked solution</h4><ol class="steps"><li>Insert 18, 40, 46, 28, 21, 56, 33 one by one; a smaller key goes left, a larger key goes right (this gives the figure).</li><li>Inorder (sorted): [18, 21, 28, 33, 40, 46, 56]. Preorder: [18, 40, 28, 21, 33, 46, 56]. Postorder: [21, 33, 28, 56, 46, 40, 18].</li><li>Height = 3 edges; leaves = 3.</li><li>Answer: 18, 40, 28, 21, 33, 46, 56.</li></ol><p class="tip"><b>Shortcut.</b> Inorder of a BST is sorted. Preorder is root-left-right, postorder is left-right-root. Height counts edges, so a single node has height 0.</p></details>
 <details class="worked"><summary>Example 2: Building a heap by insertion <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>The keys 19, 28, 20, 41, 22 are inserted one at a time into an initially empty max-heap stored in an array with indices starting at 1. What is stored at index 2 after all insertions?</p></div><p class="ans"><b>Answer:</b> <b>28</b></p><h4>Worked solution</h4><ol class="steps"><li>In a max-heap the largest key is at the root; insert at the end, then swap with the parent while the rule is broken.</li><li>insert 19: [19]; insert 28: [28, 19]; insert 20: [28, 19, 20]; insert 41: [41, 28, 20, 19]; insert 22: [41, 28, 20, 19, 22].</li><li>Index 2 of the final array [41, 28, 20, 19, 22] holds 28.</li></ol><p class="tip"><b>Shortcut.</b> Insert at the next free position, then &quot;bubble up&quot; by swapping with the parent while the heap rule is broken. Parent of index i is ⌊i/2⌋ (1-based).</p></details>
@@ -300,6 +483,21 @@ int main() {
 <li id="graphs-representations--choosing-a-representation"><strong>Choosing a representation:</strong> dense graph or frequent edge tests favour the matrix; BFS and DFS in O(V + E) need lists.</li>
 <li id="graphs-representations--incidence-matrix-and-edge-list"><strong>Incidence matrix and edge list</strong> are alternatives used in some algorithms (for example Kruskal sorts an edge list).</li>
 </ul>
+<h3 class="lvl-c" id="graphs-representations-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="graphs-representations--ch1">
+<summary>Matrix and list</summary>
+<ul>
+<li id="graphs-representations--adjacency-matrix-2"><strong>Adjacency matrix:</strong> n × n, O(n²) space, edge test O(1), listing neighbours O(n).</li>
+<li id="graphs-representations--adjacency-list"><strong>Adjacency list:</strong> O(n + e) space, listing neighbours proportional to degree, edge test O(degree).</li>
+<li id="graphs-representations--sparse-graphs"><strong>Sparse graphs</strong> (e ≈ n) suit lists; <strong>dense</strong> (e ≈ n²) suit matrices.</li>
+</ul>
+</details>
+<details class="chap" id="graphs-representations--ch2">
+<summary>Degrees, paths and matrix powers</summary>
+<p>Undirected: sum of degrees = 2e. Directed: sum of in-degrees = sum of out-degrees = e. Entry (i, j) of Aᵏ is the number of walks of length k from i to j.</p>
+<p><strong>Worked example.</strong> For a triangle (3 nodes, all connected), A² has diagonal entries 2 (each node has 2 walks of length 2 returning to itself) and off-diagonal entries 1.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Array address (row-major, column-major) <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A two-dimensional array A[1..100][1..20] (100 rows and 20 columns) stores elements of 8 bytes in row-major order. If A[1][1] is at address 4000, what is the address of A[37][15]?</p></div><p class="ans"><b>Answer:</b> <b>9872</b></p><h4>Worked solution</h4><ol class="steps"><li>Row index from the start: 37 − 1 = 36; column index: 15 − 1 = 14.</li><li>Row-major: offset = (36 × 20 + 14) elements = 734 elements.</li><li>Address = 4000 + offset × 8 = 9872.</li></ol><p class="tip"><b>Shortcut.</b> Row-major: finish a whole row before the next; column-major: finish a whole column. Use zero-based offsets from the first element.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>

@@ -68,6 +68,32 @@
 <li id="propositional-and-first-order-logic--normal-forms-and-satisfiability"><strong>Normal forms and satisfiability:</strong> every formula has a CNF and a DNF; checking satisfiability of CNF is NP-complete (3-SAT), checking a DNF for satisfiability is easy.</li>
 <li id="propositional-and-first-order-logic--validity-and-entailment"><strong>Validity and entailment:</strong> a formula is valid iff its negation is unsatisfiable; use truth tables for few variables and equivalences for many.</li>
 </ul>
+<h3 class="lvl-c" id="propositional-and-first-order-logic-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="propositional-and-first-order-logic--ch1">
+<summary>Connectives, equivalences and satisfiability</summary>
+<ul>
+<li id="propositional-and-first-order-logic--implication"><strong>Implication:</strong> p → q is false only when p is true and q is false. It equals ¬p ∨ q. Its contrapositive ¬q → ¬p is equivalent; its converse q → p and inverse ¬p → ¬q are not.</li>
+<li id="propositional-and-first-order-logic--biconditional"><strong>Biconditional:</strong> p ↔ q is true when both have the same value.</li>
+<li id="propositional-and-first-order-logic--de-morgan"><strong>De Morgan:</strong> ¬(p ∧ q) = ¬p ∨ ¬q, ¬(p ∨ q) = ¬p ∧ ¬q.</li>
+<li id="propositional-and-first-order-logic--tautology"><strong>Tautology</strong> (always true), <strong>contradiction</strong> (always false), <strong>satisfiable</strong> (true for some assignment). With n variables, a truth table has 2ⁿ rows. A formula is valid if and only if its negation is unsatisfiable.</li>
+<li id="propositional-and-first-order-logic--counting"><strong>Counting:</strong> the number of distinct Boolean functions of n variables is 2^(2ⁿ).</li>
+</ul>
+<p><strong>Worked example.</strong> Is (p → q) ∧ (q → r) → (p → r) a tautology? Yes (hypothetical syllogism). To check by refutation: make it false, so p → r is false, so p = T, r = F. Then p → q forces q = T, and q → r then fails (T → F = F), so the premise is false. The whole implication cannot be false.</p>
+</details>
+<details class="chap" id="propositional-and-first-order-logic--ch2">
+<summary>Quantifiers</summary>
+<ul>
+<li>∀x P(x) means every x; ∃x P(x) means some x.</li>
+<li id="propositional-and-first-order-logic--negation"><strong>Negation:</strong> ¬∀x P = ∃x ¬P and ¬∃x P = ∀x ¬P.</li>
+<li id="propositional-and-first-order-logic--order-matters-for-mixed-quantifiers"><strong>Order matters for mixed quantifiers.</strong> ∀x ∃y (y &gt; x) is true over the integers (take y = x + 1). ∃y ∀x (y &gt; x) is false (no largest integer).</li>
+<li id="propositional-and-first-order-logic--translating-english-2"><strong>Translating English:</strong> "All students like maths" is ∀x (Student(x) → Likes(x)). Using ∧ here instead of → is the classic mistake. "Some student likes maths" is ∃x (Student(x) ∧ Likes(x)). Using → there is the opposite mistake.</li>
+</ul>
+</details>
+<details class="chap" id="propositional-and-first-order-logic--ch3">
+<summary>Validity and normal forms</summary>
+<p>An argument is <strong>valid</strong> if whenever the premises are all true, the conclusion is true. Test by seeking a counter-model. <strong>CNF</strong> is an AND of ORs; <strong>DNF</strong> is an OR of ANDs. Satisfiability of CNF is NP-complete (SAT); of DNF it is easy.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Propositional equivalences <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Which of the following equivalences hold?</p><ol type="A"><li>p → q  is equivalent to  ¬p ∨ q</li><li>¬(p ∧ q)  is equivalent to  ¬p ∧ ¬q</li><li>p → q  is equivalent to  q → p</li><li>p ∨ q  is equivalent to  p ∧ q</li></ol></div><p class="ans"><b>Answer:</b> <b>A</b></p><h4>Worked solution</h4><ol class="steps"><li>“p → q” and “¬p ∨ q” agree on all 8 rows of the truth table, so they ARE equivalent.</li><li>“p → q” and “q → p” differ, for example at p=0, q=1, r=0, so they are NOT equivalent.</li><li>“¬(p ∧ q)” and “¬p ∧ ¬q” differ, for example at p=0, q=1, r=0, so they are NOT equivalent.</li><li>“p ∨ q” and “p ∧ q” differ, for example at p=0, q=1, r=0, so they are NOT equivalent. TRUE: A) p → q  is equivalent to  ¬p ∨ q.  FALSE: B) ¬(p ∧ q)  is equivalent to  ¬p ∧ ¬q; C) p → q  is equivalent to  q → p; D) p ∨ q  is equivalent to  p ∧ q.</li></ol><p class="tip"><b>Shortcut.</b> Equivalence check: build the truth table, or use p → q ≡ ¬p ∨ q, De Morgan and the contrapositive. The converse is not equivalent.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -106,6 +132,83 @@
 <li id="sets-relations-functions-partial-orders-and-lattices--closures"><strong>Closures:</strong> the transitive closure adds pairs to make the relation transitive (Warshall's algorithm); the number of relations that are both symmetric and antisymmetric is 2ⁿ (only diagonal pairs).</li>
 <li id="sets-relations-functions-partial-orders-and-lattices--pigeonhole-principle"><strong>Pigeonhole principle:</strong> n + 1 objects in n boxes means some box holds two.</li>
 </ul>
+<h3 class="lvl-c" id="sets-relations-functions-partial-orders-and-lattices-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="sets-relations-functions-partial-orders-and-lattices--ch1">
+<summary>Counting on an n-element set</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subsets</td>
+<td>2ⁿ</td>
+</tr>
+<tr>
+<td>Relations on A</td>
+<td>2^(n²)</td>
+</tr>
+<tr>
+<td>Reflexive relations</td>
+<td>2^(n² − n)</td>
+</tr>
+<tr>
+<td>Symmetric relations</td>
+<td>2^(n(n+1)/2)</td>
+</tr>
+<tr>
+<td>Antisymmetric relations</td>
+<td>2ⁿ · 3^(n(n−1)/2)</td>
+</tr>
+<tr>
+<td>Reflexive and symmetric</td>
+<td>2^(n(n−1)/2)</td>
+</tr>
+<tr>
+<td>Functions A → B (</td>
+<td>A</td>
+</tr>
+<tr>
+<td>One-to-one (m ≥ n)</td>
+<td>m!/(m − n)!</td>
+</tr>
+<tr>
+<td>Bijections of A</td>
+<td>n!</td>
+</tr>
+<tr>
+<td>Equivalence relations</td>
+<td>Bell number (n = 3 gives 5, n = 4 gives 15)</td>
+</tr>
+<tr>
+<td>Onto functions n → m</td>
+<td>Σ (−1)ᵏ C(m, k)(m − k)ⁿ</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="chap" id="sets-relations-functions-partial-orders-and-lattices--ch2">
+<summary>Relations: properties and closures</summary>
+<ul>
+<li id="sets-relations-functions-partial-orders-and-lattices--reflexive-symmetric-antisymmetric-transi"><strong>Reflexive, symmetric, antisymmetric, transitive.</strong> An <strong>equivalence</strong> relation is reflexive, symmetric and transitive; it partitions the set. A <strong>partial order</strong> is reflexive, antisymmetric, transitive.</li>
+<li id="sets-relations-functions-partial-orders-and-lattices--reflexive-closure"><strong>Reflexive closure</strong> adds the diagonal. <strong>Symmetric closure</strong> adds the reverses. <strong>Transitive closure</strong> adds all paths (Warshall's algorithm, O(n³)).</li>
+<li>A relation can be both symmetric and antisymmetric (the identity or a subset of it).</li>
+<li id="sets-relations-functions-partial-orders-and-lattices--empty-relation-on-a-non-empty-set"><strong>Empty relation on a non-empty set</strong> is symmetric and transitive but not reflexive.</li>
+</ul>
+</details>
+<details class="chap" id="sets-relations-functions-partial-orders-and-lattices--ch3">
+<summary>Functions, Hasse diagrams and the pigeonhole principle</summary>
+<ul>
+<li id="sets-relations-functions-partial-orders-and-lattices--one-to-one-injective"><strong>One-to-one (injective):</strong> distinct inputs give distinct outputs. <strong>Onto (surjective):</strong> every element of the codomain is hit. A function between finite sets of equal size is injective exactly when it is surjective.</li>
+<li id="sets-relations-functions-partial-orders-and-lattices--hasse-diagram"><strong>Hasse diagram:</strong> draw only the covering relations, with the larger element higher. <strong>Maximal</strong> element: nothing above it. <strong>Maximum (greatest):</strong> above all the others. A poset can have several maximal elements but at most one maximum.</li>
+<li id="sets-relations-functions-partial-orders-and-lattices--pigeonhole"><strong>Pigeonhole:</strong> n + 1 items in n boxes forces a box with at least 2. Generalised: N items in k boxes forces a box with at least ⌈N/k⌉.</li>
+</ul>
+<p><strong>Worked example.</strong> Among any 13 people, at least two share a birth month (⌈13/12⌉ = 2).</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Self-inverse elements of a group <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>In the group Z4×Z6 under component-wise addition modulo the respective numbers, how many elements are their own inverse (a + a = identity)?</p></div><p class="ans"><b>Answer:</b> <b>4</b></p><h4>Worked solution</h4><ol class="steps"><li>x is its own inverse when 2x ≡ 0 modulo every component size.</li><li>Number of solutions in each Z_m: Z4: 2, Z6: 2.</li><li>Multiply across the components: 2 × 2 = 4.</li></ol><p class="tip"><b>Shortcut.</b> x is its own inverse when 2x ≡ 0. In Z_m there are gcd(2, m) such elements; multiply across components.</p></details>
 <details class="worked"><summary>Example 2: Counting onto functions <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many onto (surjective) functions are there from a set of 5 elements to a set of 3 elements?</p></div><p class="ans"><b>Answer:</b> <b>150</b></p><h4>Worked solution</h4><ol class="steps"><li>All functions from 5 elements to 3 elements: 3^5 = 243.</li><li>Subtract the functions that miss at least one target value, then add back double counts (inclusion–exclusion).</li><li>Terms Σ(−1)^k·C(n,k)·(n−k)^m: 243 − 96 + 3 + 0 = 150.</li><li>So there are 150 onto functions.</li></ol><p class="tip"><b>Shortcut.</b> Shortcut for 2 targets: 2^m − 2. For others use inclusion–exclusion: total functions minus the ones that miss a value.</p></details>
@@ -139,6 +242,24 @@
 <li id="lattices-monoids-and-groups--properties-from-axioms"><strong>Properties from axioms:</strong> the identity and inverses are unique; (ab)⁻¹ = b⁻¹a⁻¹; a group where x² = e for every x is abelian.</li>
 <li id="lattices-monoids-and-groups--groups-of-prime-order-are-cyclic"><strong>Groups of prime order are cyclic;</strong> a group of order 4 is either Z₄ or the Klein four-group.</li>
 </ul>
+<h3 class="lvl-c" id="lattices-monoids-and-groups-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="lattices-monoids-and-groups--ch1">
+<summary>Lattices</summary>
+<p>A <strong>lattice</strong> is a poset in which every two elements have a <strong>least upper bound (join)</strong> and a <strong>greatest lower bound (meet)</strong>. It is <strong>bounded</strong> if it has a least element 0 and greatest element 1. It is <strong>distributive</strong> if a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c). It is <strong>complemented</strong> if every element has a complement. A <strong>Boolean algebra</strong> is a complemented distributive lattice. The divisors of n under divisibility form a lattice; it is Boolean exactly when n is square-free.</p>
+<p><strong>Worked example.</strong> Divisors of 12 (1, 2, 3, 4, 6, 12) under divisibility: join = lcm, meet = gcd. It is a lattice but not Boolean: 12 is not square-free, and 2 has no complement. A complement x would need gcd(2, x) = 1 and lcm(2, x) = 12, but the only odd divisors are 1 and 3, giving lcm 2 and 6.</p>
+</details>
+<details class="chap" id="lattices-monoids-and-groups--ch2">
+<summary>Groups and monoids</summary>
+<ul>
+<li>A <strong>semigroup</strong> has closure and associativity. A <strong>monoid</strong> also has an identity. A <strong>group</strong> also has inverses. An <strong>abelian</strong> group is commutative.</li>
+<li id="lattices-monoids-and-groups--order-of-a-group-2"><strong>Order of a group</strong> is the number of elements. <strong>Lagrange:</strong> the order of a subgroup divides the order of the group.</li>
+<li id="lattices-monoids-and-groups--cyclic-group"><strong>Cyclic group</strong> of order n has φ(n) generators. A group of prime order is cyclic, and its only subgroups are the trivial one and itself.</li>
+<li id="lattices-monoids-and-groups--the-order-of-an-element"><strong>The order of an element</strong> divides the order of the group.</li>
+<li>(Z_n, +) is a group; (Z_n \ {0}, ×) is a group if and only if n is prime.</li>
+</ul>
+<p><strong>Worked example.</strong> In Z₁₂ under addition, the element 8 has order 12/gcd(8,12) = 3.</p>
+</details>
 <h2 id="graphs-connectivity-matching-colouring">Graphs: connectivity, matching, colouring</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 3.5 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/07-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a>.</p>
@@ -172,6 +293,40 @@
 <li id="graphs-connectivity-matching-colouring--matchings"><strong>Matchings:</strong> a perfect matching needs an even number of vertices; Hall's theorem gives the condition in bipartite graphs; in a bipartite graph the maximum matching equals the minimum vertex cover (König).</li>
 <li id="graphs-connectivity-matching-colouring--colouring-bounds"><strong>Colouring bounds:</strong> χ ≤ Δ + 1; χ ≥ clique number; the Four Colour Theorem (planar graphs need at most 4 colours).</li>
 </ul>
+<h3 class="lvl-c" id="graphs-connectivity-matching-colouring-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch1">
+<summary>Basics and special graphs</summary>
+<ul>
+<li>Handshaking: sum of degrees = 2|E|. The number of odd-degree vertices is even.</li>
+<li>A <strong>tree</strong> on n vertices has n − 1 edges, is connected and acyclic. Any two of these (with n vertices) imply the tree.</li>
+<li id="graphs-connectivity-matching-colouring--complete-graph"><strong>Complete graph</strong> Kₙ: n(n−1)/2 edges. <strong>Complete bipartite</strong> K_{m,n}: mn edges. <strong>Cycle</strong> Cₙ: n edges. <strong>Hypercube</strong> Qₖ: 2ᵏ vertices, k·2^(k−1) edges.</li>
+<li>A connected graph with n vertices needs at least n − 1 edges; a simple graph has at most n(n−1)/2 edges.</li>
+</ul>
+</details>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch2">
+<summary>Euler and Hamilton</summary>
+<ul>
+<li id="graphs-connectivity-matching-colouring--euler-circuit"><strong>Euler circuit</strong> (every edge once, returning to start): connected and every degree even. <strong>Euler path:</strong> exactly 0 or 2 vertices of odd degree.</li>
+<li id="graphs-connectivity-matching-colouring--hamilton-cycle"><strong>Hamilton cycle</strong> visits every vertex once. No simple criterion. Dirac: n ≥ 3 and every degree ≥ n/2 means a Hamilton cycle exists.</li>
+</ul>
+</details>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch3">
+<summary>Planarity</summary>
+<ul>
+<li id="graphs-connectivity-matching-colouring--euler-s-formula"><strong>Euler's formula:</strong> V − E + F = 2 for a connected planar graph.</li>
+<li>Simple planar graph with V ≥ 3: <strong>E ≤ 3V − 6</strong>. If it has no triangles: <strong>E ≤ 2V − 4</strong>.</li>
+<li id="graphs-connectivity-matching-colouring--kuratowski"><strong>Kuratowski:</strong> nonplanar iff it contains a subdivision of K₅ or K₃,₃. K₅ has 10 edges and 3·5 − 6 = 9 &lt; 10, so it is not planar.</li>
+</ul>
+</details>
+<details class="chap" id="graphs-connectivity-matching-colouring--ch4">
+<summary>Colouring and matching</summary>
+<ul>
+<li id="graphs-connectivity-matching-colouring--chromatic-number"><strong>Chromatic number</strong> χ is the least number of colours with adjacent vertices different. χ(Kₙ) = n. Bipartite graphs (no odd cycle) have χ ≤ 2. Even cycle 2, odd cycle 3. Four-colour theorem: planar graphs need at most 4. χ ≤ Δ + 1 (Δ = max degree).</li>
+<li id="graphs-connectivity-matching-colouring--matching-2"><strong>Matching:</strong> a set of edges with no shared vertex. <strong>Perfect matching</strong> covers every vertex. <strong>Hall's condition</strong> for a bipartite graph to have a matching saturating X: every subset S ⊆ X has |N(S)| ≥ |S|. A bipartite regular graph (degree k ≥ 1) has a perfect matching.</li>
+<li>In a bipartite graph, maximum matching = minimum vertex cover (König).</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Edges in a planar graph <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>What is the maximum number of edges in a simple planar graph with 9 vertices that has no triangles (no cycle of length 3)?</p></div><p class="ans"><b>Answer:</b> <b>14</b></p><h4>Worked solution</h4><ol class="steps"><li>For a simple planar graph, Euler’s formula V − E + F = 2 together with every face having at least 4 edges on its boundary gives the bound.</li><li>E ≤ 2n − 4 = 2×9 − 4 = 14.</li></ol><p class="tip"><b>Shortcut.</b> Simple planar graph: E ≤ 3n − 6; with no triangles E ≤ 2n − 4.</p></details>
 <details class="worked"><summary>Example 2: Reading a graph: colouring, spanning trees, degrees <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many spanning trees does the graph in the figure have?</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="133.85640646055103" y1="38.0" x2="184.08587988004845" y2="67.0" stroke="#555" stroke-width="1.5"/><line x1="42.057713659400534" y1="149.00000000000003" x2="42.05771365940052" y2="91.0" stroke="#555" stroke-width="1.5"/><line x1="197.94228634059948" y1="91.0" x2="197.94228634059948" y2="149.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="157.0" x2="55.91412011995154" y2="83.0" stroke="#555" stroke-width="1.5"/><line x1="106.14359353944899" y1="38.0" x2="55.91412011995154" y2="67.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="173.0" x2="133.85640646055103" y2="202.0" stroke="#555" stroke-width="1.5"/><line x1="120.0" y1="46.0" x2="120.0" y2="194.0" stroke="#555" stroke-width="1.5"/><line x1="112.0" y1="196.14359353944897" x2="50.05771365940052" y2="88.85640646055101" stroke="#555" stroke-width="1.5"/><line x1="189.94228634059948" y1="88.85640646055101" x2="128.0" y2="196.14359353944897" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="83.0" x2="55.91412011995155" y2="157.00000000000003" stroke="#555" stroke-width="1.5"/><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="197.94228634059948" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="79.0" text-anchor="middle" fill="#111">B</text><circle cx="197.94228634059948" cy="165.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="169.0" text-anchor="middle" fill="#111">C</text><circle cx="120.0" cy="210.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="214.0" text-anchor="middle" fill="#111">D</text><circle cx="42.057713659400534" cy="165.00000000000003" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.057713659400534" y="169.00000000000003" text-anchor="middle" fill="#111">E</text><circle cx="42.05771365940052" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.05771365940052" y="79.0" text-anchor="middle" fill="#111">F</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>120</b></p><h4>Worked solution</h4><ol class="steps"><li>Edges: AB, EF, BC, CF, AF, CD, AD, DF, BD, BE. Degrees: A=3, B=4, C=3, D=4, E=2, F=4.</li><li>Build the Laplacian matrix L = D − A (degrees on the diagonal, −1 for each edge).</li><li>Delete one row and the matching column and take the determinant (Kirchhoff’s matrix-tree theorem).</li><li>The determinant is 120, so the graph has 120 spanning trees.</li></ol><p class="tip"><b>Shortcut.</b> Chromatic number: look for a triangle (needs 3) or an odd cycle; count spanning trees with the Laplacian determinant; degrees always sum to 2 × edges.</p></details>
@@ -210,6 +365,34 @@
 <li id="combinatorics-counting-recurrences-generating-functions--generating-functions"><strong>Generating functions:</strong> the sequence aₙ is encoded as Σ aₙxⁿ; 1/(1 − x) generates 1, 1, 1, ...; products of generating functions count combined choices.</li>
 <li id="combinatorics-counting-recurrences-generating-functions--catalan-numbers"><strong>Catalan numbers</strong> count balanced parentheses, binary trees and stack sequences (1, 1, 2, 5, 14, 42).</li>
 </ul>
+<h3 class="lvl-c" id="combinatorics-counting-recurrences-generating-functions-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="combinatorics-counting-recurrences-generating-functions--ch1">
+<summary>Basic counting</summary>
+<ul>
+<li id="combinatorics-counting-recurrences-generating-functions--permutations"><strong>Permutations</strong> of n distinct items: n!. <strong>Choose r in order:</strong> n!/(n − r)!. <strong>Choose r unordered:</strong> C(n, r).</li>
+<li id="combinatorics-counting-recurrences-generating-functions--repeated-letters"><strong>Repeated letters:</strong> the arrangements of "MISSISSIPPI" = 11!/(4! 4! 2!) = 34,650.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--circular-arrangements"><strong>Circular arrangements</strong> of n distinct items: (n − 1)!.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--distributing-r-identical-objects-into-n-"><strong>Distributing r identical objects into n distinct boxes:</strong> C(r + n − 1, n − 1). With each box non-empty: C(r − 1, n − 1).</li>
+<li id="combinatorics-counting-recurrences-generating-functions--binomial-theorem-2"><strong>Binomial theorem:</strong> (x + y)ⁿ = Σ C(n, k) x^(n−k) yᵏ. Σ C(n, k) = 2ⁿ. Pascal: C(n, k) = C(n−1, k−1) + C(n−1, k).</li>
+</ul>
+</details>
+<details class="chap" id="combinatorics-counting-recurrences-generating-functions--ch2">
+<summary>Inclusion–exclusion</summary>
+<p>|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|.</p>
+<p><strong>Worked example.</strong> Numbers from 1 to 100 divisible by 2, 3 or 5: 50 + 33 + 20 − 16 − 10 − 6 + 3 = 74. <strong>Derangements</strong> of n items: Dₙ = n! Σ (−1)ᵏ/k!. D₄ = 9.</p>
+</details>
+<details class="chap" id="combinatorics-counting-recurrences-generating-functions--ch3">
+<summary>Recurrence relations</summary>
+<ul>
+<li id="combinatorics-counting-recurrences-generating-functions--first-order"><strong>First-order:</strong> aₙ = c·aₙ₋₁ gives a₀cⁿ.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--linear-homogeneous-with-constant-coeffic"><strong>Linear homogeneous with constant coefficients:</strong> write the characteristic equation. aₙ = 5aₙ₋₁ − 6aₙ₋₂ has roots 2 and 3, so aₙ = A·2ⁿ + B·3ⁿ. A repeated root r gives (A + Bn)rⁿ.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--fibonacci"><strong>Fibonacci:</strong> Fₙ = Fₙ₋₁ + Fₙ₋₂, characteristic roots (1 ± √5)/2.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--tower-of-hanoi"><strong>Tower of Hanoi:</strong> Tₙ = 2Tₙ₋₁ + 1 = 2ⁿ − 1.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--catalan"><strong>Catalan:</strong> Cₙ = C(2n, n)/(n + 1): 1, 1, 2, 5, 14, 42.</li>
+<li id="combinatorics-counting-recurrences-generating-functions--generating-function"><strong>Generating function</strong> of the sequence aₙ is Σ aₙxⁿ. 1/(1 − x) generates 1, 1, 1, … and 1/(1 − x)² generates 1, 2, 3, ….</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Sharing identical objects (stars and bars) <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>In how many ways can 10 identical sweets be given to 4 children if every child must get at least one?</p></div><p class="ans"><b>Answer:</b> <b>84</b></p><h4>Worked solution</h4><ol class="steps"><li>Picture 10 identical sweets as stars and 3 dividers as bars: an arrangement of stars and bars is one way to share them.</li><li>Every child must get at least one, so first give each child 1 sweet and share the remaining 6: C(6+4−1, 4−1) = C(9, 3).</li><li>= 84.</li></ol><p class="tip"><b>Shortcut.</b> Stars and bars: n identical items into r boxes is C(n+r−1, r−1); if every box must be non-empty first give one to each, giving C(n−1, r−1).</p></details>
 <details class="worked"><summary>Example 2: Evaluating a recurrence <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>T(0) = 1, T(1) = 8 and T(n) = 5·T(n−1) − 6·T(n−2). What is T(9)?</p></div><p class="ans"><b>Answer:</b> <b>115538</b></p><h4>Worked solution</h4><ol class="steps"><li>Start: T(0) = 1, T(1) = 8.</li><li>Each next term = 5×(previous) − 6×(the one before).</li><li>Terms: T(0) = 1, T(1) = 8, T(2) = 34, T(3) = 122, T(4) = 406, T(5) = 1298, T(6) = 4054, T(7) = 12482, T(8) = 38086, T(9) = 115538.</li><li>So T(9) = 115538.</li></ol><p class="tip"><b>Shortcut.</b> Iterate from the two starting values; each new term uses the previous two.</p></details>
@@ -249,6 +432,40 @@
 <li id="linear-algebra--lu-decomposition"><strong>LU decomposition:</strong> A = LU with L lower and U upper triangular; solve Ly = b then Ux = y. It needs about n³/3 operations.</li>
 <li id="linear-algebra--singular-vs-inconsistent"><strong>Singular vs inconsistent:</strong> det A = 0 means the system has either no solution or infinitely many, not "no solution".</li>
 </ul>
+<h3 class="lvl-c" id="linear-algebra-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="linear-algebra--ch1">
+<summary>Matrices, determinant and rank</summary>
+<ul>
+<li>det(AB) = det A · det B. det(Aᵀ) = det A. det(kA) = kⁿ det A (n × n). A matrix is invertible if and only if det ≠ 0. Swapping two rows flips the sign of the determinant.</li>
+<li>det of a triangular matrix is the product of the diagonal.</li>
+<li id="linear-algebra--rank"><strong>Rank:</strong> the number of non-zero rows after row reduction. Rank ≤ min(rows, columns).</li>
+<li id="linear-algebra--rank-nullity-2"><strong>Rank–nullity:</strong> rank + nullity = number of columns.</li>
+</ul>
+</details>
+<details class="chap" id="linear-algebra--ch2">
+<summary>Systems Ax = b</summary>
+<p>For an m × n system with augmented matrix [A | b]:</p>
+<ul>
+<li>rank(A) &lt; rank([A | b]): <strong>no solution.</strong></li>
+<li>rank(A) = rank([A | b]) = n: a <strong>unique</strong> solution.</li>
+<li>rank(A) = rank([A | b]) &lt; n: <strong>infinitely many</strong> solutions (n − rank free variables).</li>
+<li>A homogeneous system Ax = 0 always has the trivial solution; non-trivial solutions exist iff rank &lt; n (for square A, iff det = 0).</li>
+</ul>
+</details>
+<details class="chap" id="linear-algebra--ch3">
+<summary>Eigenvalues and eigenvectors</summary>
+<p>Ax = λx with x ≠ 0. Solve det(A − λI) = 0.</p>
+<ul>
+<li id="linear-algebra--sum-of-eigenvalues-trace-product-of-eige"><strong>Sum of eigenvalues = trace. Product of eigenvalues = det.</strong></li>
+<li>Eigenvalues of a triangular matrix are its diagonal entries.</li>
+<li>Aᵏ has eigenvalues λᵏ; A⁻¹ has 1/λ; A + cI has λ + c.</li>
+<li>A is singular if and only if 0 is an eigenvalue.</li>
+<li id="linear-algebra--cayley-hamilton-2"><strong>Cayley–Hamilton:</strong> A satisfies its own characteristic equation. For a 2 × 2 matrix, A² − (trace)A + (det)I = 0.</li>
+<li>A real symmetric matrix has real eigenvalues, and eigenvectors for different eigenvalues are orthogonal.</li>
+</ul>
+<p><strong>Worked example.</strong> A = [[2, 1], [1, 2]]: trace 4, det 3, so λ² − 4λ + 3 = 0 and λ = 1, 3.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <h3 class="lvl-w">Shortcuts and traps</h3>
 <ul class="traps"><li><b>Determinant of a 3×3 matrix.</b> Expand along a row with zeros if there is one. det(kA) = kⁿ det A for an n × n matrix. <span class="trap"><b>Trap:</b> Using k instead of kⁿ.</span></li><li><b>How many solutions does a linear system have?.</b> Rank test: compare rank(A) with rank([A|b]). Different means no solution; equal to the number of unknowns means exactly one; equal but smaller means infinitely many. <span class="trap"><b>Trap:</b> Concluding &quot;no solution&quot; from a zero determinant alone: a singular matrix can still have infinitely many solutions.</span></li><li><b>Powers of a 2×2 matrix and eigenvalues.</b> Shortcut: a matrix [[p,q],[q,p]] has eigenvalues p+q and p−q with eigenvectors (1,1) and (1,−1). The trace of Aᵏ is the sum of the k-th powers of eigenvalues. <span class="trap"><b>Trap:</b> Multiplying the matrix k times by hand and slipping on arithmetic: use eigenvalues instead.</span></li></ul>
@@ -286,6 +503,31 @@
 <li id="calculus--piecewise-functions"><strong>Piecewise functions:</strong> match value and slope at the joint to be continuous and differentiable; the parameters are solved from these equations.</li>
 <li id="calculus--improper-integrals"><strong>Improper integrals</strong> converge if the integrand decays fast enough (∫₁^∞ x⁻ᵖ dx converges iff p &gt; 1).</li>
 </ul>
+<h3 class="lvl-c" id="calculus-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="calculus--ch1">
+<summary>Limits and continuity</summary>
+<ul>
+<li>sin x / x → 1 as x → 0. (1 + 1/n)ⁿ → e. (eˣ − 1)/x → 1.</li>
+<li id="calculus--l-h-pital"><strong>L'Hôpital:</strong> for 0/0 or ∞/∞, differentiate top and bottom.</li>
+<li>Continuous at a if the limit equals the value. <strong>Differentiable implies continuous</strong>, not the other way round (|x| at 0).</li>
+</ul>
+</details>
+<details class="chap" id="calculus--ch2">
+<summary>Derivatives, maxima and minima</summary>
+<p>At a stationary point f′ = 0. If f″ &gt; 0 it is a local minimum; f″ &lt; 0, a local maximum; f″ = 0 is inconclusive. On a closed interval, compare the stationary points with the endpoints.</p>
+<p><strong>Worked example.</strong> f(x) = x³ − 3x: f′ = 3x² − 3 = 0 gives x = ±1. f″ = 6x, so x = 1 is a minimum (value −2) and x = −1 a maximum (value 2).</p>
+</details>
+<details class="chap" id="calculus--ch3">
+<summary>Mean value theorems and integration</summary>
+<ul>
+<li id="calculus--rolle"><strong>Rolle:</strong> f continuous on [a, b], differentiable inside, f(a) = f(b) ⇒ f′(c) = 0 for some c.</li>
+<li id="calculus--mean-value-theorem"><strong>Mean value theorem:</strong> some c has f′(c) = (f(b) − f(a))/(b − a).</li>
+<li id="calculus--symmetry-shortcuts"><strong>Symmetry shortcuts:</strong> if f is odd, ∫ from −a to a is 0. If f is even, it is 2 × ∫ from 0 to a. ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a − x)dx.</li>
+<li id="calculus--improper-integral"><strong>Improper integral</strong> ∫₁^∞ 1/xᵖ dx converges iff p &gt; 1.</li>
+<li id="calculus--taylor"><strong>Taylor:</strong> eˣ = 1 + x + x²/2! + …, sin x = x − x³/3! + …, 1/(1 − x) = 1 + x + x² + … for |x| &lt; 1.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Definite integral of a polynomial <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Evaluate the definite integral of (4x² + 1x + 2) from x = 0 to x = 3. (2 decimals)</p></div><p class="ans"><b>Answer:</b> <b>46.5</b></p><h4>Worked solution</h4><ol class="steps"><li>Antiderivative of 4x² + 1x + 2: 4x³/3 + 1x²/2 + 2x.</li><li>Evaluate at x = 3: 4·3³/3 + 1·3²/2 + 2·3 = 36 + 9/2 + 6.</li><li>At x = 0 the value is 0, so the integral is 46.5000 ≈ 46.5.</li></ol><p class="tip"><b>Shortcut.</b> Integrate each power by raising it and dividing by the new power: xⁿ becomes xⁿ⁺¹/(n+1).</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -326,6 +568,28 @@
 <li id="probability-and-statistics--continuous-variables"><strong>Continuous variables:</strong> probabilities are areas under the density; the density must integrate to 1, which fixes unknown constants.</li>
 <li id="probability-and-statistics--common-traps"><strong>Common traps:</strong> sampling with or without replacement, "at least one" as 1 − P(none), and confusing P(A | B) with P(B | A).</li>
 </ul>
+<h3 class="lvl-c" id="probability-and-statistics-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="probability-and-statistics--ch1">
+<summary>Axioms, conditional probability and Bayes</summary>
+<ul>
+<li>P(A ∪ B) = P(A) + P(B) − P(A ∩ B). P(Aᶜ) = 1 − P(A).</li>
+<li id="probability-and-statistics--independent"><strong>Independent:</strong> P(A ∩ B) = P(A)P(B). <strong>Mutually exclusive</strong> events with positive probability are <em>not</em> independent.</li>
+<li id="probability-and-statistics--conditional"><strong>Conditional:</strong> P(A | B) = P(A ∩ B)/P(B).</li>
+<li id="probability-and-statistics--bayes"><strong>Bayes:</strong> P(A | B) = P(B | A) P(A) / P(B), where P(B) comes from the law of total probability.</li>
+</ul>
+<p><strong>Worked example.</strong> A disease affects 1% of people. A test is 95% sensitive and has a 5% false-positive rate. P(disease | positive) = 0.95 × 0.01/(0.95 × 0.01 + 0.05 × 0.99) = 0.0095/0.059 ≈ 0.161.</p>
+</details>
+<details class="chap" id="probability-and-statistics--ch2">
+<summary>Random variables and distributions</summary>
+<ul>
+<li id="probability-and-statistics--expectation"><strong>Expectation</strong> E[X] = Σ x·P(x). <strong>Variance</strong> Var X = E[X²] − (E X)². E[aX + b] = aE X + b; Var(aX + b) = a² Var X.</li>
+<li id="probability-and-statistics--linearity-of-expectation-2"><strong>Linearity of expectation</strong> holds always, even without independence.</li>
+<li id="probability-and-statistics--binomial-n-p"><strong>Binomial(n, p):</strong> mean np, variance np(1 − p). <strong>Geometric(p):</strong> mean 1/p. <strong>Poisson(λ):</strong> mean = variance = λ. <strong>Uniform(a, b):</strong> mean (a + b)/2, variance (b − a)²/12. <strong>Exponential(λ):</strong> mean 1/λ, memoryless. <strong>Normal:</strong> about 68%, 95%, 99.7% within 1, 2, 3 standard deviations.</li>
+<li id="probability-and-statistics--mean-median-mode"><strong>Mean, median, mode:</strong> for a right-skewed distribution mean &gt; median &gt; mode.</li>
+</ul>
+<p><strong>Worked example.</strong> Expected number of fixed points of a random permutation of n items is 1 (n indicator variables, each with probability 1/n).</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Expected value and variance <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>A random variable X has this distribution.<br></p><pre><code>x        | 3    | 4    | 10   | 11  
 ---------+------+------+------+-----

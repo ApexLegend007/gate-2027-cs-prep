@@ -69,6 +69,44 @@
 <li id="asymptotic-complexity-and-recurrences--space-complexity"><strong>Space complexity:</strong> count extra memory including the recursion stack.</li>
 <li id="asymptotic-complexity-and-recurrences--amortised-analysis"><strong>Amortised analysis:</strong> the average cost per operation over a sequence (dynamic arrays double their size and have O(1) amortised append).</li>
 </ul>
+<h3 class="lvl-c" id="asymptotic-complexity-and-recurrences-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch1">
+<summary>Notation and growth order</summary>
+<ul>
+<li id="asymptotic-complexity-and-recurrences--o-g"><strong>O(g):</strong> f grows no faster than g. <strong>Ω(g):</strong> at least as fast. <strong>Θ(g):</strong> both.</li>
+<li>Order, slowest to fastest growth: 1 &lt; log log n &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n! &lt; nⁿ.</li>
+<li id="asymptotic-complexity-and-recurrences--log-bases-are-constants-apart"><strong>Log bases are constants apart:</strong> log₂ n = Θ(log₁₀ n). But 2^(log₂ n) = n, and 2^(2n) ≠ Θ(2ⁿ).</li>
+<li>Compare by taking the limit f/g: 0 means f = o(g), a constant means Θ, infinity means f = ω(g).</li>
+<li id="asymptotic-complexity-and-recurrences--log-n-n-log-n"><strong>log n! = Θ(n log n)</strong> (Stirling). n! = ω(2ⁿ) and n! = o(nⁿ).</li>
+</ul>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch2">
+<summary>Loop analysis</summary>
+<ul>
+<li>A single loop <code>for (i=1; i&lt;=n; i++)</code> costs n.</li>
+<li id="asymptotic-complexity-and-recurrences--doubling-or-halving"><strong>Doubling or halving</strong> (<code>i *= 2</code>, <code>i /= 2</code>) costs ⌊log₂ n⌋ + 1.</li>
+<li id="asymptotic-complexity-and-recurrences--nested-dependent-loops"><strong>Nested dependent loops:</strong> <code>for i in 1..n: for j in 1..i</code> costs n(n+1)/2 = Θ(n²).</li>
+<li><code>for i in 1..n: for (j=1; j&lt;=n; j*=2)</code> costs n log n.</li>
+<li><code>for (i=n; i&gt;=1; i/=2) for j in 1..i</code> costs n + n/2 + … = 2n = Θ(n).</li>
+<li><code>for (i = 2; i &lt; n; i = i*i)</code> runs log log n times.</li>
+</ul>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch3">
+<summary>Solving recurrences</summary>
+<p><strong>Master theorem</strong> for T(n) = a·T(n/b) + f(n), with n^(log_b a) as the "critical" function:</p>
+<ol>
+<li>f(n) = O(n^(log_b a − ε)): T = Θ(n^(log_b a)).</li>
+<li>f(n) = Θ(n^(log_b a)): T = Θ(n^(log_b a) · log n).</li>
+<li>f(n) = Ω(n^(log_b a + ε)) and the regularity condition: T = Θ(f(n)).</li>
+</ol>
+<p><strong>Worked examples.</strong> T = 2T(n/2) + n: critical n, case 2, so Θ(n log n). T = 4T(n/2) + n: critical n², f smaller, case 1, so Θ(n²). T = T(n/2) + n: critical n⁰ = 1, f bigger, case 3, so Θ(n). T = 2T(n/2) + n log n: f is only a log factor above the critical function, so the master theorem as stated does not apply; the answer is Θ(n log² n).</p>
+<p><strong>Other recurrences by expansion.</strong> T(n) = T(n−1) + n gives n(n+1)/2 = Θ(n²). T(n) = T(n−1) + 1 gives Θ(n). T(n) = 2T(n−1) + 1 gives 2ⁿ − 1. T(n) = T(√n) + 1 gives Θ(log log n). T(n) = T(n/3) + T(2n/3) + n gives Θ(n log n) (tree of depth log n, each level costs ≤ n).</p>
+</details>
+<details class="chap" id="asymptotic-complexity-and-recurrences--ch4">
+<summary>Space and amortised analysis</summary>
+<p>Space counts extra memory, including the recursion stack. <strong>Amortised cost</strong> averages over a sequence. A dynamic array that doubles when full has O(1) amortised append: total copying 1 + 2 + 4 + … + n &lt; 2n over n appends. A binary counter has O(1) amortised increment (about 2 bit flips per increment).</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Ordering functions by growth <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Which list shows these functions in increasing order of asymptotic growth rate?</p><ol type="A"><li>n log n &lt; n³ &lt; log n &lt; 2ⁿ</li><li>log n &lt; n log n &lt; n³ &lt; 2ⁿ</li><li>n log n &lt; 2ⁿ &lt; n³ &lt; log n</li><li>2ⁿ &lt; log n &lt; n log n &lt; n³</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> log n &lt; n log n &lt; n³ &lt; 2ⁿ</p><h4>Worked solution</h4><ol class="steps"><li>Compare the functions at a large n, here n = 60 (or take logarithms).</li><li>n³ ≈ 2.16e+05, 2ⁿ ≈ 1.15e+18, n log n ≈ 354, log n ≈ 5.91.</li><li>Sorted: log n &lt; n log n &lt; n³ &lt; 2ⁿ.</li></ol><p class="tip"><b>Shortcut.</b> Order: log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; n^(log n) &lt; 2ⁿ &lt; n!. Compare at n = 60 or take logs.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -106,6 +144,106 @@
 <li id="searching-and-sorting--counting-inversions"><strong>Counting inversions</strong> with merge sort in O(n log n); bubble sort swaps equal the number of inversions.</li>
 <li id="searching-and-sorting--merging"><strong>Merging</strong> two sorted arrays of sizes m and n needs at most m + n − 1 comparisons.</li>
 </ul>
+<h3 class="lvl-c" id="searching-and-sorting-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="searching-and-sorting--ch1">
+<summary>Properties of the sorts</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Stable</th>
+<th>In place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble (with early exit)</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>yes</td>
+<td>no (O(n) extra)</td>
+</tr>
+<tr>
+<td>Quick</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n²</td>
+<td>no</td>
+<td>yes (O(log n) stack)</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Counting</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li id="searching-and-sorting--comparison-sort-lower-bound"><strong>Comparison-sort lower bound:</strong> Ω(n log n), because a decision tree with n! leaves has height ≥ log₂ n!.</li>
+<li id="searching-and-sorting--insertion-sort"><strong>Insertion sort</strong> costs n + (number of inversions); good for nearly sorted data.</li>
+<li id="searching-and-sorting--selection-sort"><strong>Selection sort</strong> does exactly n(n−1)/2 comparisons and at most n − 1 swaps.</li>
+</ul>
+</details>
+<details class="chap" id="searching-and-sorting--ch2">
+<summary>Quicksort in detail</summary>
+<ul>
+<li>Partition around a pivot; elements ≤ pivot go left and the rest go right.</li>
+<li id="searching-and-sorting--worst-case"><strong>Worst case:</strong> the pivot is always the smallest or largest (sorted input with first/last pivot). T(n) = T(n−1) + n gives n²/2.</li>
+<li id="searching-and-sorting--best-case"><strong>Best case:</strong> an even split, n log n.</li>
+<li id="searching-and-sorting--balanced-ish-splits"><strong>Balanced-ish splits</strong> (even 1 : 9) still give O(n log n).</li>
+<li>Randomised pivot gives expected O(n log n) for every input.</li>
+</ul>
+</details>
+<details class="chap" id="searching-and-sorting--ch3">
+<summary>Selection, inversions and merging</summary>
+<ul>
+<li id="searching-and-sorting--min-and-max-together"><strong>Min and max together</strong> need ⌈3n/2⌉ − 2 comparisons.</li>
+<li id="searching-and-sorting--second-smallest"><strong>Second smallest</strong> needs n + ⌈log₂ n⌉ − 2 comparisons.</li>
+<li id="searching-and-sorting--k-th-smallest"><strong>k-th smallest</strong> with median-of-medians takes O(n) worst case; quickselect takes O(n) expected, O(n²) worst.</li>
+<li id="searching-and-sorting--inversions"><strong>Inversions:</strong> pairs i &lt; j with a[i] &gt; a[j]. A reversed array has n(n−1)/2. Count them in O(n log n) with merge sort.</li>
+<li id="searching-and-sorting--merging-two-sorted-lists"><strong>Merging two sorted lists</strong> of sizes m and n takes at most m + n − 1 comparisons.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Bubble sort swaps and inversions <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Bubble sort is run on the array [17, 33, 32, 21, 22, 2, 34, 25, 28]. How many swaps does it perform in total?</p></div><p class="ans"><b>Answer:</b> <b>16</b></p><h4>Worked solution</h4><ol class="steps"><li>Array: [17, 33, 32, 21, 22, 2, 34, 25, 28].</li><li>An inversion is a pair in the wrong order. They are: [(17, 2), (33, 32), (33, 21), (33, 22), (33, 2), (33, 25), (33, 28), (32, 21), (32, 22), (32, 2), (32, 25), (32, 28), (21, 2), (22, 2), (34, 25), (34, 28)].</li><li>Each bubble-sort swap fixes exactly one inversion, so swaps = 16.</li></ol><p class="tip"><b>Shortcut.</b> Count pairs (i &lt; j) with a[i] &gt; a[j]; bubble sort swaps once per inversion.</p></details>
 <details class="worked"><summary>Example 2: Insertion sort: counting comparisons <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Insertion sort is run on the array [28, 26, 3, 16, 17, 12, 20]. Counting each comparison of the key with an element of the sorted part, how many key comparisons are made?</p></div><p class="ans"><b>Answer:</b> <b>17</b></p><h4>Worked solution</h4><ol class="steps"><li>Array: [28, 26, 3, 16, 17, 12, 20]; the first element is already a sorted part.</li><li>insert 26: 1 comparison(s) → [26, 28, 3, 16, 17, 12, 20]; insert 3: 2 comparison(s) → [3, 26, 28, 16, 17, 12, 20]; insert 16: 3 comparison(s) → [3, 16, 26, 28, 17, 12, 20]; insert 17: 3 comparison(s) → [3, 16, 17, 26, 28, 12, 20]; insert 12: 5 comparison(s) → [3, 12, 16, 17, 26, 28, 20]; insert 20: 3 comparison(s) → [3, 12, 16, 17, 20, 26, 28].</li><li>Total comparisons = 17.</li></ol><p class="tip"><b>Shortcut.</b> For each new element, count one comparison for every sorted element you compare with, including the one that stops the scan.</p></details>
@@ -143,6 +281,26 @@
 <li id="hashing--choosing-m"><strong>Choosing m:</strong> a prime table size spreads keys better for h(k) = k mod m; for double hashing h₂ must never be 0 and should be coprime to m.</li>
 <li id="hashing--questions"><strong>Questions:</strong> the slot where a key lands, the number of collisions, the contents after a sequence of insertions: always apply the probe formula step by step.</li>
 </ul>
+<h3 class="lvl-c" id="hashing-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="hashing--ch1">
+<summary>Collision handling</summary>
+<p>A hash function maps a key into 0..m−1. Two methods:</p>
+<ul>
+<li id="hashing--chaining"><strong>Chaining:</strong> each slot holds a list. Load factor α = n/m. Expected unsuccessful search about 1 + α; successful about 1 + α/2.</li>
+<li id="hashing--open-addressing-2"><strong>Open addressing:</strong> every key lives in the table itself, so n ≤ m. Probe sequences: <strong>linear</strong> (h + i), <strong>quadratic</strong> (h + c₁i + c₂i²), <strong>double hashing</strong> (h₁ + i·h₂).</li>
+</ul>
+<p><strong>Worked example (linear probing, h(k) = k mod 7).</strong> Insert 15, 22, 8, 1: 15 → 1; 22 → 1 is full, 2; 8 → 1, 2 full, 3; 1 → 1, 2, 3 full, 4. Table: slots 1..4 hold 15, 22, 8, 1.</p>
+</details>
+<details class="chap" id="hashing--ch2">
+<summary>Costs, deletion and table size</summary>
+<ul>
+<li>Open addressing with a uniform probe: expected probes for an unsuccessful search ≤ 1/(1 − α); for a successful search ≤ (1/α) ln(1/(1 − α)).</li>
+<li id="hashing--deleting"><strong>Deleting</strong> in open addressing needs a "deleted" marker (tombstone). Emptying the slot would break the probe chain for later keys.</li>
+<li id="hashing--choosing-m-2"><strong>Choosing m:</strong> a prime not close to a power of 2 spreads keys better for the division method.</li>
+<li id="hashing--clustering"><strong>Clustering:</strong> linear probing suffers primary clustering; quadratic suffers secondary clustering; double hashing suffers least.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Hash table with probing <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A hash table has 13 slots (0 to 12) and h(k) = k mod 13. Collisions use linear probing: the i-th probe is (h(k) + i) mod 13. The keys 77, 99, 66, 18, 73, 25, 65 are inserted in this order. In which slot does 25 end up?</p></div><p class="ans"><b>Answer:</b> <b>0</b></p><h4>Worked solution</h4><ol class="steps"><li>Insert the keys in order; slot = (k mod 13 + probe step) mod 13.</li><li>Final slots: 77→12, 99→8, 66→1, 18→5, 73→9, 25→0, 65→2.</li><li>Table: [25, 66, 65, None, None, 18, None, None, 99, 73, None, None, 77].</li><li>25 ends in slot 0.</li></ol><p class="tip"><b>Shortcut.</b> Fill the table slot by slot in the insertion order; for each key try probe 0, 1, 2, … until the slot is empty.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -180,6 +338,30 @@
 <li id="greedy-algorithms-and-minimum-spanning-trees--huffman"><strong>Huffman:</strong> repeatedly merge the two smallest weights; the cost is the sum of the merge costs.</li>
 <li id="greedy-algorithms-and-minimum-spanning-trees--greedy-fails"><strong>Greedy fails</strong> for 0/1 knapsack and for shortest paths with negative edges.</li>
 </ul>
+<h3 class="lvl-c" id="greedy-algorithms-and-minimum-spanning-trees-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="greedy-algorithms-and-minimum-spanning-trees--ch1">
+<summary>The greedy idea and MST</summary>
+<p>A greedy algorithm makes the best local choice and never reconsiders. It works only when the problem has the <strong>greedy-choice property</strong> and <strong>optimal substructure</strong>.</p>
+<ul>
+<li id="greedy-algorithms-and-minimum-spanning-trees--cut-property"><strong>Cut property:</strong> the lightest edge crossing any cut belongs to some MST (to every MST if it is unique).</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--cycle-property"><strong>Cycle property:</strong> the heaviest edge on a cycle (unique heaviest) is not in any MST.</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--kruskal"><strong>Kruskal:</strong> sort edges, add each one that does not form a cycle (union–find). O(E log E).</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--prim"><strong>Prim:</strong> grow a tree from a vertex by adding the cheapest edge leaving it. O(E log V) with a heap, O(V²) with an array.</li>
+<li>If all edge weights are <strong>distinct</strong>, the MST is unique. The MST also minimises the <strong>maximum</strong> edge on the path between any two vertices (bottleneck property).</li>
+<li>A connected graph with V vertices has an MST of V − 1 edges.</li>
+</ul>
+<p><strong>Worked example.</strong> Edges: AB 1, BC 2, AC 3, CD 4, BD 5. Kruskal takes AB (1), BC (2), skips AC (cycle), takes CD (4). Total 7.</p>
+</details>
+<details class="chap" id="greedy-algorithms-and-minimum-spanning-trees--ch2">
+<summary>Other greedy algorithms</summary>
+<ul>
+<li id="greedy-algorithms-and-minimum-spanning-trees--huffman-coding"><strong>Huffman coding:</strong> repeatedly merge the two least frequent symbols. Optimal prefix code; O(n log n). Frequencies 5, 9, 12, 13, 16, 45 give total cost 224 bits.</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--fractional-knapsack"><strong>Fractional knapsack:</strong> sort by value/weight. Optimal. (0/1 knapsack is <strong>not</strong> solved by greedy.)</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--interval-scheduling"><strong>Interval scheduling:</strong> pick the job finishing earliest. <strong>Job sequencing with deadlines:</strong> sort by profit.</li>
+<li id="greedy-algorithms-and-minimum-spanning-trees--greedy-fails-2"><strong>Greedy fails</strong> for 0/1 knapsack, coin change with arbitrary denominations (coins 1, 3, 4 and amount 6: greedy gives 4 + 1 + 1 = 3 coins, optimal is 3 + 3 = 2).</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Huffman coding cost <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Characters have frequencies 17, 6, 27, 3, 24. What is the total number of bits in the Huffman encoding of the whole text (sum over characters of frequency × code length)?</p></div><p class="ans"><b>Answer:</b> <b>162</b></p><h4>Worked solution</h4><ol class="steps"><li>Frequencies: [3, 6, 17, 24, 27].</li><li>Merge the two smallest repeatedly: 3 + 6 = 9; 9 + 17 = 26; 24 + 26 = 50; 27 + 50 = 77.</li><li>The total cost is the sum of the merge results: 9 + 26 + 50 + 77 = 162.</li></ol><p class="tip"><b>Shortcut.</b> The total cost equals the sum of every merged weight; you do not need to build the code table.</p></details>
 <details class="worked"><summary>Example 2: Minimum spanning tree weight <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>What is the total weight of a minimum spanning tree of the weighted graph in the figure?</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="133.85640646055103" y1="38.0" x2="184.08587988004845" y2="67.0" stroke="#555" stroke-width="1.5"/><rect x="149.97114317029974" y="43.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="158.97114317029974" y="55.5" text-anchor="middle" fill="#b02a00" font-size="12">2</text><line x1="197.94228634059948" y1="91.0" x2="197.94228634059948" y2="149.0" stroke="#555" stroke-width="1.5"/><rect x="188.94228634059948" y="111.0" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="197.94228634059948" y="123.0" text-anchor="middle" fill="#b02a00" font-size="12">6</text><line x1="184.08587988004845" y1="173.0" x2="133.85640646055103" y2="202.0" stroke="#555" stroke-width="1.5"/><rect x="149.97114317029974" y="178.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="158.97114317029974" y="190.5" text-anchor="middle" fill="#b02a00" font-size="12">7</text><line x1="106.14359353944897" y1="202.0" x2="55.914120119951555" y2="173.00000000000003" stroke="#555" stroke-width="1.5"/><rect x="72.02885682970026" y="178.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="81.02885682970026" y="190.5" text-anchor="middle" fill="#b02a00" font-size="12">9</text><line x1="42.057713659400534" y1="149.00000000000003" x2="42.05771365940052" y2="91.0" stroke="#555" stroke-width="1.5"/><rect x="33.05771365940053" y="111.00000000000001" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="42.05771365940053" y="123.00000000000001" text-anchor="middle" fill="#b02a00" font-size="12">9</text><line x1="189.94228634059948" y1="88.85640646055101" x2="128.0" y2="196.14359353944897" stroke="#555" stroke-width="1.5"/><rect x="149.97114317029974" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="158.97114317029974" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">3</text><line x1="128.0" y1="43.856406460551014" x2="189.94228634059948" y2="151.14359353944897" stroke="#555" stroke-width="1.5"/><rect x="149.97114317029974" y="88.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="158.97114317029974" y="100.5" text-anchor="middle" fill="#b02a00" font-size="12">4</text><line x1="184.08587988004845" y1="83.0" x2="55.91412011995155" y2="157.00000000000003" stroke="#555" stroke-width="1.5"/><rect x="111.0" y="111.00000000000001" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="120.0" y="123.00000000000001" text-anchor="middle" fill="#b02a00" font-size="12">6</text><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="197.94228634059948" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="79.0" text-anchor="middle" fill="#111">B</text><circle cx="197.94228634059948" cy="165.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="169.0" text-anchor="middle" fill="#111">C</text><circle cx="120.0" cy="210.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="214.0" text-anchor="middle" fill="#111">D</text><circle cx="42.057713659400534" cy="165.00000000000003" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.057713659400534" y="169.00000000000003" text-anchor="middle" fill="#111">E</text><circle cx="42.05771365940052" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.05771365940052" y="79.0" text-anchor="middle" fill="#111">F</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>24</b></p><h4>Worked solution</h4><ol class="steps"><li>Sort the edges by weight: AB(2), BD(3), AC(4), BC(6), BE(6), CD(7), DE(9), EF(9).</li><li>Add each edge that does not close a cycle: AB(2), BD(3), AC(4), BE(6), EF(9).</li><li>Total = 2 + 3 + 4 + 6 + 9 = 24.</li></ol><p class="tip"><b>Shortcut.</b> Sort the edge weights, add the cheapest edge that does not create a cycle. A spanning tree on n vertices always has n − 1 edges.</p></details>
@@ -218,6 +400,65 @@
 <li id="dynamic-programming--all-pairs-shortest-paths"><strong>All-pairs shortest paths:</strong> Floyd–Warshall is a DP in O(V³); Bellman–Ford is a DP on the number of edges.</li>
 <li id="dynamic-programming--reading-a-dp-question"><strong>Reading a DP question:</strong> figure out what a table cell means from the recurrence given in the question, then compute the table by hand.</li>
 </ul>
+<h3 class="lvl-c" id="dynamic-programming-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="dynamic-programming--ch1">
+<summary>The recipe</summary>
+<ol>
+<li>Define the subproblem (what does <code>dp[i][j]</code> mean?).</li>
+<li>Write the recurrence.</li>
+<li>Set base cases.</li>
+<li>Choose the fill order so dependencies are ready.</li>
+<li>Read off the answer.</li>
+</ol>
+<p>Use DP when subproblems <strong>overlap</strong> and the problem has <strong>optimal substructure</strong>.</p>
+</details>
+<details class="chap" id="dynamic-programming--ch2">
+<summary>Classic problems</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recurrence</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCS of X, Y</td>
+<td>match: 1 + c[i−1][j−1]; else max(c[i−1][j], c[i][j−1])</td>
+<td>O(mn)</td>
+</tr>
+<tr>
+<td>0/1 knapsack</td>
+<td>max(skip, value + best with the remaining capacity)</td>
+<td>O(nW)</td>
+</tr>
+<tr>
+<td>Matrix-chain</td>
+<td>min over k of m[i][k] + m[k+1][j] + p(i−1)·p(k)·p(j)</td>
+<td>O(n³)</td>
+</tr>
+<tr>
+<td>Edit distance</td>
+<td>min(insert, delete, replace)</td>
+<td>O(mn)</td>
+</tr>
+<tr>
+<td>Floyd–Warshall</td>
+<td>d[i][j] = min(d[i][j], d[i][k] + d[k][j])</td>
+<td>O(V³)</td>
+</tr>
+<tr>
+<td>Longest increasing subsequence</td>
+<td>L[i] = 1 + max L[j], j &lt; i, a[j] &lt; a[i]</td>
+<td>O(n²)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example (LCS).</strong> X = ABCB, Y = BDCAB. The LCS length is 3 (for example BCB).</p>
+<p><strong>Space reduction:</strong> if row i needs only row i − 1, keep two rows (LCS length in O(min(m, n)) space). <strong>Memoisation</strong> is top-down with a cache; <strong>tabulation</strong> is bottom-up. Both have the same asymptotic time.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: 0/1 knapsack <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>0/1 knapsack with capacity 11. Items as (weight, value): (2, 14), (6, 9), (3, 12), (5, 6). What is the maximum total value?</p></div><p class="ans"><b>Answer:</b> <b>35</b></p><h4>Worked solution</h4><ol class="steps"><li>Items (weight, value): [(2, 14), (6, 9), (3, 12), (5, 6)]; capacity 11.</li><li>Check which subsets fit and compare their values (or fill a table over items and capacities).</li><li>The best subset is [(2, 14), (6, 9), (3, 12)] with total weight 11 ≤ 11 and value 35.</li></ol><p class="tip"><b>Shortcut.</b> Try the best combinations that fit: list items by weight, and check which sets stay within the capacity.</p></details>
 <details class="worked"><summary>Example 2: Longest common subsequence <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>What is the length of a longest common subsequence of DDCBBC and DAAADB?</p></div><p class="ans"><b>Answer:</b> <b>3</b></p><h4>Worked solution</h4><ol class="steps"><li>Build a table T[i][j] for the first i letters of DDCBBC and first j letters of DAAADB.</li><li>If the letters match, T = diagonal + 1; otherwise T = max(above, left).</li><li>The bottom-right cell is 3. One longest common subsequence is DDB.</li></ol><p class="tip"><b>Shortcut.</b> Cell (i, j) = diagonal + 1 when the letters match, otherwise max(up, left). The answer is the bottom-right cell.</p></details>
@@ -249,6 +490,20 @@
 <li id="divide-and-conquer--closest-pair-of-points"><strong>Closest pair of points</strong> and <strong>median of medians</strong> are further divide-and-conquer algorithms with O(n log n) and O(n) worst-case times.</li>
 <li id="divide-and-conquer--choosing-the-split"><strong>Choosing the split:</strong> unbalanced splits make the recursion deeper, which is why a bad quicksort pivot costs O(n²).</li>
 </ul>
+<h3 class="lvl-c" id="divide-and-conquer-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>1 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="divide-and-conquer--ch1">
+<summary>Pattern, cost and examples</summary>
+<p>Divide into subproblems, conquer them recursively, combine. Cost comes from the recurrence T(n) = aT(n/b) + f(n).</p>
+<ul>
+<li id="divide-and-conquer--merge-sort-2"><strong>Merge sort:</strong> a = 2, b = 2, f = n: Θ(n log n).</li>
+<li id="divide-and-conquer--binary-search"><strong>Binary search:</strong> a = 1, b = 2, f = 1: Θ(log n).</li>
+<li id="divide-and-conquer--strassen"><strong>Strassen:</strong> 7 multiplications of half-size matrices, so T = 7T(n/2) + n², giving Θ(n^(log₂ 7)) ≈ n^2.81.</li>
+<li id="divide-and-conquer--closest-pair-of-points-2"><strong>Closest pair of points:</strong> sort by x, solve both halves, check a strip of width 2δ with at most 7 comparisons per point. O(n log n).</li>
+<li id="divide-and-conquer--finding-max-and-min"><strong>Finding max and min</strong> with n/2 pairs: 3n/2 − 2 comparisons.</li>
+<li id="divide-and-conquer--choosing-the-split-2"><strong>Choosing the split</strong> matters: unbalanced splits push the cost toward n² (quicksort).</li>
+</ul>
+</details>
 <h2 id="graph-traversal-and-shortest-paths">Graph traversal and shortest paths</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.9 marks per paper, asked in 4 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/14-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a>.</p>
@@ -282,6 +537,59 @@
 <li id="graph-traversal-and-shortest-paths--floyd-warshall"><strong>Floyd–Warshall</strong> computes all pairs in O(V³).</li>
 <li id="graph-traversal-and-shortest-paths--typical-questions"><strong>Typical questions:</strong> shortest distance after Dijkstra, the order in which vertices are discovered, the number of MSTs or shortest paths, effects of changing one edge weight.</li>
 </ul>
+<h3 class="lvl-c" id="graph-traversal-and-shortest-paths-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="graph-traversal-and-shortest-paths--ch1">
+<summary>BFS, DFS and edge types</summary>
+<ul>
+<li id="graph-traversal-and-shortest-paths--bfs-2"><strong>BFS</strong> uses a queue, finds shortest paths in an <strong>unweighted</strong> graph, O(V + E).</li>
+<li id="graph-traversal-and-shortest-paths--dfs"><strong>DFS</strong> uses recursion or a stack, O(V + E). Edge types in a directed graph: <strong>tree, back, forward, cross</strong>. A <strong>back edge</strong> exists if and only if the graph has a cycle. An undirected DFS has only tree and back edges.</li>
+<li id="graph-traversal-and-shortest-paths--topological-order-2"><strong>Topological order</strong> exists only for a DAG: sort by decreasing DFS finish time, or repeatedly remove a vertex of in-degree 0.</li>
+<li id="graph-traversal-and-shortest-paths--strongly-connected-components-2"><strong>Strongly connected components:</strong> Kosaraju (two DFS passes) or Tarjan, O(V + E).</li>
+</ul>
+</details>
+<details class="chap" id="graph-traversal-and-shortest-paths--ch2">
+<summary>Shortest paths</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Negative edges</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS</td>
+<td>n/a (unweighted)</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Dijkstra</td>
+<td><strong>no</strong></td>
+<td>O((V + E) log V) with a heap, O(V²) with an array</td>
+</tr>
+<tr>
+<td>Bellman–Ford</td>
+<td>yes (detects negative cycles)</td>
+<td>O(VE)</td>
+</tr>
+<tr>
+<td>DAG relaxation</td>
+<td>yes</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Floyd–Warshall</td>
+<td>yes (no negative cycles)</td>
+<td>O(V³)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example (Dijkstra).</strong> Edges A–B 4, A–C 1, C–B 2, B–D 5. From A: C = 1, B = min(4, 1 + 2) = 3, D = 3 + 5 = 8.</p>
+<p><strong>Why Dijkstra fails with negative edges:</strong> it finalises a vertex when popped and never reconsiders it. A later negative edge could have given a shorter path.</p>
+<p><strong>Bellman–Ford</strong> relaxes all edges V − 1 times; one more pass that still improves something shows a negative cycle.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Breadth-first search levels <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>In the undirected graph in the figure, what is the largest distance (in edges) from vertex A to any other vertex?</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="133.85640646055103" y1="38.0" x2="184.08587988004845" y2="67.0" stroke="#555" stroke-width="1.5"/><line x1="112.0" y1="43.856406460551014" x2="50.057713659400534" y2="151.143593539449" stroke="#555" stroke-width="1.5"/><line x1="181.94228634059948" y1="165.0" x2="58.057713659400534" y2="165.00000000000003" stroke="#555" stroke-width="1.5"/><line x1="120.0" y1="46.0" x2="120.0" y2="194.0" stroke="#555" stroke-width="1.5"/><line x1="197.94228634059948" y1="91.0" x2="197.94228634059948" y2="149.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="157.0" x2="55.91412011995154" y2="83.0" stroke="#555" stroke-width="1.5"/><line x1="184.08587988004845" y1="83.0" x2="55.91412011995155" y2="157.00000000000003" stroke="#555" stroke-width="1.5"/><line x1="181.94228634059948" y1="75.0" x2="58.05771365940052" y2="75.0" stroke="#555" stroke-width="1.5"/><line x1="106.14359353944897" y1="202.0" x2="55.914120119951555" y2="173.00000000000003" stroke="#555" stroke-width="1.5"/><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="197.94228634059948" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="79.0" text-anchor="middle" fill="#111">B</text><circle cx="197.94228634059948" cy="165.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="197.94228634059948" y="169.0" text-anchor="middle" fill="#111">C</text><circle cx="120.0" cy="210.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="214.0" text-anchor="middle" fill="#111">D</text><circle cx="42.057713659400534" cy="165.00000000000003" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.057713659400534" y="169.00000000000003" text-anchor="middle" fill="#111">E</text><circle cx="42.05771365940052" cy="75.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="42.05771365940052" y="79.0" text-anchor="middle" fill="#111">F</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>2</b></p><h4>Worked solution</h4><ol class="steps"><li>Edges: AB, AE, CE, AD, BC, CF, BE, BF, DE.</li><li>BFS from A by levels: level 0: [&#x27;A&#x27;]; level 1: [&#x27;B&#x27;, &#x27;D&#x27;, &#x27;E&#x27;]; level 2: [&#x27;C&#x27;, &#x27;F&#x27;].</li><li>Answer: 2.</li></ol><p class="tip"><b>Shortcut.</b> BFS from A: level 0 is A, level 1 are its neighbours, level 2 the new neighbours of those, and so on.</p></details>
 <details class="worked"><summary>Example 2: Shortest path (Dijkstra) <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>In the weighted undirected graph in the figure, what is the length of a shortest path from A to E?</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="132.94427190999915" y1="39.404564036679574" x2="192.65081455656468" y2="82.78390646957516" stroke="#555" stroke-width="1.5"/><rect x="153.7975432332819" y="52.094235253127366" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="162.7975432332819" y="64.09423525312737" text-anchor="middle" fill="#b02a00" font-size="12">4</text><line x1="200.65081455656465" y1="107.40537476697719" x2="177.84494461632175" y2="177.5946252330228" stroke="#555" stroke-width="1.5"/><rect x="180.24787958644322" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="189.24787958644322" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">5</text><line x1="156.90067270632258" y1="192.81152949374527" x2="83.09932729367742" y2="192.81152949374527" stroke="#555" stroke-width="1.5"/><rect x="111.0" y="183.81152949374527" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="120.0" y="195.81152949374527" text-anchor="middle" fill="#b02a00" font-size="12">1</text><line x1="62.15505538367826" y1="177.5946252330228" x2="39.34918544343533" y2="107.4053747669772" stroke="#555" stroke-width="1.5"/><rect x="41.752120413556796" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="50.752120413556796" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">4</text><line x1="124.94427190999916" y1="45.21690426072246" x2="167.95640079632344" y2="177.5946252330228" stroke="#555" stroke-width="1.5"/><rect x="137.45033635316128" y="102.40576474687263" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="146.45033635316128" y="114.40576474687263" text-anchor="middle" fill="#b02a00" font-size="12">6</text><line x1="192.65081455656468" y1="101.5930345429343" x2="80.04359920367658" y2="183.4069654570657" stroke="#555" stroke-width="1.5"/><rect x="127.34720688012061" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="136.3472068801206" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">3</text><line x1="107.05572809000084" y1="39.404564036679574" x2="47.34918544343533" y2="82.78390646957517" stroke="#555" stroke-width="1.5"/><rect x="68.20245676671809" y="52.09423525312737" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="77.20245676671809" y="64.09423525312738" text-anchor="middle" fill="#b02a00" font-size="12">5</text><line x1="189.59508646656383" y1="92.18847050625473" x2="50.40491353343617" y2="92.18847050625475" stroke="#555" stroke-width="1.5"/><rect x="111.0" y="83.18847050625473" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="120.0" y="95.18847050625473" text-anchor="middle" fill="#b02a00" font-size="12">3</text><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="205.59508646656383" cy="92.18847050625473" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="205.59508646656383" y="96.18847050625473" text-anchor="middle" fill="#111">B</text><circle cx="172.90067270632258" cy="192.81152949374527" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="172.90067270632258" y="196.81152949374527" text-anchor="middle" fill="#111">C</text><circle cx="67.09932729367742" cy="192.81152949374527" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="67.09932729367742" y="196.81152949374527" text-anchor="middle" fill="#111">D</text><circle cx="34.40491353343617" cy="92.18847050625475" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="34.40491353343617" y="96.18847050625475" text-anchor="middle" fill="#111">E</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>5</b></p><h4>Worked solution</h4><ol class="steps"><li>Start with A at distance 0 and every other vertex at ∞.</li><li>Repeatedly settle the nearest unsettled vertex and relax its edges. Final shortest distances from A: A = 0, B = 4, C = 6, D = 7, E = 5.</li><li>The distance to E is 5.</li></ol><p class="tip"><b>Shortcut.</b> Keep a table of tentative distances; always settle the unsettled vertex with the smallest distance and update its neighbours.</p></details>

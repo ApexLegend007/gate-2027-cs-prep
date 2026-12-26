@@ -66,6 +66,17 @@
 <li id="lexical-analysis--lookahead-and-buffering"><strong>Lookahead and buffering;</strong> the symbol table stores names with their attributes and is shared by later phases.</li>
 <li id="lexical-analysis--errors-found-here"><strong>Errors found here:</strong> illegal characters and malformed numbers; a missing semicolon is a syntax error, not a lexical one.</li>
 </ul>
+<h3 class="lvl-c" id="lexical-analysis-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="lexical-analysis--ch1">
+<summary>Tokens, patterns and lexemes</summary>
+<p>A <strong>lexeme</strong> is the actual text matched (<code>count</code>), a <strong>token</strong> is its category (identifier), a <strong>pattern</strong> is the rule (letter followed by letters or digits). The scanner uses regular expressions turned into a DFA.</p>
+</details>
+<details class="chap" id="lexical-analysis--ch2">
+<summary>Maximal munch and counting tokens</summary>
+<p>The scanner takes the <strong>longest</strong> match: <code>a+++b</code> reads as <code>a</code>, <code>++</code>, <code>+</code>, <code>b</code>. Comments and white space are discarded.</p>
+<p><strong>Worked example.</strong> Count tokens in <code>if (x &gt;= 10) y = y + 1;</code>: <code>if</code>, <code>(</code>, <code>x</code>, <code>&gt;=</code>, <code>10</code>, <code>)</code>, <code>y</code>, <code>=</code>, <code>y</code>, <code>+</code>, <code>1</code>, <code>;</code> = 12. Lexical errors include illegal characters and unterminated strings; a missing semicolon is a <em>syntax</em> error.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting tokens <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many tokens does a lexical analyser produce for this statement?<br></p><pre><code>y = count - (x * 76);</code></pre></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Split the statement into tokens: y | = | count | - | ( | x | * | 76 | ) | ;.</li><li>That is 10 tokens.</li></ol><p class="tip"><b>Shortcut.</b> Maximal munch: take the longest possible token. Words, numbers, each operator and each bracket are separate tokens.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -102,6 +113,22 @@
 <li id="parsing-top-down--recursive-descent"><strong>Recursive descent</strong> implements each variable as a procedure; a left-recursive rule makes it loop forever.</li>
 <li id="parsing-top-down--computing-first-and-follow"><strong>Computing FIRST and FOLLOW:</strong> iterate until nothing changes; the common mistake is to forget propagating FOLLOW through a nullable suffix.</li>
 </ul>
+<h3 class="lvl-c" id="parsing-top-down-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="parsing-top-down--ch1">
+<summary>FIRST and FOLLOW</summary>
+<ul>
+<li id="parsing-top-down--first-2"><strong>FIRST(α):</strong> the terminals that can begin a string derived from α (include ε if α can vanish).</li>
+<li id="parsing-top-down--follow-a"><strong>FOLLOW(A):</strong> the terminals that can follow A in some sentential form. Put $ in FOLLOW(start).</li>
+</ul>
+<p><strong>Rules.</strong> For A → αBβ, everything in FIRST(β) except ε goes into FOLLOW(B); if β can vanish, add FOLLOW(A) to FOLLOW(B).</p>
+<p><strong>Worked example.</strong> E → T E′, E′ → + T E′ | ε, T → id. FIRST(E) = {id}, FIRST(E′) = {+, ε}, FOLLOW(E) = {$}, FOLLOW(E′) = {$}, FOLLOW(T) = {+, $}.</p>
+</details>
+<details class="chap" id="parsing-top-down--ch2">
+<summary>LL(1) condition and predictive parsing</summary>
+<p>A grammar is <strong>LL(1)</strong> if, for every pair of productions A → α | β, FIRST(α) and FIRST(β) are disjoint, at most one of them derives ε, and if β derives ε, FIRST(α) is disjoint from FOLLOW(A). The parsing table cell M[A, a] holds A → α if a is in FIRST(α), or if α derives ε and a is in FOLLOW(A). An LL(1) grammar is never ambiguous and never left-recursive.</p>
+<p><strong>Removing left recursion:</strong> A → Aα | β becomes A → βA′, A′ → αA′ | ε. <strong>Left factoring</strong> fixes common prefixes.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: FIRST and FOLLOW sets <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Consider the grammar (start symbol S; lower-case words and symbols are terminals):<br></p><pre><code>S → A a | b
 A → b A2 | c
@@ -140,6 +167,22 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li id="parsing-bottom-up--precedence-and-associativity"><strong>Precedence and associativity</strong> resolve conflicts for expression grammars (shift if the operator binds tighter, reduce otherwise).</li>
 <li id="parsing-bottom-up--parsing-a-string"><strong>Parsing a string:</strong> write the stack, input and action in a table; check against a handle at each step.</li>
 </ul>
+<h3 class="lvl-c" id="parsing-bottom-up-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="parsing-bottom-up--ch1">
+<summary>Shift–reduce parsing</summary>
+<p>A bottom-up parser reduces the input toward the start symbol by finding a <strong>handle</strong> (the right side of a production that, when replaced, leads to a rightmost derivation in reverse). Actions: shift, reduce, accept, error.</p>
+</details>
+<details class="chap" id="parsing-bottom-up--ch2">
+<summary>LR(0), SLR(1), LALR(1), LR(1)</summary>
+<ul>
+<li id="parsing-bottom-up--lr-0-item"><strong>LR(0) item:</strong> a production with a dot, such as E → E + · T.</li>
+<li id="parsing-bottom-up--conflicts-2"><strong>Conflicts:</strong> shift–reduce or reduce–reduce.</li>
+<li id="parsing-bottom-up--slr-1-2"><strong>SLR(1)</strong> reduces on tokens in FOLLOW(A); <strong>LALR(1)</strong> merges LR(1) states with the same core; <strong>LR(1)</strong> is the most powerful and has the most states.</li>
+<li id="parsing-bottom-up--power"><strong>Power:</strong> LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1). The number of states: LR(0) = SLR(1) = LALR(1) ≤ LR(1).</li>
+<li>Every LL(1) grammar is LR(1). Operator precedence and associativity are encoded by the grammar structure (lower precedence closer to the start symbol).</li>
+</ul>
+</details>
 <h2 id="syntax-directed-translation">Syntax-directed translation</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 1.2 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/31-compiler-dataflow-sdt.html">Basic blocks, liveness and syntax-directed translation</a>.</p>
@@ -169,6 +212,13 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li id="syntax-directed-translation--typical-questions"><strong>Typical questions:</strong> the value computed for an expression, the number of times a particular action runs, or whether a definition is S- or L-attributed.</li>
 <li id="syntax-directed-translation--postfix-and-tree-output"><strong>Postfix and tree output</strong> for expressions as examples of translation.</li>
 </ul>
+<h3 class="lvl-c" id="syntax-directed-translation-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>1 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="syntax-directed-translation--ch1">
+<summary>Attributes and evaluation</summary>
+<p><strong>Synthesised</strong> attributes depend on children; <strong>inherited</strong> attributes depend on parent or siblings. An <strong>S-attributed</strong> definition uses only synthesised attributes and can be evaluated during bottom-up parsing; an <strong>L-attributed</strong> definition's inherited attributes depend only on the parent and left siblings.</p>
+<p><strong>Worked example.</strong> E → E₁ + T { E.val = E₁.val + T.val }, with the input 2 + 3 gives val = 5. Postfix output: emit the operator after both operands.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Syntax-directed definition: computing a value <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A syntax-directed definition computes the value of a binary number with a fraction. Integer-part bits are processed left to right with val = 2·val + bit (a synthesised attribute), and fractional bits contribute bit × 2^(−position). What is the value S.val for the input 11101.111? (Give the decimal value.)</p></div><p class="ans"><b>Answer:</b> <b>29.875</b></p><h4>Worked solution</h4><ol class="steps"><li>Integer part: process the bits left to right with val = 2·val + bit.</li><li>Fractional part: add each bit × 2^(−position).</li><li>Total value = 29.875.</li></ol><p class="tip"><b>Shortcut.</b> Integer part: val = 2·val + bit from left to right. Fractional part: weights 1/2, 1/4, 1/8, …</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -204,6 +254,17 @@ A → d</code></pre></div><p class="ans"><b>Answer:</b> <b>11</b></p><h4>Worked 
 <li id="runtime-environments-and-intermediate-code--control-flow-graph"><strong>Control-flow graph:</strong> nodes are basic blocks and edges are possible jumps; loops appear as back edges.</li>
 <li id="runtime-environments-and-intermediate-code--register-allocation"><strong>Register allocation</strong> by graph colouring: variables that are live at the same time interfere and need different registers.</li>
 </ul>
+<h3 class="lvl-c" id="runtime-environments-and-intermediate-code-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="runtime-environments-and-intermediate-code--ch1">
+<summary>Activation records and scope</summary>
+<p>Each call pushes an <strong>activation record</strong> (parameters, return address, saved registers, locals). <strong>Static (lexical) scope:</strong> a name refers to the nearest enclosing declaration in the source text. <strong>Dynamic scope:</strong> the most recent binding on the call stack.</p>
+</details>
+<details class="chap" id="runtime-environments-and-intermediate-code--ch2">
+<summary>Three-address code and flow graph</summary>
+<p>Three-address code has at most one operator per instruction: <code>t1 = b * c; t2 = a + t1</code>. A <strong>basic block</strong> is straight-line code with one entry and one exit. A <strong>control-flow graph</strong> links the blocks. Leaders: the first instruction, any jump target, and any instruction following a jump.</p>
+<p><strong>Counting:</strong> <code>x = a*b + c*d</code> needs 3 instructions and 3 temporaries (or 2 with reuse).</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Static versus dynamic scope <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>Consider this program (print writes its argument). What is printed, in order, under static scoping?<br></p><pre><code>int x = 8;
 void f() { print(x); }
@@ -242,6 +303,16 @@ main() { h(); }</code></pre><ol type="A"><li>3, 8</li><li>8, 1</li><li>8, 8</li>
 <li id="local-optimisation-and-data-flow-analysis--iterate-to-a-fixed-point"><strong>Iterate to a fixed point;</strong> the order of visiting blocks changes the speed, not the result.</li>
 <li id="local-optimisation-and-data-flow-analysis--typical-questions"><strong>Typical questions:</strong> the live variables at a point, the number of registers needed, the value of a variable after constant propagation, the expressions available at a block entry.</li>
 </ul>
+<h3 class="lvl-c" id="local-optimisation-and-data-flow-analysis-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="local-optimisation-and-data-flow-analysis--ch1">
+<summary>Local optimisations</summary>
+<p>Constant folding, constant propagation, common-subexpression elimination, dead-code elimination, strength reduction (multiply by 2 → shift), loop-invariant code motion.</p>
+</details>
+<details class="chap" id="local-optimisation-and-data-flow-analysis--ch2">
+<summary>Liveness and data-flow</summary>
+<p>A variable is <strong>live</strong> at a point if its current value may be used later. Backward analysis: live-in(B) = use(B) ∪ (live-out(B) − def(B)), and live-out(B) = union of the live-in of successors. <strong>Reaching definitions</strong> is a forward analysis (union at joins). <strong>Available expressions</strong> is forward with intersection at joins. Iterate until nothing changes (a fixed point). Register allocation colours an <strong>interference graph</strong>: two variables that are live together get different registers.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Basic blocks in three-address code <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>How many basic blocks does this three-address code split into?<br></p><pre><code>1: t1 = x1 + 9
 2: t2 = x2 + 4

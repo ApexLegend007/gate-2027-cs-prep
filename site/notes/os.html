@@ -69,6 +69,30 @@
 <li id="system-calls-processes-and-threads--program-output-questions"><strong>Program output questions:</strong> draw the process tree and note which print statements run in which process; buffered output printed before a fork is duplicated.</li>
 <li id="system-calls-processes-and-threads--multithreading-models"><strong>Multithreading models</strong> (many-to-one, one-to-one, many-to-many) and the cost of creating a thread vs a process.</li>
 </ul>
+<h3 class="lvl-c" id="system-calls-processes-and-threads-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="system-calls-processes-and-threads--ch1">
+<summary>Modes, system calls and processes</summary>
+<p>The CPU runs in <strong>user mode</strong> (restricted) or <strong>kernel mode</strong> (privileged). A <strong>system call</strong> is the controlled way for a program to ask the kernel for a service; it switches to kernel mode through a trap, and back on return.</p>
+<p>A <strong>process</strong> is a program in execution with its own address space (code, data, heap, stack), registers and PCB (process control block). States: new, ready, running, waiting (blocked), terminated.</p>
+</details>
+<details class="chap" id="system-calls-processes-and-threads--ch2">
+<summary>Threads and models</summary>
+<p>Threads in one process share code, data, heap and open files, but each has its own stack, registers and program counter. Thread creation and switching are cheaper than for processes. <strong>User-level threads</strong> are invisible to the kernel (one blocking call blocks all of them); <strong>kernel-level threads</strong> are scheduled by the kernel and can run on several CPUs.</p>
+</details>
+<details class="chap" id="system-calls-processes-and-threads--ch3">
+<summary>fork() counting</summary>
+<p><code>fork()</code> creates a child copy and returns 0 to the child and the child's pid to the parent.</p>
+<p><strong>Worked example.</strong> <code>fork(); fork(); fork();</code> creates 2³ = 8 processes in total, so 7 new ones. A loop <code>for (i=0;i&lt;n;i++) fork();</code> creates 2ⁿ processes. With <code>if (fork() == 0) {...}</code> only the child enters the block.</p>
+</details>
+<details class="chap" id="system-calls-processes-and-threads--ch4">
+<summary>IPC, context switch, zombie and orphan</summary>
+<ul>
+<li id="system-calls-processes-and-threads--ipc-2"><strong>IPC:</strong> shared memory (fast, needs synchronisation), message passing, pipes, sockets.</li>
+<li id="system-calls-processes-and-threads--context-switch"><strong>Context switch:</strong> save the state of the old process and load the new one. Pure overhead.</li>
+<li id="system-calls-processes-and-threads--zombie"><strong>Zombie:</strong> the child has finished but the parent has not yet called <code>wait()</code>. <strong>Orphan:</strong> the parent ended first; init adopts the child.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting processes made by fork() <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>How many times is &quot;x&quot; printed by this program, counting the output of every process created? (Assume all fork calls succeed.)<br></p><pre><code>#include &lt;stdio.h&gt;
 #include &lt;unistd.h&gt;
@@ -113,6 +137,32 @@ int main() {
 <li id="cpu-scheduling--context-switch-overhead"><strong>Context-switch overhead:</strong> with quantum q and switch cost s the useful fraction is q/(q + s).</li>
 <li id="cpu-scheduling--real-time-scheduling"><strong>Real-time scheduling:</strong> rate-monotonic (fixed priority by period) is schedulable if the utilisation is at most n(2^(1/n) − 1); EDF (earliest deadline first) if utilisation is at most 1.</li>
 </ul>
+<h3 class="lvl-c" id="cpu-scheduling-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="cpu-scheduling--ch1">
+<summary>Metrics and algorithms</summary>
+<ul>
+<li id="cpu-scheduling--turnaround-time"><strong>Turnaround time</strong> = completion − arrival. <strong>Waiting time</strong> = turnaround − burst. <strong>Response time</strong> = first run − arrival.</li>
+<li id="cpu-scheduling--fcfs"><strong>FCFS:</strong> simple; the convoy effect hurts short jobs.</li>
+<li id="cpu-scheduling--sjf"><strong>SJF</strong> (non-preemptive) and <strong>SRTF</strong> (preemptive) give the minimum average waiting time; they need burst times and can starve long jobs.</li>
+<li id="cpu-scheduling--round-robin"><strong>Round robin:</strong> each process gets a time quantum q, then goes to the back of the queue. A large q behaves like FCFS; a very small q wastes time on context switches.</li>
+<li id="cpu-scheduling--priority"><strong>Priority:</strong> starvation can be cured by <strong>aging</strong>.</li>
+</ul>
+</details>
+<details class="chap" id="cpu-scheduling--ch2">
+<summary>Gantt-chart procedure</summary>
+<ol>
+<li>List arrivals and bursts.</li>
+<li>At each decision time, choose from the processes that have arrived.</li>
+<li>Draw the chart; record each completion.</li>
+<li>Compute turnaround and waiting times; average them.</li>
+</ol>
+<p><strong>Worked example (SRTF).</strong> P1 arrives at 0 with burst 8, P2 at 1 with burst 4, P3 at 2 with burst 2. At 1, P2 (4) preempts P1 (7 left). At 2, P3 (2) preempts P2 (3 left). Chart: P1 0–1, P2 1–2, P3 2–4, P2 4–7, P1 7–14. Completion: P3 4, P2 7, P1 14. Waiting: P1 = 14 − 0 − 8 = 6, P2 = 7 − 1 − 4 = 2, P3 = 4 − 2 − 2 = 0. Average = 8/3 ≈ 2.67.</p>
+</details>
+<details class="chap" id="cpu-scheduling--ch3">
+<summary>Round-robin and overhead</summary>
+<p>With q = 4 and a context-switch cost s, the CPU efficiency is q/(q + s). <strong>Worked example.</strong> q = 4 ms, s = 1 ms gives 80%.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: CPU scheduling: average waiting time <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Round robin with time quantum 3 is used on the processes below (times in ms). If a process arrives exactly when another&#x27;s quantum ends, the new arrival joins the queue first; ties are broken by process number. What is the average waiting time? (2 decimals)<br></p><pre><code>Process | Arrival | Burst
 --------+---------+------
@@ -155,6 +205,30 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <li id="concurrency-and-synchronization--initialisation-matters"><strong>Initialisation matters:</strong> wrong initial semaphore values cause deadlock or lost wake-ups; the order of the waits on two semaphores can create deadlock.</li>
 <li id="concurrency-and-synchronization--monitors-and-condition-variables"><strong>Monitors and condition variables</strong> wrap mutual exclusion in a language construct.</li>
 </ul>
+<h3 class="lvl-c" id="concurrency-and-synchronization-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="concurrency-and-synchronization--ch1">
+<summary>Race condition and the critical section</summary>
+<p>A <strong>race condition</strong> occurs when the result depends on the order in which processes access shared data. A solution to the critical-section problem needs <strong>mutual exclusion</strong>, <strong>progress</strong> and <strong>bounded waiting</strong>.</p>
+</details>
+<details class="chap" id="concurrency-and-synchronization--ch2">
+<summary>Semaphores and classic problems</summary>
+<p>A <strong>semaphore</strong> is an integer with two atomic operations. <strong>wait (P):</strong> if S &gt; 0 then S = S − 1, else block. <strong>signal (V):</strong> S = S + 1, waking a waiter if any. A <strong>binary semaphore</strong> (value 0 or 1) works as a lock; a <strong>counting semaphore</strong> counts resources.</p>
+<ul>
+<li id="concurrency-and-synchronization--producer-consumer"><strong>Producer–consumer</strong> (bounded buffer): <code>empty = N</code>, <code>full = 0</code>, <code>mutex = 1</code>. Producer: wait(empty), wait(mutex), add, signal(mutex), signal(full). Swapping the two waits in the producer can deadlock.</li>
+<li id="concurrency-and-synchronization--readers-writers"><strong>Readers–writers:</strong> many readers or one writer.</li>
+<li id="concurrency-and-synchronization--dining-philosophers"><strong>Dining philosophers:</strong> five philosophers, five forks. Everyone picking up the left fork first can deadlock.</li>
+</ul>
+</details>
+<details class="chap" id="concurrency-and-synchronization--ch3">
+<summary>Counting outputs and initial values</summary>
+<p><strong>Worked example.</strong> Two processes each run <code>x = x + 1</code> 1,000 times on a shared <code>x = 0</code> without locking. The final value can be anything from 2 to 2,000, because the load, add and store steps interleave.</p>
+<p><strong>Initial values matter.</strong> A semaphore initialised to 0 makes the first <code>wait</code> block until someone signals. Always check the initial values first.</p>
+</details>
+<details class="chap" id="concurrency-and-synchronization--ch4">
+<summary>Software and hardware solutions</summary>
+<p><strong>Peterson's algorithm</strong> (two processes) uses <code>flag[i]</code> and <code>turn</code> and achieves mutual exclusion, progress and bounded waiting with busy waiting. <strong>Test-and-set</strong> and <strong>compare-and-swap</strong> are atomic hardware instructions used to build locks. <strong>Monitors</strong> bundle data, procedures and condition variables with mutual exclusion built in.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Semaphore traces <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A counting semaphore is initialised to 0. Different processes execute these operations in this order (W = wait/P, S = signal/V): W S W S W S W W S W. A wait on a zero semaphore blocks the process; a signal wakes one blocked process if there is one, otherwise it increments the semaphore. How many processes are blocked at the end?</p></div><p class="ans"><b>Answer:</b> <b>2</b></p><h4>Worked solution</h4><ol class="steps"><li>Start: value = 0, blocked = 0.</li><li>After each operation: W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) S→(value 0, blocked 0) W→(value 0, blocked 1) W→(value 0, blocked 2) S→(value 0, blocked 1) W→(value 0, blocked 2).</li><li>Blocked at the end = 2.</li></ol><p class="tip"><b>Shortcut.</b> Write the semaphore value and the blocked count after every operation. A signal wakes a blocked process before it increments the value.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -191,6 +265,28 @@ P3      | 5       | 8    </code></pre></div><p class="ans"><b>Answer:</b> <b>8.0
 <li id="deadlock--detection-and-recovery"><strong>Detection and recovery:</strong> a wait-for graph (for single instances), or the same procedure as the safety test; recover by terminating processes or preempting resources.</li>
 <li id="deadlock--unsafe-is-not-the-same-as-deadlocked"><strong>Unsafe is not the same as deadlocked,</strong> but a deadlocked state is unsafe.</li>
 </ul>
+<h3 class="lvl-c" id="deadlock-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="deadlock--ch1">
+<summary>Four necessary conditions</summary>
+<p>All four must hold: <strong>mutual exclusion</strong>, <strong>hold and wait</strong>, <strong>no preemption</strong>, <strong>circular wait</strong>. Breaking any one prevents deadlock. Ordering resources breaks circular wait.</p>
+</details>
+<details class="chap" id="deadlock--ch2">
+<summary>Resource-allocation graph and safe states</summary>
+<ul>
+<li>In a resource graph with <strong>single-instance</strong> resources, a cycle means deadlock. With <strong>multi-instance</strong> resources a cycle is necessary but not sufficient.</li>
+<li>A state is <strong>safe</strong> if some order of completing processes lets all of them finish. An unsafe state is not necessarily deadlocked, but a deadlock can only arise from an unsafe state.</li>
+</ul>
+</details>
+<details class="chap" id="deadlock--ch3">
+<summary>Banker's algorithm</summary>
+<p>Keep Available, Max, Allocation and Need = Max − Allocation. To test safety: find a process whose Need ≤ Work (initially Available); pretend it finishes and release its Allocation (Work += Allocation); repeat. If all finish, the state is safe, and the order found is a safe sequence.</p>
+<p><strong>Worked example.</strong> Available (3), processes with (Alloc, Max) = P1 (2, 5), P2 (3, 6), P3 (1, 3) for one resource type. Needs: 3, 3, 2. Work 3 satisfies P3 (2): Work = 4. Then P1 (3): Work = 6. Then P2 (3): Work = 9. Safe sequence P3, P1, P2.</p>
+</details>
+<details class="chap" id="deadlock--ch4">
+<summary>Minimum resources to avoid deadlock</summary>
+<p>n processes each needing at most m units of one resource type: the system is deadlock-free if the total resources R satisfy <strong>R ≥ n(m − 1) + 1</strong>. Example: 4 processes each needing 3 resources need at least 4 × 2 + 1 = 9.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Resources that guarantee no deadlock <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>5 processes share identical units of one resource type. Each process needs at most 3 units at any time. What is the LARGEST number of units for which a deadlock is still possible?</p></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Worst case: every process holds 2 units and needs one more.</li><li>That uses 5 × 2 = 10 units and is a deadlock.</li><li>So deadlock is possible with up to 10 units.</li></ol><p class="tip"><b>Shortcut.</b> Worst case: each process holds (m − 1) units and waits for one more, giving n(m − 1) units in a deadlock.</p></details>
 <details class="worked"><summary>Example 2: Banker&#x27;s algorithm: safe state? <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A system has two resource types A and B. Currently available: (2, 0).<br></p><pre><code>Process | Allocation (A,B) | Max (A,B)
@@ -237,6 +333,32 @@ P3      | (3, 0)           | (4, 4)   </code></pre><p><br>Is the system in a saf
 <li id="memory-management-and-virtual-memory--thrashing"><strong>Thrashing:</strong> too many processes cause constant page faults; the working-set model limits the multiprogramming level.</li>
 <li id="memory-management-and-virtual-memory--segmentation"><strong>Segmentation</strong> and <strong>inverted page tables</strong> appear occasionally; demand paging brings a page in only when it is first referenced.</li>
 </ul>
+<h3 class="lvl-c" id="memory-management-and-virtual-memory-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="memory-management-and-virtual-memory--ch1">
+<summary>Paging and page-table size</summary>
+<p>Logical address = page number + offset; physical address = frame number + offset. Page size = frame size, a power of 2.</p>
+<ul>
+<li>Offset bits = log₂(page size). Number of pages = logical address space / page size.</li>
+<li id="memory-management-and-virtual-memory--page-table-size-2"><strong>Page-table size</strong> = number of entries × entry size.</li>
+</ul>
+<p><strong>Worked example.</strong> 32-bit virtual address, 4 KB pages, 4-byte entries: pages = 2²⁰ and the table is 4 MB. A <strong>multi-level</strong> page table keeps only the parts that are used. Choose the sizes so each level's table fits exactly in a page.</p>
+</details>
+<details class="chap" id="memory-management-and-virtual-memory--ch2">
+<summary>TLB and effective access time</summary>
+<p>The <strong>TLB</strong> caches recent translations. EAT = h × (t_TLB + t_mem) + (1 − h) × (t_TLB + 2 × t_mem) for a single-level page table, where h is the hit ratio.</p>
+<p><strong>Worked example.</strong> TLB 10 ns, memory 100 ns, hit ratio 90%: 0.9 × 110 + 0.1 × 210 = 99 + 21 = 120 ns. With demand paging and a page-fault rate p: EAT = (1 − p) × memory time + p × fault time.</p>
+</details>
+<details class="chap" id="memory-management-and-virtual-memory--ch3">
+<summary>Page replacement</summary>
+<p>Trace the reference string. <strong>FIFO:</strong> replace the oldest page. <strong>LRU:</strong> least recently used. <strong>Optimal:</strong> replace the page whose next use is farthest away (the lower bound). <strong>Belady's anomaly:</strong> with FIFO, more frames can cause more faults. Stack algorithms like LRU and optimal never show it.</p>
+<p><strong>Worked example (FIFO, 3 frames).</strong> Reference 1 2 3 4 1 2 5 1 2 3 4 5 gives 9 faults; with 4 frames it gives 10.</p>
+<p><strong>Thrashing:</strong> the system spends more time swapping than executing; it comes from too many processes for the memory.</p>
+</details>
+<details class="chap" id="memory-management-and-virtual-memory--ch4">
+<summary>Contiguous allocation and segmentation</summary>
+<p>First-fit, best-fit and worst-fit place a process into a free hole. External fragmentation leaves small unusable holes (fix: compaction). Paging avoids external fragmentation but has <strong>internal</strong> fragmentation in the last page. <strong>Segmentation</strong> divides memory by logical units (code, stack, heap) with a base and limit for each.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Page-table size and entries <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A system has 36-bit virtual addresses, 4 KB pages and 8-byte page-table entries. What is the size of a single-level page table in megabytes?</p></div><p class="ans"><b>Answer:</b> <b>128</b></p><h4>Worked solution</h4><ol class="steps"><li>offset bits = log₂(page size); page-number bits = address bits − offset bits.</li><li>Here: 36 − 12 = 24 page-number bits, so 2^24 entries.</li><li>Answer: 128.</li></ol><p class="tip"><b>Shortcut.</b> virtual address = page number | offset. Offset bits = log₂(page size). Entries = 2^(page-number bits). Table size = entries × entry size.</p></details>
 <details class="worked"><summary>Example 2: First, best and worst fit <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Free memory holes (in KB, in address order) are 400, 400, 100, 200, 200. Requests of 180, 350, 90, 180 KB arrive in this order and are placed using worst fit. How many of the requests can be satisfied?</p></div><p class="ans"><b>Answer:</b> <b>4</b></p><h4>Worked solution</h4><ol class="steps"><li>Holes: [400, 400, 100, 200, 200]; policy: worst fit.</li><li>180: placed in the 400 KB hole; 350: placed in the 400 KB hole; 90: placed in the 220 KB hole; 180: placed in the 200 KB hole.</li><li>Requests satisfied = 4.</li></ol><p class="tip"><b>Shortcut.</b> Update hole sizes after each placement and use the same sequence of requests for every policy.</p></details>
@@ -274,6 +396,29 @@ P3      | (3, 0)           | (4, 4)   </code></pre><p><br>Is the system in a saf
 <li id="file-systems-and-i-o--average-rotational-latency"><strong>Average rotational latency</strong> is half a rotation; the transfer time of one block = block size / transfer rate; sectors per track and rotation speed give the rate.</li>
 <li id="file-systems-and-i-o--buffering-caching-and-spooling"><strong>Buffering, caching and spooling</strong> hide I/O latency; RAID levels trade capacity, speed and fault tolerance.</li>
 </ul>
+<h3 class="lvl-c" id="file-systems-and-i-o-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="file-systems-and-i-o--ch1">
+<summary>File allocation and maximum file size</summary>
+<ul>
+<li id="file-systems-and-i-o--contiguous"><strong>Contiguous:</strong> fast access, external fragmentation. <strong>Linked:</strong> no external fragmentation, slow random access. <strong>Indexed (inode):</strong> direct, single-indirect, double-indirect pointers.</li>
+<li id="file-systems-and-i-o--maximum-file-size-2"><strong>Maximum file size</strong> with block size B and pointer size P: direct blocks + (B/P) + (B/P)² + (B/P)³.</li>
+</ul>
+<p><strong>Worked example.</strong> B = 1 KB, P = 4 B (256 pointers per block), 10 direct, one single, one double indirect: (10 + 256 + 65,536) KB = 65,802 KB.</p>
+</details>
+<details class="chap" id="file-systems-and-i-o--ch2">
+<summary>Directory structures</summary>
+<p>Single-level (all in one), two-level (one per user), tree, acyclic graph (links), general graph.</p>
+</details>
+<details class="chap" id="file-systems-and-i-o--ch3">
+<summary>Disk scheduling</summary>
+<p>Disk time = seek + rotational latency + transfer. Average rotational latency = half a rotation. Trace the head movement:</p>
+<ul>
+<li id="file-systems-and-i-o--fcfs"><strong>FCFS:</strong> in request order. <strong>SSTF:</strong> nearest first (can starve). <strong>SCAN (elevator):</strong> sweep one way then reverse. <strong>C-SCAN:</strong> sweep one way, jump back. <strong>LOOK / C-LOOK:</strong> go only as far as the last request.</li>
+</ul>
+<p><strong>Worked example.</strong> Head at 53, requests 98, 183, 37, 122, 14, 124, 65, 67. FCFS total movement = 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640 cylinders. SSTF: 53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183 = 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236.</p>
+<p><strong>Buffering, caching and spooling</strong> hide the speed difference between devices and CPU.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Maximum file size with an inode <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A Unix-style inode has 12 direct block pointers and one single-indirect pointer. Block size is 4 KB and each pointer is 4 bytes. What is the maximum file size in megabytes (1 MB = 1024 × 1024 bytes)? (2 decimals)</p></div><p class="ans"><b>Answer:</b> <b>4.05</b></p><h4>Worked solution</h4><ol class="steps"><li>Pointers per block = 4096 ÷ 4 = 1024.</li><li>Data blocks = 12 direct + 1024^1 = 1024 = 1036.</li><li>File size = 1036 × 4 KB = 4144 KB = 4.05 MB.</li></ol><p class="tip"><b>Shortcut.</b> Pointers per block = block size ÷ pointer size. Blocks = direct + P + P² + P³ (only the levels present). Multiply by the block size.</p></details>
 <details class="worked"><summary>Example 2: Disk scheduling: head movement <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A disk has cylinders 0 to 199. The head is at cylinder 119. Pending requests: 194, 111, 27, 150, 50, 174, 29. Using FCFS, what is the total head movement in cylinders?</p></div><p class="ans"><b>Answer:</b> <b>734</b></p><h4>Worked solution</h4><ol class="steps"><li>Head at 119. Service order under FCFS: 119 → 194 → 111 → 27 → 150 → 50 → 174 → 29.</li><li>Moves: 75 + 83 + 84 + 123 + 100 + 124 + 145 = 734.</li><li>Total head movement = 734 cylinders.</li></ol><p class="tip"><b>Shortcut.</b> Write the order of cylinders visited and add the gaps. SCAN goes all the way to the end before reversing; LOOK stops at the last request.</p></details>

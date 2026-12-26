@@ -310,6 +310,32 @@ LESSON_TITLES = {}
 
 
 BEGINNER = {}
+def load_chapters(slug):
+    """site_src/chapters/<slug>.md: '## Topic heading' then '### Sub-topic title' + body. Returns {topic: [(title, body)]}."""
+    fp = os.path.join(SRC, 'chapters', slug + '.md')
+    out = {}
+    if not os.path.exists(fp):
+        return out
+    topic = None; cur = None
+    for ln in open(fp, encoding='utf-8').read().split('\n'):
+        if ln.startswith('## '):
+            topic = ln[3:].strip(); out[topic] = []; cur = None
+        elif ln.startswith('### ') and topic:
+            cur = [ln[4:].strip(), []]; out[topic].append(cur)
+        elif cur is not None:
+            cur[1].append(ln)
+    return {k: [(t, '\n'.join(b).strip()) for t, b in v] for k, v in out.items()}
+
+
+def chapters_md(topic_id, chaps):
+    if not chaps:
+        return []
+    L = ['', f'### Chapter notes: sub-topics in depth {{.lvl-c #{topic_id}-chapters}}', '',
+         f'*{len(chaps)} sub-topics explained in full. Open one at a time.*', '']
+    for n, (t, body) in enumerate(chaps, 1):
+        L += [f'<details class="chap" id="{topic_id}--ch{n}" markdown="1">', f'<summary>{t}</summary>', '', body, '', '</details>', '']
+    return L
+
 for _l in open(os.path.join(ROOT, 'pipeline', 'beginner.txt'), encoding='utf-8').read().strip().split('\n'):
     _p = _l.split('|'); BEGINNER[(_p[0], _p[1])] = tuple(_p[2:6])
 TOPIC_Q = json.load(open(os.path.join(ROOT, 'analysis', 'topic_questions.json')))
@@ -535,8 +561,10 @@ def main():
             if _t and _h and _h not in raw_tags: raw_tags[_h] = (_t.group(1).strip(), _t.group(2).strip())
         txt = expand_directives(raw_md)
         cur_id = ''; cur_h = ''; lines = []; sec_tag = None
+        CH = load_chapters(slug)
         def flush_worked():
             nonlocal sec_tag
+            if cur_h in CH: lines.extend(chapters_md(cur_id, CH.pop(cur_h)))
             if sec_tag: lines.extend(['', '{{worked ' + sec_tag[0] + '|' + sec_tag[1] + '}}', ''])
             sec_tag = None
         for ln in txt.split('\n'):
@@ -556,6 +584,7 @@ def main():
             elif ln == '### Advancing': ln = f'### Advancing {{.lvl-a #{cur_id}-advancing}}'
             lines.append(ln)
         flush_worked()
+        if CH: raise SystemExit(f'chapters for unknown topic in {slug}: {list(CH)}')
         txt = '\n'.join(lines)
         txt = re.sub(r'\{\{worked ([^|}]+)\|([^}]+)\}\}', lambda m: worked_block(m.group(1).strip(), m.group(2).strip()), txt)
         heads = re.findall(r'^## (.+)$', txt, flags=re.M)

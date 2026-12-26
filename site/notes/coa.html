@@ -69,6 +69,47 @@
 <li id="instruction-set-and-addressing-modes--risc-vs-cisc-trade-offs"><strong>RISC vs CISC trade-offs:</strong> fixed-length instructions simplify decoding and pipelining; variable-length instructions save code space.</li>
 <li id="instruction-set-and-addressing-modes--procedure-calls"><strong>Procedure calls</strong> push the return address (and often registers) on the stack.</li>
 </ul>
+<h3 class="lvl-c" id="instruction-set-and-addressing-modes-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="instruction-set-and-addressing-modes--ch1">
+<summary>Addressing modes, one by one</summary>
+<p>An <strong>addressing mode</strong> says where the operand is. Use <code>M[x]</code> for "the memory word at address x".</p>
+<ul>
+<li id="instruction-set-and-addressing-modes--immediate"><strong>Immediate:</strong> the operand is inside the instruction (<code>ADD R1, #5</code>). No memory access for the operand.</li>
+<li id="instruction-set-and-addressing-modes--direct"><strong>Direct:</strong> the address field is the operand's address. Operand = <code>M[A]</code>. One memory access.</li>
+<li id="instruction-set-and-addressing-modes--indirect"><strong>Indirect:</strong> the address field points to a word that holds the address. Operand = <code>M[M[A]]</code>. Two accesses.</li>
+<li id="instruction-set-and-addressing-modes--register"><strong>Register:</strong> the operand is in a register. No memory access.</li>
+<li id="instruction-set-and-addressing-modes--register-indirect"><strong>Register indirect:</strong> the register holds the address. Operand = <code>M[R]</code>.</li>
+<li id="instruction-set-and-addressing-modes--indexed"><strong>Indexed:</strong> effective address = address field + index register. Good for arrays.</li>
+<li id="instruction-set-and-addressing-modes--base-register"><strong>Base-register:</strong> effective address = base register + offset. Good for relocating programs.</li>
+<li id="instruction-set-and-addressing-modes--pc-relative"><strong>PC-relative:</strong> effective address = PC + offset. Good for branches, and the code works wherever it is loaded.</li>
+</ul>
+<p><strong>Worked example.</strong> <code>M[100] = 200</code>, <code>M[200] = 300</code>, <code>R1 = 100</code>. For <code>LOAD 100</code>: direct gives 200, immediate gives 100, indirect gives <code>M[200]</code> = 300, register-indirect through R1 gives <code>M[100]</code> = 200.</p>
+<p><strong>Exam tip.</strong> Count memory accesses when asked about time. Indirect costs one more access than direct.</p>
+</details>
+<details class="chap" id="instruction-set-and-addressing-modes--ch2">
+<summary>Expanding opcodes</summary>
+<p>A fixed instruction length with a variable opcode length lets you fit more instructions. The method is to count free codes level by level.</p>
+<p><strong>Worked example.</strong> A 16-bit instruction has 4-bit fields. Three-address instructions use a 4-bit opcode and three 4-bit addresses; if 14 are used, 16 − 14 = 2 opcodes are free. Each free code is extended by 4 more bits (an 8-bit opcode, two addresses) into 16 two-address codes, giving up to 2 × 16 = 32. If 30 two-address instructions are used, the free codes left are 32 − 30 = 2. Extending these by another 4 bits gives 2 × 16 = 32 one-address instructions.</p>
+<p><strong>Rule.</strong> Free codes at the next level = (free codes at this level) × 2^(extra bits).</p>
+</details>
+<details class="chap" id="instruction-set-and-addressing-modes--ch3">
+<summary>Instruction size, address bits and memory</summary>
+<ul>
+<li>Address bits = log₂(number of addressable units). A 64 MB byte-addressable memory needs 26 bits.</li>
+<li>Instruction length = opcode bits + operand-field bits. With 5-bit opcodes, 6-bit register fields and two registers, the length is 5 + 12 = 17 bits, usually padded to a whole word.</li>
+<li>If the memory is word-addressed, the word size sets the address count. A 1 MB memory with 4-byte words needs only 18 address bits.</li>
+</ul>
+<p><strong>Common mistake.</strong> Forgetting that byte-addressable and word-addressable memories need different address widths for the same size.</p>
+</details>
+<details class="chap" id="instruction-set-and-addressing-modes--ch4">
+<summary>RISC vs CISC and procedure calls</summary>
+<ul>
+<li id="instruction-set-and-addressing-modes--risc"><strong>RISC:</strong> fixed length, load-store, many registers, simple decoding, easy to pipeline.</li>
+<li id="instruction-set-and-addressing-modes--cisc"><strong>CISC:</strong> variable length, memory operands, complex instructions, smaller programs, harder to pipeline.</li>
+<li id="instruction-set-and-addressing-modes--a-call"><strong>A call</strong> pushes the return address (the PC of the next instruction) on the stack and jumps. <strong>A return</strong> pops it into the PC. Nested calls grow the stack, so deep recursion can overflow it.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Instruction format: bits for each field <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An instruction is 24 bits long. It has an opcode field for 100 distinct opcodes, 1 register field(s) addressing 16 registers, an addressing-mode field for 8 modes, and the remaining bits form an immediate operand. What is the maximum number of immediate bits?</p></div><p class="ans"><b>Answer:</b> <b>10</b></p><h4>Worked solution</h4><ol class="steps"><li>Opcode: ⌈log₂ 100⌉ = 7 bits.</li><li>Registers: 1 × log₂ 16 = 1 × 4 = 4 bits.</li><li>Addressing mode: ⌈log₂ 8⌉ = 3 bits.</li><li>Immediate bits = 24 − 7 − 4 − 3 = 10.</li></ol><p class="tip"><b>Shortcut.</b> Fields in bits: opcode ⌈log₂ ops⌉, each register field log₂ regs, mode field ⌈log₂ modes⌉. Whatever remains is the immediate.</p></details>
 <details class="worked"><summary>Example 2: Effective address in each addressing mode <span class="pill lvt2">Intermediate</span></summary><div class="qtext"><p>An instruction uses indirect addressing with address field 508. Memory contents are shown below. What is the EFFECTIVE ADDRESS of the operand?<br></p><pre><code>Address | Memory content
@@ -110,6 +151,61 @@
 <li id="alu-and-control-unit--single-cycle-vs-multicycle"><strong>Single-cycle vs multicycle:</strong> the single-cycle clock must fit the slowest instruction; a multicycle design uses a shorter clock and different cycle counts per instruction.</li>
 <li id="alu-and-control-unit--control-unit-design-questions"><strong>Control-unit design questions:</strong> count the control signals or microinstructions needed for a given instruction set.</li>
 </ul>
+<h3 class="lvl-c" id="alu-and-control-unit-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="alu-and-control-unit--ch1">
+<summary>ALU, flags and adders</summary>
+<p>The ALU does arithmetic and logic and sets <strong>flags</strong>: Zero, Sign (negative), Carry, Overflow.</p>
+<ul>
+<li id="alu-and-control-unit--carry"><strong>Carry</strong> is about unsigned overflow: a carry out of the top bit.</li>
+<li id="alu-and-control-unit--overflow"><strong>Overflow</strong> is about signed overflow: the carry into the sign bit differs from the carry out of it, V = C_in(MSB) ⊕ C_out(MSB). Equivalently, two operands with the same sign produce a result with the other sign.</li>
+<li id="alu-and-control-unit--ripple-carry-adder"><strong>Ripple-carry adder:</strong> n full adders in a chain. The delay is about n × (carry delay).</li>
+<li id="alu-and-control-unit--carry-lookahead"><strong>Carry-lookahead:</strong> generate G = A·B and propagate P = A ⊕ B. Then C₍ᵢ₊₁₎ = Gᵢ + Pᵢ·Cᵢ, which can be expanded so every carry is computed in two-level logic.</li>
+</ul>
+<p><strong>Worked example.</strong> 8-bit 2's complement: 100 + 50 = 150 in binary 01100100 + 00110010 = 10010110. Both operands are positive and the result's sign bit is 1, so overflow = 1. Carry out of the top bit is 0.</p>
+</details>
+<details class="chap" id="alu-and-control-unit--ch2">
+<summary>Hardwired vs microprogrammed control</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Hardwired</th>
+<th>Microprogrammed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built from</td>
+<td>gates, state counter, decoder</td>
+<td>control store (ROM) and a micro-sequencer</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>faster</td>
+<td>slower (a fetch from the control store per step)</td>
+</tr>
+<tr>
+<td>Changing it</td>
+<td>redesign the hardware</td>
+<td>rewrite the microcode</td>
+</tr>
+<tr>
+<td>Suits</td>
+<td>RISC, simple instruction sets</td>
+<td>CISC, complex instructions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Control store size</strong> = number of microinstructions × width of one microinstruction.</p>
+<p><strong>Horizontal</strong> microinstructions have one bit per control signal: wide words, many things in parallel, no decoding. <strong>Vertical</strong> microinstructions encode groups of signals in fields: narrow words, need decoders, slower.</p>
+<p><strong>Worked example.</strong> 40 control signals in 6 mutually exclusive groups of sizes 4, 6, 8, 10, 6, 6. Vertical encoding needs ⌈log₂(n+1)⌉ bits per group if "no signal" is allowed: 3 + 3 + 4 + 4 + 3 + 3 = 20 bits instead of 40.</p>
+</details>
+<details class="chap" id="alu-and-control-unit--ch3">
+<summary>Single-cycle vs multicycle</summary>
+<p>In a <strong>single-cycle</strong> design every instruction takes one clock, so the clock period equals the slowest instruction. In a <strong>multicycle</strong> design the clock equals the slowest step, and instructions use different numbers of cycles. Compare with average CPI × period.</p>
+<p><strong>Worked example.</strong> Steps take 200, 100, 200, 200, 100 ps (fetch, decode, execute, memory, write back). Single-cycle period = 800 ps. Multicycle period = 200 ps, and a load takes 5 cycles = 1000 ps. Single-cycle is faster for a load, but a 4-cycle ALU instruction takes 800 ps in multicycle, the same as single-cycle. So the benefit depends on the instruction mix.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Microprogram control-store size <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A microprogrammed control unit has a control store of 256 microinstructions. Each microinstruction has 24 control-signal bits, a 2-bit condition-select field and a next-address field wide enough to address every microinstruction. What is the total size of the control store in bits?</p></div><p class="ans"><b>Answer:</b> <b>8704</b></p><h4>Worked solution</h4><ol class="steps"><li>Next-address field: log₂ 256 = 8 bits.</li><li>Width = 24 + 2 + 8 = 34 bits.</li><li>Size = 256 × 34 = 8704 bits.</li></ol><p class="tip"><b>Shortcut.</b> Microinstruction width = control bits + condition bits + next-address bits. Store size = number of microinstructions × width.</p></details>
 <details class="worked"><summary>Example 2: Ripple-carry adder delay <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An 32-bit ripple-carry adder is built from full adders. Each full adder takes 3 ns to produce its carry-out and 2 ns to produce its sum bit, after its carry-in is available (the first carry-in is available at time 0). What is the worst-case time, in ns, until the last sum bit is ready?</p></div><p class="ans"><b>Answer:</b> <b>95</b></p><h4>Worked solution</h4><ol class="steps"><li>The carry must pass through 31 stages before the last stage has its carry-in: 31 × 3 = 93 ns.</li><li>Then the last stage needs 2 ns for its sum: 93 + 2 = 95 ns.</li></ol><p class="tip"><b>Shortcut.</b> Ripple: n − 1 carry delays plus one sum delay. Carry-lookahead would cut this to about log n.</p></details>
@@ -151,6 +247,53 @@
 <li id="memory-hierarchy-and-cache--virtual-memory-interplay"><strong>Virtual memory interplay:</strong> TLB reach = entries × page size; a physically indexed cache can overlap TLB lookup with indexing when the index bits fit inside the page offset.</li>
 <li id="memory-hierarchy-and-cache--memory-interfacing"><strong>Memory interfacing:</strong> chips = capacity/chip capacity; the high address bits drive a decoder that selects the chip, the low bits go to all chips.</li>
 </ul>
+<h3 class="lvl-c" id="memory-hierarchy-and-cache-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>5 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="memory-hierarchy-and-cache--ch1">
+<summary>Address split: tag, index, offset</summary>
+<p>For a cache with <strong>block size B bytes</strong>, <strong>C bytes total</strong> and <strong>associativity k</strong>:</p>
+<ul>
+<li>Number of blocks = C / B</li>
+<li>Number of sets = C / (B × k)</li>
+<li>Offset bits = log₂ B</li>
+<li>Index bits = log₂ (number of sets)</li>
+<li>Tag bits = address bits − index − offset</li>
+</ul>
+<p><strong>Worked example.</strong> 32-bit address, 16 KB cache, 64-byte blocks, 4-way. Blocks = 256, sets = 64. Offset = 6, index = 6, tag = 32 − 12 = 20 bits.</p>
+<p>Direct-mapped is k = 1 (index = log₂ blocks). Fully associative is k = number of blocks (index = 0 bits, the whole block address is the tag).</p>
+</details>
+<details class="chap" id="memory-hierarchy-and-cache--ch2">
+<summary>Mapping and placement</summary>
+<ul>
+<li id="memory-hierarchy-and-cache--direct-mapped"><strong>Direct-mapped:</strong> block j goes to line j mod N. Fast, simple, but two hot blocks can fight over a line (conflict misses).</li>
+<li id="memory-hierarchy-and-cache--set-associative"><strong>Set-associative:</strong> block j goes to set j mod S, any way within it. A compromise.</li>
+<li id="memory-hierarchy-and-cache--fully-associative"><strong>Fully associative:</strong> any line. Fewest conflicts, but every tag must be compared.</li>
+</ul>
+<p><strong>Worked trace.</strong> Direct-mapped cache with 4 lines. Block addresses 0, 4, 0, 4: 0 maps to line 0, 4 maps to line 0, so each access evicts the other. Four misses, no hits. With 2-way, both fit in set 0: 2 misses then 2 hits.</p>
+</details>
+<details class="chap" id="memory-hierarchy-and-cache--ch3">
+<summary>Average access time and write policies</summary>
+<ul>
+<li id="memory-hierarchy-and-cache--amat-hit-time-miss-rate-miss-penalty"><strong>AMAT = hit time + miss rate × miss penalty.</strong></li>
+<li id="memory-hierarchy-and-cache--two-levels"><strong>Two levels:</strong> AMAT = H₁ + m₁ × (H₂ + m₂ × M), where m₂ is the <em>local</em> miss rate of L2.</li>
+<li id="memory-hierarchy-and-cache--write-through"><strong>Write-through:</strong> every write goes to memory too. Simple, always consistent, more traffic (often with a write buffer).</li>
+<li id="memory-hierarchy-and-cache--write-back"><strong>Write-back:</strong> write only the cache and set a dirty bit. Memory is written when a dirty line is evicted.</li>
+<li id="memory-hierarchy-and-cache--write-allocate"><strong>Write-allocate:</strong> on a write miss, fetch the block, then write. <strong>No-write-allocate:</strong> write straight to memory. Write-back usually pairs with write-allocate.</li>
+</ul>
+<p><strong>Worked example.</strong> H₁ = 1 cycle, m₁ = 5%, H₂ = 10, m₂ = 20%, M = 100. AMAT = 1 + 0.05 × (10 + 0.2 × 100) = 1 + 0.05 × 30 = 2.5 cycles.</p>
+</details>
+<details class="chap" id="memory-hierarchy-and-cache--ch4">
+<summary>Miss types and replacement</summary>
+<p>The three Cs: <strong>compulsory</strong> (first touch), <strong>capacity</strong> (the working set exceeds the cache) and <strong>conflict</strong> (too many blocks map to one set). More associativity cuts conflict misses; a bigger cache cuts capacity misses; a bigger block can cut compulsory misses.</p>
+<p>Replacement policies: <strong>LRU</strong> (evict the least recently used), <strong>FIFO</strong> (oldest), random. To count hits, keep an ordered list and update it on each access.</p>
+<p><strong>Worked trace (fully associative, 3 lines, LRU).</strong> Sequence 1 2 3 1 4 2: miss 1, miss 2, miss 3, hit 1, miss 4 (evict 2, the least recent), miss 2 (evict 3). Hits: 1.</p>
+</details>
+<details class="chap" id="memory-hierarchy-and-cache--ch5">
+<summary>Tag store and memory interfacing</summary>
+<p>Tag-store bits = lines × (tag + valid + dirty if write-back). In the earlier example, 256 lines × (20 + 1) = 5,376 bits (write-through); add 256 dirty bits for write-back.</p>
+<p><strong>Interfacing:</strong> to build a memory of N × w bits from chips of n × v bits, you need (N / n) × (w / v) chips. The low address bits go to every chip. The high address bits go to a decoder that selects a row of chips.</p>
+<p><strong>Worked example.</strong> 64K × 16 from 16K × 8 chips: (64K/16K) × (16/8) = 4 × 2 = 8 chips. The decoder takes the top 2 of 16 address bits.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Counting hits in a direct-mapped cache <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A direct-mapped cache has 8 lines (initially empty). The processor accesses these block numbers in order:<br>17, 16, 17, 21, 11, 0, 20, 12, 5, 19, 18<br>How many accesses are hits?</p></div><p class="ans"><b>Answer:</b> <b>1</b></p><h4>Worked solution</h4><ol class="steps"><li>Block b maps to line b mod 8.</li><li>Trace: 17→line 1: miss; 16→line 0: miss; 17→line 1: hit; 21→line 5: miss; 11→line 3: miss; 0→line 0: miss; 20→line 4: miss; 12→line 4: miss; 5→line 5: miss; 19→line 3: miss; 18→line 2: miss.</li><li>Hits = 1.</li></ol><p class="tip"><b>Shortcut.</b> Block b can live only in line b mod L. Track the line contents: a hit needs the same block already there.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -189,6 +332,31 @@
 <li id="pipelining-and-hazards--throughput-vs-latency"><strong>Throughput vs latency:</strong> pipelining improves throughput; the latency of one instruction does not drop (it can rise due to register overhead).</li>
 <li id="pipelining-and-hazards--performance-comparison"><strong>Performance comparison:</strong> compare time per instruction = CPI/clock rate, not clock rate alone; MIPS = clock rate/(CPI × 10⁶).</li>
 </ul>
+<h3 class="lvl-c" id="pipelining-and-hazards-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="pipelining-and-hazards--ch1">
+<summary>Time, speedup and CPI</summary>
+<p>With k stages, n instructions and no stalls, time = (k + n − 1) cycles. Speedup over a non-pipelined machine with the same total work: n·k/(k + n − 1), approaching k for large n.</p>
+<p><strong>Clock period</strong> = slowest stage delay + pipeline register delay.</p>
+<p><strong>Worked example.</strong> Stage delays 200, 250, 150, 300, 200 ps, register overhead 20 ps. Pipelined clock = 320 ps. Non-pipelined time per instruction = 1,100 ps. Speedup (large n) = 1100/320 = 3.44, not 5, because stages are unbalanced and registers cost time.</p>
+<p><strong>CPI = 1 + stall cycles per instruction.</strong> Execution time = instructions × CPI × clock period.</p>
+</details>
+<details class="chap" id="pipelining-and-hazards--ch2">
+<summary>Hazards and fixes</summary>
+<ul>
+<li id="pipelining-and-hazards--structural"><strong>Structural:</strong> two instructions need the same unit. Fix: duplicate the unit, or stall.</li>
+<li id="pipelining-and-hazards--data"><strong>Data:</strong> RAW (read after write) is the real one in an in-order pipeline; WAR and WAW arise only with reordering.</li>
+<li id="pipelining-and-hazards--control"><strong>Control:</strong> a branch is not known until later, so the fetched instructions may be wrong.</li>
+</ul>
+<p><strong>Forwarding</strong> passes a result from the ALU output to the next instruction's input without waiting for write-back. A <strong>load-use</strong> hazard still needs one stall even with forwarding, because the data is only available after the memory stage.</p>
+<p><strong>Worked example.</strong> <code>LW R1, 0(R2)</code> then <code>ADD R3, R1, R4</code>, with forwarding: 1 stall cycle. Without forwarding, the stall depends on whether the register file writes in the first half of the cycle and reads in the second half (commonly 2 stalls).</p>
+</details>
+<details class="chap" id="pipelining-and-hazards--ch3">
+<summary>Branch penalty and performance</summary>
+<p>CPI = 1 + (branch fraction × misprediction rate × penalty cycles).</p>
+<p><strong>Worked example.</strong> 20% branches, 30% mispredicted, penalty 3 cycles: CPI = 1 + 0.2 × 0.3 × 3 = 1.18. With always-stall (penalty applies to every branch): 1 + 0.2 × 3 = 1.6.</p>
+<p>Pipelining raises <strong>throughput</strong>, not the latency of one instruction.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Pipeline data hazards: total cycles <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A 5-stage pipeline (IF, ID, EX, MEM, WB) has NO forwarding. A register is written in the first half of the WB cycle and read in the second half of the ID cycle, so a dependent instruction can read in the same cycle as the producer&#x27;s WB. An instruction waits in ID until its operands are ready. How many clock cycles does this sequence take, from the first IF to the last WB?<br></p><pre><code>I1: ADD R3, R5, R1
 I2: ADD R2, R1, R1
@@ -227,6 +395,30 @@ I4: ADD R5, R4, R1</code></pre></div><p class="ans"><b>Answer:</b> <b>9</b></p><
 <li id="i-o-interrupts-and-dma--bus-arbitration"><strong>Bus arbitration</strong> decides which device is bus master when several request the bus.</li>
 <li id="i-o-interrupts-and-dma--efficiency"><strong>Efficiency:</strong> polling wastes CPU time for slow devices; interrupts have overhead per event, so for very fast devices DMA is better.</li>
 </ul>
+<h3 class="lvl-c" id="i-o-interrupts-and-dma-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="i-o-interrupts-and-dma--ch1">
+<summary>Programmed I/O, interrupts and DMA</summary>
+<ul>
+<li id="i-o-interrupts-and-dma--programmed-polling"><strong>Programmed (polling):</strong> the CPU loops checking a status flag. Simple, wasteful.</li>
+<li id="i-o-interrupts-and-dma--interrupt-driven"><strong>Interrupt-driven:</strong> the device signals when ready. The CPU saves the PC and flags, runs the <strong>interrupt service routine (ISR)</strong>, then returns. A vectored interrupt gives the ISR address directly.</li>
+<li id="i-o-interrupts-and-dma--dma"><strong>DMA:</strong> a controller moves a block between device and memory with no CPU involvement per word. The CPU only sets up (address, count, direction) and gets one interrupt at the end.</li>
+</ul>
+</details>
+<details class="chap" id="i-o-interrupts-and-dma--ch2">
+<summary>DMA modes and cycle stealing</summary>
+<ul>
+<li id="i-o-interrupts-and-dma--burst-block-mode"><strong>Burst (block) mode:</strong> the DMA controller holds the bus for the whole block. The CPU is blocked for that time.</li>
+<li id="i-o-interrupts-and-dma--cycle-stealing"><strong>Cycle stealing:</strong> the DMA takes the bus for one word at a time and gives it back, so the CPU slows down a little.</li>
+<li id="i-o-interrupts-and-dma--transparent"><strong>Transparent:</strong> the DMA uses the bus only when the CPU is not using it.</li>
+</ul>
+<p><strong>Worked example (cycle stealing).</strong> A device transfers 1 word per 1 µs (a 4-byte word at 4 MB/s). Each steal takes 100 ns. The DMA uses 100 ns / 1 µs = 10% of bus time, so the CPU keeps about 90%.</p>
+</details>
+<details class="chap" id="i-o-interrupts-and-dma--ch3">
+<summary>Priorities and bus arbitration</summary>
+<p>With several interrupts, a <strong>priority</strong> decides which is served first. A <strong>daisy chain</strong> passes the grant signal along the devices so the nearest one wins. <strong>Bus arbitration</strong> (centralised or distributed) decides who gets the bus. DMA requests are normally higher priority than the CPU for the bus.</p>
+<p><strong>Efficiency of interrupts vs polling.</strong> If an ISR takes t_isr and a device interrupts every T, the CPU spends t_isr/T of its time on I/O.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <h3 class="lvl-w">Shortcuts and traps</h3>
 <ul class="traps"><li><b>DMA cycle-stealing transfer rate.</b> Rate = (cycles per second) × (fraction stolen) × (bytes per cycle) × 8 bits. <span class="trap"><b>Trap:</b> Leaving the answer in bytes when the question asks for bits.</span></li><li><b>Polling overhead.</b> CPU fraction = poll cost ÷ polling interval, with both in the same unit. <span class="trap"><b>Trap:</b> Mixing µs and ms.</span></li></ul>

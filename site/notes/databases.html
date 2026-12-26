@@ -67,6 +67,24 @@
 <li id="er-model-and-the-relational-model--minimum-number-of-tables"><strong>Minimum number of tables</strong> for a given ER diagram (merge the relationship into the N side whenever possible).</li>
 <li id="er-model-and-the-relational-model--generalisation-and-specialisation"><strong>Generalisation and specialisation:</strong> ways to map a hierarchy to tables.</li>
 </ul>
+<h3 class="lvl-c" id="er-model-and-the-relational-model-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>2 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="er-model-and-the-relational-model--ch1">
+<summary>Entities, relationships and keys</summary>
+<p>An <strong>entity</strong> is a thing, with <strong>attributes</strong>. A <strong>relationship</strong> links entities. <strong>Cardinality:</strong> 1:1, 1:N, M:N. <strong>Participation</strong> is total (every entity takes part) or partial. A <strong>weak entity</strong> has no key of its own and depends on an owner entity.</p>
+<ul>
+<li id="er-model-and-the-relational-model--superkey"><strong>Superkey:</strong> any attribute set that determines all attributes. <strong>Candidate key:</strong> a minimal superkey. <strong>Primary key:</strong> the candidate key chosen. <strong>Foreign key:</strong> refers to a key of another table.</li>
+<li id="er-model-and-the-relational-model--number-of-superkeys-2"><strong>Number of superkeys:</strong> a relation R(A₁…Aₙ) with a single candidate key of k attributes has 2^(n − k) superkeys.</li>
+</ul>
+</details>
+<details class="chap" id="er-model-and-the-relational-model--ch2">
+<summary>Mapping to tables</summary>
+<ul>
+<li>Each strong entity becomes a table. An M:N relationship becomes its own table with both keys. A 1:N relationship adds a foreign key on the N side. A 1:1 relationship adds a foreign key to either side (the total-participation side is best).</li>
+<li id="er-model-and-the-relational-model--minimum-number-of-tables-2"><strong>Minimum number of tables:</strong> merge 1:N and 1:1 relationships into entity tables; each M:N needs its own table.</li>
+<li id="er-model-and-the-relational-model--referential-actions-2"><strong>Referential actions</strong> on delete or update: CASCADE, SET NULL, SET DEFAULT, RESTRICT (or NO ACTION).</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: ER diagram to tables <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>An ER diagram has 4 strong entity sets, 3 many-to-many relationship set(s), 2 one-to-many relationship set(s) (always total on the &quot;many&quot; side) and 1 multivalued attribute(s) (each on a different entity). What is the minimum number of tables in the relational schema?</p></div><p class="ans"><b>Answer:</b> <b>8</b></p><h4>Worked solution</h4><ol class="steps"><li>Entity sets: 4 tables.</li><li>Many-to-many relationships: 3 extra tables.</li><li>Multivalued attributes: 1 extra tables.</li><li>One-to-many relationships need no table (a foreign key on the many side).</li><li>Total = 4 + 3 + 1 = 8.</li></ol><p class="tip"><b>Shortcut.</b> Entities → tables, M:N → tables, multivalued attributes → tables, 1:N → foreign key only.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -104,6 +122,25 @@
 <li id="relational-algebra-and-tuple-calculus--expressive-power"><strong>Expressive power:</strong> relational algebra and safe tuple calculus are equivalent.</li>
 <li id="relational-algebra-and-tuple-calculus--typical-questions"><strong>Typical questions:</strong> the number of rows returned, which expression finds a given set, whether two expressions are equivalent.</li>
 </ul>
+<h3 class="lvl-c" id="relational-algebra-and-tuple-calculus-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="relational-algebra-and-tuple-calculus--ch1">
+<summary>Operators and result sizes</summary>
+<ul>
+<li id="relational-algebra-and-tuple-calculus--"><strong>σ</strong> selection (rows), <strong>π</strong> projection (columns, removes duplicates), <strong>×</strong> Cartesian product, <strong>⋈</strong> join, <strong>∪, ∩, −</strong> set operations (need union-compatible relations), <strong>ρ</strong> rename, <strong>÷</strong> division.</li>
+<li>Result sizes: |σ| ≤ |R|. |R × S| = |R|·|S|. |R ∪ S| ranges from max(|R|, |S|) to |R| + |S|. A natural join of R and S is at most |R|·|S|, and if the join attribute is a key of S (and a foreign key in R) the result has at most |R| tuples.</li>
+<li id="relational-algebra-and-tuple-calculus--outer-joins-2"><strong>Outer joins</strong> keep the unmatched rows of one or both sides, filling with NULL.</li>
+</ul>
+</details>
+<details class="chap" id="relational-algebra-and-tuple-calculus--ch2">
+<summary>Division</summary>
+<p>R ÷ S gives the values of the attributes of R not in S that appear in R together with <strong>every</strong> tuple of S. "Students who took all courses" is a division.</p>
+<p><strong>Worked example.</strong> Enrolled(student, course) = {(a,c1), (a,c2), (b,c1)} and Courses = {c1, c2}. Enrolled ÷ Courses = {a}.</p>
+</details>
+<details class="chap" id="relational-algebra-and-tuple-calculus--ch3">
+<summary>Tuple calculus and equivalences</summary>
+<p>{t | P(t)} gives the tuples satisfying P. It must be <strong>safe</strong> (finite). Optimisation uses equivalences: push selections down, combine σ and × into a join, cascade projections.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Size of relational-algebra results <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>Relation R has 35 tuples and relation S has 39 tuples. How many tuples are in R − S (union-compatible)? Give the MAXIMUM possible number of tuples.</p></div><p class="ans"><b>Answer:</b> <b>35</b></p><h4>Worked solution</h4><ol class="steps"><li>|R| = 35, |S| = 39.</li><li>R − S keeps R tuples not in S: at most all of R.</li><li>Answer: 35.</li></ol><p class="tip"><b>Shortcut.</b> Cartesian product |R|·|S|; union ≤ |R|+|S|; intersection ≤ min; difference ≤ |R|; join on a foreign key ≤ |R|.</p></details>
 <details class="worked"><summary>Example 2: Predicting the result of an SQL query <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Table E:<br></p><pre><code>id | dept | sal
@@ -153,6 +190,29 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="sql--evaluation-order"><strong>Evaluation order</strong> (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) explains many surprising results; try small tables by hand.</li>
 <li id="sql--triggers-stored-procedures-and-cursors"><strong>Triggers, stored procedures and cursors</strong> are less common.</li>
 </ul>
+<h3 class="lvl-c" id="sql-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="sql--ch1">
+<summary>Query structure and evaluation order</summary>
+<p><code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY</code>. The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after aggregation.</p>
+</details>
+<details class="chap" id="sql--ch2">
+<summary>Joins, subqueries and aggregates</summary>
+<ul>
+<li id="sql--inner-join"><strong>INNER JOIN</strong> keeps matching rows; <strong>LEFT / RIGHT / FULL OUTER</strong> keep unmatched ones from one or both sides.</li>
+<li id="sql--in-exists-any-all"><strong>IN, EXISTS, ANY, ALL</strong> work with subqueries. A correlated subquery refers to the outer row.</li>
+<li id="sql--aggregates-2"><strong>Aggregates</strong> COUNT, SUM, AVG, MIN, MAX ignore NULLs, except <code>COUNT(*)</code>, which counts rows.</li>
+</ul>
+</details>
+<details class="chap" id="sql--ch3">
+<summary>NULL and three-valued logic</summary>
+<p>Any comparison with NULL is <strong>unknown</strong>. <code>NULL = NULL</code> is unknown, not true. <code>WHERE</code> keeps only rows that are TRUE. Use <code>IS NULL</code>. <code>NOT IN</code> with a NULL in the subquery returns no rows.</p>
+<p><strong>Worked example.</strong> A table with a column holding 1, 2, NULL: <code>COUNT(*)</code> = 3, <code>COUNT(col)</code> = 2, <code>AVG(col)</code> = 1.5, and <code>SELECT ... WHERE col &lt;&gt; 1</code> returns only the row with 2.</p>
+</details>
+<details class="chap" id="sql--ch4">
+<summary>Set operators, constraints and updates</summary>
+<p><code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code> remove duplicates unless <code>ALL</code> is used. Constraints: PRIMARY KEY, UNIQUE, NOT NULL, CHECK, FOREIGN KEY. <strong>Triggers</strong> run automatically on an event. <strong>Stored procedures</strong> are saved programs. <strong>Cursors</strong> fetch rows one at a time.</p>
+</details>
 <h2 id="functional-dependencies-and-normal-forms">Functional dependencies and normal forms</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/21-sql-normal-forms.html">SQL, functional dependencies and normal forms</a>.</p>
@@ -186,6 +246,27 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="functional-dependencies-and-normal-forms--highest-normal-form"><strong>Highest normal form</strong> of a given relation: check BCNF, then 3NF, then 2NF. Every two-attribute relation is in BCNF.</li>
 <li id="functional-dependencies-and-normal-forms--4nf-and-multivalued-dependencies"><strong>4NF and multivalued dependencies</strong> appear in a small number of questions.</li>
 </ul>
+<h3 class="lvl-c" id="functional-dependencies-and-normal-forms-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="functional-dependencies-and-normal-forms--ch1">
+<summary>FDs, closure and keys</summary>
+<p>X → Y means that equal X values imply equal Y values. <strong>Armstrong's axioms:</strong> reflexivity, augmentation, transitivity (plus union, decomposition and pseudo-transitivity derived).</p>
+<p><strong>Attribute closure X⁺:</strong> start with X; repeatedly add the right-hand side of any FD whose left side is already inside. X is a <strong>superkey</strong> if X⁺ is all attributes.</p>
+<p><strong>Finding candidate keys:</strong> attributes that appear on no right-hand side must be in every key. Start from those, check the closure, and add more only if needed.</p>
+<p><strong>Worked example.</strong> R(A, B, C, D) with A → B, B → C, C → D. A appears only on the left; A⁺ = {A, B, C, D}. A is the only candidate key.</p>
+</details>
+<details class="chap" id="functional-dependencies-and-normal-forms--ch2">
+<summary>Normal forms</summary>
+<ul>
+<li id="functional-dependencies-and-normal-forms--1nf"><strong>1NF:</strong> atomic values. <strong>2NF:</strong> no partial dependency of a non-prime attribute on part of a key. <strong>3NF:</strong> for every X → A, X is a superkey or A is prime. <strong>BCNF:</strong> for every non-trivial X → A, X is a superkey.</li>
+<li id="functional-dependencies-and-normal-forms--bcnf-3nf-2nf-1nf"><strong>BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF.</strong> Every two-attribute relation is in BCNF.</li>
+<li>Highest normal form: check each FD; the weakest violated condition decides.</li>
+</ul>
+</details>
+<details class="chap" id="functional-dependencies-and-normal-forms--ch3">
+<summary>Minimal cover and decomposition</summary>
+<p>A <strong>minimal cover</strong> has single-attribute right sides, no extraneous left-side attributes, and no redundant FD. A good decomposition is <strong>lossless</strong> (the join gives back the original: R₁ ∩ R₂ must be a key of R₁ or of R₂) and ideally <strong>dependency preserving</strong>. 3NF always has a lossless, dependency-preserving decomposition; BCNF is lossless but may lose dependencies. <strong>4NF</strong> removes non-trivial multivalued dependencies.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Candidate keys and superkeys from dependencies <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Relation R(A, B, C, D, E) has the functional dependencies A → B; BC → D; D → E; E → A. How many superkeys does R have?</p></div><p class="ans"><b>Answer:</b> <b>15</b></p><h4>Worked solution</h4><ol class="steps"><li>FDs: A → B; BC → D; D → E; E → A.</li><li>Candidate keys (minimal sets with closure = all attributes): AC, BC, CD, CE.</li><li>A superkey is any set that contains a candidate key: 15 of the 31 non-empty subsets.</li></ol><p class="tip"><b>Shortcut.</b> Attributes that appear on no right-hand side must be in every key. Compute closures to test sets; a key must be minimal.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -224,6 +305,30 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="indexing-and-file-organisation--index-sizes"><strong>Index sizes:</strong> number of index blocks = ⌈entries / entries per block⌉, repeated for each level of a multilevel index.</li>
 <li id="indexing-and-file-organisation--hashing-as-a-file-organisation"><strong>Hashing as a file organisation</strong> (static and extendible hashing) is less common.</li>
 </ul>
+<h3 class="lvl-c" id="indexing-and-file-organisation-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="indexing-and-file-organisation--ch1">
+<summary>Blocks and index types</summary>
+<ul>
+<li id="indexing-and-file-organisation--blocking-factor"><strong>Blocking factor</strong> = ⌊block size / record size⌋. Blocks needed = ⌈records / blocking factor⌉.</li>
+<li id="indexing-and-file-organisation--dense-index"><strong>Dense index:</strong> an entry for every record. <strong>Sparse index:</strong> one entry per block. <strong>Primary index:</strong> on the ordered key; <strong>clustering:</strong> on an ordered non-key; <strong>secondary:</strong> on an unordered field (dense).</li>
+<li>Binary search on a sorted file with b blocks costs ⌈log₂ b⌉ block accesses.</li>
+</ul>
+</details>
+<details class="chap" id="indexing-and-file-organisation--ch2">
+<summary>B and B+ trees</summary>
+<p>A <strong>B+ tree</strong> keeps all data pointers in the leaves, linked in order; internal nodes hold only keys.</p>
+<ul>
+<li id="indexing-and-file-organisation--order-p"><strong>Order p:</strong> an internal node holds up to p pointers and p − 1 keys. A leaf holds up to p − 1 keys (convention varies; read the question).</li>
+<li id="indexing-and-file-organisation--minimum"><strong>Minimum:</strong> an internal node (non-root) has at least ⌈p/2⌉ pointers.</li>
+<li id="indexing-and-file-organisation--height-h-order-p"><strong>Height h, order p:</strong> a B+ tree can index up to roughly p^h leaves-worth of keys; to find the height, count how many keys fit by level.</li>
+</ul>
+<p><strong>Worked example.</strong> Block 1,024 bytes, key 8 bytes, pointer 8 bytes: p satisfies 8(p − 1) + 8p ≤ 1,024, so p ≤ 64.5, so p = 64.</p>
+</details>
+<details class="chap" id="indexing-and-file-organisation--ch3">
+<summary>Insertion, deletion and hashing</summary>
+<p>Insert into the proper leaf. If it overflows, split and push a key up. Delete from the leaf; if it underflows, borrow from a sibling or merge. <strong>Hashing</strong> gives O(1) lookup for equality but cannot do range queries. <strong>Extendible hashing</strong> doubles a directory when a bucket overflows.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: B+ tree capacity <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A B+ tree has order p = 5: an internal node has at most 5 child pointers (so at most 4 keys) and a leaf holds at most 4 keys. The tree has height 2 (the root is level 1 and the leaves are at level 2). What is the maximum number of keys that can be stored in the leaves?</p></div><p class="ans"><b>Answer:</b> <b>20</b></p><h4>Worked solution</h4><ol class="steps"><li>Level k holds at most 5^(k−1) nodes, so the 2-th level (the leaves) has at most 5^1 = 5 nodes.</li><li>Each leaf holds at most 4 keys.</li><li>Maximum keys = 5 × 4 = 20.</li></ol><p class="tip"><b>Shortcut.</b> Maximum keys at the leaves = (number of leaves) × (keys per leaf) = p^(h−1)·(p−1).</p></details>
 <details class="worked"><summary>Example 2: B+ tree order and file blocks <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A B+ tree has block size 4096 bytes, key size 4 bytes and block-pointer size 8 bytes. What is the largest possible order m of an internal node (m = maximum number of child pointers, (m − 1) keys)?</p></div><p class="ans"><b>Answer:</b> <b>341</b></p><h4>Worked solution</h4><ol class="steps"><li>Largest m with (m − 1)·key + m·pointer ≤ block:</li><li>Answer: 341.</li></ol><p class="tip"><b>Shortcut.</b> Records per block = ⌊block ÷ record⌋ (unspanned). Blocks = ⌈records ÷ records per block⌉. For a B+ tree internal node solve (m − 1)·key + m·pointer ≤ block.</p></details>
@@ -264,6 +369,30 @@ CE   | A   </code></pre><p><br>What does this query return?<br></p><pre><code>SE
 <li id="transactions-and-concurrency-control--number-of-serial-orders-or-serializable-"><strong>Number of serial orders or serializable schedules:</strong> n! serial schedules for n transactions; counting the conflict-equivalent ones needs the precedence graph's topological orders.</li>
 <li id="transactions-and-concurrency-control--logging-and-recovery"><strong>Logging and recovery:</strong> write-ahead logging, undo and redo, checkpoints.</li>
 </ul>
+<h3 class="lvl-c" id="transactions-and-concurrency-control-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="transactions-and-concurrency-control--ch1">
+<summary>ACID</summary>
+<p><strong>A</strong>tomicity (all or nothing), <strong>C</strong>onsistency, <strong>I</strong>solation, <strong>D</strong>urability.</p>
+</details>
+<details class="chap" id="transactions-and-concurrency-control--ch2">
+<summary>Schedules and serializability</summary>
+<p>A schedule is <strong>conflict serializable</strong> if its <strong>precedence graph</strong> has no cycle. Two operations conflict if they are on the same item, from different transactions, and at least one is a write. Build the graph: an edge Tᵢ → Tⱼ for each conflict where Tᵢ's operation comes first. A topological order gives an equivalent serial schedule.</p>
+<p><strong>View serializability</strong> is weaker (a larger class): every conflict-serializable schedule is view-serializable, but not the other way round. Schedules with blind writes can be view- but not conflict-serializable.</p>
+</details>
+<details class="chap" id="transactions-and-concurrency-control--ch3">
+<summary>Locking</summary>
+<p><strong>Shared (S) and exclusive (X)</strong> locks. <strong>Two-phase locking (2PL):</strong> a growing phase then a shrinking phase; no lock after the first unlock. 2PL ensures conflict serializability but can deadlock. <strong>Strict 2PL</strong> holds exclusive locks until commit, preventing cascading rollbacks. <strong>Rigorous 2PL</strong> holds all locks until commit.</p>
+</details>
+<details class="chap" id="transactions-and-concurrency-control--ch4">
+<summary>Recoverability and timestamps</summary>
+<ul>
+<li id="transactions-and-concurrency-control--recoverable"><strong>Recoverable:</strong> a transaction commits only after every transaction it read from has committed. <strong>Cascadeless:</strong> transactions read only committed data. <strong>Strict:</strong> also no overwriting of uncommitted data.</li>
+<li id="transactions-and-concurrency-control--timestamp-ordering-2"><strong>Timestamp ordering:</strong> each transaction gets a timestamp; an operation arriving "too late" causes a rollback; no deadlocks.</li>
+<li id="transactions-and-concurrency-control--number-of-schedules"><strong>Number of schedules:</strong> interleaving transactions with m and n operations gives C(m + n, m) schedules; a serial schedule count for n transactions is n!.</li>
+<li id="transactions-and-concurrency-control--logging-and-recovery-2"><strong>Logging and recovery:</strong> write-ahead log; undo uncommitted transactions and redo committed ones after a crash.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Conflict serializability <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Consider the schedule S: W3(X); R3(Y); W1(X); W1(Y); W2(X); R2(X), where Rᵢ(X) and Wᵢ(X) are a read and a write of item X by transaction Tᵢ. Which statement is correct?</p><ol type="A"><li>Serial schedule</li><li>Not conflict serializable</li><li>Not recoverable by definition</li><li>Conflict serializable</li></ol></div><p class="ans"><b>Answer:</b> <b>D.</b> Conflict serializable</p><h4>Worked solution</h4><ol class="steps"><li>Conflicting pairs (same item, different transactions, at least one write), earlier → later give the edges: T1→T2, T3→T1, T3→T2.</li><li>The graph has no cycle, so a serial order exists: the schedule is conflict serializable.</li></ol><p class="tip"><b>Shortcut.</b> Draw an edge Ti → Tj for each conflicting pair (same item, at least one write) where Ti comes first. A cycle means not conflict serializable.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>

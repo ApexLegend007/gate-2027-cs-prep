@@ -68,6 +68,33 @@
 <li id="layering-switching-and-performance-metrics--throughput"><strong>Throughput</strong> of a path is the slowest link's rate; utilisation = useful transmission time divided by total time.</li>
 <li id="layering-switching-and-performance-metrics--units"><strong>Units:</strong> 1 Mbps = 10⁶ bits/s; 1 KB = 1024 or 1000 bytes depending on the question (read the convention).</li>
 </ul>
+<h3 class="lvl-c" id="layering-switching-and-performance-metrics-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="layering-switching-and-performance-metrics--ch1">
+<summary>Layering and switching</summary>
+<p><strong>Layering</strong> splits a network into layers, each using the service below and offering a service above. Each layer adds its own header to the data it carries (encapsulation). Layering hides detail and lets one layer change without disturbing the others.</p>
+<ul>
+<li id="layering-switching-and-performance-metrics--circuit-switching"><strong>Circuit switching:</strong> a path is reserved for the whole call. No queueing once set up, but capacity is idle when the user is silent, and set-up takes time.</li>
+<li id="layering-switching-and-performance-metrics--packet-switching"><strong>Packet switching:</strong> data is split into packets that share links. Better use of capacity, but queueing delay and possible loss.</li>
+<li id="layering-switching-and-performance-metrics--virtual-circuit"><strong>Virtual circuit:</strong> packets of a flow follow one pre-set path, identified by a circuit number at each switch.</li>
+</ul>
+</details>
+<details class="chap" id="layering-switching-and-performance-metrics--ch2">
+<summary>Delay and the bandwidth–delay product</summary>
+<p>Total delay on one link = <strong>transmission</strong> (L/R) + <strong>propagation</strong> (d/s) + <strong>queueing</strong> + <strong>processing</strong>.</p>
+<ul>
+<li id="layering-switching-and-performance-metrics--transmission-delay"><strong>Transmission delay</strong> = packet length in bits / link rate in bits per second. Example: 1,500 bytes at 10 Mbps = 12,000 / 10⁷ = 1.2 ms.</li>
+<li id="layering-switching-and-performance-metrics--propagation-delay"><strong>Propagation delay</strong> = distance / signal speed (about 2 × 10⁸ m/s in cable). 2,000 km takes 10 ms.</li>
+<li id="layering-switching-and-performance-metrics--bandwidth-delay-product-2"><strong>Bandwidth–delay product</strong> = rate × round-trip (or one-way) delay = the number of bits "in flight" on the link.</li>
+<li id="layering-switching-and-performance-metrics--store-and-forward"><strong>Store and forward:</strong> a packet of L bits over k links of rate R takes k × L/R (ignoring propagation).</li>
+<li id="layering-switching-and-performance-metrics--splitting-a-message-into-n-packets"><strong>Splitting a message into N packets</strong> pipelines the transfer: total time = (k + N − 1) × (L/N)/R instead of k × L/R.</li>
+</ul>
+<p><strong>Worked example.</strong> 1 MB over 3 links of 8 Mbps, one packet: 3 × 8,000,000 / 8,000,000 = 3 s. In 1,000 packets of 1,000 bytes each: each packet takes 1 ms per link; total (3 + 999) × 1 ms = 1.002 s.</p>
+</details>
+<details class="chap" id="layering-switching-and-performance-metrics--ch3">
+<summary>Throughput and units</summary>
+<p>End-to-end throughput is limited by the slowest link (the bottleneck). Watch units: 1 KB = 8,000 bits (or 8,192 in binary conventions; follow the question), 1 Mbps = 10⁶ bits/s, capital B is bytes and small b is bits.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Store-and-forward delay <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A message of 24000 bits is sent as ONE packet over 3 store-and-forward links, each of rate 10 Mbps (ignore propagation and queueing). How long does the transfer take, in milliseconds?</p></div><p class="ans"><b>Answer:</b> <b>7.2</b></p><h4>Worked solution</h4><ol class="steps"><li>Packet size 24000 bits; link rate 10 Mbps.</li><li>Each link needs 2.4 ms to send the whole packet, and there are 3 links.</li><li>Total = 7.2 ms.</li></ol><p class="tip"><b>Shortcut.</b> Store-and-forward: a link cannot start sending a packet until it has received all of it. With N packets over k links the pipeline needs (N + k − 1) packet-times.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -103,6 +130,27 @@
 <li id="lan-technologies-and-ethernet--collision-domain"><strong>Collision domain:</strong> the set of stations whose transmissions can collide; CSMA/CD exists to share one such domain fairly.</li>
 <li id="lan-technologies-and-ethernet--ethernet-limits"><strong>Ethernet limits:</strong> because the minimum frame size is tied to the cable length and bandwidth, faster Ethernet needs shorter cables or bigger minimum frames.</li>
 </ul>
+<h3 class="lvl-c" id="lan-technologies-and-ethernet-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="lan-technologies-and-ethernet--ch1">
+<summary>Medium access and CSMA/CD</summary>
+<p>Many stations share one medium. <strong>CSMA/CD</strong> (classic Ethernet): listen first (carrier sense); send if idle; if a collision is detected while sending, stop, send a jam signal, and retry after a random backoff.</p>
+</details>
+<details class="chap" id="lan-technologies-and-ethernet--ch2">
+<summary>Minimum frame size and the collision window</summary>
+<p>A sender must still be transmitting when the collision signal returns, so transmission time ≥ 2 × propagation delay: <strong>L/R ≥ 2d/v</strong>, hence <strong>minimum frame size L ≥ 2 · R · d / v</strong>.</p>
+<p><strong>Worked example.</strong> 10 Mbps, one-way propagation 25.6 µs: minimum L = 2 × 25.6 µs × 10 Mbps = 512 bits = 64 bytes. This is why Ethernet's minimum frame is 64 bytes.</p>
+<p>If the link rate doubles, the minimum frame size doubles (or the maximum cable length halves).</p>
+</details>
+<details class="chap" id="lan-technologies-and-ethernet--ch3">
+<summary>Binary exponential backoff</summary>
+<p>After the i-th collision, a station picks a number K uniformly from {0, 1, …, 2^i − 1} (capped at i = 10) and waits K slot times. After 16 attempts it gives up.</p>
+<p><strong>Worked example.</strong> After the 3rd collision, K is one of 0 to 7: the expected wait is 3.5 slot times. The probability two stations that both collided for the first time choose the same K = 1/2.</p>
+</details>
+<details class="chap" id="lan-technologies-and-ethernet--ch4">
+<summary>Collision domain</summary>
+<p>Stations that can collide with each other. A hub extends one collision domain; a switch gives each port its own.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: CSMA/CD minimum frame size <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A CSMA/CD Ethernet segment runs at 10 Mbps and has a maximum length of 2000 m. Signals travel at 2×10⁸ m/s. What is the minimum frame size, in bytes, that lets the sender detect every collision? (Ignore jam time; 2 decimals if needed)</p></div><p class="ans"><b>Answer:</b> <b>25.0</b></p><h4>Worked solution</h4><ol class="steps"><li>Round-trip propagation time = 2 × 2000 / 2×10⁸ = 20 µs.</li><li>The frame must last at least that long: 20 µs × 10 Mbps = 200 bits.</li><li>In bytes: 200 / 8 = 25.0.</li></ol><p class="tip"><b>Shortcut.</b> Minimum frame time = 2 × propagation delay (round trip). Size = that time × bandwidth.</p></details>
 <details class="worked"><summary>Example 2: CRC remainder <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Data bits 11100111 are protected with a CRC using the generator 1011. What is the CRC remainder (the check bits that are appended)?</p><ol type="A"><li>010</li><li>111</li><li>001</li><li>000</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> 111</p><h4>Worked solution</h4><ol class="steps"><li>Generator 1011 has 4 bits, so append 3 zeros: 11100111000.</li><li>Divide by the generator using XOR (no borrowing): whenever the leading bit is 1, XOR the generator in; then shift.</li><li>The remainder is 111, which becomes the CRC.</li></ol><p class="tip"><b>Shortcut.</b> Append (generator length − 1) zeros, then do XOR division; the remainder is the CRC.</p></details>
@@ -138,6 +186,25 @@
 <li id="error-detection--parity-limits"><strong>Parity limits:</strong> two flipped bits cancel out, so simple parity is weak against burst errors.</li>
 <li id="error-detection--error-detection-vs-correction"><strong>Error detection vs correction:</strong> this syllabus names error <em>detection</em>; correcting codes (such as Hamming codes) are not named.</li>
 </ul>
+<h3 class="lvl-c" id="error-detection-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="error-detection--ch1">
+<summary>Parity and checksum</summary>
+<ul>
+<li id="error-detection--single-parity-bit"><strong>Single parity bit:</strong> detects any odd number of bit errors, misses even numbers. Two-dimensional parity corrects a single-bit error.</li>
+<li id="error-detection--internet-checksum"><strong>Internet checksum:</strong> add 16-bit words with end-around carry, take the one's complement. The receiver adds everything including the checksum; the result should be all ones.</li>
+</ul>
+</details>
+<details class="chap" id="error-detection--ch2">
+<summary>CRC</summary>
+<p>Pick a generator polynomial G of degree r (r + 1 bits). To compute the CRC for a message M: append r zeros, divide by G using XOR (no borrow), and the remainder is the r-bit CRC. The sender transmits M followed by the remainder. The receiver divides the whole frame by G; a zero remainder means no detected error.</p>
+<p><strong>Worked example.</strong> M = 1101011011, G = 10011 (r = 4). Append four zeros: 11010110110000. Divide by 10011 with XOR. The remainder is 1110, so the transmitted frame is 11010110111110.</p>
+<p><strong>What CRC detects:</strong> all single-bit errors if G has more than one term; all burst errors of length ≤ r; all odd numbers of errors if G has the factor (x + 1).</p>
+</details>
+<details class="chap" id="error-detection--ch3">
+<summary>Hamming distance</summary>
+<p>The Hamming distance between two codewords is the number of positions that differ. A code with minimum distance d <strong>detects</strong> up to d − 1 bit errors and <strong>corrects</strong> up to ⌊(d − 1)/2⌋.</p>
+</details>
 <h2 id="ip-addressing-and-forwarding">IP addressing and forwarding</h2>
 <div class="stat">
 <p><em>Past papers 2022–2026: average 2.6 marks per paper, asked in 8 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/23-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a>.</p>
@@ -170,6 +237,32 @@
 <li id="ip-addressing-and-forwarding--network-address-translation-nat"><strong>Network address translation (NAT):</strong> a private network shares one public address by rewriting ports.</li>
 <li id="ip-addressing-and-forwarding--private-addresses"><strong>Private addresses:</strong> 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are not routed on the public Internet, which is why NAT is needed.</li>
 </ul>
+<h3 class="lvl-c" id="ip-addressing-and-forwarding-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="ip-addressing-and-forwarding--ch1">
+<summary>IPv4 and CIDR</summary>
+<p>An IPv4 address has 32 bits. <strong>CIDR</strong> writes a network as address/prefix-length, for example 192.168.10.0/26: the first 26 bits are the network and the last 6 bits are for hosts.</p>
+<ul>
+<li>Hosts per subnet = 2^(host bits) − 2 (minus the network and broadcast addresses).</li>
+<li>192.168.10.0/26: 62 usable hosts, block size 64, so the subnets are .0, .64, .128, .192.</li>
+<li id="ip-addressing-and-forwarding--subnet-mask"><strong>Subnet mask</strong> for /26 = 255.255.255.192.</li>
+<li id="ip-addressing-and-forwarding--network-address"><strong>Network address</strong> = IP AND mask. <strong>Broadcast</strong> = network with all host bits set to 1.</li>
+</ul>
+<p><strong>Worked example.</strong> 200.1.2.130/25: the mask is 255.255.255.128; 130 AND 128 = 128, so the network is 200.1.2.128, the broadcast is 200.1.2.255, and the usable range is .129 to .254.</p>
+</details>
+<details class="chap" id="ip-addressing-and-forwarding--ch2">
+<summary>Forwarding and route aggregation</summary>
+<p>A router matches the destination against its table and uses the <strong>longest prefix match</strong>. <strong>Aggregation</strong> combines contiguous blocks: 10.0.0.0/24 and 10.0.1.0/24 merge into 10.0.0.0/23.</p>
+</details>
+<details class="chap" id="ip-addressing-and-forwarding--ch3">
+<summary>Fragmentation</summary>
+<p>A link with MTU smaller than the packet forces fragmentation. Each fragment carries a copy of the header (20 bytes minimum) plus a data part; the <strong>offset</strong> field is in units of 8 bytes. Every fragment except the last carries a multiple of 8 bytes of data and the More Fragments flag set.</p>
+<p><strong>Worked example.</strong> A 4,000-byte datagram (20-byte header + 3,980 data) crossing an MTU of 1,500: maximum data per fragment = 1,480 (divisible by 8). Fragments: 1,480 (offset 0), 1,480 (offset 185), 1,020 (offset 370, last).</p>
+</details>
+<details class="chap" id="ip-addressing-and-forwarding--ch4">
+<summary>NAT</summary>
+<p>Network address translation lets many private hosts share one public address by rewriting the source address and port and keeping a table of translations. Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Subnets: hosts, network and broadcast addresses <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>What is the network address of the subnet containing 10.63.149.145/25?</p><ol type="A"><li>10.63.149.129</li><li>10.63.149.128</li><li>10.63.150.0</li><li>10.63.149.127</li></ol></div><p class="ans"><b>Answer:</b> <b>B.</b> 10.63.149.128</p><h4>Worked solution</h4><ol class="steps"><li>/25 leaves 7 host bits: block size 128.</li><li>The subnet containing the address is 10.63.149.128/25.</li><li>Network address 10.63.149.128, broadcast 10.63.149.255, usable hosts 126.</li><li>Answer: 10.63.149.128.</li></ol><p class="tip"><b>Shortcut.</b> /n means n network bits: block size 2^(32−n). Usable hosts = block − 2. The network address is the address rounded down to a multiple of the block size.</p></details>
 <details class="worked"><summary>Example 2: IP fragmentation <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>An IP datagram of 4077 bytes (including a 20-byte header) must cross a link with MTU 576 bytes. How many fragments are produced?</p></div><p class="ans"><b>Answer:</b> <b>8</b></p><h4>Worked solution</h4><ol class="steps"><li>Data in the datagram = 4077 − 20 header = 4057 bytes.</li><li>Each fragment can carry at most 576 − 20 = 556 bytes, rounded down to a multiple of 8: 552 bytes.</li><li>Fragments: 7 full ones of 552 bytes and a last one of 193 bytes (8 in all).</li><li>Offsets (in 8-byte units): 0, 69, 138, 207, 276, 345, 414, 483.</li><li>Answer: 8.</li></ol><p class="tip"><b>Shortcut.</b> Each fragment carries a multiple of 8 data bytes (except the last), and each has its own 20-byte header. Offset = data bytes before it ÷ 8.</p></details>
@@ -206,6 +299,55 @@
 <li id="routing--comparing"><strong>Comparing:</strong> link state converges faster and uses more memory; distance vector is simpler.</li>
 <li id="routing--hierarchical-routing"><strong>Hierarchical routing:</strong> autonomous systems use an interior protocol inside (RIP, OSPF) and BGP between them (path vector).</li>
 </ul>
+<h3 class="lvl-c" id="routing-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="routing--ch1">
+<summary>Distance vector</summary>
+<p>Each router keeps a table of the best known cost to every destination and periodically sends it to neighbours. On receiving a neighbour's vector, update by <strong>Bellman–Ford</strong>: D(x, y) = min over neighbours v of [c(x, v) + D(v, y)].</p>
+<ul>
+<li>Simple, low computation, but converges slowly and suffers <strong>count to infinity</strong>. Fixes: split horizon, poison reverse, a small maximum metric (RIP uses 16 as infinity).</li>
+<li>Updating after a link cost change: good news travels fast, bad news slowly.</li>
+</ul>
+</details>
+<details class="chap" id="routing--ch2">
+<summary>Link state</summary>
+<p>Each router sends its link costs to <strong>all</strong> routers (so everyone has the full map), then runs <strong>Dijkstra</strong> locally. Converges quickly, uses more memory and message traffic. OSPF is the standard example.</p>
+</details>
+<details class="chap" id="routing--ch3">
+<summary>Comparing, and hierarchy</summary>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Distance vector</th>
+<th>Link state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge</td>
+<td>neighbours' vectors</td>
+<td>whole topology</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>Bellman–Ford</td>
+<td>Dijkstra</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>to neighbours</td>
+<td>to all routers</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>count to infinity</td>
+<td>memory and message traffic</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hierarchical routing splits the network into regions so tables stay small.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: Distance-vector routing rounds <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>Routers run distance-vector routing on the network in the figure (link costs on the edges). In each round every router sends its vector to its neighbours and then updates its own. All routers start knowing only themselves (distance 0 to itself). After 2 round(s), what is router A&#x27;s distance to router E? (Enter 999999999 if it is still unknown.)</p><figure class="qfig"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure for this example" font-family="system-ui,sans-serif" font-size="13"><line x1="132.94427190999915" y1="39.404564036679574" x2="192.65081455656468" y2="82.78390646957516" stroke="#555" stroke-width="1.5"/><rect x="153.7975432332819" y="52.094235253127366" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="162.7975432332819" y="64.09423525312737" text-anchor="middle" fill="#b02a00" font-size="12">1</text><line x1="200.65081455656465" y1="107.40537476697719" x2="177.84494461632175" y2="177.5946252330228" stroke="#555" stroke-width="1.5"/><rect x="180.24787958644322" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="189.24787958644322" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">2</text><line x1="156.90067270632258" y1="192.81152949374527" x2="83.09932729367742" y2="192.81152949374527" stroke="#555" stroke-width="1.5"/><rect x="111.0" y="183.81152949374527" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="120.0" y="195.81152949374527" text-anchor="middle" fill="#b02a00" font-size="12">5</text><line x1="62.15505538367826" y1="177.5946252330228" x2="39.34918544343533" y2="107.4053747669772" stroke="#555" stroke-width="1.5"/><rect x="41.752120413556796" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="50.752120413556796" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">4</text><line x1="159.9564007963234" y1="183.4069654570657" x2="47.34918544343533" y2="101.59303454293432" stroke="#555" stroke-width="1.5"/><rect x="94.65279311987938" y="133.5" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="103.65279311987938" y="145.5" text-anchor="middle" fill="#b02a00" font-size="12">5</text><line x1="115.05572809000084" y1="45.21690426072246" x2="72.04359920367658" y2="177.5946252330228" stroke="#555" stroke-width="1.5"/><rect x="84.54966364683871" y="102.40576474687263" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="93.54966364683871" y="114.40576474687263" text-anchor="middle" fill="#b02a00" font-size="12">2</text><line x1="107.05572809000084" y1="39.404564036679574" x2="47.34918544343533" y2="82.78390646957517" stroke="#555" stroke-width="1.5"/><rect x="68.20245676671809" y="52.09423525312737" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="77.20245676671809" y="64.09423525312738" text-anchor="middle" fill="#b02a00" font-size="12">9</text><line x1="124.94427190999916" y1="45.21690426072246" x2="167.95640079632344" y2="177.5946252330228" stroke="#555" stroke-width="1.5"/><rect x="137.45033635316128" y="102.40576474687263" width="18" height="15" rx="3" fill="#fff" opacity=".9"/><text x="146.45033635316128" y="114.40576474687263" text-anchor="middle" fill="#b02a00" font-size="12">2</text><circle cx="120.0" cy="30.0" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="120.0" y="34.0" text-anchor="middle" fill="#111">A</text><circle cx="205.59508646656383" cy="92.18847050625473" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="205.59508646656383" y="96.18847050625473" text-anchor="middle" fill="#111">B</text><circle cx="172.90067270632258" cy="192.81152949374527" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="172.90067270632258" y="196.81152949374527" text-anchor="middle" fill="#111">C</text><circle cx="67.09932729367742" cy="192.81152949374527" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="67.09932729367742" y="196.81152949374527" text-anchor="middle" fill="#111">D</text><circle cx="34.40491353343617" cy="92.18847050625475" r="16" fill="#eef1ff" stroke="#3347d9" stroke-width="1.5"/><text x="34.40491353343617" y="96.18847050625475" text-anchor="middle" fill="#111">E</text></svg></figure></div><p class="ans"><b>Answer:</b> <b>6</b></p><h4>Worked solution</h4><ol class="steps"><li>Each round, every router combines its neighbours’ vectors with the link costs, so after k rounds it knows the cheapest path that uses at most k links.</li><li>After 2 round(s), A’s vector is [0, 1, 2, 2, 6] (A, B, C, … in order; 999999999 = unknown).</li><li>Answer for router E: 6.</li></ol><p class="tip"><b>Shortcut.</b> After k rounds a router knows the cheapest path using at most k links.</p></details>
 <h3 class="lvl-w">Shortcuts and traps</h3>
@@ -245,6 +387,36 @@
 <li id="transport-layer-tcp--tcp-header-fields"><strong>TCP header fields:</strong> the data offset (header length in 4-byte units), flags, window, checksum; the maximum segment size is limited by the MTU.</li>
 <li id="transport-layer-tcp--connection-teardown"><strong>Connection teardown</strong> takes up to four segments; TIME_WAIT holds the connection for 2 × MSL.</li>
 </ul>
+<h3 class="lvl-c" id="transport-layer-tcp-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>4 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="transport-layer-tcp--ch1">
+<summary>Connection, sequence and acknowledgement numbers</summary>
+<p>TCP is reliable, connection-oriented and byte-stream based. A connection starts with a <strong>three-way handshake</strong> (SYN, SYN-ACK, ACK) and ends with FIN segments. Sequence numbers count <strong>bytes</strong>. The acknowledgement number is the next byte expected (cumulative).</p>
+<p><strong>Worked example.</strong> A sender's first byte is numbered 1000 and it sends a 500-byte segment. The receiver's ACK is 1500.</p>
+</details>
+<details class="chap" id="transport-layer-tcp--ch2">
+<summary>Flow control</summary>
+<p>The receiver advertises a <strong>window</strong> (rwnd) of the free buffer space. The sender never has more than min(cwnd, rwnd) unacknowledged bytes in flight.</p>
+</details>
+<details class="chap" id="transport-layer-tcp--ch3">
+<summary>Congestion control</summary>
+<ul>
+<li id="transport-layer-tcp--slow-start"><strong>Slow start:</strong> cwnd starts at 1 MSS and doubles every RTT (it grows by 1 MSS per ACK) until it reaches ssthresh.</li>
+<li id="transport-layer-tcp--congestion-avoidance"><strong>Congestion avoidance:</strong> cwnd grows by about 1 MSS per RTT (additive increase).</li>
+<li id="transport-layer-tcp--on-a-timeout"><strong>On a timeout:</strong> ssthresh = cwnd/2 and cwnd = 1 MSS (back to slow start).</li>
+<li id="transport-layer-tcp--on-three-duplicate-acks-fast-retransmit-"><strong>On three duplicate ACKs (fast retransmit and recovery):</strong> ssthresh = cwnd/2 and cwnd = ssthresh (+3), then congestion avoidance.</li>
+</ul>
+<p><strong>Worked example.</strong> cwnd per RTT: 1, 2, 4, 8 (ssthresh = 8), 9, 10, 11 (timeout at 11). New ssthresh = 5 (⌊11/2⌋), cwnd = 1, then 2, 4, 5 (reaches ssthresh), 6, 7.</p>
+</details>
+<details class="chap" id="transport-layer-tcp--ch4">
+<summary>Throughput and timeout</summary>
+<ul>
+<li>Maximum throughput with window W and round-trip time RTT: W/RTT, never more than the link rate.</li>
+<li id="transport-layer-tcp--utilisation"><strong>Utilisation</strong> of a link = (window in bits / RTT) / link rate.</li>
+<li id="transport-layer-tcp--timeout-estimation-2"><strong>Timeout estimation:</strong> EstimatedRTT = (1 − α)·EstimatedRTT + α·SampleRTT, with α = 0.125; the timeout is EstimatedRTT + 4 × DevRTT.</li>
+<li id="transport-layer-tcp--sequence-number-wrap-around-2"><strong>Sequence-number wrap-around:</strong> with 32-bit sequence numbers it takes 2³² bytes sent before they repeat; at 1 Gbps this is about 34 s, so the lifetime of old segments matters.</li>
+</ul>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: TCP sequence and acknowledgement numbers <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A TCP receiver gets a segment with sequence number 8065 carrying 500 bytes of data. What acknowledgement number does it send back (cumulative acknowledgement, all earlier bytes received)?</p></div><p class="ans"><b>Answer:</b> <b>8565</b></p><h4>Worked solution</h4><ol class="steps"><li>SYN and FIN each use one sequence number; data uses one per byte.</li><li>ACK = next byte expected = 8065 + 500.</li><li>Answer: 8565.</li></ol><p class="tip"><b>Shortcut.</b> A SYN or FIN uses up one sequence number; data uses one per byte. The ACK number is always &quot;the next byte I expect&quot;.</p></details>
 <details class="worked"><summary>Example 2: TCP congestion window trace <span class="pill lvt3">Advanced</span></summary><div class="qtext"><p>A TCP connection starts with cwnd = 1 MSS in round 1 and ssthresh = 12 MSS. cwnd is measured at the start of each round. In slow start it doubles each round (but never goes above ssthresh); in congestion avoidance it grows by 1 MSS per round. A timeout at the END of round 7 sets ssthresh = cwnd/2 and cwnd = 1 MSS. What is cwnd (in MSS) at the start of round 7?</p></div><p class="ans"><b>Answer:</b> <b>14</b></p><h4>Worked solution</h4><ol class="steps"><li>cwnd at the start of rounds 1 to 9: [1, 2, 4, 8, 12, 13, 14, 1, 2].</li><li>Slow start doubles up to ssthresh (12), then grows by 1 per round; the timeout at the end of round 7 sets ssthresh = 7 and cwnd = 1.</li><li>At the start of round 7: 14.</li></ol><p class="tip"><b>Shortcut.</b> Write cwnd for every round. Slow start: double until ssthresh; then +1 per round; on timeout ssthresh = cwnd/2 and cwnd = 1.</p></details>
@@ -280,6 +452,32 @@
 <li id="application-layer-dns-and-http--dns-resolution-time"><strong>DNS resolution time:</strong> add the round trips to each server asked; caching skips levels; iterative vs recursive queries differ in who does the work.</li>
 <li id="application-layer-dns-and-http--caching-and-proxies"><strong>Caching and proxies:</strong> a conditional GET returns a short "not modified" reply when the cached copy is still current.</li>
 </ul>
+<h3 class="lvl-c" id="application-layer-dns-and-http-chapters">Chapter notes: sub-topics in depth</h3>
+<p><em>3 sub-topics explained in full. Open one at a time.</em></p>
+<details class="chap" id="application-layer-dns-and-http--ch1">
+<summary>DNS</summary>
+<p>DNS maps names to addresses through a hierarchy: root, top-level domain, authoritative servers. A <strong>recursive</strong> query asks the server to do all the work; an <strong>iterative</strong> query returns a referral to the next server. Resolvers <strong>cache</strong> answers for a time-to-live (TTL).</p>
+<p><strong>Worked example (time).</strong> With no caching, a lookup visits the local resolver (RTT₀), then each server in turn. Total DNS time = sum of the RTTs of all the servers contacted. A cached answer cuts the chain.</p>
+</details>
+<details class="chap" id="application-layer-dns-and-http--ch2">
+<summary>HTTP</summary>
+<ul>
+<li id="application-layer-dns-and-http--http-is-stateless"><strong>HTTP is stateless.</strong> Cookies carry state between requests.</li>
+<li id="application-layer-dns-and-http--non-persistent-http"><strong>Non-persistent HTTP:</strong> a new TCP connection per object, so each object costs 2 RTT (handshake plus request) plus transfer time. <strong>Persistent:</strong> the connection is reused. <strong>Pipelining</strong> sends several requests without waiting for each reply.</li>
+<li>Methods: GET (read), POST (send data), HEAD (headers only), PUT, DELETE. Status codes: 200 OK, 301 moved, 404 not found, 500 server error.</li>
+</ul>
+</details>
+<details class="chap" id="application-layer-dns-and-http--ch3">
+<summary>Page-load time arithmetic</summary>
+<p>A page with a base file and N small objects, one RTT, negligible transfer time:</p>
+<ul>
+<li id="application-layer-dns-and-http--non-persistent-no-parallelism"><strong>Non-persistent, no parallelism:</strong> (1 + N) × 2 RTT.</li>
+<li id="application-layer-dns-and-http--persistent-without-pipelining"><strong>Persistent without pipelining:</strong> 2 RTT for the base + N × RTT for the objects.</li>
+<li id="application-layer-dns-and-http--persistent-with-pipelining"><strong>Persistent with pipelining:</strong> 2 RTT + 1 RTT.</li>
+<li>Add the DNS time at the start if the address is not cached.</li>
+</ul>
+<p><strong>Caching and proxies:</strong> a web cache serves repeated requests locally. The conditional GET (If-Modified-Since) lets the server answer 304 Not Modified without resending the object.</p>
+</details>
 <h3 class="lvl-w">Worked examples</h3>
 <details class="worked"><summary>Example 1: DNS resolution time <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A host asks its local resolver for the IP address of a name, using iterative resolution. Round-trip times: host ↔ local resolver 2 ms, resolver ↔ root server 60 ms, resolver ↔ TLD server 20 ms, resolver ↔ authoritative server 25 ms. The TLD server&#x27;s answer (the address of the authoritative server) is already cached at the local resolver. What is the total resolution time seen by the host, in ms? (Ignore processing time.)</p></div><p class="ans"><b>Answer:</b> <b>27</b></p><h4>Worked solution</h4><ol class="steps"><li>Host ↔ resolver: 2 ms.</li><li>The TLD answer is cached, so only the authoritative server 25.</li><li>Total = 27 ms.</li></ol><p class="tip"><b>Shortcut.</b> Add the round trip host↔resolver, then one round trip for each server the resolver still has to ask.</p></details>
 <details class="worked"><summary>Example 2: HTTP page-load round trips <span class="pill lvt1">Beginner</span></summary><div class="qtext"><p>A web page has one base HTML file and 5 embedded objects. Using persistent HTTP with pipelining (all requests for the embedded objects are sent together), how many round-trip times (RTT) are needed to fetch the whole page? (Ignore transmission time and DNS.)</p></div><p class="ans"><b>Answer:</b> <b>3</b></p><h4>Worked solution</h4><ol class="steps"><li>There are 6 objects in total (1 base + 5).</li><li>1 RTT to connect, 1 RTT for the base file, 1 RTT for all embedded objects together: 3.</li><li>Total = 3 RTT.</li></ol><p class="tip"><b>Shortcut.</b> 1 RTT to open a connection, 1 RTT per request–response; pipelining lets the objects share one round trip.</p></details>
