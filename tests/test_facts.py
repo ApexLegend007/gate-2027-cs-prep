@@ -143,6 +143,35 @@ def main():
     check('secondary storage' in norm(s26[3]) and 'secondary storage' not in coa27, 'coa: "secondary storage" removed in 2027')
     check('karnaugh' in norm(s27[2]) and 'tabular method' in norm(s27[2]), 'digital logic: K-map and tabular method named in 2027')
 
+
+    # ---- live official web pages (read as HTML, not PDF)
+    def official(url, name):
+        os.makedirs(CACHE, exist_ok=True)
+        path = os.path.join(CACHE, name + '.html')
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read().decode('utf-8', errors='ignore')
+        import html as _h
+        data = re.sub(r'(?s)<(script|style).*?</\1>', '', data)
+        return norm(_h.unescape(re.sub(r'<[^>]+>', ' ', data)))
+    base = 'https://gate2027.iitm.ac.in/'
+    notif, dates, sched, combo, faqs = (official(base + n, n) for n in ('notifications', 'important_dates', 'examination_schedule', 'two_paper_combinations', 'faqs'))
+    cut26 = official('https://gate2026.iitg.ac.in/cut-off.html', 'cutoff26')
+    check('gate 2027 application registration portal is closed' in notif and '16 th october 2026' in notif, 'official notifications: registration portal closed on 16 Oct 2026')
+    check('city allotment notification 4 th january 2027' in dates, 'official dates page: city allotment notification 4 Jan 2027')
+    check('announcement of results 19 th march 2027' in dates, 'official dates page: results 19 Mar 2027')
+    check('admit card download tba' in dates, 'official dates page: admit card date still TBA (site says so)')
+    check('6 th february 2027 saturday cs1,mt cs2,es' in sched.replace(', ', ',').replace(' ,', ','), 'official schedule: CS1 and CS2 on 6 Feb')
+    check('7 th february 2027 sunday cs3,gg,ra' in sched.replace(', ', ',').replace(' ,', ','), 'official schedule: CS3 on 7 Feb')
+    check(re.search(r'\bcs da,ec,ge,ma,me,ph,ra,st\b', combo.replace(', ', ',')) is not None, 'official two-paper page: CS may be combined with DA, EC, GE, MA, ME, PH, RA, ST')
+    check(norm('aadhaar-uid (preferable), passport, pan card, voter id and driving license') in faqs, 'official FAQ: accepted photo IDs for Indian candidates')
+    check('hard copy' in faqs and 'only one of the multiple sessions' in faqs, 'official FAQ: hard copy admit card; one assigned session')
+    check('cs computer science and information technology 259922 211020 30 27 20' in cut26, 'official GATE 2026 cut-off page: CS 259,922 registered, 211,020 appeared, 30/27/20')
+    ov, sc, ex, so = (norm(page_text(x)) for x in ('exam/overview.html', 'exam/scoring.html', 'exam/exam-day.html', 'more/sources.html'))
+    check('cs1' in ov and 'cs2' in ov and 'cs3' in ov and norm('6 february (forenoon)') in ov and norm('7 february (forenoon)') in ov, 'site: CS1/CS2/CS3 sessions and days stated')
+    check('211,020' in sc and '259,922' in sc and norm('30 (general), 27 (obc-ncl/ews) and 20 (sc/st/pwd)') in sc, 'site: 2026 CS statistics and qualifying marks stated')
+    check('soft copy' in ex and norm('aadhaar-uid (preferable)') in ex and 'digilocker' in ex, 'site: hard-copy admit card, FAQ photo-ID list and DigiLocker notice stated')
+
     print(f'\n{sum(results)} passed, {len(results) - sum(results)} failed, {len(results)} checks')
     sys.exit(0 if all(results) else 1)
 

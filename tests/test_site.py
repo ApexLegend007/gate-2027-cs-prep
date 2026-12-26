@@ -90,6 +90,9 @@ def test_every_page(pg, base, pages):
         titles[info['title']] = rel
         check(info['main'] == 1 and info['nav'] == 1, f'[{rel}] landmarks main and nav')
         check(info['imgsNoAlt'] == 0, f'[{rel}] images have alt text')
+        flat = pg.evaluate("""() => [...document.querySelectorAll('article p, article li')]
+            .map(e => e.innerText).filter(t => (t.match(/(?:^|\\s)-\\s(?=[A-Za-z(*`])/g) || []).length >= 2 || /(?:^|\\s)1\\.\\s[A-Z(`].*\\s2\\.\\s[A-Z(`]/.test(t)).map(t => t.slice(0, 70))""")
+        check(not flat, f'[{rel}] no bullet or numbered lists flattened into paragraphs', '; '.join(flat[:2]))
         for rx, label in MD_PATTERNS:
             m = re.search(rx, info['text'])
             check(not m, f'[{rel}] no leftover Markdown ({label})', (m.group(0)[:60] if m else ''))

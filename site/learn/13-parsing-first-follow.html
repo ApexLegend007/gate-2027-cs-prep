@@ -45,11 +45,13 @@
 <li><strong>FIRST(α)</strong> = the set of terminals that can begin a string derived from α (plus ε if α can derive the empty string).</li>
 <li><strong>FOLLOW(A)</strong> = the set of terminals that can appear immediately after A in some derivation ($ is the end marker).</li>
 </ul>
-<p>Rules:
-1. FIRST(terminal) = {terminal}.
-2. For A → X₁X₂…: add FIRST(X₁) minus ε; if X₁ can be ε, also FIRST(X₂), and so on. If all can be ε, add ε.
-3. FOLLOW(start) contains $.
-4. For A → αBβ: add FIRST(β) minus ε to FOLLOW(B); if β can be ε (or is empty), add FOLLOW(A) to FOLLOW(B).</p>
+<p>Rules:</p>
+<ol>
+<li>FIRST(terminal) = {terminal}.</li>
+<li>For A → X₁X₂…: add FIRST(X₁) minus ε; if X₁ can be ε, also FIRST(X₂), and so on. If all can be ε, add ε.</li>
+<li>FOLLOW(start) contains $.</li>
+<li>For A → αBβ: add FIRST(β) minus ε to FOLLOW(B); if β can be ε (or is empty), add FOLLOW(A) to FOLLOW(B).</li>
+</ol>
 <p><strong>Worked example (classic expression grammar).</strong>
 E → T E′, E′ → + T E′ | ε, T → F T′, T′ → * F T′ | ε, F → ( E ) | id</p>
 <div class="tablewrap"><table>
@@ -80,10 +82,12 @@ E → T E′, E′ → + T E′ | ε, T → F T′, T′ → * F T′ | ε, F �
 </table></div>
 <p>(Computed by a script that implements the rules above.)</p>
 <h2>3. LL(1)</h2>
-<p>A grammar is <strong>LL(1)</strong> if, for each non-terminal with productions A → α | β:
-- FIRST(α) and FIRST(β) are disjoint, and
-- if β can derive ε, then FIRST(α) and FOLLOW(A) are disjoint.
-Then the parse table has at most one entry per cell and a predictive parser needs no backtracking. LL(1) grammars cannot be <strong>left-recursive</strong> or ambiguous.</p>
+<p>A grammar is <strong>LL(1)</strong> if, for each non-terminal with productions A → α | β:</p>
+<ul>
+<li>FIRST(α) and FIRST(β) are disjoint, and</li>
+<li>if β can derive ε, then FIRST(α) and FOLLOW(A) are disjoint.
+Then the parse table has at most one entry per cell and a predictive parser needs no backtracking. LL(1) grammars cannot be <strong>left-recursive</strong> or ambiguous.</li>
+</ul>
 <p><strong>Table idea.</strong> For A → α, put the production in cell [A, a] for each a in FIRST(α); if α can derive ε, put it in [A, b] for each b in FOLLOW(A).</p>
 <h2>4. Bottom-up parsing (LR family)</h2>
 <ul>

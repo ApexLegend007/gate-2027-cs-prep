@@ -95,6 +95,17 @@
     }).catch(function () { el.textContent = 'Chart data could not be loaded.'; });
   });
 
+
+  /* ---------- tables that scroll sideways must be reachable by keyboard ---------- */
+  function markScrollable() {
+    doc.querySelectorAll('.tablewrap').forEach(function (w) {
+      var over = w.scrollWidth > w.clientWidth + 1;
+      if (over) { w.setAttribute('tabindex', '0'); w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scrolls sideways'); }
+      else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
+    });
+  }
+  markScrollable(); window.addEventListener('resize', markScrollable);
+
   /* ---------- search ---------- */
   var q = doc.getElementById('q'), box = doc.getElementById('results'), index = null, ready = null, sel = -1;
   function load() {

@@ -50,10 +50,12 @@
 <p>Special cases: exponent all 0 means zero or subnormal; exponent all 1 means infinity or NaN.</p>
 <h2>3. Boolean minimisation with a K-map</h2>
 <p>A K-map arranges minterms in Gray-code order so that adjacent cells differ in one variable. Group 1s in rectangles of size 1, 2, 4, 8 (powers of 2, wrapping around the edges). Bigger groups give simpler terms. Each variable that changes inside the group disappears from the term.</p>
-<p><strong>Example.</strong> F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15).
-- Minterms 0, 2, 8, 10 form a group of four where B and D are both 0: term <strong>B′D′</strong>.
-- Minterms 5, 7, 13, 15 form a group of four where B and D are both 1: term <strong>BD</strong>.
-- So F = B′D′ + BD. (I checked this against the full truth table.)</p>
+<p><strong>Example.</strong> F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15).</p>
+<ul>
+<li>Minterms 0, 2, 8, 10 form a group of four where B and D are both 0: term <strong>B′D′</strong>.</li>
+<li>Minterms 5, 7, 13, 15 form a group of four where B and D are both 1: term <strong>BD</strong>.</li>
+<li>So F = B′D′ + BD. (I checked this against the full truth table.)</li>
+</ul>
 <p>The <strong>tabular (Quine–McCluskey) method</strong> does the same thing systematically: group minterms by the number of 1s, merge pairs that differ in one bit to get prime implicants, then choose a minimum cover.</p>
 <h2>4. Traps</h2>
 <ul>

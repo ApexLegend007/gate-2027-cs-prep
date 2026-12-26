@@ -47,10 +47,12 @@
 </ul>
 <h2>2. Find the network and broadcast (the "block" trick)</h2>
 <p>Find the octet where the prefix ends and compute the block size in that octet.</p>
-<p><strong>Example:</strong> <code>192.168.10.77/26</code>. The host part is 6 bits, so the block size in the last octet is 64. Blocks start at 0, 64, 128, 192. 77 is in [64, 127], so:
-- network = 192.168.10.64
-- broadcast = 192.168.10.127
-- usable hosts: .65 to .126, which is 62.</p>
+<p><strong>Example:</strong> <code>192.168.10.77/26</code>. The host part is 6 bits, so the block size in the last octet is 64. Blocks start at 0, 64, 128, 192. 77 is in [64, 127], so:</p>
+<ul>
+<li>network = 192.168.10.64</li>
+<li>broadcast = 192.168.10.127</li>
+<li>usable hosts: .65 to .126, which is 62.</li>
+</ul>
 <p><strong>Example:</strong> mask <code>255.255.240.0</code> is <code>/20</code>, so 2^12 = 4096 addresses and 4094 usable hosts.</p>
 <h2>3. Aggregating blocks (CIDR)</h2>
 <p>Two adjacent blocks of equal size merge into one block with a prefix one bit shorter, <strong>only if</strong> the first one starts on the correct boundary.
@@ -86,11 +88,13 @@
 <p>Destination 10.1.2.9 matches all three of the first rows, and the longest is /24, so <strong>C</strong>. 10.1.9.9 → <strong>B</strong>. 10.9.9.9 → <strong>A</strong>. 11.0.0.1 → <strong>D</strong>.</p>
 <h2>5. Fragmentation</h2>
 <p>Header is 20 bytes (no options). Each fragment's data length (except the last) must be a <strong>multiple of 8</strong>, because the offset field counts 8-byte units.</p>
-<p><strong>Example:</strong> a 4000-byte datagram (so 3980 bytes of data), MTU 1500.
-- Max data per fragment: 1500 − 20 = 1480, and 1480 is a multiple of 8. ✔
-- Fragments carry 1480, 1480 and 1020 bytes of data.
-- Total lengths: 1500, 1500, 1040.
-- Offsets (units of 8 bytes): 0, 185, 370. More-fragments flag: 1, 1, 0.</p>
+<p><strong>Example:</strong> a 4000-byte datagram (so 3980 bytes of data), MTU 1500.</p>
+<ul>
+<li>Max data per fragment: 1500 − 20 = 1480, and 1480 is a multiple of 8. ✔</li>
+<li>Fragments carry 1480, 1480 and 1020 bytes of data.</li>
+<li>Total lengths: 1500, 1500, 1040.</li>
+<li>Offsets (units of 8 bytes): 0, 185, 370. More-fragments flag: 1, 1, 0.</li>
+</ul>
 <p>(I checked these numbers by computing them with a script.)</p>
 <h2>6. NAT in one paragraph</h2>
 <p>A NAT box rewrites the <strong>source address and port</strong> of outgoing packets (and the checksum), and keeps a table to reverse it for replies. Any router, NAT or not, also decreases the TTL and updates the header checksum, so "which fields change" questions need care.</p>

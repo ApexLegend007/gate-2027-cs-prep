@@ -4,4 +4,4 @@ Source: the [official GATE 2027 CS syllabus PDF](https://gate2027.iitm.ac.in/sta
 
 Each subject page has: the **official text**, a **study checklist** (my expansion of the terse official wording, not official), and **how often topics appeared** in the 2022–2026 papers (average marks per paper and number of the 8 papers in which the topic appeared; tags are approximate: see the accuracy check on the patterns page).
 
-The nominal marks split in the official pattern is General Aptitude 15, Engineering Mathematics 13 and the subject questions 72. The averages above come from my tagging of the real papers, which counts discrete maths with Engineering Mathematics.
+The nominal marks split in the official pattern is General Aptitude 15, Engineering Mathematics 13 and the subject questions 72. The averages on the cards below come from my tagging of the real papers, which counts discrete maths with Engineering Mathematics.

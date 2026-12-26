@@ -26,7 +26,7 @@
 - **OBC-NCL / EWS:** 9/10 of the General qualifying marks.
 - **SC / ST / PwD:** 2/3 of the General qualifying marks.
 
-Check against last year: the reported 2026 CS qualifying marks (General 30, OBC-NCL/EWS 27, SC/ST/PwD 20) fit these ratios exactly. That fits the formula but is not an independent confirmation of the 2026 numbers.
+**Last year, officially.** The [GATE 2026 cut-off page](https://gate2026.iitg.ac.in/cut-off.html) lists for the CS paper: **259,922 candidates registered and 211,020 appeared**, with qualifying marks of **30 (General), 27 (OBC-NCL/EWS) and 20 (SC/ST/PwD)**. These fit the ratios above (27 = 0.9 × 30 and 20 = 2/3 × 30). Where the formula gave less than 25, the General cut-off was 25 (for example 25 for Aerospace and Chemical), which shows the lower limit at work. Remember that the marks are decided after each exam.
 
 ## Results and scorecards
 - Results: **19 March 2027** (liable to change), announced on the GATE website; qualified candidates download scorecards.

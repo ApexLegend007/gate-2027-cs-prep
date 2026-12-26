@@ -35,7 +35,9 @@ All facts on this page come from the [official GATE 2027 information brochure](h
 A candidate may take one or two papers, but the two must form an allowed combination (tentative, per the brochure's Table 4). With **CS as the primary paper**, the allowed secondary papers listed are DA, EC, GE, MA, PH, RA, ST and ME. A candidate sits each paper in only one assigned session.
 
 ## Sessions and dates
-Exams run on 6, 7, 13, 14, 20 and 21 February 2027, in a forenoon session (9:30 AM to 12:30 PM) and an afternoon session (2:30 PM to 5:30 PM). For papers held in several sessions (CS is held in more than one), each candidate is assigned **one** session and is told which on the admit card. The brochure calls all dates "liable to change".
+Exams run on 6, 7, 13, 14, 20 and 21 February 2027, in a forenoon session (9:30 AM to 12:30 PM) and an afternoon session (2:30 PM to 5:30 PM). For papers held in several sessions, each candidate is assigned **one** session and is told which on the admit card. The brochure calls all dates "liable to change".
+
+**CS sessions.** The tentative paper schedule that IIT Madras released on 14 December 2026 puts the CS paper in **three sessions**: **CS1** on 6 February (forenoon), **CS2** on 6 February (afternoon) and **CS3** on 7 February (forenoon). So a CS candidate's exam day is 6 or 7 February. If you take a second paper, check its own date: for example DA is scheduled separately on 14 February. See the [official schedule](https://gate2027.iitm.ac.in/examination_schedule), which is marked tentative.
 
 ## Test centres
 There are **no international centres** for GATE 2027. The exam city is notified to candidates in January 2027 (the brochure's schedule lists 4 January 2027).

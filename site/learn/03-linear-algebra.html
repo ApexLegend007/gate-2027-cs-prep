@@ -39,12 +39,14 @@
 <h1>Linear algebra: rank, determinant, eigenvalues, linear systems</h1>
 <p><strong>Why it matters:</strong> linear algebra appeared in all 8 papers from 2022 to 2026. The syllabus lists matrices, determinants, systems of linear equations, eigenvalues and eigenvectors, and LU decomposition.</p>
 <h2>1. Facts that answer most questions</h2>
-<p>For an n × n matrix A:
-- <strong>det(A) = product of eigenvalues</strong>, and <strong>trace(A) = sum of eigenvalues</strong>.
-- det(kA) = kⁿ det(A).
-- A is invertible ⇔ det(A) ≠ 0 ⇔ rank(A) = n ⇔ 0 is <strong>not</strong> an eigenvalue.
-- Eigenvalues of Aᵏ are the kth powers of A's eigenvalues; eigenvalues of A⁻¹ are the reciprocals.
-- det(AB) = det(A) det(B) and det(Aᵀ) = det(A).</p>
+<p>For an n × n matrix A:</p>
+<ul>
+<li><strong>det(A) = product of eigenvalues</strong>, and <strong>trace(A) = sum of eigenvalues</strong>.</li>
+<li>det(kA) = kⁿ det(A).</li>
+<li>A is invertible ⇔ det(A) ≠ 0 ⇔ rank(A) = n ⇔ 0 is <strong>not</strong> an eigenvalue.</li>
+<li>Eigenvalues of Aᵏ are the kth powers of A's eigenvalues; eigenvalues of A⁻¹ are the reciprocals.</li>
+<li>det(AB) = det(A) det(B) and det(Aᵀ) = det(A).</li>
+</ul>
 <h2>2. Rank</h2>
 <p>Rank = number of linearly independent rows (equal to the number of independent columns). Row-reduce and count nonzero rows.</p>
 <p><strong>Example.</strong> For [[1,2,3],[4,5,6],[7,8,9]], row 3 = 2 × row 2 − row 1, so rank = <strong>2</strong> and det = 0. Check: I computed this with a script.</p>

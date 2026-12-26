@@ -39,17 +39,21 @@
 <h1>Algorithms: recurrences, shortest paths and spanning trees</h1>
 <p><strong>Why it matters:</strong> asymptotics and recurrences appeared in 7 of 8 papers; graph algorithms (MST, shortest paths, traversals) have driven the rise in Algorithms marks since 2025.</p>
 <h2>1. Solving recurrences (divide and conquer)</h2>
-<p>For T(n) = a·T(n/b) + f(n), compare f(n) with n^(log_b a):
-- f(n) smaller (by a polynomial factor): T = Θ(n^(log_b a))
-- same order: T = Θ(n^(log_b a) · log n)
-- f(n) larger (with a regularity condition): T = Θ(f(n))</p>
-<p>Quick results:
-- T(n) = 2T(n/2) + n → <strong>Θ(n log n)</strong> (merge sort)
-- T(n) = 4T(n/2) + n → <strong>Θ(n²)</strong>
-- T(n) = T(n/2) + 1 → <strong>Θ(log n)</strong> (binary search)
-- T(n) = 2T(n/2) + n² → <strong>Θ(n²)</strong>
-- T(n) = T(n − 1) + n → <strong>Θ(n²)</strong>
-- T(n) = 2T(n − 1) + 1 with T(0) = 0 → T(n) = 2ⁿ − 1, i.e. <strong>Θ(2ⁿ)</strong> (values 1, 3, 7, 15, 31, 63 from a script).</p>
+<p>For T(n) = a·T(n/b) + f(n), compare f(n) with n^(log_b a):</p>
+<ul>
+<li>f(n) smaller (by a polynomial factor): T = Θ(n^(log_b a))</li>
+<li>same order: T = Θ(n^(log_b a) · log n)</li>
+<li>f(n) larger (with a regularity condition): T = Θ(f(n))</li>
+</ul>
+<p>Quick results:</p>
+<ul>
+<li>T(n) = 2T(n/2) + n → <strong>Θ(n log n)</strong> (merge sort)</li>
+<li>T(n) = 4T(n/2) + n → <strong>Θ(n²)</strong></li>
+<li>T(n) = T(n/2) + 1 → <strong>Θ(log n)</strong> (binary search)</li>
+<li>T(n) = 2T(n/2) + n² → <strong>Θ(n²)</strong></li>
+<li>T(n) = T(n − 1) + n → <strong>Θ(n²)</strong></li>
+<li>T(n) = 2T(n − 1) + 1 with T(0) = 0 → T(n) = 2ⁿ − 1, i.e. <strong>Θ(2ⁿ)</strong> (values 1, 3, 7, 15, 31, 63 from a script).</li>
+</ul>
 <h2>2. Growth order</h2>
 <p>log n ≪ √n ≪ n ≪ n log n ≪ n² ≪ n³ ≪ 2ⁿ ≪ n! . Constants and lower-order terms do not matter in Θ.</p>
 <h2>3. Dijkstra's shortest paths</h2>

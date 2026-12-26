@@ -40,9 +40,11 @@
 <p><strong>Why it matters:</strong> SQL/relational algebra and normal forms each appeared in 7 of 8 papers. The syllabus lists relational algebra, tuple calculus, SQL, integrity constraints, normal forms, and transactions.</p>
 <h2>1. Attribute closure and keys</h2>
 <p>Given functional dependencies (FDs), the <strong>closure X⁺</strong> is every attribute you can reach from X.</p>
-<p><strong>Example.</strong> R(A,B,C,D,E) with A → B, B → C, CD → E.
-- A⁺ = {A, B, C}; D⁺ = {D}; (AD)⁺ = {A, B, C, D, E} = all attributes.
-- A and D never appear on the right of any FD, so they are in <strong>every</strong> key. So <strong>AD</strong> is the only candidate key. (Computed by script.)</p>
+<p><strong>Example.</strong> R(A,B,C,D,E) with A → B, B → C, CD → E.</p>
+<ul>
+<li>A⁺ = {A, B, C}; D⁺ = {D}; (AD)⁺ = {A, B, C, D, E} = all attributes.</li>
+<li>A and D never appear on the right of any FD, so they are in <strong>every</strong> key. So <strong>AD</strong> is the only candidate key. (Computed by script.)</li>
+</ul>
 <h2>2. Normal forms</h2>
 <ul>
 <li><strong>1NF:</strong> attribute values are atomic.</li>

@@ -43,14 +43,18 @@
 <p><strong>Example.</strong> 32-bit virtual address, 4 KB pages: offset 12 bits, page number 20 bits, so 2²⁰ entries. With 4-byte entries the page table is 2²⁰ × 4 B = <strong>4 MB</strong> per process (single level).</p>
 <p><strong>Two-level paging.</strong> Split the 20 page-number bits as 10 + 10. Each second-level table has 2¹⁰ entries × 4 B = 4 KB, exactly one page.</p>
 <h2>2. Effective access time with a TLB</h2>
-<p>The TLB caches recent translations. With TLB lookup 10 ns, memory access 100 ns, hit ratio 90% and a single-level page table:
-- Hit: 10 + 100 = 110 ns.
-- Miss: 10 + 100 (page-table access) + 100 = 210 ns.
-- EAT = 0.9 × 110 + 0.1 × 210 = <strong>120 ns</strong>. (Verified.)
-Always follow the timing assumptions the question gives; some overlap the TLB lookup with the memory access.</p>
+<p>The TLB caches recent translations. With TLB lookup 10 ns, memory access 100 ns, hit ratio 90% and a single-level page table:</p>
+<ul>
+<li>Hit: 10 + 100 = 110 ns.</li>
+<li>Miss: 10 + 100 (page-table access) + 100 = 210 ns.</li>
+<li>EAT = 0.9 × 110 + 0.1 × 210 = <strong>120 ns</strong>. (Verified.)
+Always follow the timing assumptions the question gives; some overlap the TLB lookup with the memory access.</li>
+</ul>
 <h2>3. Page replacement</h2>
-<p>Reference string 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:
-- FIFO: <strong>15</strong> faults. LRU: <strong>12</strong> faults. Optimal: <strong>9</strong> faults. (Checked by script.)</p>
+<p>Reference string 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 with 3 frames:</p>
+<ul>
+<li>FIFO: <strong>15</strong> faults. LRU: <strong>12</strong> faults. Optimal: <strong>9</strong> faults. (Checked by script.)</li>
+</ul>
 <p><strong>Belady's anomaly (FIFO only).</strong> For 1,2,3,4,1,2,5,1,2,3,4,5, FIFO gives 9 faults with 3 frames but <strong>10 faults with 4 frames</strong>. LRU and OPT never show this anomaly.</p>
 <p>How to trace by hand: draw the frames after each reference, mark faults, and for LRU keep the order of last use.</p>
 <h2>4. Other ideas to know</h2>

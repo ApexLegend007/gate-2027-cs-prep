@@ -8,13 +8,17 @@ Answers come from the [official brochure](https://gate2027ib.iitm.ac.in/GATE2027
 
 **Can I use my own calculator?** No. A virtual scientific calculator is provided on the screen.
 
-**Can I choose my session or date?** No. Each candidate is mapped to **one** session shown on the admit card.
+**Can I choose my session or date?** No. Each candidate is assigned **one** session of a paper, shown on the admit card. For CS the tentative schedule has CS1 and CS2 on 6 February and CS3 on 7 February.
 
 **Can I appear for two papers?** Yes, if the pair is in the allowed combinations table (tentative). With CS as the primary paper the listed secondary papers are DA, EC, GE, MA, PH, RA, ST and ME.
 
 **Is there an age limit?** No.
 
 **Who is eligible?** Students in the third year or higher of an undergraduate degree, or those who have completed a government-approved degree, in the listed fields. Students in the 5th/6th/7th semester or higher of some programmes are also eligible. See section 6.1 of the brochure.
+
+**Which photo ID do I need?** The original of the ID you declared in the application. The official FAQ lists Aadhaar-UID (preferable), Passport, PAN card, Voter ID and Driving Licence for Indian candidates. No photocopies or expired documents.
+
+**Can I show the admit card on my phone?** No. Bring a printed copy.
 
 **Are there international exam centres?** No.
 

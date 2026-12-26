@@ -39,10 +39,12 @@
 <h1>Pipelining, hazards and CPU performance</h1>
 <p><strong>Why it matters:</strong> pipelining questions appeared in 7 of the 8 papers (2022–2026); the 2027 syllabus lists instruction pipelining and pipeline hazards.</p>
 <h2>1. The core formulas</h2>
-<p>For a k-stage pipeline running n instructions with no stalls:
-- Cycles = <strong>k + n − 1</strong> (the first instruction takes k cycles, each later one adds 1).
-- Without pipelining, n instructions take n × k cycles (if each takes k cycles).
-- <strong>Speedup</strong> = n·k / (k + n − 1). As n grows, speedup → k.</p>
+<p>For a k-stage pipeline running n instructions with no stalls:</p>
+<ul>
+<li>Cycles = <strong>k + n − 1</strong> (the first instruction takes k cycles, each later one adds 1).</li>
+<li>Without pipelining, n instructions take n × k cycles (if each takes k cycles).</li>
+<li><strong>Speedup</strong> = n·k / (k + n − 1). As n grows, speedup → k.</li>
+</ul>
 <p><strong>Example.</strong> k = 5, n = 100: cycles = 104, speedup = 500/104 ≈ <strong>4.81</strong>.</p>
 <h2>2. Clock period</h2>
 <p>The clock must fit the <strong>slowest stage plus latch/register overhead</strong>.

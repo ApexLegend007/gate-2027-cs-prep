@@ -15,9 +15,15 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 - Allowed two-paper combinations for CS (Table 4, tentative).
 - MoE 70% weightage guideline, PSU list, disclaimers (sections 5.3 and 9).
 
-## Verified on other official pages
+## Verified on other official pages (read directly on 26 December 2026)
 - Pattern and marks: [question paper pattern](https://gate2027.iitm.ac.in/question_paper_pattern).
-- Session codes for CS (CS1, CS2, CS3): [examination schedule](https://gate2027.iitm.ac.in/examination_schedule), marked tentative. How candidates are mapped to these codes is not explained there.
+- Registration closed on 16 October 2026; city allotment notification 4 January 2027; admit card date TBA; results 19 March 2027: [notifications](https://gate2027.iitm.ac.in/notifications) and [important dates](https://gate2027.iitm.ac.in/important_dates).
+- CS sessions in the tentative schedule released 14 December 2026: CS1 on 6 Feb forenoon, CS2 on 6 Feb afternoon, CS3 on 7 Feb forenoon: [examination schedule](https://gate2027.iitm.ac.in/examination_schedule) (marked tentative).
+- Allowed second papers with CS as primary (DA, EC, GE, MA, ME, PH, RA, ST): [two-paper combinations](https://gate2027.iitm.ac.in/two_paper_combinations).
+- Admit card must be a printed copy; the assigned session is on the admit card; accepted original photo IDs for Indian candidates: [FAQs](https://gate2027.iitm.ac.in/faqs).
+- GATE 2026 CS: 259,922 registered, 211,020 appeared, qualifying marks 30 / 27 / 20: [GATE 2026 cut-off page](https://gate2026.iitg.ac.in/cut-off.html).
+
+**One place where official documents differ:** the brochure's application section lists a longer set of accepted photo IDs than the current FAQ. The site tells you to use the shorter FAQ list and the ID you declared.
 
 ## Verified by comparing two official syllabus PDFs
 [GATE 2027 CS syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf) against [GATE 2026 CS syllabus](https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf), and the [2027 General Aptitude syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf) against the 2026 one. Changes are in Digital Logic (wording), Computer Organization and Computer Networks. General Aptitude and all other sections are word-for-word identical.
@@ -29,10 +35,9 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 - Lesson examples: arithmetic checked with scripts, C code compiled and run.
 
 ## Reported but not verified
-- 2026 CS qualifying marks (General 30, OBC-NCL/EWS 27, SC/ST/PwD 20), from third-party sites. They fit the official ratios (27 = 0.9 × 30 and 20 = (2/3) × 30) but I did not see them on an official page.
 - Difficulty ratings of past years (coaching-site opinions).
 - Claims that the CS paper gained new AI/ML content: **not** supported by the official CS syllabus.
-- Which of CS1, CS2 and CS3 you will get, and how many CS sessions there will be: not stated in the brochure.
+- How you are assigned to CS1, CS2 or CS3: not stated anywhere I could find. The admit card shows your session.
 
 ## Not yet done
 - Papers before 2022 are used only for the repeated-question study; their subject and topic tagging and answer-key checking are not done. 2015, 2017 and 2020 are not covered at all.

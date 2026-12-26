@@ -137,12 +137,21 @@ TEMPLATE = """<!doctype html>
 md = markdown.Markdown(extensions=['tables', 'fenced_code', 'sane_lists', 'attr_list', 'md_in_html'])
 
 
+ITEM = re.compile(r'^\s*([-*+]|\d+\.)\s+\S')
+
+
 def fix_tables(text):
-    """Markdown needs a blank line before a table; insert one when a table directly follows a paragraph line."""
-    out, prev = [], ''
+    """Python-Markdown needs a blank line before a table or a list that follows a paragraph line.
+    Insert one where it is missing, outside code fences."""
+    out, prev, fenced = [], '', False
     for line in text.split('\n'):
-        if line.lstrip().startswith('|') and prev.strip() and not prev.lstrip().startswith('|') and not prev.startswith('```'):
-            out.append('')
+        if line.lstrip().startswith('```'):
+            fenced = not fenced
+        elif not fenced and prev.strip():
+            is_table = line.lstrip().startswith('|') and not prev.lstrip().startswith('|')
+            is_list = bool(ITEM.match(line)) and not ITEM.match(prev) and not prev.startswith((' ', '\t'))
+            if is_table or is_list:
+                out.append('')
         out.append(line)
         prev = line
     return '\n'.join(out)
@@ -289,7 +298,7 @@ def main():
         f'<a class="card" href="{slug}.html"><span class="chip {SUBJECT_META[slug][1]}">{SUBJECT_META[slug][2]}</span>'
         f'<h3>{html.escape(label)}</h3><p class="marks">{SUBJECT_META[slug][0]} <span class="muted" style="font-size:.85rem;font-weight:500">marks per paper</span></p>'
         f'<p class="muted">{n_les[slug]} lesson{"s" if n_les[slug] != 1 else ""} written</p></a>' for slug, _, label in SUBJECTS)
-    write_page('syllabus/index.html', title_of(ov), ov, extra,
+    write_page('syllabus/index.html', title_of(ov), ov, extra, wide=True,
                desc='Official GATE 2027 CS/IT syllabus by subject with 2026 to 2027 changes',
                body_html_after=f'<h2>Subjects</h2><div class="grid">{rows}</div>' + render(diff_md))
 
@@ -310,7 +319,7 @@ def main():
             lis = ''.join(f'<li><a href="../{l["rel"]}">{html.escape(l["title"])}</a></li>' for l in related)
             after = f'<h2>Lessons for this subject</h2><ul>{lis}</ul>'
         else:
-            after = '<h2>Lessons for this subject</h2><p>No lesson written yet. Use the topic checklist above with the official past papers.</p>'
+            after = '<h2>Lessons for this subject</h2><p>No lesson written yet. Practise with this subject\'s questions in the <a href="../practice/papers.html">official past papers</a>.</p>'
         i = [s for s, _, _ in SUBJECTS].index(slug)
         prev_l = f'<a rel="prev" href="{SUBJECTS[i-1][0]}.html">← {SUBJECTS[i-1][2]}</a>' if i > 0 else '<span></span>'
         next_l = f'<a rel="next" href="{SUBJECTS[i+1][0]}.html">{SUBJECTS[i+1][2]} →</a>' if i + 1 < len(SUBJECTS) else '<span></span>'
@@ -331,7 +340,7 @@ def main():
     items = ''.join(
         f'<a class="card" href="{l["name"]}.html"><span class="chip">{n + 1:02d}</span><span class="chip">{html.escape(l["meta"].get("subject", ""))}</span>'
         f'<h3>{html.escape(l["title"])}</h3><p class="muted">{html.escape(l["meta"].get("weight", ""))}</p></a>' for n, l in enumerate(lessons))
-    write_page('learn/index.html', title_of(learn), learn, extra, body_html_after=f'<h2>Lessons, in learning order</h2><div class="grid">{items}</div>')
+    write_page('learn/index.html', title_of(learn), learn, extra, wide=True, body_html_after=f'<h2>Lessons, in learning order</h2><div class="grid">{items}</div>')
 
     # ---------- plain pages ----------
     plain = {
