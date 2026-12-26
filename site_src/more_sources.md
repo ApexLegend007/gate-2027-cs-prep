@@ -23,7 +23,7 @@ Document: [GATE 2027 information brochure](https://gate2027ib.iitm.ac.in/GATE202
 [GATE 2027 CS syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf) against [GATE 2026 CS syllabus](https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf), and the [2027 General Aptitude syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf) against the 2026 one. Changes are in Digital Logic (wording), Computer Organization and Computer Networks. General Aptitude and all other sections are word-for-word identical.
 
 ## My own analysis (not official)
-- Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions). Keyword rules plus about 150 manual corrections; I estimate 85–90% accuracy. Between 7 and 19 questions per paper depend on figures that text extraction cannot see, so those were tagged from words only. One question (2023 Q65, 2 marks) could not be read.
+- Marks per subject and topic for the 2022–2026 papers (8 papers, 520 questions). Keyword rules plus about 150 manual corrections. On a random sample of 40 questions, 40 had the right subject tag and 38 the right topic tag (judged from text only). Between 7 and 19 questions per paper depend on figures that text extraction cannot see, so those were tagged from words only. One question (2023 Q65, 2 marks) could not be read.
 - Study checklists on subject pages are my expansion of the official wording.
 - Lesson examples: arithmetic checked with scripts, C code compiled and run.
 

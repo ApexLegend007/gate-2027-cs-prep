@@ -39,6 +39,7 @@ SECTIONS = [
     ('practice', 'Practice', 'practice/papers.html', [
         ('practice/papers.html', 'Official papers'),
         ('practice/how-to.html', 'How to use past papers'),
+        ('practice/timer.html', 'Mock timer'),
         ('practice/patterns.html', 'Patterns in 2022–2026')]),
     ('plan', 'Plan', 'plan/six-weeks.html', [
         ('plan/six-weeks.html', 'Six-week plan'),
@@ -280,7 +281,7 @@ def main():
         'index.md': 'index.html',
         'exam_overview.md': 'exam/overview.html', 'exam_day.md': 'exam/exam-day.html',
         'exam_scoring.md': 'exam/scoring.html', 'exam_after.md': 'exam/after-gate.html', 'exam_faq.md': 'exam/faq.html',
-        'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html',
+        'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html',
         'practice_patterns.md': 'practice/patterns.html',
         'plan_six_weeks.md': 'plan/six-weeks.html', 'plan_longer.md': 'plan/longer.html',
         'more_resources.md': 'more/resources.html', 'more_sources.md': 'more/sources.html', 'more_about.md': 'more/about.html',

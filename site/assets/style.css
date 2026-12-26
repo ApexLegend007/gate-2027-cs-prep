@@ -43,3 +43,4 @@ footer{max-width:62rem;margin:0 auto;padding:1rem;color:var(--muted);font-size:.
 ul.grid-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem}
 ul.grid-list li{border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem;background:var(--card)}
 @media print{.top,.subnav,.pager,footer,.menu{display:none}body{background:#fff;color:#000}}
+button{font:inherit;padding:.4rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}button:hover{border-color:var(--accent)}

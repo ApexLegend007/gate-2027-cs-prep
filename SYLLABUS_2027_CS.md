@@ -6,7 +6,7 @@ Paper: 65 questions / 100 marks = General Aptitude 15 + Engineering Mathematics 
 How to read each section:
 - **Official text** = verbatim from the 2027 PDF.
 - **Study checklist** = MY expansion of the terse official wording into concrete topics. It is not official; use it as a checklist, not as the definition of scope.
-- **PYQ avg** = average marks per paper over 2022–2026 (8 papers: 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2). Tagging is approximate (about 85–90% accurate; figure-based questions were tagged from words only).
+- **PYQ avg** = average marks per paper over 2022–2026 (8 papers: 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2). Tagging is approximate (see the accuracy check on the patterns page; figure-based questions were tagged from words only).
 - **In n/8** = number of those 8 papers that had at least one question on the topic.
 
 ---

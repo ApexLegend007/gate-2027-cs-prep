@@ -2,9 +2,9 @@
 
 
 ## Method and honest limits
-- Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). The 2021 paper is scanned images and was not analysed (needs OCR). 2007–2020 were not downloaded.
+- Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). Papers from 2007 to 2021 are in the official archive and have been text-extracted (with OCR for scanned ones), but they are **not analysed here yet**, because their questions still need to be checked and tagged by hand.
 - Text was extracted with `pypdf`, split into 65 questions per paper, and tagged by subject and topic with keyword rules, then about 150 questions were corrected by hand from their text.
-- **Accuracy is roughly 85–90 %.** Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).
+- **Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).** Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).
 - Answer keys were downloaded but not used in this analysis.
 
 ## Fixed structure of every paper (2022–2026)
@@ -46,5 +46,5 @@ Maths = Engineering Mathematics + Discrete Mathematics (the official syllabus pu
 - **Digital Logic** now names the tabular (Quine–McCluskey) method explicitly.
 - All other sections are word-for-word identical to 2026, so the 2022–2026 papers stay valid practice material for them.
 
-## 2021 and earlier
-- The 2021 official paper is scanned (needs OCR); 2007–2020 papers are on older organising-institute sites and coaching sites, not on the IIT Madras page. Not analysed.
+## 2007 to 2021
+These papers are in the official bulk archive (question papers only; I found no official answer keys for 2007 to 2020 there). Several are scanned images, which I read with OCR. OCR makes mistakes in maths and figures, so I have not published any numbers from them. Treat the 2022–2026 numbers above as the evidence base for now.

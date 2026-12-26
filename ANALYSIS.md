@@ -5,7 +5,7 @@ Companion files: `SYLLABUS_2027_CS.md` (topic list), `subject_marks_2022_2026.cs
 ## Method and honest limits
 - Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). The 2021 paper is scanned images and was not analysed (needs OCR). 2007–2020 were not downloaded.
 - Text was extracted with `pypdf`, split into 65 questions per paper, and tagged by subject and topic with keyword rules, then about 150 questions were corrected by hand from their text.
-- **Accuracy is roughly 85–90 %.** Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).
+- **Accuracy, measured on a random sample of 40 questions: 40 of 40 subject tags and 38 of 40 topic tags were correct when judged from the question text (small sample, so the true rates could be lower, roughly 91–100% for subjects and 84–99% for topics at 95% confidence).** Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).
 - Answer keys were downloaded but not used in this analysis.
 
 ## Fixed structure of every paper (2022–2026)
