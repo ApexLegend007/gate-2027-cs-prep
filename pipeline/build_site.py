@@ -53,6 +53,7 @@ SECTIONS = [
         ('practice/patterns.html', 'Patterns in 2022–2026')]),
     ('plan', 'Plan', 'plan/six-weeks.html', [
         ('plan/six-weeks.html', 'Six-week plan'),
+        ('plan/crash-course.html', '14-day crash course'),
         ('plan/longer.html', 'Longer plans')]),
     ('more', 'Resources', 'more/resources.html', [
         ('more/resources.html', 'Free resources'),
@@ -516,7 +517,7 @@ def main():
         'exam_scoring.md': 'exam/scoring.html', 'exam_after.md': 'exam/after-gate.html', 'exam_faq.md': 'exam/faq.html',
         'practice_papers.md': 'practice/papers.html', 'practice_howto.md': 'practice/how-to.html', 'practice_timer.md': 'practice/timer.html', 'practice_repeats.md': 'practice/repeats.html', 'practice_types.md': 'practice/types.html', 'practice_figures.md': 'practice/figures.html',
         'practice_patterns.md': 'practice/patterns.html',
-        'plan_six_weeks.md': 'plan/six-weeks.html', 'plan_longer.md': 'plan/longer.html',
+        'plan_six_weeks.md': 'plan/six-weeks.html', 'plan_longer.md': 'plan/longer.html', 'plan_crash_course.md': 'plan/crash-course.html',
         'more_resources.md': 'more/resources.html', 'more_sources.md': 'more/sources.html', 'more_about.md': 'more/about.html',
     }
     for src, rel in plain.items():
