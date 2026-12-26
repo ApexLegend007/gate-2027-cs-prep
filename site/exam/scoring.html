@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score, normalisation and qualifying marks · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Score, normalisation and qualifying marks">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html" aria-current="page">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../exam/overview.html">Overview and pattern</a><a href="../exam/exam-day.html">Exam day</a><a href="../exam/scoring.html" aria-current="page">Score and qualifying marks</a><a href="../exam/after-gate.html">After GATE</a><a href="../exam/faq.html">FAQ</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../exam/overview.html">The exam</a> › <span>Score, normalisation and qualifying marks</span></nav>
+<article class="prose">
+<h1>Score, normalisation and qualifying marks</h1>
+<p><strong>Source:</strong> section 8 of the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf">official brochure</a>. The brochure gives the formulas; the numbers in the worked example are <strong>made up</strong> to show how the formula behaves.</p>
+<h2>Marks, normalised marks, score</h2>
+<ul>
+<li>For a paper held in <strong>one</strong> session, your actual marks are used.</li>
+<li>For a paper held in <strong>several sessions</strong> (like CS), raw marks are converted to <strong>normalised marks</strong>. The method assumes candidates in each session have the same distribution of ability, which the brochure says is reasonable because the numbers are large and sessions are assigned randomly.</li>
+<li>The normalised mark for a candidate in session <em>i</em> is:</li>
+</ul>
+<p><code>M̂ = ((M̄t_g − Mq_g) / (M̄t_i − Mq_i)) × (M_ij − Mq_i) + Mq_g</code></p>
+<p>where M̄t is the average marks of the <strong>top 0.1%</strong> of candidates (overall for the g terms, within the session for the i terms), and Mq is the <strong>mean plus standard deviation</strong> of marks (overall for g, within the session for i).</p>
+<h2>GATE score</h2>
+<p><code>GATE score = Sq + (St − Sq) × (M − Mq) / (M̄t − Mq)</code></p>
+<ul>
+<li>M: your marks (normalised if the paper has several sessions)</li>
+<li>Mq: qualifying marks for the General category in that paper</li>
+<li>M̄t: mean marks of the <strong>top 0.1% or top 10 candidates, whichever is more</strong></li>
+<li>Sq = <strong>350</strong> (the score at the General qualifying mark) and St = <strong>900</strong> (the score at M̄t)</li>
+</ul>
+<p><strong>Made-up example:</strong> if Mq = 30, M̄t = 90 and your normalised mark M = 60, the score is 350 + 550 × (60 − 30) / (90 − 30) = <strong>625</strong>. Real values of Mq and M̄t are only known after the exam.</p>
+<h2>Qualifying marks</h2>
+<ul>
+<li><strong>General:</strong> <code>max(25, min(40, μ + σ))</code>, where μ and σ are the mean and standard deviation of marks of all candidates who appeared in the paper. So it can never be below 25 or above 40.</li>
+<li><strong>OBC-NCL / EWS:</strong> 9/10 of the General qualifying marks.</li>
+<li><strong>SC / ST / PwD:</strong> 2/3 of the General qualifying marks.</li>
+</ul>
+<p>Check against last year: the reported 2026 CS qualifying marks (General 30, OBC-NCL/EWS 27, SC/ST/PwD 20) fit these ratios exactly. That fits the formula but is not an independent confirmation of the 2026 numbers.</p>
+<h2>Results and scorecards</h2>
+<ul>
+<li>Results: <strong>19 March 2027</strong> (liable to change), announced on the GATE website; qualified candidates download scorecards.</li>
+<li>After the free download period, a scorecard costs <strong>₹500 per paper</strong>. From <strong>1 January 2028</strong>, scorecards will no longer be issued for GATE 2027.</li>
+<li>A GATE 2027 scorecard is <strong>valid for three years</strong> from the result date. No hard copies are issued.</li>
+</ul>
+<h2>What this means for you</h2>
+<ul>
+<li>The cutoff moves with how hard the paper was, within 25 to 40 marks. Do not rely on a fixed number.</li>
+<li>Qualifying is not the same as being admitted. See <a href="after-gate.html">After GATE</a>.</li>
+</ul>
+</article>
+
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

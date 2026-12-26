@@ -17,7 +17,7 @@ for f in files:
         png=OUT+'pages/%s/p%03d.png'%(name,i+1)
         p.get_pixmap(dpi=150).save(png)
         txt=p.get_text().strip()
-        if len(txt)>=60: res.append({'page':i+1,'method':'text','text':txt}); continue
+        if len(txt)>=400: res.append({'page':i+1,'method':'text','text':txt}); continue
         hi=OUT+'pages/%s/_ocr.png'%name
         p.get_pixmap(dpi=200).save(hi)
         r=eng(hi); lines=list(r.txts) if r is not None and r.txts is not None else []

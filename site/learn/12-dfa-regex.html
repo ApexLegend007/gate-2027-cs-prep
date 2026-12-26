@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFAs, regular expressions and the pumping lemma · GATE 2027 CS/IT prep</title>
+<meta name="description" content="DFAs, regular expressions and the pumping lemma">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html" aria-current="page">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>DFAs, regular expressions and the pumping lemma</span></nav>
+<article class="prose">
+<!-- subject: Theory of Computation -->
+<!-- subjectslug: toc -->
+<!-- weight: about 2.8 marks per paper for regular languages, in all 8 past papers -->
+<h1>DFAs, regular expressions and the pumping lemma</h1>
+<p><strong>Why it matters:</strong> regular languages and finite automata appeared in all 8 papers (2022–2026). The syllabus lists regular expressions and finite automata, context-free grammars and push-down automata, the pumping lemma, and Turing machines and undecidability.</p>
+<h2>1. What a DFA is</h2>
+<p>A DFA reads a string one symbol at a time, always moving to exactly one next state. It <strong>accepts</strong> if it ends in an accepting state. A language is <strong>regular</strong> if some DFA (equivalently NFA, equivalently regular expression) accepts it.</p>
+<h2>2. Designing a DFA: remember only what you need</h2>
+<p>Decide what the machine must <strong>remember</strong>, and make one state per possible memory.</p>
+<p><strong>Example 1: binary numbers divisible by 3.</strong> Remember the remainder so far (0, 1, 2). Reading a bit b changes the value v to 2v + b, so δ(r, b) = (2r + b) mod 3. Start and accept state: remainder 0. Test: 110 (6) accepted, 101 (5) rejected, 1001 (9) accepted. (Checked by simulation.)</p>
+<p><strong>Example 2: strings over {a,b} ending in abb.</strong> Remember how much of "abb" you have just matched: states 0 (nothing), 1 (a), 2 (ab), 3 (abb, accepting). I checked that this 4-state DFA agrees with "ends with abb" on every string up to length 9. That is also the <strong>minimal</strong> DFA for this language.</p>
+<h2>3. Regular expressions</h2>
+<p>Operators: union (+ or |), concatenation, star. Useful identities: (a<em>)</em> = a<em>, (a + b)</em> = (a<em>b</em>)<em>, a</em>a = aa<em>, ε + aa</em> = a*.</p>
+<h2>4. Closure properties</h2>
+<ul>
+<li><strong>Regular:</strong> closed under union, intersection, complement, concatenation, star, reversal, difference.</li>
+<li><strong>Context-free:</strong> closed under union, concatenation, star, reversal; <strong>not</strong> closed under intersection or complement; closed under intersection with a <strong>regular</strong> language.</li>
+<li>Decidable languages are closed under complement; recursively enumerable languages are not.</li>
+</ul>
+<h2>5. The pumping lemma (to show a language is NOT regular)</h2>
+<p>If L is regular, there is a length p such that every string w in L with |w| ≥ p can be split w = xyz with |xy| ≤ p, |y| ≥ 1, and xyⁱz in L for all i ≥ 0.
+<strong>Example.</strong> L = {aⁿbⁿ}. Take w = aᵖbᵖ. Then y is all a's, and xy²z has more a's than b's, which is not in L. So L is <strong>not regular</strong>.
+The lemma can only <strong>disprove</strong> regularity; it can never prove a language regular.</p>
+<h2>6. Minimal DFA and equivalent states</h2>
+<p>Two states are equivalent if no string distinguishes them (one accepting and the other not after the same suffix). Merge equivalent states. First remove unreachable states.</p>
+<h2>7. Traps</h2>
+<ul>
+<li>A DFA must have a transition for <strong>every</strong> state and symbol (use a dead state).</li>
+<li>Complementing an NFA by flipping accepting states is wrong; convert to a DFA first.</li>
+<li>Mixing up "regular" and "finite language": every finite language is regular, but not conversely.</li>
+</ul>
+<h2>8. Practice</h2>
+<ol>
+<li>Minimum number of DFA states for "strings over {a,b} with at least two a's"?</li>
+<li>Is {aⁿ | n is prime} regular?</li>
+<li>Is the complement of a CFL always a CFL?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>States: 0 a's, 1 a, 2 or more a's (accepting): <strong>3 states</strong> (a dead state is not needed because the machine is complete).</li>
+<li><strong>No</strong> (pumping lemma).</li>
+<li><strong>No</strong>; context-free languages are not closed under complement.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/toc.html">Theory of Computation</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="11-ipv4-cidr.html">← IPv4 addresses, CIDR, forwarding and fragmentation</a><a rel="next" href="13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1) →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

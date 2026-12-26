@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear algebra: rank, determinant, eigenvalues, linear systems · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Linear algebra: rank, determinant, eigenvalues, linear systems">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html" aria-current="page">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Linear algebra: rank, determinant, eigenvalues, linear systems</span></nav>
+<article class="prose">
+<!-- subject: Engineering Mathematics -->
+<!-- subjectslug: maths -->
+<!-- weight: about 2.9 marks per paper, in all 8 past papers -->
+<h1>Linear algebra: rank, determinant, eigenvalues, linear systems</h1>
+<p><strong>Why it matters:</strong> linear algebra appeared in all 8 papers from 2022 to 2026. The syllabus lists matrices, determinants, systems of linear equations, eigenvalues and eigenvectors, and LU decomposition.</p>
+<h2>1. Facts that answer most questions</h2>
+<p>For an n × n matrix A:
+- <strong>det(A) = product of eigenvalues</strong>, and <strong>trace(A) = sum of eigenvalues</strong>.
+- det(kA) = kⁿ det(A).
+- A is invertible ⇔ det(A) ≠ 0 ⇔ rank(A) = n ⇔ 0 is <strong>not</strong> an eigenvalue.
+- Eigenvalues of Aᵏ are the kth powers of A's eigenvalues; eigenvalues of A⁻¹ are the reciprocals.
+- det(AB) = det(A) det(B) and det(Aᵀ) = det(A).</p>
+<h2>2. Rank</h2>
+<p>Rank = number of linearly independent rows (equal to the number of independent columns). Row-reduce and count nonzero rows.</p>
+<p><strong>Example.</strong> For [[1,2,3],[4,5,6],[7,8,9]], row 3 = 2 × row 2 − row 1, so rank = <strong>2</strong> and det = 0. Check: I computed this with a script.</p>
+<h2>3. Systems Ax = b</h2>
+<ul>
+<li>If rank(A) = rank([A | b]) = n: <strong>unique</strong> solution.</li>
+<li>If rank(A) = rank([A | b]) &lt; n: <strong>infinitely many</strong> solutions.</li>
+<li>If rank(A) &lt; rank([A | b]): <strong>no</strong> solution.</li>
+</ul>
+<p><strong>Example.</strong> x + y = 2 and 2x + 2y = 5: rank(A) = 1 but rank([A | b]) = 2, so no solution.</p>
+<h2>4. Eigenvalues of a 2 × 2 matrix</h2>
+<p>Solve λ² − (trace) λ + (det) = 0.
+<strong>Example.</strong> A = [[2,1],[1,2]]: trace 4, det 3, so λ = 3 and 1. Then A³ has eigenvalues 27 and 1.</p>
+<h2>5. LU decomposition in one line</h2>
+<p>Write A = LU with L lower triangular (1s on the diagonal) and U upper triangular. To solve Ax = b: solve Ly = b by forward substitution, then Ux = y by back substitution.</p>
+<h2>6. Traps</h2>
+<ul>
+<li>Singular matrix does <strong>not</strong> mean "no solution"; it means the system has no unique solution.</li>
+<li>The product-of-eigenvalues shortcut works for any square matrix, even when the eigenvalues are complex or repeated.</li>
+<li>For triangular matrices the eigenvalues are the diagonal entries.</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>Eigenvalues of [[4,1],[2,3]]?</li>
+<li>A is 3 × 3 with det(A) = 5. What is det(3A)?</li>
+<li>Rank of [[1,2,3],[2,4,6],[1,0,1]]?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Trace 7, det 10, so <strong>5 and 2</strong>.</li>
+<li>3³ × 5 = <strong>135</strong>.</li>
+<li>Row 2 = 2 × row 1, and row 3 is not a multiple of row 1, so rank <strong>2</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/maths.html">Engineering Mathematics</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="02-probability.html">← Probability: conditional probability, Bayes and expectation</a><a rel="next" href="04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

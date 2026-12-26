@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache memory — address split, mapping and AMAT · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Cache memory — address split, mapping and AMAT">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html" aria-current="page">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Cache memory — address split, mapping and AMAT</span></nav>
+<article class="prose">
+<!-- subject: Computer Organization -->
+<!-- subjectslug: coa -->
+<!-- weight: about 4 marks per paper, appeared in 7 of 8 past papers -->
+<h1>Cache memory — address split, mapping and AMAT</h1>
+<p><strong>Why it matters:</strong> cache questions were the biggest part of Computer Organization in the 2022–2026 papers. The 2027 syllabus now names "cache memory mapping" and memory performance explicitly.</p>
+<h2>1. The idea</h2>
+<p>The cache keeps copies of recently used <strong>blocks</strong> of main memory. An address is cut into three fields:</p>
+<p><code>| tag | index | offset |</code></p>
+<ul>
+<li><strong>Offset</strong> picks the byte inside a block: log2(block size) bits.</li>
+<li><strong>Index</strong> picks the cache line (or set): log2(number of lines or sets) bits.</li>
+<li><strong>Tag</strong> is everything else, stored with the line to check it is the right block.</li>
+</ul>
+<h2>2. Mapping types</h2>
+<ul>
+<li><strong>Direct mapped:</strong> each block can go in exactly one line (index = block number mod lines).</li>
+<li><strong>k-way set associative:</strong> the index picks a <em>set</em>; the block can go in any of the k lines of that set. Sets = lines / k.</li>
+<li><strong>Fully associative:</strong> no index. Tag = address bits − offset.</li>
+</ul>
+<h2>3. Worked example A (direct mapped)</h2>
+<p>32-bit address, 16 KB cache, 64-byte blocks.
+- Offset: log2(64) = 6 bits.
+- Lines: 16384 / 64 = 256, so index = 8 bits.
+- Tag: 32 − 8 − 6 = <strong>18 bits</strong>.</p>
+<h2>4. Worked example B (set associative)</h2>
+<p>32-bit address, 32 KB cache, 64-byte blocks, 4-way.
+- Lines = 512, sets = 512 / 4 = 128, index = 7, offset = 6, tag = 32 − 13 = <strong>19 bits</strong>.</p>
+<h2>5. Average memory access time (AMAT)</h2>
+<p>AMAT = hit time + miss rate × miss penalty.
+- Hit 1 ns, miss rate 5%, penalty 100 ns: 1 + 0.05 × 100 = <strong>6 ns</strong>.
+- Two levels: AMAT = H1 + m1 × (H2 + m2 × P_mem), where m2 is the <em>local</em> miss rate of L2. With H1 = 1, m1 = 0.1, H2 = 10, m2 = 0.2, memory 100: 1 + 0.1 × (10 + 0.2 × 100) = <strong>4 ns</strong>.</p>
+<h2>6. Traps</h2>
+<ul>
+<li>KB vs bytes, and word-addressable vs byte-addressable memory (this changes the offset bits).</li>
+<li>Local vs global miss rate in two-level caches.</li>
+<li>Counting the valid bit (and dirty bit for write-back) when asked for total tag-store size.</li>
+<li>Using the wrong number of lines when the cache is set associative (index uses <em>sets</em>).</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>40-bit address, 64 KB cache, 128-byte blocks, 8-way: give offset, index and tag bits.</li>
+<li>A direct-mapped cache has 8 lines. Block accesses: 0, 8, 0, 16, 8. How many hits?</li>
+<li>A fully associative cache with 4 lines and LRU sees block accesses 1, 2, 3, 4, 1, 5, 2. How many hits?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Lines = 65536 / 128 = 512; sets = 512 / 8 = 64. Offset <strong>7</strong>, index <strong>6</strong>, tag 40 − 13 = <strong>27</strong>.</li>
+<li>Blocks 0, 8 and 16 all map to line 0 (block mod 8 = 0), so each access evicts the previous one: <strong>0 hits</strong>.</li>
+<li>1, 2, 3, 4 miss. 1 hits. 5 misses and evicts the least recently used block, which is 2. Then 2 misses. <strong>1 hit</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/coa.html">Computer Organization</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="05-number-representation.html">← Number representation and K-maps</a><a rel="next" href="07-pipelining.html">Pipelining, hazards and CPU performance →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

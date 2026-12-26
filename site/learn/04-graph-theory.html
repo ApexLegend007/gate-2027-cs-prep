@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph theory: degrees, trees, planarity, colouring, matching · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Graph theory: degrees, trees, planarity, colouring, matching">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html" aria-current="page">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Graph theory: degrees, trees, planarity, colouring, matching</span></nav>
+<article class="prose">
+<!-- subject: Engineering Mathematics (Discrete) -->
+<!-- subjectslug: maths -->
+<!-- weight: about 3.5 marks per paper, in 7 of 8 past papers -->
+<h1>Graph theory: degrees, trees, planarity, colouring, matching</h1>
+<p><strong>Why it matters:</strong> graph theory was the most frequent maths topic in the 2022–2026 papers. The syllabus names connectivity, matching and colouring.</p>
+<h2>1. Basic counting facts (simple graphs)</h2>
+<ul>
+<li><strong>Handshake lemma:</strong> the sum of degrees = 2 × (number of edges). So the number of odd-degree vertices is always even.</li>
+<li>Maximum edges on n vertices: n(n − 1)/2. Example: 6 vertices → 15.</li>
+<li>A <strong>tree</strong> on n vertices has exactly n − 1 edges and is connected with no cycles. A connected graph needs at least n − 1 edges.</li>
+<li><strong>Cayley's formula:</strong> the complete graph Kₙ has nⁿ⁻² labelled spanning trees. K₅ has 5³ = <strong>125</strong>.</li>
+</ul>
+<p><strong>Example.</strong> 10 vertices, every vertex of degree 3: edges = 10 × 3 / 2 = <strong>15</strong>.</p>
+<h2>2. Planarity</h2>
+<ul>
+<li>For a simple planar graph with n ≥ 3 vertices: <strong>E ≤ 3n − 6</strong>. If it has no triangles (e.g. bipartite): E ≤ 2n − 4.</li>
+<li>K₅: n = 5, E = 10 &gt; 3×5−6 = 9, so K₅ is <strong>not planar</strong>.</li>
+<li>K₃,₃: n = 6, E = 9 &gt; 2×6−4 = 8, so K₃,₃ is <strong>not planar</strong>.</li>
+<li>Euler's formula for connected planar graphs: V − E + F = 2.</li>
+</ul>
+<h2>3. Colouring</h2>
+<ul>
+<li>Chromatic number χ = fewest colours so adjacent vertices differ.</li>
+<li>χ(Kₙ) = n. A graph is bipartite ⇔ χ ≤ 2 ⇔ no odd cycle.</li>
+<li>An odd cycle needs 3 colours (C₅: χ = 3). Every planar graph can be 4-coloured.</li>
+</ul>
+<h2>4. Matching</h2>
+<p>A matching is a set of edges with no shared vertex. Counting all matchings (including the empty one) in a <strong>path</strong> gives Fibonacci-like numbers: the path on 4 vertices has <strong>5</strong> matchings, the path on 5 vertices has <strong>8</strong> (I counted these with a script).</p>
+<h2>5. Connectivity and Euler/Hamilton</h2>
+<ul>
+<li><strong>Euler circuit</strong> exists in a connected graph iff every vertex has even degree. Euler path: exactly 0 or 2 odd-degree vertices.</li>
+<li><strong>Hamiltonian</strong> cycles have no simple degree test; the number of distinct Hamiltonian cycles in Kₙ (n ≥ 3) is (n − 1)!/2.</li>
+</ul>
+<h2>6. Traps</h2>
+<ul>
+<li>Counting labelled vs unlabelled trees.</li>
+<li>Using E ≤ 3n − 6 as a test for planarity: it is only a <strong>necessary</strong> condition.</li>
+<li>Forgetting that degree questions say "simple graph" (no loops, no multiple edges).</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>A simple graph has 6 vertices. What is the largest possible number of edges?</li>
+<li>Is K₃,₃ planar?</li>
+<li>How many matchings (including empty) does the path on 5 vertices have?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>6 × 5 / 2 = <strong>15</strong>.</li>
+<li>No: it has 9 edges, but a triangle-free planar graph on 6 vertices has at most 8.</li>
+<li><strong>8</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/maths.html">Engineering Mathematics (Discrete)</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="03-linear-algebra.html">← Linear algebra: rank, determinant, eigenvalues, linear systems</a><a rel="next" href="05-number-representation.html">Number representation and K-maps →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

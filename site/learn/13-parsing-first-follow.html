@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parsing: FIRST, FOLLOW and LL(1) · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Parsing: FIRST, FOLLOW and LL(1)">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html" aria-current="page">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Parsing: FIRST, FOLLOW and LL(1)</span></nav>
+<article class="prose">
+<!-- subject: Compiler Design -->
+<!-- subjectslug: compiler -->
+<!-- weight: about 2.2 marks per paper for parsing, in 7 of 8 past papers -->
+<h1>Parsing: FIRST, FOLLOW and LL(1)</h1>
+<p><strong>Why it matters:</strong> parsing was the biggest Compiler Design topic in 2022–2026. The syllabus lists lexical analysis, parsing and syntax-directed translation.</p>
+<h2>1. Where parsing fits</h2>
+<p>The scanner turns characters into tokens; the <strong>parser</strong> checks the token stream against the grammar and builds a parse tree; syntax-directed translation attaches meaning to the tree.</p>
+<h2>2. FIRST and FOLLOW</h2>
+<ul>
+<li><strong>FIRST(α)</strong> = the set of terminals that can begin a string derived from α (plus ε if α can derive the empty string).</li>
+<li><strong>FOLLOW(A)</strong> = the set of terminals that can appear immediately after A in some derivation ($ is the end marker).</li>
+</ul>
+<p>Rules:
+1. FIRST(terminal) = {terminal}.
+2. For A → X₁X₂…: add FIRST(X₁) minus ε; if X₁ can be ε, also FIRST(X₂), and so on. If all can be ε, add ε.
+3. FOLLOW(start) contains $.
+4. For A → αBβ: add FIRST(β) minus ε to FOLLOW(B); if β can be ε (or is empty), add FOLLOW(A) to FOLLOW(B).</p>
+<p><strong>Worked example (classic expression grammar).</strong>
+E → T E′, E′ → + T E′ | ε, T → F T′, T′ → * F T′ | ε, F → ( E ) | id</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>FIRST</th>
+<th>FOLLOW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E, T, F</td>
+<td>( , id</td>
+<td>E: ) $ ; T: + ) $ ; F: * + ) $</td>
+</tr>
+<tr>
+<td>E′</td>
+<td>+ , ε</td>
+<td>) $</td>
+</tr>
+<tr>
+<td>T′</td>
+<td>* , ε</td>
+<td>+ ) $</td>
+</tr>
+</tbody>
+</table>
+<p>(Computed by a script that implements the rules above.)</p>
+<h2>3. LL(1)</h2>
+<p>A grammar is <strong>LL(1)</strong> if, for each non-terminal with productions A → α | β:
+- FIRST(α) and FIRST(β) are disjoint, and
+- if β can derive ε, then FIRST(α) and FOLLOW(A) are disjoint.
+Then the parse table has at most one entry per cell and a predictive parser needs no backtracking. LL(1) grammars cannot be <strong>left-recursive</strong> or ambiguous.</p>
+<p><strong>Table idea.</strong> For A → α, put the production in cell [A, a] for each a in FIRST(α); if α can derive ε, put it in [A, b] for each b in FOLLOW(A).</p>
+<h2>4. Bottom-up parsing (LR family)</h2>
+<ul>
+<li>Shift-reduce parsers build the tree from the leaves up. LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ LR(1) in power.</li>
+<li><strong>Shift-reduce conflict:</strong> the parser cannot decide whether to shift or reduce. <strong>Reduce-reduce conflict:</strong> two reductions are possible.</li>
+<li>SLR uses FOLLOW sets to decide reductions; LR(1) uses precise lookaheads; LALR merges LR(1) states with the same core.</li>
+<li>Every LL(1) grammar is LR(1), but not the other way round.</li>
+</ul>
+<h2>5. Traps</h2>
+<ul>
+<li>Forgetting to add $ to FOLLOW of the start symbol.</li>
+<li>Adding ε to FOLLOW sets (FOLLOW never contains ε).</li>
+<li>Declaring a grammar LL(1) while it is left recursive or has common prefixes.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>For S → a S b | ε, compute FIRST(S) and FOLLOW(S).</li>
+<li>Is S → a S | a LL(1)?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>FIRST(S) = {a, ε}. FOLLOW(S) = {b, $}.</li>
+<li><strong>No.</strong> Both productions begin with a, so FIRST sets overlap (it needs left factoring).</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/compiler.html">Compiler Design</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="12-dfa-regex.html">← DFAs, regular expressions and the pumping lemma</a><span></span></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

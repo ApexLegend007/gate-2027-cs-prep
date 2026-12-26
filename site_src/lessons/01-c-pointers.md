@@ -1,6 +1,7 @@
 <!-- subject: Programming & Data Structures -->
+<!-- subjectslug: pds -->
 <!-- weight: about 5 marks per paper (past papers 2022–2026) -->
-# Lesson 1: C pointers and "what is the output?" questions
+# C pointers and "what is the output?" questions
 
 **Why it matters:** C output-tracing questions appeared in all 8 papers from 2022 to 2026, about 5 marks a paper on average. You can learn them without memorising anything, because they all use the same few ideas.
 
@@ -57,7 +58,7 @@ For `int b[3]`, `sizeof(b)` is 12 and `sizeof(b)/sizeof(b[0])` is 3 on a machine
 3. What does `f(5)` return if `int f(int n){ if(n==0) return 0; return n + f(n-1); }`?
 4. With 4-byte `int`, if `p` holds address 1000 and is `int *`, what does `p+3` hold?
 
-<details><summary>Answers</summary>
+<details markdown="1"><summary>Answers</summary>
 
 1. `p` points to a[1], then a[2]. `*p` = 6, `p[-1]` = a[1] = 4, so **10**.
 2. `*p*2+1` = 7, so **x = 7**.
@@ -65,5 +66,3 @@ For `int b[3]`, `sizeof(b)` is 12 and `sizeof(b)/sizeof(b[0])` is 3 on a machine
 4. 1000 + 3×4 = **1012**.
 </details>
 
-## 9. Next
-Do 10 previous-year C-output questions from the official papers, writing the memory picture for each. Then move on to [Lesson 2](02-ipv4-cidr.html).

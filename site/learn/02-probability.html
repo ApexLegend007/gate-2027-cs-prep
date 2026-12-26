@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability: conditional probability, Bayes and expectation · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Probability: conditional probability, Bayes and expectation">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html" aria-current="page">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Probability: conditional probability, Bayes and expectation</span></nav>
+<article class="prose">
+<!-- subject: Engineering Mathematics -->
+<!-- subjectslug: maths -->
+<!-- weight: about 2.8 marks per paper, in 7 of 8 past papers -->
+<h1>Probability: conditional probability, Bayes and expectation</h1>
+<p><strong>Why it matters:</strong> probability and statistics questions appeared in 7 of the 8 papers from 2022 to 2026. The syllabus names random variables, the uniform, normal, exponential, Poisson and binomial distributions, mean, median, mode, standard deviation, conditional probability and Bayes' theorem.</p>
+<h2>1. Counting outcomes</h2>
+<p>For equally likely outcomes: P(event) = (favourable outcomes) / (all outcomes). Always write the sample space first. Two dice have 36 outcomes, not 21.</p>
+<h2>2. Conditional probability</h2>
+<p>P(A | B) = P(A and B) / P(B). Shrink the sample space to B, then count.</p>
+<p><strong>Example.</strong> Roll two dice. Given that the first die is even, what is P(sum = 8)?
+The first die is even in 18 outcomes. Among these, the sum is 8 for (2,6), (4,4), (6,2): 3 outcomes. So P = 3/18 = <strong>1/6</strong>.</p>
+<h2>3. Bayes' theorem</h2>
+<p>P(A | B) = P(B | A) × P(A) / P(B), where P(B) = Σ P(B | Aᵢ) P(Aᵢ) over a partition Aᵢ.</p>
+<p><strong>Example.</strong> 1% of items are defective. A test flags 90% of defective items and wrongly flags 5% of good items. An item is flagged. P(defective)?
+- P(flag and defective) = 0.01 × 0.90 = 0.009
+- P(flag and good) = 0.99 × 0.05 = 0.0495
+- P(defective | flag) = 0.009 / (0.009 + 0.0495) = 2/13 ≈ <strong>0.154</strong></p>
+<p>Most people expect a number near 0.9; the small base rate pulls it down. This pattern is very common.</p>
+<h2>4. Expectation and variance</h2>
+<ul>
+<li>E[X] = Σ x · P(X = x). Expectation is linear: E[X + Y] = E[X] + E[Y] even when X and Y are dependent.</li>
+<li>Var(X) = E[X²] − (E[X])². Var(aX + b) = a² Var(X).</li>
+<li>Fair die: E = 3.5, Var = 35/12. Sum of two dice: E = 7.</li>
+</ul>
+<h2>5. Binomial in one line</h2>
+<p>n independent trials, success probability p: P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ, with mean np and variance np(1 − p).
+<strong>Example.</strong> Exactly 2 heads in 5 fair tosses: C(5,2)/2⁵ = 10/32 = <strong>5/16</strong>.</p>
+<h2>6. Traps</h2>
+<ul>
+<li>Mixing up P(A | B) and P(B | A).</li>
+<li>Treating dependent events as independent (without replacement changes the probabilities).</li>
+<li>For a continuous density, probabilities are <strong>areas</strong>; check the density integrates to 1 first.</li>
+<li>Forgetting that "at least one" is usually 1 − P(none).</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>A bag has 3 red and 2 blue balls. Two are drawn without replacement. P(both red)?</li>
+<li>Two fair dice are rolled. Expected value of the sum?</li>
+<li>A fair coin is tossed 5 times. P(exactly 2 heads)?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>3/5 × 2/4 = <strong>3/10</strong>.</li>
+<li>3.5 + 3.5 = <strong>7</strong> (linearity).</li>
+<li>C(5,2)/32 = <strong>5/16</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/maths.html">Engineering Mathematics</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="01-c-pointers.html">← C pointers and &quot;what is the output?&quot; questions</a><a rel="next" href="03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

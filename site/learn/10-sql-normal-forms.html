@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL, functional dependencies and normal forms · GATE 2027 CS/IT prep</title>
+<meta name="description" content="SQL, functional dependencies and normal forms">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html" aria-current="page">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>SQL, functional dependencies and normal forms</span></nav>
+<article class="prose">
+<!-- subject: Databases -->
+<!-- subjectslug: databases -->
+<!-- weight: about 2 marks each for SQL and normal forms, both in 7 of 8 past papers -->
+<h1>SQL, functional dependencies and normal forms</h1>
+<p><strong>Why it matters:</strong> SQL/relational algebra and normal forms each appeared in 7 of 8 papers. The syllabus lists relational algebra, tuple calculus, SQL, integrity constraints, normal forms, and transactions.</p>
+<h2>1. Attribute closure and keys</h2>
+<p>Given functional dependencies (FDs), the <strong>closure X⁺</strong> is every attribute you can reach from X.</p>
+<p><strong>Example.</strong> R(A,B,C,D,E) with A → B, B → C, CD → E.
+- A⁺ = {A, B, C}; D⁺ = {D}; (AD)⁺ = {A, B, C, D, E} = all attributes.
+- A and D never appear on the right of any FD, so they are in <strong>every</strong> key. So <strong>AD</strong> is the only candidate key. (Computed by script.)</p>
+<h2>2. Normal forms</h2>
+<ul>
+<li><strong>1NF:</strong> attribute values are atomic.</li>
+<li><strong>2NF:</strong> no non-prime attribute depends on <strong>part</strong> of a candidate key.</li>
+<li><strong>3NF:</strong> for every FD X → A, X is a superkey <strong>or</strong> A is a prime attribute.</li>
+<li><strong>BCNF:</strong> for every non-trivial FD X → A, X is a superkey.</li>
+</ul>
+<p>In the example, A → B has A not a superkey, so R is not even in 2NF (B depends on part of the key AD). Decompose using the violating FD, e.g. R1(A,B,C) and R2(A,D,E); check the result is <strong>lossless</strong> (the common attribute A is a key of R1) and ask whether FDs are preserved.</p>
+<h2>3. SQL patterns that keep appearing</h2>
+<p>On Student(sid, name, dept) and Enroll(sid, cid, marks), with data:
+Student: (1 Asha CS), (2 Ben CS), (3 Chen EE), (4 Dia EE). Enroll: (1 DB 80), (1 OS 70), (2 DB 60), (3 DB 90), (3 OS 50), (3 CN 70).</p>
+<ul>
+<li><code>SELECT dept, COUNT(*) FROM Student GROUP BY dept;</code> → CS 2, EE 2.</li>
+<li><code>SELECT s.name, AVG(e.marks) FROM Student s JOIN Enroll e ON s.sid = e.sid GROUP BY s.sid HAVING COUNT(*) &gt;= 2;</code> → Asha 75.0, Chen 70.0.</li>
+<li><code>SELECT name FROM Student s WHERE NOT EXISTS (SELECT * FROM Enroll e WHERE e.sid = s.sid);</code> → Dia.
+(I ran these in SQLite to get the results.)</li>
+</ul>
+<p>Key rules: WHERE filters rows <strong>before</strong> grouping; HAVING filters groups. <code>COUNT(*)</code> counts rows; <code>COUNT(col)</code> skips NULLs. Comparisons with NULL are never true.</p>
+<h2>4. Serializability</h2>
+<p>A schedule is <strong>conflict serializable</strong> if its precedence graph (edge Tᵢ → Tⱼ when an operation of Tᵢ conflicts with a <strong>later</strong> operation of Tⱼ on the same item, at least one a write) has <strong>no cycle</strong>.
+<strong>Example.</strong> r1(x), w2(x), w1(x): r1 before w2 gives T1 → T2; w2 before w1 gives T2 → T1. The cycle means it is <strong>not</strong> conflict serializable.</p>
+<h2>5. B and B+ trees</h2>
+<p>Conventions differ, so use the <strong>definition the question gives</strong> (maximum keys per node, or order). In a B+ tree all keys appear in the leaves, and leaves are linked for range scans.</p>
+<h2>6. Traps</h2>
+<ul>
+<li>Declaring a key without checking its closure covers all attributes.</li>
+<li>Forgetting that a BCNF decomposition may lose dependency preservation, while 3NF decomposition can always be lossless and dependency preserving.</li>
+<li>Using WHERE on aggregates (use HAVING).</li>
+</ul>
+<h2>7. Practice</h2>
+<ol>
+<li>For R(A,B,C) with A → B and B → C, find the candidate key and the highest normal form.</li>
+<li>Is r1(x) w2(x) r2(y) w1(y) conflict serializable?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>A⁺ = ABC so <strong>A</strong> is the key. B → C has B not a superkey and C non-prime, so 3NF fails: the highest is <strong>2NF</strong> (A is a single-attribute key, so there is no partial dependency).</li>
+<li>r1(x) before w2(x): T1 → T2. r2(y) before w1(y): T2 → T1. A cycle, so <strong>not</strong> conflict serializable.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/databases.html">Databases</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="09-virtual-memory.html">← Virtual memory and page replacement</a><a rel="next" href="11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

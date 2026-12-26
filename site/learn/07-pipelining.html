@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipelining, hazards and CPU performance · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Pipelining, hazards and CPU performance">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html" aria-current="page">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Pipelining, hazards and CPU performance</span></nav>
+<article class="prose">
+<!-- subject: Computer Organization and Architecture -->
+<!-- subjectslug: coa -->
+<!-- weight: about 2 marks per paper, in 7 of 8 past papers -->
+<h1>Pipelining, hazards and CPU performance</h1>
+<p><strong>Why it matters:</strong> pipelining questions appeared in 7 of the 8 papers (2022–2026); the 2027 syllabus lists instruction pipelining and pipeline hazards.</p>
+<h2>1. The core formulas</h2>
+<p>For a k-stage pipeline running n instructions with no stalls:
+- Cycles = <strong>k + n − 1</strong> (the first instruction takes k cycles, each later one adds 1).
+- Without pipelining, n instructions take n × k cycles (if each takes k cycles).
+- <strong>Speedup</strong> = n·k / (k + n − 1). As n grows, speedup → k.</p>
+<p><strong>Example.</strong> k = 5, n = 100: cycles = 104, speedup = 500/104 ≈ <strong>4.81</strong>.</p>
+<h2>2. Clock period</h2>
+<p>The clock must fit the <strong>slowest stage plus latch/register overhead</strong>.
+<strong>Example.</strong> Stage delays 200, 300, 250, 150 ps with 20 ps latch overhead: clock = 300 + 20 = <strong>320 ps</strong>. Non-pipelined time per instruction = 200 + 300 + 250 + 150 = 900 ps. Ideal speedup = 900/320 ≈ <strong>2.81</strong>, less than the 4 stages because the stages are unbalanced.</p>
+<h2>3. CPI and execution time</h2>
+<ul>
+<li>Execution time = instruction count × CPI × clock period.</li>
+<li>Stalls add to CPI: CPI = 1 + (stall cycles per instruction).</li>
+<li><strong>Example.</strong> 20% of instructions are branches, each costing 2 extra cycles: CPI = 1 + 0.2 × 2 = <strong>1.4</strong>.</li>
+<li><strong>Weighted CPI.</strong> 50% of instructions take 1 cycle, 30% take 2, 20% take 4: CPI = 0.5 + 0.6 + 0.8 = <strong>1.9</strong>. On a 2 GHz clock this is 2000 / 1.9 ≈ <strong>1053 MIPS</strong>.</li>
+</ul>
+<h2>4. Hazards</h2>
+<ul>
+<li><strong>Structural:</strong> two instructions need the same hardware in the same cycle.</li>
+<li><strong>Data:</strong> an instruction needs a result an earlier one has not produced yet. Types: RAW (read after write, the common one), WAR, WAW. Fixes: forwarding (bypassing), stalling.</li>
+<li><strong>Control:</strong> a branch changes the next instruction. Fixes: stall, predict, delayed branch.</li>
+</ul>
+<p>How many stall cycles a RAW hazard needs depends on whether the design has forwarding and when the register file is written and read. A well-posed question states this; use only the assumptions the question gives.</p>
+<h2>5. Traps</h2>
+<ul>
+<li>Using k × n for the pipelined time (it is k + n − 1).</li>
+<li>Forgetting the latch overhead in the clock period.</li>
+<li>Using the average stage delay instead of the maximum.</li>
+<li>Mixing up ns, ps and GHz.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>A 4-stage pipeline runs 50 instructions with no stalls. Cycles, and speedup over non-pipelined?</li>
+<li>CPI is 1.4 and the clock is 2 GHz. Time per instruction?</li>
+<li>Which hazard type is "load then immediate use of the loaded register"?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Cycles = 4 + 50 − 1 = <strong>53</strong>; speedup = 200/53 ≈ <strong>3.77</strong>.</li>
+<li>1.4 × 0.5 ns = <strong>0.7 ns</strong>.</li>
+<li>A <strong>data hazard (RAW)</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/coa.html">Computer Organization and Architecture</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="06-cache-memory.html">← Cache memory — address split, mapping and AMAT</a><a rel="next" href="08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

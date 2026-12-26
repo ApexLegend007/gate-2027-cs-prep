@@ -17,13 +17,21 @@ Registration for GATE 2027 has closed. This site is for people who are already r
 
 ## Where to start
 
-1. Read the [syllabus page](syllabus.html), especially the **2026 → 2027 changes** (Computer Networks and Computer Organization changed).
-2. Follow the [study plan](plan.html) and tick off items as you go (your ticks are saved only in your own browser).
-3. Learn from zero in the [lessons](learn.html).
-4. See which topics repeat in the [past-paper patterns](patterns.html), then practise with the [official papers](papers.html).
+1. Read the [syllabus page](syllabus/index.html), especially the **2026 → 2027 changes** (Computer Networks and Computer Organization changed).
+2. Follow the [study plan](plan/six-weeks.html) and tick off items as you go (your ticks are saved only in your own browser).
+3. Learn from zero in the [lessons](learn/index.html).
+4. See which topics repeat in the [past-paper patterns](practice/patterns.html), then practise with the [official papers](practice/papers.html).
 
-<div class="note"><strong>Honest expectations.</strong> A true beginner cannot finish the full syllabus in about six weeks. The plan therefore puts high-frequency topics first, and the lessons teach the ideas behind the questions. If your date is too close, qualify first and aim higher next year.</div>
+<div class="note" markdown="1"><strong>Honest expectations.</strong> A true beginner cannot finish the full syllabus in about six weeks. The plan therefore puts high-frequency topics first, and the lessons teach the ideas behind the questions. If your date is too close, qualify first and aim higher next year.</div>
 
-## What is still being built
+## What is on the site
 
-Only three lessons are written so far. Past-paper pattern numbers cover 2022 to 2026. Older papers (2007 to 2021) are being text-extracted and checked before they are analysed. See the [sources page](sources.html) for exactly what has and has not been verified.
+- **The exam:** pattern, exam-day rules, scoring and qualifying marks, what happens after GATE, FAQ (all from the official brochure).
+- **Syllabus:** one page per subject with the official text, a study checklist and how often topics were asked.
+- **Learn:** 13 lessons so far, in learning order, each with worked examples and practice questions with answers. The lessons cover high-frequency topics; many syllabus topics still have no lesson (see each subject page).
+- **Practice:** links to the official papers, how to use them, and the patterns in the 2022–2026 papers.
+- **Plan:** a six-week plan with checkboxes, and longer plans.
+
+## What is not done yet
+
+Pattern numbers cover the 2022–2026 papers only. Older papers (2007 to 2021) have been text-extracted but not analysed, and figure-based questions have not been reviewed one by one. The [sources page](more/sources.html) lists exactly what has and has not been verified.

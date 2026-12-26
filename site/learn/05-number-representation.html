@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number representation and K-maps · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Number representation and K-maps">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">C pointers and &quot;what is the output?&quot; questions</a><a href="../learn/02-probability.html">Probability: conditional probability, Bayes and expectation</a><a href="../learn/03-linear-algebra.html">Linear algebra: rank, determinant, eigenvalues, linear systems</a><a href="../learn/04-graph-theory.html">Graph theory: degrees, trees, planarity, colouring, matching</a><a href="../learn/05-number-representation.html" aria-current="page">Number representation and K-maps</a><a href="../learn/06-cache-memory.html">Cache memory — address split, mapping and AMAT</a><a href="../learn/07-pipelining.html">Pipelining, hazards and CPU performance</a><a href="../learn/08-algorithms.html">Algorithms: recurrences, shortest paths and spanning trees</a><a href="../learn/09-virtual-memory.html">Virtual memory and page replacement</a><a href="../learn/10-sql-normal-forms.html">SQL, functional dependencies and normal forms</a><a href="../learn/11-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation</a><a href="../learn/12-dfa-regex.html">DFAs, regular expressions and the pumping lemma</a><a href="../learn/13-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1)</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Number representation and K-maps</span></nav>
+<article class="prose">
+<!-- subject: Digital Logic -->
+<!-- subjectslug: digital-logic -->
+<!-- weight: about 2.4 marks per paper, in all 8 past papers -->
+<h1>Number representation and K-maps</h1>
+<p><strong>Why it matters:</strong> number representation and arithmetic appeared in all 8 papers (2022–2026), and Boolean minimisation in 6 of 8. The 2027 syllabus names K-maps and the tabular method, and fixed-point and floating-point arithmetic.</p>
+<h2>1. Two's complement</h2>
+<p>With n bits, two's complement represents <strong>−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1</strong>. To negate: invert all bits and add 1.</p>
+<p><strong>Example (8 bits).</strong> +5 = 00000101. Invert: 11111010. Add 1: <strong>11111011</strong> = −5. (Checked by script.)</p>
+<p><strong>Overflow in addition.</strong> It happens when two numbers of the <strong>same sign</strong> give a result of the opposite sign. In 8 bits, 100 + 50 = 150 does not fit (max 127), and the stored result is 150 − 256 = <strong>−106</strong>.</p>
+<p>Other forms: sign-magnitude has two zeros (+0 and −0) and one's complement also has two; two's complement has one.</p>
+<h2>2. IEEE 754 single precision</h2>
+<p>32 bits: 1 sign, 8 exponent (bias 127), 23 fraction. For normal numbers, value = (−1)^s × 1.fraction × 2^(exponent − 127).</p>
+<p><strong>Example.</strong> Encode −6.5. 6.5 = 110.1₂ = 1.101₂ × 2². Sign = 1, exponent = 2 + 127 = 129 = 10000001, fraction = 101 followed by zeros. Bits: 1 10000001 10100000000000000000 = <strong>0xC0D00000</strong>. (Checked by script.)</p>
+<p><strong>Decode.</strong> 0x40490FDB has sign 0, exponent 0x80 = 128 → 2¹, and the value is about <strong>3.14159274</strong> (the float nearest to π).</p>
+<p>Special cases: exponent all 0 means zero or subnormal; exponent all 1 means infinity or NaN.</p>
+<h2>3. Boolean minimisation with a K-map</h2>
+<p>A K-map arranges minterms in Gray-code order so that adjacent cells differ in one variable. Group 1s in rectangles of size 1, 2, 4, 8 (powers of 2, wrapping around the edges). Bigger groups give simpler terms. Each variable that changes inside the group disappears from the term.</p>
+<p><strong>Example.</strong> F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15).
+- Minterms 0, 2, 8, 10 form a group of four where B and D are both 0: term <strong>B′D′</strong>.
+- Minterms 5, 7, 13, 15 form a group of four where B and D are both 1: term <strong>BD</strong>.
+- So F = B′D′ + BD. (I checked this against the full truth table.)</p>
+<p>The <strong>tabular (Quine–McCluskey) method</strong> does the same thing systematically: group minterms by the number of 1s, merge pairs that differ in one bit to get prime implicants, then choose a minimum cover.</p>
+<h2>4. Traps</h2>
+<ul>
+<li>Reading the K-map in binary order instead of Gray order.</li>
+<li>Leaving out wrap-around groups.</li>
+<li>Treating "don't care" cells as required ones (you may use them only if they make a group bigger).</li>
+<li>Mixing signed and unsigned interpretations of the same bit pattern.</li>
+</ul>
+<h2>5. Practice</h2>
+<ol>
+<li>Write −12 in 8-bit two's complement.</li>
+<li>Decode the sign of the float with bits 1 01111110 000…0 (exponent field 126, fraction 0).</li>
+<li>How many bits do you need to represent −100 to +100 in two's complement?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>12 = 00001100; invert 11110011; add 1 → <strong>11110100</strong>.</li>
+<li>The sign bit is 1 so it is negative; the value is −1.0 × 2^(126−127) = <strong>−0.5</strong>.</li>
+<li>7 bits cover −64..63; 8 bits cover −128..127. So <strong>8 bits</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/digital-logic.html">Digital Logic</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="04-graph-theory.html">← Graph theory: degrees, trees, planarity, colouring, matching</a><a rel="next" href="06-cache-memory.html">Cache memory — address split, mapping and AMAT →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
