@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions, serializability and B+ trees · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Transactions, serializability and B+ trees">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Transactions, serializability and B+ trees · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Transactions, serializability and B+ trees">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">01 C pointers</a><a href="../learn/02-probability.html">02 Probability</a><a href="../learn/03-linear-algebra.html">03 Linear algebra</a><a href="../learn/04-graph-theory.html">04 Graph theory</a><a href="../learn/05-number-representation.html">05 Numbers and K-maps</a><a href="../learn/06-sequential-circuits.html">06 Sequential circuits</a><a href="../learn/07-cache-memory.html">07 Cache</a><a href="../learn/08-pipelining.html">08 Pipelining</a><a href="../learn/09-algorithms.html">09 Algorithms</a><a href="../learn/10-hashing-dynamic-programming.html">10 Hashing and DP</a><a href="../learn/11-virtual-memory.html">11 Virtual memory</a><a href="../learn/12-cpu-scheduling-deadlock.html">12 Scheduling and deadlock</a><a href="../learn/13-sql-normal-forms.html">13 SQL and normal forms</a><a href="../learn/14-transactions-b-plus-trees.html" aria-current="page">14 Transactions and B+ trees</a><a href="../learn/15-ipv4-cidr.html">15 IPv4 and CIDR</a><a href="../learn/16-data-link-tcp.html">16 Data link and TCP</a><a href="../learn/17-dfa-regex.html">17 DFA and regex</a><a href="../learn/18-grammars-pda.html">18 Grammars and PDAs</a><a href="../learn/19-parsing-first-follow.html">19 Parsing</a><a href="../learn/20-compiler-dataflow-sdt.html">20 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Transactions, serializability and B+ trees</span></nav>
+<article class="prose">
+<!-- short: Transactions and B+ trees -->
+<!-- subject: Databases -->
+<!-- subjectslug: databases -->
+<!-- weight: transactions about 1.4 and indexing about 1.1 marks per paper, each in 6 of 8 past papers -->
+<h1>Transactions, serializability and B+ trees</h1>
+<p><strong>Why it matters:</strong> transactions and concurrency control appeared in 6 of the 8 papers (2022–2026) and indexing in 6 as well. The syllabus lists "file organization, indexing (e.g., B and B+ trees)" and "transactions and concurrency control".</p>
+<h2>1. ACID</h2>
+<ul>
+<li><strong>Atomicity:</strong> all of a transaction or none of it. <strong>Consistency:</strong> a transaction takes the database from one valid state to another. <strong>Isolation:</strong> concurrent transactions behave as if run one after another. <strong>Durability:</strong> once committed, the effects survive a crash.</li>
+</ul>
+<h2>2. Conflict serializability</h2>
+<p>Two operations <strong>conflict</strong> if they belong to different transactions, touch the same item, and at least one is a write. Draw an edge Tᵢ → Tⱼ whenever an operation of Tᵢ conflicts with a <strong>later</strong> operation of Tⱼ. The schedule is conflict serializable <strong>exactly when this precedence graph has no cycle</strong>, and a topological order of the graph gives an equivalent serial order.</p>
+<p><strong>Three examples (checked by a program):</strong></p>
+<ul>
+<li>r₁(x) r₂(x) w₁(x) w₂(x): edges T₁→T₂ (r₁ before w₂) and T₂→T₁ (r₂ before w₁). A cycle, so <strong>not</strong> conflict serializable.</li>
+<li>r₁(x) w₁(x) r₂(x) w₂(x) r₁(y) w₁(y): the only edge is T₁→T₂. No cycle, so it <strong>is</strong> serializable, equivalent to T₁ then T₂. (T₁'s later work on y does not matter because T₂ never touches y.)</li>
+<li>r₁(x) w₂(x) r₂(y) w₁(y): edges T₁→T₂ (on x) and T₂→T₁ (on y). A cycle, so <strong>not</strong> serializable.</li>
+</ul>
+<h2>3. Locking and recovery</h2>
+<ul>
+<li><strong>Two-phase locking (2PL):</strong> a transaction first only acquires locks (growing phase), then only releases them (shrinking phase). Every 2PL schedule is conflict serializable.</li>
+<li><strong>Strict 2PL</strong> keeps write locks until commit, which also prevents cascading aborts. 2PL can still <strong>deadlock</strong>.</li>
+<li>A schedule is <strong>recoverable</strong> if no transaction commits before the transaction whose data it read has committed; <strong>cascadeless</strong> if transactions read only committed data.</li>
+<li><strong>Timestamp ordering:</strong> each transaction gets a timestamp; an operation that arrives "too late" for an item aborts its transaction.</li>
+<li>Conflict serializable ⊂ view serializable, so a schedule can be view serializable without being conflict serializable (this needs blind writes).</li>
+</ul>
+<h2>4. B+ trees: capacity numbers</h2>
+<p>Conventions differ between textbooks, so use the definition <strong>the question states</strong> (maximum keys per node, or maximum pointers). In a B+ tree all data pointers are in the leaves, and the leaves are linked for range queries.</p>
+<p><strong>Example (computed).</strong> A node fills one 4096-byte block. A key takes 12 bytes and a block pointer 8 bytes. An internal node with k keys holds k + 1 pointers, so we need 8(k + 1) + 12k ≤ 4096, which gives 20k ≤ 4088 and <strong>k = 204</strong>. The <strong>fan-out</strong> is 205. A tree with a root, one internal level and a leaf level can have at most 205 × 205 = <strong>42,025</strong> leaves.</p>
+<p><strong>Height.</strong> Suppose 10 million records, 100 records per leaf, fan-out 205. Leaves: 10,000,000 / 100 = 100,000. The level above needs ⌈100,000 / 205⌉ = 488 nodes, the next ⌈488 / 205⌉ = 3, and then 1 root. That is <strong>4 levels</strong> (3 internal levels plus the leaves), so finding a record takes 4 block reads.</p>
+<p><strong>Insertion:</strong> put the key in the right leaf; if the leaf overflows, split it and copy the middle key up to the parent; if the parent overflows, split it too, pushing the middle key up (not copying). The tree grows in height only when the root splits.</p>
+<h2>5. Traps</h2>
+<ul>
+<li>Adding an edge for read–read pairs (they do not conflict).</li>
+<li>Drawing edges in the wrong direction (earlier operation → later operation).</li>
+<li>Concluding "not serializable" from a single bad ordering instead of checking for a cycle.</li>
+<li>Mixing "order of a B+ tree" conventions: read what the question defines.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>Is r₁(x) r₂(y) w₁(y) w₂(x) conflict serializable?</li>
+<li>A node holds 1024 bytes; keys take 8 bytes and pointers 4 bytes. What is the largest number of keys in an internal node? (Hint: 4(k + 1) + 8k ≤ 1024.)</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>r₁(x) comes before w₂(x), so T₁→T₂. r₂(y) comes before w₁(y), so T₂→T₁. The two edges form a cycle: <strong>not</strong> conflict serializable.</li>
+<li>12k + 4 ≤ 1024 gives k ≤ 85, so <strong>85</strong> keys.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/databases.html">Databases</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="13-sql-normal-forms.html">← SQL, functional dependencies and normal forms</a><a rel="next" href="15-ipv4-cidr.html">IPv4 addresses, CIDR, forwarding and fragmentation →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

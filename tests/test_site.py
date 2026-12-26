@@ -153,7 +153,7 @@ def test_interactions(b, base):
     with pg.expect_navigation():
         pg.keyboard.press('Enter')
     pg.wait_for_load_state('networkidle')
-    check('/learn/07-pipelining.html' in pg.url, 'search Enter opens the top result', pg.url)
+    check('/learn/08-pipelining.html' in pg.url, 'search Enter opens the top result', pg.url)
     pg.goto(base, wait_until='networkidle'); pg.keyboard.press('/')
     check(pg.evaluate("document.activeElement.id") == 'q', 'pressing "/" focuses search')
     pg.fill('#q', 'zzzzqqq'); pg.wait_for_selector('#results .empty', timeout=5000)

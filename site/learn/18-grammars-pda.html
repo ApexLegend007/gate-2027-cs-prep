@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context-free grammars, pushdown automata and decidability · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Context-free grammars, pushdown automata and decidability">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Context-free grammars, pushdown automata and decidability · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Context-free grammars, pushdown automata and decidability">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">01 C pointers</a><a href="../learn/02-probability.html">02 Probability</a><a href="../learn/03-linear-algebra.html">03 Linear algebra</a><a href="../learn/04-graph-theory.html">04 Graph theory</a><a href="../learn/05-number-representation.html">05 Numbers and K-maps</a><a href="../learn/06-sequential-circuits.html">06 Sequential circuits</a><a href="../learn/07-cache-memory.html">07 Cache</a><a href="../learn/08-pipelining.html">08 Pipelining</a><a href="../learn/09-algorithms.html">09 Algorithms</a><a href="../learn/10-hashing-dynamic-programming.html">10 Hashing and DP</a><a href="../learn/11-virtual-memory.html">11 Virtual memory</a><a href="../learn/12-cpu-scheduling-deadlock.html">12 Scheduling and deadlock</a><a href="../learn/13-sql-normal-forms.html">13 SQL and normal forms</a><a href="../learn/14-transactions-b-plus-trees.html">14 Transactions and B+ trees</a><a href="../learn/15-ipv4-cidr.html">15 IPv4 and CIDR</a><a href="../learn/16-data-link-tcp.html">16 Data link and TCP</a><a href="../learn/17-dfa-regex.html">17 DFA and regex</a><a href="../learn/18-grammars-pda.html" aria-current="page">18 Grammars and PDAs</a><a href="../learn/19-parsing-first-follow.html">19 Parsing</a><a href="../learn/20-compiler-dataflow-sdt.html">20 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Context-free grammars, pushdown automata and decidability</span></nav>
+<article class="prose">
+<!-- short: Grammars and PDAs -->
+<!-- subject: Theory of Computation -->
+<!-- subjectslug: toc -->
+<!-- weight: context-free grammars and PDAs about 2.0 marks per paper, in 7 of 8 past papers -->
+<h1>Context-free grammars, pushdown automata and decidability</h1>
+<p><strong>Why it matters:</strong> context-free grammars and PDAs were asked in 7 of the 8 papers (2022–2026), and the syllabus continues with "regular and context-free languages, pumping lemma, Turing machines and undecidability".</p>
+<h2>1. Grammars and derivations</h2>
+<p>A CFG has variables, terminals, productions and a start symbol. A string is in the language if the start symbol can derive it. A <strong>leftmost derivation</strong> always rewrites the leftmost variable.</p>
+<p><strong>Ambiguity.</strong> A grammar is ambiguous if some string has two different parse trees. E → E + E | id is ambiguous: the string id + id + id has <strong>2</strong> parse trees (grouping the first two or the last two operands); in general n operands have the Catalan number C(n − 1) parse trees. Ambiguity is a property of the grammar, not of the language: some languages have both ambiguous and unambiguous grammars, and a few context-free languages are <strong>inherently ambiguous</strong>.</p>
+<h2>2. Counting with Chomsky normal form</h2>
+<p>In <strong>CNF</strong> every production is A → BC or A → a. For a string of length n:</p>
+<ul>
+<li>the parse tree has n leaves, and the derivation takes exactly <strong>2n − 1</strong> steps (n − 1 steps of the A → BC kind and n of the A → a kind);</li>
+<li>the grammar S → SS | a is in CNF, and for aaaa the derivation uses 3 + 4 = <strong>7</strong> steps, which equals 2·4 − 1 (confirmed by counting).</li>
+</ul>
+<p><strong>Counting strings.</strong> The balanced-parenthesis grammar S → (S)S | ε generates the Catalan numbers: <strong>5</strong> strings of length 6 and <strong>14</strong> of length 8 (I generated and counted them).</p>
+<h2>3. Pushdown automata</h2>
+<ul>
+<li>A PDA is a finite automaton with a stack. <strong>Deterministic PDAs (DPDAs)</strong> accept a smaller class than nondeterministic ones.</li>
+<li>{aⁿbⁿ} is accepted by a DPDA (push a's, pop for b's). Even-length palindromes {wwᴿ} need <strong>nondeterminism</strong> (the machine must guess the middle).</li>
+<li>CFLs are closed under union, concatenation, star and reversal, and under intersection with a <strong>regular</strong> language. They are <strong>not</strong> closed under intersection or complement. Deterministic CFLs are closed under complement but not under union.</li>
+<li>A language that needs two unrelated counters, such as {aⁿbⁿcⁿ}, is not context-free (pumping lemma for CFLs).</li>
+</ul>
+<h2>4. Turing machines and decidability</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th>Closed under complement?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decidable (recursive)</td>
+<td>some TM always halts with the right answer</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Semi-decidable (recursively enumerable)</td>
+<td>some TM halts on "yes" instances</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The <strong>halting problem</strong> is RE but not decidable. Its complement is not RE.</li>
+<li><strong>Rice's theorem:</strong> any non-trivial property of the <strong>language</strong> of a Turing machine is undecidable (for example, "is L(M) empty?", "is L(M) regular?").</li>
+<li>A language is decidable iff both it and its complement are RE.</li>
+<li>Decidable for regular languages: membership, emptiness, finiteness, equivalence. For CFGs: membership and emptiness are decidable; equivalence and "is it ambiguous?" are not.</li>
+</ul>
+<h2>5. Traps</h2>
+<ul>
+<li>Counting 2n steps instead of 2n − 1 for a CNF derivation.</li>
+<li>Saying "CFLs are closed under intersection" (only with a regular language).</li>
+<li>Mixing up "decidable" and "recursively enumerable".</li>
+<li>Calling a language ambiguous because one grammar for it is.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>How many derivation steps does a CNF grammar need to derive a string of length 10?</li>
+<li>Is {wwᴿ : w ∈ {a, b}*} accepted by a deterministic PDA?</li>
+<li>How many strings of length 4 does the grammar S → (S)S | ε generate?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>2·10 − 1 = <strong>19</strong>.</li>
+<li><strong>No</strong>; it needs a nondeterministic PDA.</li>
+<li>The balanced strings of length 4: (()) and ()(): <strong>2</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/toc.html">Theory of Computation</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="17-dfa-regex.html">← DFAs, regular expressions and the pumping lemma</a><a rel="next" href="19-parsing-first-follow.html">Parsing: FIRST, FOLLOW and LL(1) →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

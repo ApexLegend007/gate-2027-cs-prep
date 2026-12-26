@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequential circuits: flip-flops, counters and state machines · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Sequential circuits: flip-flops, counters and state machines">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Sequential circuits: flip-flops, counters and state machines · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Sequential circuits: flip-flops, counters and state machines">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">01 C pointers</a><a href="../learn/02-probability.html">02 Probability</a><a href="../learn/03-linear-algebra.html">03 Linear algebra</a><a href="../learn/04-graph-theory.html">04 Graph theory</a><a href="../learn/05-number-representation.html">05 Numbers and K-maps</a><a href="../learn/06-sequential-circuits.html" aria-current="page">06 Sequential circuits</a><a href="../learn/07-cache-memory.html">07 Cache</a><a href="../learn/08-pipelining.html">08 Pipelining</a><a href="../learn/09-algorithms.html">09 Algorithms</a><a href="../learn/10-hashing-dynamic-programming.html">10 Hashing and DP</a><a href="../learn/11-virtual-memory.html">11 Virtual memory</a><a href="../learn/12-cpu-scheduling-deadlock.html">12 Scheduling and deadlock</a><a href="../learn/13-sql-normal-forms.html">13 SQL and normal forms</a><a href="../learn/14-transactions-b-plus-trees.html">14 Transactions and B+ trees</a><a href="../learn/15-ipv4-cidr.html">15 IPv4 and CIDR</a><a href="../learn/16-data-link-tcp.html">16 Data link and TCP</a><a href="../learn/17-dfa-regex.html">17 DFA and regex</a><a href="../learn/18-grammars-pda.html">18 Grammars and PDAs</a><a href="../learn/19-parsing-first-follow.html">19 Parsing</a><a href="../learn/20-compiler-dataflow-sdt.html">20 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>Sequential circuits: flip-flops, counters and state machines</span></nav>
+<article class="prose">
+<!-- short: Sequential circuits -->
+<!-- subject: Digital Logic -->
+<!-- subjectslug: digital-logic -->
+<!-- weight: about 1.8 marks per paper, in 5 of 8 past papers -->
+<h1>Sequential circuits: flip-flops, counters and state machines</h1>
+<p><strong>Why it matters:</strong> sequential circuits were the third most common Digital Logic topic in 2022–2026, and they produced several numerical (NAT) questions, for example counting the states a circuit visits. The syllabus says "design of combinational and sequential circuits".</p>
+<h2>1. Flip-flops in one table</h2>
+<p>A flip-flop stores one bit and changes it only on a clock edge. Q is the current value and Q⁺ the value after the clock edge.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Inputs</th>
+<th>Next state Q⁺</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T ⊕ Q (toggles when T = 1)</td>
+</tr>
+<tr>
+<td>JK</td>
+<td>J, K</td>
+<td>J·Q′ + K′·Q (J=K=1 toggles, J=K=0 holds)</td>
+</tr>
+<tr>
+<td>SR</td>
+<td>S, R</td>
+<td>S + R′·Q (S=R=1 is not allowed)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Counters</h2>
+<ul>
+<li><strong>Ripple (asynchronous) counter:</strong> each flip-flop is clocked by the previous one, so each stage halves the frequency. An n-bit ripple counter counts 0 to 2ⁿ − 1 (modulus 2ⁿ), and the last output has frequency f/2ⁿ.</li>
+<li><strong>Synchronous counter:</strong> all flip-flops share the clock; the next-state logic decides which toggle.</li>
+<li><strong>Mod-N counter:</strong> needs ⌈log₂ N⌉ flip-flops.</li>
+<li><strong>Ring counter:</strong> n flip-flops, one hot bit circulating, <strong>n</strong> states. <strong>Johnson (twisted-ring) counter:</strong> the inverted last output is fed back, <strong>2n</strong> states.</li>
+</ul>
+<p><strong>Examples (computed):</strong></p>
+<ul>
+<li>A 4-bit ripple counter clocked at 1 MHz: the last output has frequency 1/16 MHz = <strong>62.5 kHz</strong> (period 16 µs).</li>
+<li>A 3-bit ripple counter clocked at 800 Hz: the most significant output runs at 800 / 8 = <strong>100 Hz</strong>.</li>
+<li>A mod-6 counter needs ⌈log₂ 6⌉ = <strong>3</strong> flip-flops.</li>
+<li>A 4-bit Johnson counter cycles through <strong>8</strong> states (I checked this by simulating it).</li>
+</ul>
+<h2>3. Reading a sequential circuit</h2>
+<ol>
+<li>Write the next-state equation for each flip-flop from its type and its input logic.</li>
+<li>Start from the given initial state and apply the clock repeatedly, writing each new state.</li>
+<li>Stop when a state repeats. The number of <strong>distinct</strong> states visited is the cycle length (plus any states before it enters the cycle).</li>
+</ol>
+<h2>4. State machines</h2>
+<ul>
+<li><strong>Moore:</strong> the output depends only on the current state. <strong>Mealy:</strong> the output depends on the state and the input, and appears on the transition.</li>
+<li><strong>Sequence detector for "101" with overlapping allowed:</strong> keep three states for how much of the pattern you have matched (none, "1", "10"). A Mealy machine outputs 1 when it is in "10" and reads 1. On the input 1101011101 it detects the pattern <strong>3</strong> times (positions 2–4, 4–6 and 8–10), which a program confirms.</li>
+<li>To minimise a machine, merge states that produce the same outputs and lead to equivalent states.</li>
+</ul>
+<h2>5. Traps</h2>
+<ul>
+<li>Reading a T flip-flop as D: T toggles, D loads.</li>
+<li>Counting the states of a Johnson counter as n instead of 2n.</li>
+<li>Forgetting that a ripple counter's outputs do not change at the same instant (the delay builds up, which can cause glitches).</li>
+<li>Stopping the trace before the state sequence repeats.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>A 3-bit ripple counter is clocked at 800 Hz. What is the frequency of its last output?</li>
+<li>How many flip-flops does a mod-6 counter need?</li>
+<li>How many distinct states does a 4-bit ring counter (one hot bit) have? And a 4-bit Johnson counter?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>800 / 2³ = <strong>100 Hz</strong>.</li>
+<li><strong>3</strong>.</li>
+<li>Ring counter <strong>4</strong>, Johnson counter <strong>8</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/digital-logic.html">Digital Logic</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="05-number-representation.html">← Number representation and K-maps</a><a rel="next" href="07-cache-memory.html">Cache memory — address split, mapping and AMAT →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

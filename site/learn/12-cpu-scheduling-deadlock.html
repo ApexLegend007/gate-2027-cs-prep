@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU scheduling, disk scheduling, synchronization and deadlock · GATE 2027 CS/IT prep</title>
+<meta name="description" content="CPU scheduling, disk scheduling, synchronization and deadlock">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="CPU scheduling, disk scheduling, synchronization and deadlock · GATE 2027 CS/IT prep">
+<meta property="og:description" content="CPU scheduling, disk scheduling, synchronization and deadlock">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../learn/index.html">Learning path</a><a href="../learn/01-c-pointers.html">01 C pointers</a><a href="../learn/02-probability.html">02 Probability</a><a href="../learn/03-linear-algebra.html">03 Linear algebra</a><a href="../learn/04-graph-theory.html">04 Graph theory</a><a href="../learn/05-number-representation.html">05 Numbers and K-maps</a><a href="../learn/06-sequential-circuits.html">06 Sequential circuits</a><a href="../learn/07-cache-memory.html">07 Cache</a><a href="../learn/08-pipelining.html">08 Pipelining</a><a href="../learn/09-algorithms.html">09 Algorithms</a><a href="../learn/10-hashing-dynamic-programming.html">10 Hashing and DP</a><a href="../learn/11-virtual-memory.html">11 Virtual memory</a><a href="../learn/12-cpu-scheduling-deadlock.html" aria-current="page">12 Scheduling and deadlock</a><a href="../learn/13-sql-normal-forms.html">13 SQL and normal forms</a><a href="../learn/14-transactions-b-plus-trees.html">14 Transactions and B+ trees</a><a href="../learn/15-ipv4-cidr.html">15 IPv4 and CIDR</a><a href="../learn/16-data-link-tcp.html">16 Data link and TCP</a><a href="../learn/17-dfa-regex.html">17 DFA and regex</a><a href="../learn/18-grammars-pda.html">18 Grammars and PDAs</a><a href="../learn/19-parsing-first-follow.html">19 Parsing</a><a href="../learn/20-compiler-dataflow-sdt.html">20 Data flow and SDT</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../learn/index.html">Learn</a> › <span>CPU scheduling, disk scheduling, synchronization and deadlock</span></nav>
+<article class="prose">
+<!-- short: Scheduling and deadlock -->
+<!-- subject: Operating System -->
+<!-- subjectslug: os -->
+<!-- weight: CPU and I/O scheduling about 1.9, synchronization 1.1, deadlock 0.6 marks per paper -->
+<h1>CPU scheduling, disk scheduling, synchronization and deadlock</h1>
+<p><strong>Why it matters:</strong> CPU and I/O scheduling appeared in 7 of the 8 papers (2022–2026); synchronization in 5 and deadlock in 3. Operating System was the subject with the largest share of marks from numerical and multiple-select questions.</p>
+<h2>1. CPU scheduling numbers</h2>
+<p>For each process: <strong>turnaround time</strong> = completion − arrival, <strong>waiting time</strong> = turnaround − burst, <strong>response time</strong> = first run − arrival.</p>
+<p><strong>Example.</strong> Processes (arrival, burst): P1 (0, 8), P2 (1, 4), P3 (2, 9), P4 (3, 5). Average waiting time (computed):</p>
+<ul>
+<li><strong>FCFS:</strong> P1 0–8, P2 8–12, P3 12–21, P4 21–26. Waits 0, 7, 10, 18, average <strong>8.75</strong>.</li>
+<li><strong>SJF (non-preemptive):</strong> P1 0–8, then P2, then P4, then P3. Waits 0, 7, 15 (P3), 9 (P4), average <strong>7.75</strong>.</li>
+<li><strong>SRTF (preemptive SJF):</strong> P1 0–1, P2 1–5, P4 5–10, P1 10–17, P3 17–26. Waits P1 9, P2 0, P3 15, P4 2, average <strong>6.5</strong>.</li>
+<li><strong>Round robin, quantum 3:</strong> average <strong>13.5</strong> (waits 15, 11, 15, 13). Convention used: a process arriving exactly when a quantum ends is queued before the pre-empted process.</li>
+</ul>
+<p>SRTF gives the smallest average waiting time but can starve long jobs; <strong>aging</strong> fixes starvation. FCFS suffers the <strong>convoy effect</strong>.</p>
+<h2>2. Disk scheduling</h2>
+<p>Head at cylinder 53, requests 98, 183, 37, 122, 14, 124, 65, 67 (cylinders 0 to 199). Total head movement (computed):</p>
+<ul>
+<li><strong>FCFS:</strong> 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = <strong>640</strong>.</li>
+<li><strong>SSTF</strong> (nearest first: 65, 67, 37, 14, 98, 122, 124, 183): <strong>236</strong>.</li>
+<li><strong>SCAN</strong> moving towards 0 first, then up: 53 down to 0, then up to 183 = 53 + 183 = <strong>236</strong>.</li>
+</ul>
+<h2>3. Synchronization</h2>
+<p>A correct critical-section solution needs <strong>mutual exclusion, progress and bounded waiting</strong>.</p>
+<ul>
+<li>A binary semaphore initialised to 1 gives mutual exclusion. A counting semaphore initialised to k lets k processes in.</li>
+<li><strong>Producer–consumer</strong> with a buffer of N slots uses <code>empty = N</code>, <code>full = 0</code> and <code>mutex = 1</code>. The producer does <code>wait(empty); wait(mutex); insert; signal(mutex); signal(full)</code>. Swapping the two <code>wait</code> calls can deadlock.</li>
+</ul>
+<h2>4. Deadlock</h2>
+<p>Four conditions must hold together: mutual exclusion, hold and wait, no preemption, circular wait. Break one to prevent deadlock.</p>
+<p><strong>Banker's algorithm example (computed).</strong> 5 processes, 3 resource types, Available = (3, 3, 2). Need matrix (Max − Allocation): P0 (7,4,3), P1 (1,2,2), P2 (6,0,0), P3 (0,1,1), P4 (4,3,1). A safe sequence is <strong>P1, P3, P4, P0, P2</strong>. If P1 then requests (1, 0, 2), granting it still leaves a safe sequence, so the request can be granted.</p>
+<p><strong>Minimum resources to avoid deadlock:</strong> n processes each needing at most m instances of one resource type cannot deadlock if there are at least n(m − 1) + 1 instances. For 4 processes with m = 3 that is 4·2 + 1 = <strong>9</strong>.</p>
+<h2>5. Traps</h2>
+<ul>
+<li>Using completion time instead of waiting time (subtract arrival and burst).</li>
+<li>Ignoring arrival times when a process arrives while another is running.</li>
+<li>Forgetting that in SCAN the head first goes to the <strong>end</strong> of the disk (some questions say "LOOK", which turns around at the last request).</li>
+<li>Calling an unsafe state "deadlocked": unsafe only means deadlock is possible.</li>
+</ul>
+<h2>6. Practice</h2>
+<ol>
+<li>Three processes arrive at time 0 with bursts 6, 8 and 3. What is the average waiting time under FCFS (order P1, P2, P3)?</li>
+<li>Using the same bursts, what is it under SJF?</li>
+<li>How many instances of a resource guarantee no deadlock for 5 processes that each need at most 2?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li>Waits 0, 6, 14: average 20/3 = <strong>6.67</strong>.</li>
+<li>Order 3, 6, 8: waits 0, 3, 9: average 12/3 = <strong>4</strong>.</li>
+<li>n(m − 1) + 1 = 5·1 + 1 = <strong>6</strong>.</li>
+</ol>
+</details><p class="muted">Subject page: <a href="../syllabus/os.html">Operating System</a></p>
+</article>
+<nav class="pager" aria-label="Lessons"><a rel="prev" href="11-virtual-memory.html">← Virtual memory and page replacement</a><a rel="next" href="13-sql-normal-forms.html">SQL, functional dependencies and normal forms →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
