@@ -1,0 +1,244 @@
+{
+ "Algorithms": {
+  "Asymptotics & recurrences": {
+   "avg_marks": 1.625,
+   "papers_present": 7
+  },
+  "Hashing": {
+   "avg_marks": 0.5,
+   "papers_present": 3
+  },
+  "Greedy & MST": {
+   "avg_marks": 1.625,
+   "papers_present": 5
+  },
+  "Sorting, searching & data-structure ops": {
+   "avg_marks": 1.25,
+   "papers_present": 3
+  },
+  "Graph traversal & shortest paths": {
+   "avg_marks": 1.875,
+   "papers_present": 4
+  },
+  "Dynamic programming": {
+   "avg_marks": 0.25,
+   "papers_present": 1
+  }
+ },
+ "TOC": {
+  "Regular languages, DFA/NFA, regex": {
+   "avg_marks": 2.875,
+   "papers_present": 8
+  },
+  "Turing machines & undecidability": {
+   "avg_marks": 0.75,
+   "papers_present": 3
+  },
+  "Pumping lemma & closure properties": {
+   "avg_marks": 1.75,
+   "papers_present": 6
+  },
+  "CFG & PDA": {
+   "avg_marks": 2.0,
+   "papers_present": 7
+  }
+ },
+ "Compiler": {
+  "Parsing (LL/LR/FIRST/FOLLOW)": {
+   "avg_marks": 2.25,
+   "papers_present": 7
+  },
+  "Syntax-directed translation": {
+   "avg_marks": 1.25,
+   "papers_present": 6
+  },
+  "Intermediate code, optimisation, data flow": {
+   "avg_marks": 1.75,
+   "papers_present": 7
+  },
+  "Lexical analysis": {
+   "avg_marks": 0.375,
+   "papers_present": 3
+  },
+  "Runtime environments / symbol table": {
+   "avg_marks": 0.125,
+   "papers_present": 1
+  }
+ },
+ "DBMS": {
+  "ER/relational model": {
+   "avg_marks": 0.625,
+   "papers_present": 5
+  },
+  "Relational algebra/calculus/SQL": {
+   "avg_marks": 2.0,
+   "papers_present": 7
+  },
+  "Normal forms/dependencies": {
+   "avg_marks": 2.0,
+   "papers_present": 7
+  },
+  "Transactions/concurrency control": {
+   "avg_marks": 1.375,
+   "papers_present": 6
+  },
+  "Indexing/file organization (B/B+)": {
+   "avg_marks": 1.125,
+   "papers_present": 6
+  }
+ },
+ "PDS": {
+  "Linked lists": {
+   "avg_marks": 0.5,
+   "papers_present": 3
+  },
+  "C programming (pointers, recursion, output)": {
+   "avg_marks": 4.875,
+   "papers_present": 8
+  },
+  "Trees, BST, heaps": {
+   "avg_marks": 3.25,
+   "papers_present": 8
+  },
+  "Stacks & queues": {
+   "avg_marks": 1.0,
+   "papers_present": 4
+  },
+  "Arrays & hashing": {
+   "avg_marks": 0.875,
+   "papers_present": 4
+  }
+ },
+ "COA": {
+  "I/O (interrupt, DMA, disk)": {
+   "avg_marks": 0.875,
+   "papers_present": 5
+  },
+  "Cache & memory hierarchy": {
+   "avg_marks": 4.0,
+   "papers_present": 7
+  },
+  "Pipelining, hazards, CPU performance": {
+   "avg_marks": 2.0,
+   "papers_present": 7
+  },
+  "Instructions & addressing modes": {
+   "avg_marks": 1.75,
+   "papers_present": 6
+  },
+  "ALU / data path / control unit": {
+   "avg_marks": 0.125,
+   "papers_present": 1
+  }
+ },
+ "Digital Logic": {
+  "Number representation & arithmetic": {
+   "avg_marks": 2.375,
+   "papers_present": 8
+  },
+  "Sequential circuits": {
+   "avg_marks": 1.75,
+   "papers_present": 5
+  },
+  "Combinational circuits": {
+   "avg_marks": 0.75,
+   "papers_present": 3
+  },
+  "Boolean algebra / K-map": {
+   "avg_marks": 2.25,
+   "papers_present": 6
+  }
+ },
+ "OS": {
+  "Synchronization/concurrency": {
+   "avg_marks": 1.125,
+   "papers_present": 5
+  },
+  "Deadlock": {
+   "avg_marks": 0.625,
+   "papers_present": 3
+  },
+  "CPU/IO scheduling": {
+   "avg_marks": 1.875,
+   "papers_present": 7
+  },
+  "File systems": {
+   "avg_marks": 0.75,
+   "papers_present": 3
+  },
+  "Memory management/virtual memory": {
+   "avg_marks": 2.25,
+   "papers_present": 7
+  },
+  "System calls/processes/threads/IPC": {
+   "avg_marks": 1.25,
+   "papers_present": 5
+  }
+ },
+ "Maths": {
+  "Linear algebra": {
+   "avg_marks": 2.875,
+   "papers_present": 8
+  },
+  "Sets, relations, functions, groups, lattices": {
+   "avg_marks": 2.375,
+   "papers_present": 7
+  },
+  "Graph theory": {
+   "avg_marks": 3.5,
+   "papers_present": 7
+  },
+  "Combinatorics & recurrences": {
+   "avg_marks": 1.0,
+   "papers_present": 4
+  },
+  "Calculus": {
+   "avg_marks": 1.625,
+   "papers_present": 8
+  },
+  "Logic": {
+   "avg_marks": 0.75,
+   "papers_present": 5
+  },
+  "Probability & statistics": {
+   "avg_marks": 2.75,
+   "papers_present": 7
+  },
+  "Other": {
+   "avg_marks": 0.125,
+   "papers_present": 1
+  }
+ },
+ "CN": {
+  "Data link (errors, MAC, Ethernet)": {
+   "avg_marks": 1.75,
+   "papers_present": 6
+  },
+  "Application (DNS, HTTP)": {
+   "avg_marks": 0.5,
+   "papers_present": 3
+  },
+  "IP (fragmentation, CIDR, NAT)": {
+   "avg_marks": 3.0,
+   "papers_present": 8
+  },
+  "Routing (DV/LS)": {
+   "avg_marks": 0.5,
+   "papers_present": 3
+  },
+  "Transport (TCP flow/congestion, sockets)": {
+   "avg_marks": 1.875,
+   "papers_present": 7
+  },
+  "Layering/switching/metrics": {
+   "avg_marks": 0.5,
+   "papers_present": 3
+  }
+ },
+ "Unclassified": {
+  "UNTAGGED": {
+   "avg_marks": 0.25,
+   "papers_present": 1
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# Local working data: official papers, OCR output, page images, extracted text (not redistributed)
+papers_raw/
+work/
+text/
+syllabus_raw/
+questions_tagged.csv
+__pycache__/
+*.pyc

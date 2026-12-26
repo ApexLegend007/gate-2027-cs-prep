@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 2022–2026 papers tell us · GATE 2027 CS/IT prep</title>
+<meta name="description" content="What 2022–2026 papers tell us">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">GATE 2027 · CS/IT</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="syllabus.html">Syllabus 2027</a><a href="learn.html">Learn</a><a href="plan.html">Study plan</a><a href="patterns.html" aria-current="page">Past-paper patterns</a><a href="papers.html">Papers</a><a href="resources.html">Resources</a><a href="sources.html">Sources & facts</a></nav>
+</header>
+<main id="main">
+<article class="prose"><h1 id="what-20222026-papers-tell-us">What 2022–2026 papers tell us</h1>
+<h2 id="method-and-honest-limits">Method and honest limits</h2>
+<ul>
+<li>Papers: official IIT question papers from the GATE 2027 download page — 2022, 2023, 2024 CS1/CS2, 2025 CS1/CS2, 2026 CS1/CS2 (8 papers, 520 questions). The 2021 paper is scanned images and was not analysed (needs OCR). 2007–2020 were not downloaded.</li>
+<li>Text was extracted with <code>pypdf</code>, split into 65 questions per paper, and tagged by subject and topic with keyword rules, then about 150 questions were corrected by hand from their text.</li>
+<li><strong>Accuracy is roughly 85–90 %.</strong> Between 7 and 19 questions per paper depend on a figure (circuits, graphs, state machines, trees) that the text extraction cannot see; those were tagged from words alone. 2023 Q65 has no extractable text and is untagged (2 marks).</li>
+<li>Answer keys were downloaded but not used in this analysis.</li>
+</ul>
+<h2 id="fixed-structure-of-every-paper-20222026">Fixed structure of every paper (2022–2026)</h2>
+<ul>
+<li>65 questions: <strong>30 one-mark, 35 two-mark</strong> in every one of the 8 papers.</li>
+<li>Q1–5 one-mark and Q6–10 two-mark are General Aptitude (15 marks); Q11–35 one-mark and Q36–65 two-mark are subject questions.</li>
+<li>MCQ, MSQ and NAT are mixed throughout. Negative marking applies to MCQ only (1/3 and 2/3).</li>
+</ul>
+<h2 id="marks-per-subject">Marks per subject</h2>
+<div data-chart="data/subjects.json" aria-label="Average marks per subject"></div>
+
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Apt</th>
+<th>Maths</th>
+<th>DL</th>
+<th>COA</th>
+<th>PDS</th>
+<th>Algo</th>
+<th>TOC</th>
+<th>Comp</th>
+<th>OS</th>
+<th>DBMS</th>
+<th>CN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>15</td>
+<td>19</td>
+<td>7</td>
+<td>7</td>
+<td>9</td>
+<td>6</td>
+<td>8</td>
+<td>4</td>
+<td>8</td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>15</td>
+<td>18</td>
+<td>8</td>
+<td>8</td>
+<td>12</td>
+<td>4</td>
+<td>9</td>
+<td>4</td>
+<td>7</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2024-CS1</td>
+<td>15</td>
+<td>15</td>
+<td>5</td>
+<td>10</td>
+<td>9</td>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td>8</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2024-CS2</td>
+<td>15</td>
+<td>13</td>
+<td>6</td>
+<td>8</td>
+<td>11</td>
+<td>5</td>
+<td>7</td>
+<td>8</td>
+<td>10</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2025-CS1</td>
+<td>15</td>
+<td>16</td>
+<td>8</td>
+<td>8</td>
+<td>10</td>
+<td>6</td>
+<td>9</td>
+<td>6</td>
+<td>8</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2025-CS2</td>
+<td>15</td>
+<td>13</td>
+<td>8</td>
+<td>9</td>
+<td>9</td>
+<td>11</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2026-CS1</td>
+<td>15</td>
+<td>13</td>
+<td>8</td>
+<td>9</td>
+<td>12</td>
+<td>9</td>
+<td>6</td>
+<td>6</td>
+<td>8</td>
+<td>6</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2026-CS2</td>
+<td>15</td>
+<td>13</td>
+<td>7</td>
+<td>11</td>
+<td>12</td>
+<td>9</td>
+<td>6</td>
+<td>5</td>
+<td>7</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>Avg</strong></td>
+<td>15</td>
+<td>15.0</td>
+<td>7.1</td>
+<td>8.8</td>
+<td>10.5</td>
+<td>7.1</td>
+<td>7.4</td>
+<td>5.8</td>
+<td>7.9</td>
+<td>7.1</td>
+<td>8.1</td>
+</tr>
+</tbody>
+</table>
+<p>Maths = Engineering Mathematics + Discrete Mathematics (the official syllabus puts both under Section 1). The official nominal split is Engineering Mathematics 13; my tagging gives Maths about 15 on average, including some years at 18–19 (2022–2023) and a steadier 13 since 2024.</p>
+<h2 id="patterns-that-held-across-the-papers">Patterns that held across the papers</h2>
+<ol>
+<li><strong>Subjects:</strong> PDS (10.5) and Maths (15) are the biggest. Every subject averages at least 5.8 marks, so none is skippable.</li>
+<li><strong>Topics present in all 8 papers:</strong> linear algebra, calculus, C programming/output tracing, trees/BST/heaps, regular languages/DFA/NFA, number representation (Digital Logic), IP addressing/CIDR/NAT.</li>
+<li><strong>Topics in 7 of 8 papers:</strong> graph theory, probability, cache/memory hierarchy, pipelining, asymptotics/recurrences, CFG/PDA, parsing, intermediate code/optimisation, virtual memory, CPU scheduling, SQL/relational algebra, normal forms, TCP.</li>
+<li><strong>Rarely tested (3 or fewer of 8 papers):</strong> deadlock, file systems, lexical analysis, runtime environments, dynamic programming, hashing, Turing machines/undecidability, linked lists, ALU/control-unit design, DNS/HTTP, routing protocols.</li>
+<li><strong>Algorithms is the one subject that has trended up:</strong> 4–7 marks until 2025-CS1, then 11 (2025-CS2) and 9, 9 (2026). Graph traversals, MST and shortest paths drove the rise.</li>
+<li><strong>Question templates repeat; exact questions do not.</strong> Typical recurring templates: "what is the output of this C program", cache bit-field/tag-index sizing, IP forwarding-table lookup and fragmentation arithmetic, DFA/regex equivalence, LR/SLR table construction, conflict-serializability of a schedule, page-replacement traces, eigenvalue/rank properties.</li>
+<li><strong>CS1 vs CS2 in the same year:</strong> same syllabus, different questions. Subject marks differ by 6–14 marks in total across all subjects, and only about 63–70 of 100 marks match at topic level. Biggest single swing: Algorithms 6 vs 11 in 2025. Expect similar variation between CS1, CS2 and CS3 in 2027 and rely on normalisation.</li>
+<li><strong>Difficulty varies year to year</strong> (coaching-site ratings: 2021 moderate, 2022 moderate-difficult, 2023 moderate, 2024 moderate-difficult, 2025 easy-moderate, 2026 tricky/moderate-tough). MSQ questions were reported as tricky in 2026.</li>
+</ol>
+<h2 id="what-the-2027-syllabus-change-means-for-old-paper-practice">What the 2027 syllabus change means for old-paper practice</h2>
+<ul>
+<li><strong>Computer Networks lost</strong> UDP, ARP/DHCP/ICMP, SMTP/FTP/email, framing, bridging, flooding and the OSI/TCP-IP stack comparisons. Old CN questions on those topics are no longer relevant; IP/CIDR/NAT, TCP, error detection, MAC/Ethernet, DV/LS routing, DNS and HTTP remain, and these made up the bulk of past CN marks.</li>
+<li><strong>COA gained</strong> hardwired/microprogrammed control, ALU design, memory interfacing and cache mapping, and <strong>dropped</strong> the explicit mention of data-path and secondary storage. Past COA marks were dominated by cache and pipelining, which remain.</li>
+<li><strong>Digital Logic</strong> now names the tabular (Quine–McCluskey) method explicitly.</li>
+<li>All other sections are word-for-word identical to 2026, so the 2022–2026 papers stay valid practice material for them.</li>
+</ul>
+<h2 id="2021-and-earlier">2021 and earlier</h2>
+<ul>
+<li>The 2021 official paper is scanned (needs OCR); 2007–2020 papers are on older organising-institute sites and coaching sites, not on the IIT Madras page. Not analysed.</li>
+</ul></article>
+</main>
+<footer>
+  <p>Unofficial study site. Always confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 2026-12-26. Not affiliated with IIT Madras or the GATE committee. Free, non-commercial.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
