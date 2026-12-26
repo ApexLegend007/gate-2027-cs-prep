@@ -6,3 +6,4 @@ syllabus_raw/
 questions_tagged.csv
 __pycache__/
 *.pyc
+PRIVATE/

@@ -40,6 +40,7 @@ SECTIONS = [
         ('exam/after-gate.html', 'After GATE'),
         ('exam/faq.html', 'FAQ')]),
     ('syllabus', 'Syllabus', 'syllabus/index.html', []),   # subject pages are added automatically
+    ('notes', 'Notes', 'notes/index.html', []),            # one page per subject, added automatically
     ('learn', 'Learn', 'learn/index.html', []),            # lessons are added automatically
     ('practice', 'Practice', 'practice/papers.html', [
         ('practice/papers.html', 'Official papers'),
@@ -275,6 +276,50 @@ def split_syllabus(text):
     return intro, pages, diff
 
 
+TOPIC_STATS = json.load(open(os.path.join(ROOT, 'topic_stats.json')))
+STAT_KEYS = {'Maths': 'Maths', 'Digital Logic': 'Digital Logic', 'COA': 'COA', 'PDS': 'PDS', 'Algorithms': 'Algorithms', 'TOC': 'TOC', 'Compiler': 'Compiler', 'OS': 'OS', 'DBMS': 'DBMS', 'CN': 'CN'}
+LESSON_TITLES = {}
+
+
+TOPIC_Q = json.load(open(os.path.join(ROOT, 'analysis', 'topic_questions.json')))
+
+
+def pyq_block(subj, tag):
+    rows = sorted(TOPIC_Q.get(subj, {}).get(tag, []), key=lambda r: (r[0], r[1]), reverse=True)
+    if not rows:
+        return ''
+    body = ''.join(f'<tr><td>{r[0]}</td><td>Q{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{html.escape(str(r[4]))}</td></tr>' for r in rows)
+    return (f'<details class="pyq"><summary>Official past questions on this topic ({len(rows)}, with the official answer key)</summary>'
+            f'<p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. '
+            f'Papers are linked, not copied. For NAT questions the key shows the accepted range.</p>'
+            f'<div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody>{body}</tbody></table></div></details>')
+
+
+_SEEN = set()
+
+
+def expand_directives(text):
+    """{{stat Subject|Topic tag}} -> past-paper frequency line (+ the question list the first time a tag appears); {{lesson slug}} -> link to the worked lesson."""
+    def stat(m):
+        subj, tag = m.group(1).strip(), m.group(2).strip()
+        v = TOPIC_STATS.get(subj, {}).get(tag)
+        if not v:
+            raise SystemExit(f'notes: unknown stat tag {subj}|{tag}')
+        tail = m.group(3)
+        line = f'*Past papers 2022–2026: average {v["avg_marks"]:.1f} marks per paper, asked in {v["papers_present"]} of 8 papers (questions on removed 2027 topics not counted).*'
+        line += tail
+        if (subj, tag) not in _SEEN:
+            _SEEN.add((subj, tag))
+            line += '\n\n' + pyq_block(subj, tag) + '\n'
+        return line
+    def lesson(m):
+        slug = m.group(1).strip()
+        hit = next((n for n in LESSON_TITLES if slug in n[3:]), None)
+        return f'Worked lesson: [{LESSON_TITLES[hit]}](../learn/{hit}.html).' if hit else ''
+    text = re.sub(r'\{\{lesson ([^}]+)\}\}', lesson, text)
+    return re.sub(r'\{\{stat ([^|}]+)\|([^}]+)\}\}([^\n]*)', stat, text)
+
+
 def fmt_answer(a):
     return str(int(a)) if isinstance(a, float) and a == int(a) else str(a)
 
@@ -315,13 +360,16 @@ def main():
         name = os.path.basename(p)[:-3]
         lessons.append({'name': name, 'rel': f'learn/{name}.html', 'text': text,
                         'title': title_of(text), 'meta': meta_of(text)})
+    for l in lessons: LESSON_TITLES[l['name']] = l['title']
     lesson_pages = [(l['rel'], f"{n + 1:02d} {l['meta'].get('short', l['title'])}") for n, l in enumerate(lessons)]
 
     # ---------- syllabus ----------
     full = read(os.path.join(SRC, 'syllabus_full.md'))
     intro, subj_md, diff_md = split_syllabus(full)
     subj_pages = [(f'syllabus/{slug}.html', SHORT.get(slug, label)) for slug, _, label in SUBJECTS]
+    notes_pages = [(f'notes/{slug}.html', SHORT.get(slug, label)) for slug, _, label in SUBJECTS]
     extra = {'syllabus': [('syllabus/index.html', 'Overview')] + subj_pages,
+             'notes': [('notes/index.html', 'How to use')] + notes_pages,
              'learn': [('learn/index.html', 'Learning path')] + lesson_pages}
 
     # syllabus overview
@@ -367,6 +415,26 @@ def main():
         slug = l['meta'].get('subjectslug')
         back = f'<p class="muted">Subject page: <a href="../syllabus/{slug}.html">{html.escape(l["meta"].get("subject", ""))}</a></p>' if slug else ''
         write_page(l['rel'], l['title'], l['text'], extra, pager=pager, body_html_after=back)
+
+    # notes
+    ni = read(os.path.join(SRC, 'notes_index.md'))
+    cards = ''.join(f'<a class="card" href="{slug}.html"><h3>{html.escape(label)}</h3><p class="muted">Topic notes at two levels: foundation and advancing.</p></a>' for slug, _, label in SUBJECTS)
+    write_page('notes/index.html', title_of(ni), ni, extra, wide=True, body_html_after=f'<h2>Subjects</h2><div class="grid">{cards}</div>')
+    for slug, _, label in SUBJECTS:
+        np_ = os.path.join(SRC, 'notes', slug + '.md')
+        if not os.path.exists(np_):
+            continue
+        txt = expand_directives(read(np_))
+        heads = re.findall(r'^## (.+)$', txt, flags=re.M)
+        ids = {h: re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-') for h in heads}
+        txt = re.sub(r'^## (.+)$', lambda m: f'## {m.group(1)} {{#{ids[m.group(1)]}}}', txt, flags=re.M)
+        toc = '<details class="toc"><summary>Jump to a topic (' + str(len(heads)) + ')</summary><ol>' + ''.join(f'<li><a href="#{ids[h]}">{html.escape(h)}</a></li>' for h in heads) + '</ol></details>\n\n'
+        first = txt.index('\n## ')
+        txt = txt[:first] + '\n\n' + toc + txt[first:]
+        i = [x for x, _, _ in SUBJECTS].index(slug)
+        pv = f'<a rel="prev" href="{SUBJECTS[i-1][0]}.html">← {SUBJECTS[i-1][2]}</a>' if i > 0 else '<span></span>'
+        nx = f'<a rel="next" href="{SUBJECTS[i+1][0]}.html">{SUBJECTS[i+1][2]} →</a>' if i + 1 < len(SUBJECTS) else '<span></span>'
+        write_page(f'notes/{slug}.html', title_of(txt), txt, extra, pager=f'<nav class="pager" aria-label="Subjects">{pv}{nx}</nav>')
 
     # learn index
     learn = read(os.path.join(SRC, 'learn_index.md'))

@@ -66,6 +66,7 @@
 ## Where to start {#start}
 
 <div class="grid">
+<a class="card" href="notes/index.html"><h3>Topic notes</h3><p class="muted">Every syllabus topic at two levels (foundation and advancing), with past-paper frequency, official question lists with keys, and practice questions with answers.</p></a>
 <a class="card" href="learn/index.html"><h3>Learn from scratch</h3><p class="muted">31 lessons in learning order with worked examples and practice questions.</p></a>
 <a class="card" href="practice/repeats.html"><h3>How questions repeat</h3><p class="muted">Templates and variations found by comparing about 1,240 questions from 20 papers.</p></a>
 <a class="card" href="practice/types.html"><h3>MCQ, MSQ and NAT</h3><p class="muted">63% of subject marks come from questions with no negative marking. See where, and practise numericals.</p></a>

@@ -24,6 +24,8 @@ jobs:
         run: python3 tests/test_numericals.py
       - name: Question citations against the official papers
         run: python3 tests/test_references.py
+      - name: Notes and practice answers
+        run: python3 tests/test_notes.py
       - name: Black-box browser tests
         run: python3 tests/test_site.py
       - name: Fact check against official documents

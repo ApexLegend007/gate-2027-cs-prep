@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: Databases · GATE 2027 CS/IT prep</title>
+<meta name="description" content="Notes: Databases">
+<meta name="theme-color" content="#3347d9">
+<meta property="og:title" content="Notes: Databases · GATE 2027 CS/IT prep">
+<meta property="og:description" content="Notes: Databases">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233347d9'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EG27%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('gate27-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">G27</span><span>GATE 2027<span class="brand-sub"> · CS/IT</span></span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../index.html">Start</a><a href="../exam/overview.html">The exam</a><a href="../syllabus/index.html">Syllabus</a><a href="../notes/index.html" aria-current="page">Notes</a><a href="../learn/index.html">Learn</a><a href="../practice/papers.html">Practice</a><a href="../plan/six-weeks.html">Plan</a><a href="../more/resources.html">Resources</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search this site</label>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" placeholder="Search (press /)" autocomplete="off" aria-controls="results" aria-expanded="false">
+    <div id="results" role="listbox" hidden></div>
+  </div>
+</header>
+<nav class="subnav" aria-label="In this section"><a href="../notes/index.html">How to use</a><a href="../notes/aptitude.html">Aptitude</a><a href="../notes/maths.html">Maths</a><a href="../notes/digital-logic.html">Digital Logic</a><a href="../notes/coa.html">Computer Org.</a><a href="../notes/pds.html">Prog. &amp; DS</a><a href="../notes/algorithms.html">Algorithms</a><a href="../notes/toc.html">Theory of Comp.</a><a href="../notes/compiler.html">Compilers</a><a href="../notes/os.html">OS</a><a href="../notes/databases.html" aria-current="page">Databases</a><a href="../notes/networks.html">Networks</a></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../notes/index.html">Notes</a> › <span>Notes: Databases</span></nav>
+<article class="prose">
+<h1>Notes: Databases</h1>
+<p>The syllabus: ER model, relational model (relational algebra, tuple calculus), SQL, integrity constraints, normal forms, file organisation and indexing (B and B+ trees), transactions and concurrency control.</p>
+<details class="toc"><summary>Jump to a topic (7)</summary><ol><li><a href="#er-model-and-the-relational-model">ER model and the relational model</a></li><li><a href="#relational-algebra-and-tuple-calculus">Relational algebra and tuple calculus</a></li><li><a href="#sql">SQL</a></li><li><a href="#functional-dependencies-and-normal-forms">Functional dependencies and normal forms</a></li><li><a href="#indexing-and-file-organisation">Indexing and file organisation</a></li><li><a href="#transactions-and-concurrency-control">Transactions and concurrency control</a></li><li><a href="#practice-questions-with-answers">Practice questions with answers</a></li></ol></details>
+
+<h2 id="er-model-and-the-relational-model">ER model and the relational model</h2>
+<p><em>Past papers 2022–2026: average 0.6 marks per paper, asked in 5 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/20-er-relational-algebra.html">ER model, relational algebra and tuple calculus</a>.</p>
+<details class="pyq"><summary>Official past questions on this topic (5, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q15</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q20</td><td>1</td><td>MCQ</td><td>D</td></tr><tr><td>2023</td><td>Q16</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2022</td><td>Q14</td><td>1</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
+
+<h3>Foundation</h3>
+<ul>
+<li><strong>ER concepts:</strong> entity, attribute (simple, composite, multivalued, derived), relationship, cardinality ratios (1:1, 1:N, M:N), participation (total or partial), weak entities.</li>
+<li><strong>Mapping to tables:</strong> strong entity to table; M:N relationship to its own table; 1:N as a foreign key on the N side; multivalued attribute to its own table.</li>
+<li><strong>Keys:</strong> superkey, candidate key, primary key, foreign key. <strong>Integrity:</strong> entity integrity (primary key not null), referential integrity (a foreign key matches an existing key or is null).</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>Number of superkeys:</strong> with candidate key sets, count the attribute sets that contain at least one candidate key. For a relation with n attributes and a single candidate key of size k, there are 2^(n − k) superkeys.</li>
+<li><strong>Referential actions:</strong> ON DELETE CASCADE, SET NULL or restrict; check what an insertion, deletion or update on either table does.</li>
+<li><strong>Minimum number of tables</strong> for a given ER diagram (merge the relationship into the N side whenever possible).</li>
+<li><strong>Generalisation and specialisation:</strong> ways to map a hierarchy to tables.</li>
+</ul>
+<h2 id="relational-algebra-and-tuple-calculus">Relational algebra and tuple calculus</h2>
+<p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/20-er-relational-algebra.html">ER model, relational algebra and tuple calculus</a>.</p>
+<details class="pyq"><summary>Official past questions on this topic (9, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS1</td><td>Q43</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q54</td><td>2</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2025-CS1</td><td>Q55</td><td>2</td><td>NAT</td><td>26 to 26</td></tr><tr><td>2025-CS1</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS2</td><td>Q45</td><td>2</td><td>MCQ</td><td>B</td></tr><tr><td>2024-CS1</td><td>Q35</td><td>1</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2023</td><td>Q61</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q56</td><td>2</td><td>NAT</td><td>2 to 2</td></tr><tr><td>2022</td><td>Q25</td><td>1</td><td>MSQ</td><td>A,B</td></tr></tbody></table></div></div></details>
+
+<h3>Foundation</h3>
+<ul>
+<li><strong>Operators:</strong> select σ, project π, union, intersection, difference, Cartesian product, join ⋈, rename ρ, division ÷.</li>
+<li><strong>Sizes of results:</strong> product |R||S|; selection at most |R|; natural join at most |R||S|; for a join on a key of S the result has at most |R| rows.</li>
+<li><strong>Tuple calculus:</strong> { t | P(t) }, with existential and universal quantifiers.</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>Division:</strong> the values of R associated with <strong>all</strong> values of S; expressible with projection, product and difference.</li>
+<li><strong>Outer joins</strong> keep unmatched rows, filling the missing side with nulls.</li>
+<li><strong>Equivalences used in optimisation:</strong> push selections down, combine cascading selections, join order affects intermediate sizes but not the result.</li>
+<li><strong>Expressive power:</strong> relational algebra and safe tuple calculus are equivalent.</li>
+<li><strong>Typical questions:</strong> the number of rows returned, which expression finds a given set, whether two expressions are equivalent.</li>
+</ul>
+<h2 id="sql">SQL</h2>
+<p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/21-sql-normal-forms.html">SQL, functional dependencies and normal forms</a>.</p>
+<h3>Foundation</h3>
+<ul>
+<li><strong>Query form:</strong> SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY …; WHERE filters rows before grouping and HAVING filters groups.</li>
+<li><strong>Joins and subqueries:</strong> inner and outer joins; IN, EXISTS, ANY/ALL; correlated subqueries.</li>
+<li><strong>Aggregates:</strong> COUNT, SUM, AVG, MIN, MAX; they ignore NULLs (except COUNT(*)).</li>
+<li><strong>Updates and constraints:</strong> INSERT, UPDATE, DELETE; PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, NOT NULL; views.</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>NULL and three-valued logic:</strong> any comparison with NULL is unknown; <code>x = NULL</code> never matches, use <code>IS NULL</code>; NOT IN with a NULL in the list returns no rows.</li>
+<li><strong>DISTINCT and set operators:</strong> UNION removes duplicates, UNION ALL keeps them; COUNT(DISTINCT x) counts unique non-null values.</li>
+<li><strong>Division in SQL:</strong> group by the candidate and compare COUNT(DISTINCT …) with the size of the divisor.</li>
+<li><strong>Evaluation order</strong> (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY) explains many surprising results; try small tables by hand.</li>
+<li><strong>Triggers, stored procedures and cursors</strong> are less common.</li>
+</ul>
+<h2 id="functional-dependencies-and-normal-forms">Functional dependencies and normal forms</h2>
+<p><em>Past papers 2022–2026: average 2.0 marks per paper, asked in 7 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/21-sql-normal-forms.html">SQL, functional dependencies and normal forms</a>.</p>
+<details class="pyq"><summary>Official past questions on this topic (10, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q42</td><td>2</td><td>MCQ</td><td>D</td></tr><tr><td>2026-CS1</td><td>Q65</td><td>2</td><td>NAT</td><td>6 to 6</td></tr><tr><td>2026-CS1</td><td>Q31</td><td>1</td><td>MSQ</td><td>A;B;C</td></tr><tr><td>2026-CS1</td><td>Q30</td><td>1</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS2</td><td>Q46</td><td>2</td><td>MSQ</td><td>C;D</td></tr><tr><td>2025-CS1</td><td>Q47</td><td>2</td><td>MSQ</td><td>B;C</td></tr><tr><td>2024-CS2</td><td>Q56</td><td>2</td><td>NAT</td><td>50 to 50</td></tr><tr><td>2024-CS1</td><td>Q44</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2024-CS1</td><td>Q22</td><td>1</td><td>MSQ</td><td>A;C</td></tr><tr><td>2022</td><td>Q31</td><td>1</td><td>NAT</td><td>8 to 8</td></tr></tbody></table></div></div></details>
+
+<h3>Foundation</h3>
+<ul>
+<li><strong>Functional dependency</strong> X → Y: equal X values imply equal Y values. <strong>Closure</strong> X⁺: all attributes determined by X; use it to test keys and implied dependencies.</li>
+<li><strong>Armstrong's axioms:</strong> reflexivity, augmentation, transitivity.</li>
+<li><strong>Candidate key:</strong> a minimal set whose closure is all attributes.</li>
+<li><strong>Normal forms:</strong> 1NF (atomic values), 2NF (no partial dependency of a non-prime attribute on part of a key), 3NF (for every X → A, X is a superkey or A is prime), BCNF (for every non-trivial X → A, X is a superkey).</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>Finding all candidate keys:</strong> attributes that never appear on a right side must be in every key; attributes that appear only on right sides are in none; test combinations of the others.</li>
+<li><strong>Minimal cover:</strong> split right sides, remove extraneous left-hand attributes, remove redundant dependencies.</li>
+<li><strong>Decomposition:</strong> a decomposition should be <strong>lossless</strong> (the join returns the original; for two relations R₁ ∩ R₂ must be a key of one of them) and ideally <strong>dependency preserving</strong>. BCNF decomposition is always lossless but may lose dependencies; 3NF synthesis gives both.</li>
+<li><strong>Highest normal form</strong> of a given relation: check BCNF, then 3NF, then 2NF. Every two-attribute relation is in BCNF.</li>
+<li><strong>4NF and multivalued dependencies</strong> appear in a small number of questions.</li>
+</ul>
+<h2 id="indexing-and-file-organisation">Indexing and file organisation</h2>
+<p><em>Past papers 2022–2026: average 1.1 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/22-transactions-b-plus-trees.html">Transactions, serializability and B+ trees</a>.</p>
+<details class="pyq"><summary>Official past questions on this topic (6, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q46</td><td>2</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q57</td><td>2</td><td>NAT</td><td>33 to 33</td></tr><tr><td>2025-CS1</td><td>Q21</td><td>1</td><td>MSQ</td><td>B;D</td></tr><tr><td>2024-CS2</td><td>Q26</td><td>1</td><td>MSQ</td><td>A;B</td></tr><tr><td>2024-CS1</td><td>Q21</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2023</td><td>Q62</td><td>2</td><td>NAT</td><td>6 to 6</td></tr></tbody></table></div></div></details>
+
+<h3>Foundation</h3>
+<ul>
+<li><strong>Records per block</strong> = ⌊block size / record size⌋; blocks for a file = ⌈records / records per block⌉.</li>
+<li><strong>Index types:</strong> primary (on the ordered key), clustering, secondary; dense (an entry per record) vs sparse (an entry per block).</li>
+<li><strong>B+ tree:</strong> balanced, all data pointers in the leaves, leaves linked for range scans; internal nodes only guide the search.</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>Order of a B+ tree</strong> depends on the textbook: with p pointers per internal node and key size k, block size B, pointer size P: (p − 1)k + pP ≤ B. Always compute from the stated block size, not from a memorised formula.</li>
+<li><strong>Node limits:</strong> an internal node (non-root) has at least ⌈p/2⌉ children; a leaf holds at least ⌈(p − 1)/2⌉ keys (with the standard convention).</li>
+<li><strong>Height and the number of keys</strong> reachable: the maximum keys for a tree of height h follow from the fan-out; a search costs h + 1 block accesses.</li>
+<li><strong>Insertion and deletion:</strong> split a full node and push the middle key up; on deletion borrow or merge if a node underflows. Draw the tree after each operation.</li>
+<li><strong>Index sizes:</strong> number of index blocks = ⌈entries / entries per block⌉, repeated for each level of a multilevel index.</li>
+<li><strong>Hashing as a file organisation</strong> (static and extendible hashing) is less common.</li>
+</ul>
+<h2 id="transactions-and-concurrency-control">Transactions and concurrency control</h2>
+<p><em>Past papers 2022–2026: average 1.4 marks per paper, asked in 6 of 8 papers (questions on removed 2027 topics not counted).</em> Worked lesson: <a href="../learn/22-transactions-b-plus-trees.html">Transactions, serializability and B+ trees</a>.</p>
+<details class="pyq"><summary>Official past questions on this topic (8, with the official answer key)</summary><p>Open the question paper from the <a href="../practice/papers.html">papers page</a>, solve the question yourself, then compare with the key. Papers are linked, not copied. For NAT questions the key shows the accepted range.</p><div class="tablewrap"><div class="tablewrap"><table><thead><tr><th>Paper</th><th>Question</th><th>Marks</th><th>Type</th><th>Official answer</th></tr></thead><tbody><tr><td>2026-CS2</td><td>Q20</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2025-CS2</td><td>Q53</td><td>2</td><td>MSQ</td><td>B</td></tr><tr><td>2025-CS2</td><td>Q27</td><td>1</td><td>MSQ</td><td>B;C</td></tr><tr><td>2025-CS1</td><td>Q15</td><td>1</td><td>MCQ</td><td>C</td></tr><tr><td>2024-CS2</td><td>Q27</td><td>1</td><td>MSQ</td><td>A;C;D</td></tr><tr><td>2024-CS2</td><td>Q19</td><td>1</td><td>MCQ</td><td>A</td></tr><tr><td>2024-CS1</td><td>Q46</td><td>2</td><td>MSQ</td><td>B;C;D</td></tr><tr><td>2022</td><td>Q39</td><td>2</td><td>MCQ</td><td>A</td></tr></tbody></table></div></div></details>
+
+<h3>Foundation</h3>
+<ul>
+<li><strong>ACID:</strong> atomicity, consistency, isolation, durability.</li>
+<li><strong>Schedules:</strong> serial, serializable. A schedule is <strong>conflict serializable</strong> iff its precedence graph (an edge Tᵢ → Tⱼ for each conflicting operation pair where Tᵢ comes first) has no cycle. Conflicts: read–write, write–read, write–write on the same item.</li>
+<li><strong>Locking:</strong> shared and exclusive locks; <strong>two-phase locking (2PL)</strong> has a growing phase and a shrinking phase and guarantees conflict serializability.</li>
+</ul>
+<h3>Advancing</h3>
+<ul>
+<li><strong>Strict 2PL and rigorous 2PL</strong> hold exclusive (or all) locks until commit and avoid cascading aborts.</li>
+<li><strong>View serializability</strong> is more general than conflict serializability; checking it is NP-complete.</li>
+<li><strong>Recoverability:</strong> a schedule is recoverable if a transaction commits only after every transaction it read from has committed; cascadeless schedules read only committed data; strict schedules also forbid overwriting uncommitted data.</li>
+<li><strong>Deadlocks in 2PL</strong> are detected with a wait-for graph.</li>
+<li><strong>Timestamp ordering:</strong> a transaction's read or write is rejected if it conflicts with a younger operation (use the read and write timestamps of the item).</li>
+<li><strong>Number of serial orders or serializable schedules:</strong> n! serial schedules for n transactions; counting the conflict-equivalent ones needs the precedence graph's topological orders.</li>
+<li><strong>Logging and recovery:</strong> write-ahead logging, undo and redo, checkpoints.</li>
+</ul>
+<h2 id="practice-questions-with-answers">Practice questions with answers</h2>
+<p><strong>ER and relational model, algebra, SQL</strong></p>
+<ol>
+<li>An M:N relationship between STUDENT and COURSE: how many tables result?</li>
+<li>R(A, B, C, D) has A as its only candidate key. How many superkeys?</li>
+<li>A column Score holds the values 1, NULL, 3. What do COUNT(*), COUNT(Score) and AVG(Score) return?</li>
+<li>What does <code>SELECT * FROM T WHERE x NOT IN (1, NULL)</code> return when T has rows with x = 2 and x = 3?</li>
+<li>R has 10 rows; its foreign key column refers to the primary key of S. How many rows can R ⋈ S have, at most?</li>
+</ol>
+<p><strong>Normal forms</strong></p>
+<ol start="6">
+<li>R(A, B, C, D) with A → B, B → C, C → D. What is the candidate key and the highest normal form?</li>
+<li>R(A, B, C, D, E) with AB → C, C → D, D → E. What is the candidate key?</li>
+<li>R(A, B, C) is split into (A, B) and (B, C) with B → C. Is the split lossless?</li>
+</ol>
+<p><strong>Indexing</strong></p>
+<ol start="9">
+<li>Block 1024 bytes, key 8 bytes, pointer 8 bytes: the largest order p of a B+ tree internal node?</li>
+<li>10,000 records of 100 bytes in 1024-byte blocks (unspanned): how many blocks?</li>
+</ol>
+<p><strong>Transactions</strong></p>
+<ol start="11">
+<li>Is r₁(x) w₂(x) w₁(x) conflict serializable?</li>
+<li>How many serial schedules exist for 4 transactions?</li>
+</ol>
+<details>
+<summary>Answers</summary>
+<ol>
+<li><strong>3</strong>: both entity tables and one for the relationship.</li>
+<li>2³ = <strong>8</strong> (A plus any subset of the other three).</li>
+<li><strong>3, 2, 2</strong> (COUNT(*) counts rows; COUNT and AVG skip NULL, and the average is (1 + 3)/2).</li>
+<li><strong>No rows</strong>: with a NULL in the list, x NOT IN (1, NULL) is never true.</li>
+<li><strong>10</strong>.</li>
+<li>Key <strong>A</strong>. B → C has a non-key left side with a non-prime right side, so it fails 3NF; there is no partial dependency, so the highest form is <strong>2NF</strong>.</li>
+<li>(AB)⁺ = ABCDE, so the key is <strong>AB</strong>.</li>
+<li><strong>Yes</strong>: the common attribute B determines C, so it is a key of the second relation.</li>
+<li>(p − 1) × 8 + p × 8 ≤ 1024, so 16p ≤ 1032 and p = <strong>64</strong>.</li>
+<li>1024 / 100 gives 10 records per block, so 10,000 / 10 = <strong>1000</strong> blocks.</li>
+<li>T1 → T2 (r₁ before w₂) and T2 → T1 (w₂ before w₁) make a cycle: <strong>not</strong> conflict serializable.</li>
+<li>4! = <strong>24</strong>.</li>
+</ol>
+</details>
+</article>
+<nav class="pager" aria-label="Subjects"><a rel="prev" href="os.html">← Operating System</a><a rel="next" href="networks.html">Computer Networks →</a></nav>
+</main>
+<footer>
+  <p>Unofficial, free, non-commercial study site, not affiliated with IIT Madras or the GATE committee.
+  Confirm dates and rules in the <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" rel="noopener">official GATE 2027 brochure</a>.
+  Facts last checked 26 December 2026. See <a href="../more/sources.html">sources and fact check</a>.
+  Source code: <a href="https://github.com/ApexLegend007/gate-2027-cs-prep" rel="noopener">GitHub</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

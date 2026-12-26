@@ -30,6 +30,18 @@ avgs = {SLUG[s]: ('15' if s == 'Aptitude' else (f'≈{avg[s]:.0f}' if s == 'Math
 json.dump(avgs, open(J('analysis', 'subject_avgs.json'), 'w'), indent=1, ensure_ascii=False)
 json.dump([{'label': CHART[s], 'value': round(avg[s], 1)} for s in sorted(ORDER, key=lambda s: -avg[s])], open(J('site', 'data', 'subjects.json'), 'w'))
 json.dump({s: {t: {'avg_marks': a['m'] / len(papers), 'papers_present': len(a['p'])} for t, a in v.items()} for s, v in agg.items()}, open(J('topic_stats.json'), 'w'), indent=1)
+
+# ---- per-topic question index (numbers only, no question text) for the Notes pages
+KEYS = json.load(open(J('analysis', 'answer_keys.json'))); tq = defaultdict(lambda: defaultdict(list)); missing = []
+for p_, o in Q.items():
+    for x in o:
+        sj = G.get(x['subj'], x['subj'])
+        if sj == 'Aptitude' or (p_, x['q']) in OUTSET or int(x['q']) in {y for y in ()}: continue
+        k_ = KEYS[p_].get(str(x['q']))
+        if not k_: missing.append((p_, x['q'])); continue
+        tq[sj][x.get('topic') or 'UNTAGGED'].append([p_, int(x['q']), int(x['marks']), k_['type'], k_['key']])
+if missing: print('questions without a key:', missing)
+json.dump({s_: dict(v) for s_, v in tq.items()}, open(J('analysis', 'topic_questions.json'), 'w'), ensure_ascii=False)
 w = csv.writer(open(J('subject_marks_2022_2026.csv'), 'w', newline='')); w.writerow(['paper'] + ORDER + ['removed_in_2027'])
 for p in papers: w.writerow([p] + [pm[p][s] for s in ORDER] + [removed[p]])
 # ---- patterns page
